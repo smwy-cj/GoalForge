@@ -1,0 +1,265 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "5bc2373aad4da68dc76f895bf9ab54cfbfb11fb47ef30bb72eea48e8c5fd7d6c",
+    "judgments_sha256": "79d243f8128e18269939170afdfbafd530d4d0c8a0c78bad89f31b14465942bd"
+  },
+  "groups": [
+    {
+      "group_id": "GR1",
+      "parent_id": "G008",
+      "child_ids": [
+        "G006",
+        "G007"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "邮件“包含全部所需信息”可由两点共同支撑：内容简洁且含必要细节、邮件内可直接申请。但原文同时表明申请往往仍需到公司门户再次操作（T011），故不能声称整组充分，保留为待确认层级。",
+      "assumptions": [
+        "邮件是主要更新渠道时，细节与申请能力才构成完整更新"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T011",
+          "quote": "even for applying, I need to go to the company's portal, and then again, apply.",
+          "role": "basis"
+        }
+      ],
+      "relation_ids": [],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "求职者收到一封要点齐全并带直接申请按钮的邮件，在邮箱内判断岗位并投递常规岗位。",
+          "outcome": "supports",
+          "rationale": "两项子目标同时满足时，该常规场景下邮件内即可完成判断与投递，故正常场景支持整组。"
+        },
+        {
+          "kind": "exception",
+          "origin": "source",
+          "scenario": "部分雇主要求到公司门户注册账号或填写自定义问题后才能投递；受访者自述目前即使申请也需去公司门户再申请。",
+          "outcome": "counterexample",
+          "rationale": "该情形下邮件内按钮无法完成投递，说明子目标共同满足仍不足以实现“全部所需信息都在邮件内”，故整组保持 proposed/partial。",
+          "evidence_ids": [
+            "K0001"
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "model",
+      "target_id": "DOC017-goal-model",
+      "message": "已逐一评估精化组候选：G001 与 G012/G014/G015 只是贡献关系，无法声称共同充分（缺时效、资质与领域过滤的完整覆盖）；G017 与 G007/G019/G028 是并列实现方式而非 AND 子目标；故只保留 GR1 且未成立。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G001",
+      "message": "T019 的申请取舍顺序（角色>薪资>地点>公司声誉）未转为排序目标，是否需要把它作为岗位排序或展示要求？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G028",
+      "message": "雇主门户要求单独注册或填写问题时（T011），快速申请按钮能否真正完成投递，仍需确认。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G030",
+      "message": "雇主反馈依赖外部雇主提供数据，应用侧能否获得尚不明确。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G007",
+      "target_id": "G017",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "邮件为更新渠道"
+      ],
+      "assumptions": [],
+      "rationale": "邮件内直接申请按钮是“申请不必跳转”的一种实现方式；原文把按钮与“不必浪费时间去应用再跳公司门户”直接连在一起。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T009",
+          "quote": "should be having a direct apply button in the email itself, so that I don't need to waste time then navigating to the app, and then again, going to the company's portal and applying right?",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G019",
+      "target_id": "G017",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "公司门户可集成"
+      ],
+      "assumptions": [],
+      "rationale": "内嵌公司门户视图把申请留在平台内，服务于“不被转到其他站点”的目的；跳转被视为多余努力正是原文理由。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T061",
+          "quote": "there is no point in having Linkedin. In the 1st place, when I have to like navigate to other place right.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G019",
+      "target_id": "G021",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "公司站点接收已填资料"
+      ],
+      "assumptions": [],
+      "rationale": "内嵌视图并已把本人资料带到公司站点，是避免重复填写的一种实现方式；原文将二者写在同一句偏好中。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T067",
+          "quote": "And also, I would also prefer that all the details from my job portal is already like transferred to those reviews or Company's website.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R4",
+      "source_id": "G028",
+      "target_id": "G017",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "列表上的快速申请按钮让投递在列表处发起，减少进入其他站点的步骤，服务于直接/快速申请。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T099",
+          "quote": "if there is a quick, apply button right? Then it will be like, great yeah.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R5",
+      "source_id": "G012",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "按技能集匹配判断岗位有助于让更新列表与本人技能相符，但单独不保证领域、时效与资质的完整覆盖。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T033",
+          "quote": "I see if I can actually match those skill sets with me, and it can also give some percentage out of it.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R6",
+      "source_id": "G014",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "由资料（角色、经历、技能、项目）生成列表有助于岗位与本人条件相符，并省去重复筛选。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T039",
+          "quote": "I kinda assume that it's already set right when it provides me the job list. and I don't need to add any more filters, right?",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R7",
+      "source_id": "G015",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "自定义少量搜索关键词有助于获得更相关的结果，属帮助而非充分保证。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T041",
+          "quote": "Also customizing few keywords for the job search to kind of get me the relevant result right?",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R8",
+      "source_id": "G005",
+      "target_id": "G011",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "控制通知数量、不占满通知栏有助于避免重要岗位被大量通知淹没，从而减少漏失。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T025",
+          "quote": "I think that time the portal they kind of spam lot of notification, I mean, the notification system was not that accurate?",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R9",
+      "source_id": "G016",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "把无关岗位标记为不感兴趣有助于后续列表保持相关，是帮助关系而非充分条件。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T057",
+          "quote": "I just say that I'm uninterested. and I hope that it doesn't come.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R10",
+      "source_id": "G026",
+      "target_id": "G001",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "AI 识别基于本人资料"
+      ],
+      "assumptions": [],
+      "rationale": "用 AI 识别岗位是实现“收到匹配更新”的一条实现路径；原文称其用于识别岗位很好，但未声称唯一或充分。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T093",
+          "quote": "Of course it will be great to actually identify jobs.",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

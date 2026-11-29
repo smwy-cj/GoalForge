@@ -1,0 +1,330 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "7359a3c6e21a39455226077af255ed9292a621e94fb86b7557960b8e3c92ca07",
+    "judgments_sha256": "28ed7850051cef50b27bfbff4392dc3239fb785d35cff162ecbf104f6a5c62bd"
+  },
+  "groups": [
+    {
+      "group_id": "KAND001",
+      "parent_id": "G031",
+      "child_ids": [
+        "G030",
+        "G018"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "内容开发自动化和编辑素材都可能有助于获得专业外观。资料未说明二者如何共同保证外观质量并减少审核。",
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC034:T009",
+          "quote": "images, videos, or, you know.",
+          "role": "basis",
+          "start_char": 6428,
+          "end_char": 6457
+        },
+        {
+          "source_id": "DOC034:T021",
+          "quote": "Probably the biggest would just be, you know, support for content development, and then, you know, would be great to have more of that kind of automated.",
+          "role": "basis",
+          "start_char": 11421,
+          "end_char": 11574
+        },
+        {
+          "source_id": "DOC034:T023",
+          "quote": "So it'd be great to be able to post, you know, professional looking stuff without having to be, you know, reviewed 6 times, and go through kind of the whole marketing funnel.",
+          "role": "basis",
+          "start_char": 11767,
+          "end_char": 11941
+        }
+      ],
+      "relation_ids": [
+        "R007"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "常规营销内容可复用标准视觉素材且自动化能生成初稿。",
+          "outcome": "unknown",
+          "rationale": "仍需确认外观标准与审核次数是否减少。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "高风险营销内容需要品牌或合规审定。",
+          "outcome": "counterexample",
+          "rationale": "有编辑工具和自动化写稿仍可能需要多轮审核。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "group",
+      "target_id": "KAND001",
+      "message": "需要确认专业外观的验收标准、何时可减少审核，以及仍必须保留的品牌或合规把关流程。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R001",
+      "source_id": "G022",
+      "target_id": "G001",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "熟人是职业人脉连接的具体情境；该项只承接添加熟人的范围。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC034:T011",
+          "quote": "If it's somebody I know, I'll reach out and add them but I don't reach out too much as kind of cold call or cold.",
+          "role": "basis",
+          "start_char": 7605,
+          "end_char": 7718
+        },
+        {
+          "source_id": "DOC034:T003",
+          "quote": "So some of the things that I do on Linkedin are going to be networking just connecting with other colleagues, or maybe kind of past classmates see what they're up to.",
+          "role": "basis",
+          "start_char": 1046,
+          "end_char": 1212
+        }
+      ]
+    },
+    {
+      "relation_id": "R002",
+      "source_id": "G016",
+      "target_id": "G003",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "发营销帖以提高认知，是利用平台面向专业人士获取曝光的具体做法。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC034:T009",
+          "quote": "So I think the task would probably be kind of posting, marketing information are posting like a marketing post just for awareness.",
+          "role": "basis",
+          "start_char": 5632,
+          "end_char": 5762
+        },
+        {
+          "source_id": "DOC034:T003",
+          "quote": "In some areas, you know, marketing the exposure, there is far better than we might get, you know, through Google ads or Facebook out of other channels.",
+          "role": "basis",
+          "start_char": 1305,
+          "end_char": 1456
+        }
+      ]
+    },
+    {
+      "relation_id": "R003",
+      "source_id": "G019",
+      "target_id": "G027",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "定时发布按受众活跃时段选择，是受访者用来争取更多曝光的具体做法。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC034:T009",
+          "quote": "It's just not going to get as many impressions.",
+          "role": "basis",
+          "start_char": 6859,
+          "end_char": 6906
+        },
+        {
+          "source_id": "DOC034:T009",
+          "quote": "Tomorrow, when people 1st show up at the office, and I'll get a nice kind of boost in some of the impressions.",
+          "role": "basis",
+          "start_char": 6953,
+          "end_char": 7063
+        },
+        {
+          "source_id": "DOC034:T017",
+          "quote": "I want to turn that into, you know impressions, and having that, all of this other stuff is kind of just added noise.",
+          "role": "basis",
+          "start_char": 9972,
+          "end_char": 10089
+        }
+      ]
+    },
+    {
+      "relation_id": "R004",
+      "source_id": "G011",
+      "target_id": "G003",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "由定向工具把帖子送达适合的专业受众，直接服务于面向专业人士扩大曝光。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC034:T019",
+          "quote": "It's been, you know, pretty steady and loyal to its, you know, to its following, I think what it's tried to focus on a lot more is, you know, marketing tools so becoming a lot more targeted so that your posts make in front of the right people.",
+          "role": "basis",
+          "start_char": 10477,
+          "end_char": 10720
+        },
+        {
+          "source_id": "DOC034:T003",
+          "quote": "In some areas, you know, marketing the exposure, there is far better than we might get, you know, through Google ads or Facebook out of other channels.",
+          "role": "basis",
+          "start_char": 1305,
+          "end_char": 1456
+        }
+      ]
+    },
+    {
+      "relation_id": "R005",
+      "source_id": "G012",
+      "target_id": "G027",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "付费扩大推荐是直接增加营销帖被看到机会的手段。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC034:T007",
+          "quote": "You can pay to have it be recommended a little bit more.",
+          "role": "basis",
+          "start_char": 4420,
+          "end_char": 4476
+        },
+        {
+          "source_id": "DOC034:T017",
+          "quote": "I want to turn that into, you know impressions, and having that, all of this other stuff is kind of just added noise.",
+          "role": "basis",
+          "start_char": 9972,
+          "end_char": 10089
+        }
+      ]
+    },
+    {
+      "relation_id": "R006",
+      "source_id": "G020",
+      "target_id": "G021",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "信息流分发后的互动可能帮助赢得业务，成交仍取决于访谈未明确的条件。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC034:T009",
+          "quote": "So once I've posted it, it goes out to the network and it's on the feed, so I'll start to kind of get some interactions.",
+          "role": "basis",
+          "start_char": 7064,
+          "end_char": 7184
+        },
+        {
+          "source_id": "DOC034:T009",
+          "quote": "hopefully, eventually win some business.",
+          "role": "basis",
+          "start_char": 7199,
+          "end_char": 7239
+        }
+      ]
+    },
+    {
+      "relation_id": "R007",
+      "source_id": "G030",
+      "target_id": "G031",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "内容制作自动化有望减少专业内容发布对人力与繁琐流程的依赖，实际质量控制和审核需求仍待确认。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC034:T021",
+          "quote": "Probably the biggest would just be, you know, support for content development, and then, you know, would be great to have more of that kind of automated.",
+          "role": "basis",
+          "start_char": 11421,
+          "end_char": 11574
+        },
+        {
+          "source_id": "DOC034:T023",
+          "quote": "So it'd be great to be able to post, you know, professional looking stuff without having to be, you know, reviewed 6 times, and go through kind of the whole marketing funnel.",
+          "role": "basis",
+          "start_char": 11767,
+          "end_char": 11941
+        }
+      ]
+    },
+    {
+      "relation_id": "R009",
+      "source_id": "G016",
+      "target_id": "G020",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "发帖在前，之后帖子进入人脉网络的信息流以获得互动。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC034:T009",
+          "quote": "So once I've posted it, it goes out to the network and it's on the feed, so I'll start to kind of get some interactions.",
+          "role": "basis",
+          "start_char": 7064,
+          "end_char": 7184
+        }
+      ]
+    },
+    {
+      "relation_id": "R010",
+      "source_id": "G032",
+      "target_id": "G012",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "仅适用于选用付费推广的场景。"
+      ],
+      "assumptions": [],
+      "rationale": "先了解价格及预期提升，再决定是否支付以扩大推荐。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC034:T007",
+          "quote": "You can pay to have it be recommended a little bit more.",
+          "role": "basis",
+          "start_char": 4420,
+          "end_char": 4476
+        },
+        {
+          "source_id": "DOC034:T007",
+          "quote": "They just tell you here's how much it's gonna cost.",
+          "role": "basis",
+          "start_char": 4517,
+          "end_char": 4568
+        }
+      ]
+    }
+  ],
+  "reassessments": [],
+  "relation_review": {
+    "status": "checked_relations_found",
+    "checked_scope": [
+      "specialization",
+      "operationalization",
+      "contribution",
+      "precedes"
+    ],
+    "reason": "以营销发布及分发、熟人连接、招聘替代与内容制作改进的相关段落为起点，核对端点、方向、方法、范围和先后；没有为其他独立用途强行增加关系。"
+  }
+}

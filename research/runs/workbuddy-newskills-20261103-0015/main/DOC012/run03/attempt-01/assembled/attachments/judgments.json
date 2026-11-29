@@ -1,0 +1,203 @@
+{
+  "schema_version": "goalforge-semantic-judgments-1",
+  "input_binding": {
+    "data_sha256": "18a2e8328e8bb152d487221456873a253db06c5192db3480900c0c61c201ac65",
+    "input_sha256": "835a9e6332f51da14c9561e44cae9ca56cbd4b3318b3ea2a52e2a77fb9a1ba8e"
+  },
+  "judgments": {
+    "G001": {
+      "target_statement": "Submit coursework assignments through Canvas or Gradescope using the submission route that matches the assignment's file type.",
+      "label": "direct",
+      "rationale": "原文明确描述提交动作随文件类型分流：PDF 报告用 Canvas 文件上传，代码仓库走 Gradescope；并称“that's how I submit. Typically, assignment”。主体（学生本人）、对象（课程作业）、条件（文件类型）均一致，未加入原文没有的验收要求。",
+      "supported_parts": [
+        "提交发生于 Canvas/Gradescope",
+        "提交路线取决于文件类型"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G002": {
+      "target_statement": "Submit a code repository assignment through Gradescope by fetching the latest GitHub commit, so the code is built, auto-graded, and an immediate non-final grade is shown.",
+      "label": "direct",
+      "rationale": "原文逐项给出该路线的动作（fetch latest commit、submit code base）、结果（build、auto grading）与限制（not a final grade）。主体、对象、方式、限制均保留；“通过 Gradescope 自动评分”属原文明确选定的方式，未被抽象掉。",
+      "supported_parts": [
+        "代码仓库经 Gradescope 从 GitHub 取最新 commit 提交",
+        "自动构建并给出即时但非最终的成绩"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G003": {
+      "target_statement": "Obtain the professor's or TA's written feedback comments on a graded assignment in order to identify where to improve.",
+      "label": "direct",
+      "rationale": "反馈来源（Professor/TAs）、形式（带评论的文档）、时机（评分后）与目的（知道哪里可改进）均为明说。T037 的评论定位只是同一反馈的呈现方式，未改变目标含义。",
+      "supported_parts": [
+        "评分后获得带批注的书面反馈",
+        "用途是了解可改进之处"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G004": {
+      "target_statement": "See a rubric-based subgrade breakdown of a graded assignment showing which parts were graded better or worse.",
+      "label": "direct",
+      "rationale": "原文把 rubric 描述为按部分给出 subgrade 的细分评分，能看到哪部分更好、哪部分不够好。对象与结果明确，未添加原文没有的分档或阈值。",
+      "supported_parts": [
+        "按 rubric 展示分项得分",
+        "可区分各部分的优劣"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G005": {
+      "target_statement": "Check a real-time estimated grade for previously submitted and graded assignments in order to decide how much time to spend on the course and whether to attempt extra credit.",
+      "label": "direct",
+      "rationale": "估计成绩的对象（先前已提交并评分的作业）、性质（real time）与用途（决定投入课程的时间、是否争取额外加分）均被明说。原文用“can be helpful”，保留为辅助决策而非硬性要求。",
+      "supported_parts": [
+        "查看实时估计成绩",
+        "用于时间投入与 extra credit 决策"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G006": {
+      "target_statement": "Determine which part of the submitted assignment each feedback comment refers to when comments are detached from the document.",
+      "label": "direct",
+      "rationale": "原文以“I need to find ...”直接表达需要确定评论对应作业的哪一部分，并说明困难与发生情境（教师把评论放在全局位置）。这是明确的现状需求，不是分析者从抱怨反推的补救方案。",
+      "supported_parts": [
+        "评语与作业位置脱节时需确定其对应部分",
+        "情境为教师未指定插入位置"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G007": {
+      "target_statement": "Submit a regrade request when a comment appears wrong or a deduction seems inapplicable, in the app that offers that feature.",
+      "label": "direct",
+      "rationale": "原文明确说在 Gradescope 可提交复核请求（转写作 recreate request），触发条件为认为评语有误或不适用；同时说明 Canvas 无此功能、改用邮件或放弃的限制。目标保留条件与替代路径，未把偏好渠道升级为要求。",
+      "supported_parts": [
+        "Gradescope 内可申诉/请求复核",
+        "触发条件是评语有误或扣分不适用",
+        "Canvas 无该功能，只能外部沟通或放弃"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G008": {
+      "target_statement": "Review the interview transcripts and submit the individual assignment before the deadline.",
+      "label": "direct",
+      "rationale": "受访者以“we just need to”明确提出查看转写并及时提交个人作业，对方回应确认。时限（in time）、对象（individual assignments）与前置动作（review the transcripts）均保留。",
+      "supported_parts": [
+        "复核访谈转写",
+        "按时提交个人作业"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G009": {
+      "target_statement": "Be entertained and distracted during monotonous exercise and while cooking or doing other things at home.",
+      "label": "direct",
+      "rationale": "“I want to be able to be entertained”直接给出目的状态，情境（跑步/健身车、在家做饭）与理由（单调、需要分心）均在原文。未把娱乐扩写成学习或社交等未提及目的。",
+      "supported_parts": [
+        "运动时获得娱乐与分心",
+        "在家做饭等场景也观看"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G010": {
+      "target_statement": "Find a video worth watching when deciding what to watch.",
+      "label": "direct",
+      "rationale": "原文把选片描述为寻找“calls out to me”的视频，推荐无果时转 Watch Later 或按兴趣搜索。核心动作（找片）与结果（找到想看的）明确；具体渠道与状态条件保留在 context，不另立节点。",
+      "supported_parts": [
+        "先看推荐页再回退 Watch Later",
+        "必要时按兴趣主题搜索"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G011": {
+      "target_statement": "Choose a video whose length matches the time remaining for the activity, with 10-30 minutes as a safe default.",
+      "label": "direct",
+      "rationale": "原文明确以剩余骑行时间作为选片长度标准，并给出 10-30 分钟的默认区间。数量与条件均按原文保留，未加阈值。",
+      "supported_parts": [
+        "按剩余时间匹配视频长度",
+        "10-30 分钟为常用区间"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G012": {
+      "target_statement": "Watch non-serial content that can be viewed out of order or skipped and is short enough for a limited attention span.",
+      "label": "direct",
+      "rationale": "原文以“I'd rather ...”明确偏好可乱序、可跳过的内容，并解释原因（注意力跨度、不喜欢依赖前集的剧集）。T098 同时排除 YouTube Shorts，故 statement 用“short enough for a limited attention span”而非“shorts”，避免与原意相反。",
+      "supported_parts": [
+        "偏好可乱序观看或跳过的内容",
+        "不喜欢需要连续追看的剧集"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G013": {
+      "target_statement": "Download videos in advance before a long trip so they can be played offline while driving.",
+      "label": "direct",
+      "rationale": "原文明确描述长途出行前在良好 Wi-Fi 下下载约 10 小时视频、开车时收听，并说明高级版使下载容易。数量、时机与前提均保留；“10 小时”是举例，未写成固定配额。",
+      "supported_parts": [
+        "出行前预先下载视频",
+        "离线在驾驶时播放",
+        "需要良好 Wi-Fi 与高级版应用"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G014": {
+      "target_statement": "Have YouTube require commenters to pass a basic test before commenting so that comments are smarter.",
+      "label": "direct",
+      "rationale": "原文以“my biggest wish”直接提出愿望：评论者需通过基本测试，使评论区更聪明；并以“I think that would probably make the app more optimal”表达不确定。目标保留愿望强度与基本测试这一宽泛方式，不把夸张例子（IQ/酒精测试）固化为唯一方案。",
+      "supported_parts": [
+        "愿望为评论者先通过基本测试",
+        "目的是提升评论质量"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G015": {
+      "target_statement": "Have content divided according to the user's own subdivision of interests so that it is easier to find what to watch.",
+      "label": "direct",
+      "rationale": "原文在“如何为你的需要优化”问题下回答：现有主题分类与自己的兴趣划分不吻合，若按自己的方式划分会更容易观看。属明确的反事实偏好，保留为偏好而非硬性要求。",
+      "supported_parts": [
+        "现有分类与本人兴趣划分不一致",
+        "按本人划分会更易找片"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G016": {
+      "target_statement": "Avoid disturbing other people at the gym while watching videos, using headphones.",
+      "label": "direct",
+      "rationale": "“I don't want to disturb anyone else at the gym”是明确的避免型意图，耳机是原文选定的方式。主体、情境、否定含义均保留，未升级为静音义务。",
+      "supported_parts": [
+        "避免打扰健身房他人",
+        "以戴耳机为实现方式"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    }
+  }
+}

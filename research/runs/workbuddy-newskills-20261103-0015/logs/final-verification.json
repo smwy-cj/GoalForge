@@ -1,0 +1,28 @@
+{
+  "verified_at": "2026-11-09T00:33:38+08:00",
+  "scope": "收尾验收：102 个主实验任务的最终路径、交付附件与文件哈希",
+  "method": "SHA-256 逐文件重算；delivery/manifest.json 自身哈希与 delivery-index.csv 对照；manifest.files 逐条与实盘对照；versions/manifest.json 的 tree_sha256 按 setup_freeze.py 算法重算；inputs/input-inventory.json 68 文件重算",
+  "note_on_model_sha256": "manifest.model.sha256 不是 goal-model.json 的字节哈希，而是规范化 JSON（ensure_ascii=False, sort_keys=True, compact）的 SHA-256；goal-model.json 的字节哈希记录在 manifest.files 中。两者口径不同，均已校验。",
+  "checks": {
+    "run_index_tasks": 102,
+    "status_completed": 102,
+    "status_non_completed": 0,
+    "counts_present": 102,
+    "delivery_index_rows": 102,
+    "delivery_path_errors": 0,
+    "delivery_manifest_index_sha256_errors": 0,
+    "main_delivery_file_errors": 0,
+    "attachments_set_errors": 0,
+    "manifest_file_hash_entries_checked": 1020,
+    "manifest_file_hash_errors": 0,
+    "model_semantic_sha256_checked": 102,
+    "model_semantic_sha256_errors": 0,
+    "frozen_skill_files": 44,
+    "frozen_skill_file_hash_errors": 0,
+    "frozen_tree_sha256_recomputed_matches": true,
+    "frozen_tree_sha256": "a5952d426b1624a3fcb2ce2829e1ae1ceb15e19dc3309d9571f3bc6b465deb6f",
+    "input_files_checked": 68,
+    "input_file_hash_errors": 0
+  },
+  "verdict": "PASS"
+}

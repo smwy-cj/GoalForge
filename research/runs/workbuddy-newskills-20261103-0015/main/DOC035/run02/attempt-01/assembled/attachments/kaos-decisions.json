@@ -1,0 +1,234 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "359ab7720f0c54549520565e4b44b781aea85214f22860e779a3a89a1dae6439",
+    "judgments_sha256": "d3e990a2818739f623d38eff1be4aed12551a484a2d196def1e8b3bea90e3cd9"
+  },
+  "groups": [
+    {
+      "group_id": "GR1",
+      "parent_id": "G005",
+      "child_ids": [
+        "G004",
+        "G014"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "候选理由：要让“影响自己的重要新闻不被漏掉”，在通知渠道上需要两件事同时成立——通知不被刷屏埋没（G004），且当天突发新闻在当日结束前全部到达（G014）。但异常场景检查发现非突发的时效信息无覆盖，共同充分性不成立，故保留为 proposed/partial。",
+      "assumptions": [
+        "重要新闻主要通过该新闻产品的通知与信息流到达用户",
+        "突发新闻属重要新闻的一种"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC035:T013",
+          "quote": "They tend to spam a lot in in a day, and this might lead to missing a few important news that would really affect me.",
+          "role": "basis"
+        }
+      ],
+      "relation_ids": [
+        "R1",
+        "R2"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "分析假设：用户开启通知，当天有若干影响他的突发新闻；系统当日通知量受控，并在当日结束前把当天突发新闻全部送达。",
+          "outcome": "supports",
+          "rationale": "该场景下“不被埋没”与“当日突发全覆盖”两个条件同时满足，漏掉重要新闻的风险被这两项子目标覆盖，符合候选组的意图。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "分析假设（依据 T015 报告的实例）：某条非突发但时效性极强的重要信息（演唱会开票日）出现，当天没有对应的突发新闻，通知量虽受控但该信息未被单独突出。",
+          "outcome": "counterexample",
+          "rationale": "G014 只覆盖突发新闻，G004 只降低通知洪水，二者共同仍不保证这类按时效性重要信息被看到；原文的漏票实例正属此情形，故共同充分性有缺口。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "group",
+      "target_id": "GR1",
+      "message": "是否要为“非突发的时效性重要信息（开票、报名截止等）”单列子目标，还是认定其超出本组范围、由用户自行关注？"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R4",
+      "message": "多来源呈现与“防止平台推送议程”之间是否有直接依据？原文只提到看到不止一面，未把两者连起来。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G005",
+      "message": "“重要新闻”的范围如何界定（突发/影响个人/时效性截止）？原文只给出演唱会开票一个实例。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G013",
+      "message": "“all the relevant information”与“not a lot”冲突时如何取舍？原文未给优先级。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC035-goal-model",
+      "message": "已检查但无依据（一）：G015 与 G016 不构成 AND 精化组。G016 是对 G015 的例外约束（禁用主题仍看突发、不看深度），二者不是共同满足同一父目标；若建组需自造“兼顾屏蔽与知情”的父目标，属凑层级，故不成立。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC035-goal-model",
+      "message": "已检查但无依据（二）：G001 与 G014 未与 G005 组成“及时获知”组。G001/G014 只覆盖时间维度，不含“重要”筛选与渠道到达；且时效性场景中非突发信息无子目标覆盖，充分性不成立，故只保留 G014→G001 的具体化与两条贡献联系。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC035-goal-model",
+      "message": "已检查但无依据（三）：G002 与 G003 未精化为“核实新闻可信度”的父目标。原文描述的是他现有的可信度做法（看来源、去 Google 对照），没有“系统须核实可信度”的独立目标表述，父目标需自造，故不建组。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC035-goal-model",
+      "message": "已检查但无依据（四）：G011（主题桶）与 G003/G010 之间无联系。主题桶服务于稍后阅读，原文没有把它与多源呈现或分享连起来的原句，相关不等于联系，故不连边。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC035-goal-model",
+      "message": "已检查但无依据（五）：G009（通知形态）与 G004/G005 未连贡献边。原文只说这样的通知会让他去读该文章，未说明它能减少漏新闻或降低刷屏，故不连边。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC035-goal-model",
+      "message": "已检查但无依据（六）：G017/G018（导航与直觉）与 G013（聚合成功标准）之间无原句依据，仅同属体验话题，按规则不构成联系。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G004",
+      "target_id": "G005",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "用户开启了该新闻应用的通知"
+      ],
+      "assumptions": [
+        "通知是受访者获知重要更新的主要渠道之一"
+      ],
+      "rationale": "原文明确把通知刷屏与漏掉重要新闻连成因果：刷屏会导致漏掉影响自己的新闻，因此减少刷屏有助于不漏新闻；但帮助不等于充分保证。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC035:T013",
+          "quote": "They tend to spam a lot in in a day, and this might lead to missing a few important news that would really affect me.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G014",
+      "target_id": "G005",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "当日突发新闻属于影响用户的重要新闻"
+      ],
+      "assumptions": [
+        "受众把突发新闻视为影响自己的重要信息"
+      ],
+      "rationale": "把当天全部突发新闻在当日结束前送达，直接减少“别人都知道了而我漏掉”的情形，对“不漏重要新闻”有正向帮助。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC035:T037",
+          "quote": "it should at least give me all the breaking news from the from the day by the end of the day, instead of giving it to me 4 days later, when I have already read it, or I have already heard it from someone else",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G014",
+      "target_id": "G001",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "对象限定为突发事件"
+      ],
+      "assumptions": [],
+      "rationale": "G014 是“事件发生后两天内获知”这一一般及时性要求在突发新闻情境下的更严特例（当日结束前、且需覆盖当天全部突发），故具体化指向一般目标。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC035:T037",
+          "quote": "it should at least give me all the breaking news from the from the day by the end of the day, instead of giving it to me 4 days later",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R4",
+      "source_id": "G003",
+      "target_id": "G012",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [
+        "多来源呈现的是对同一事件的不同立场"
+      ],
+      "assumptions": [
+        "看到多个立场可降低被单一议程牵引的风险"
+      ],
+      "rationale": "原句只说多来源能让人不只看到一面，并未把它与“防止平台推送议程”直接连起来；帮助关系合理但缺直接表述，标为待确认。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC035:T039",
+          "quote": "you don't only see one side of that news you get to see multiple sites.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R5",
+      "source_id": "G008",
+      "target_id": "G013",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "推荐依据为兴趣与阅读行为"
+      ],
+      "assumptions": [],
+      "rationale": "G013 要求聚合视图只给与兴趣相关的信息；按兴趣与行为匹配的推荐正是“relevant information compared with my interest”的实现手段，二者原句相邻且同指兴趣相关性。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC035:T035",
+          "quote": "relevant information compared with my interest in a short amount of time",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R6",
+      "source_id": "G006",
+      "target_id": "G013",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "用户阅读时间有限"
+      ],
+      "assumptions": [],
+      "rationale": "G013 含“在短时间内取得信息”；原文说明千字长文在有限时间内低效并希望更短内容，因此短而全的文章有助于达成该时间要求，但不保证覆盖全部相关事件。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC035:T013",
+          "quote": "reading an article of, say a thousand words in a limited in a limited amount of time is not, is not very possible, is not very efficient",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

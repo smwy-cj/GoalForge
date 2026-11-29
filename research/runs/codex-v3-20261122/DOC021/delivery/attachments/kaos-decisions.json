@@ -1,0 +1,1352 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "4820b61ca393a07d98f316a9f47de93ff797893b6994d1b939a2ae7572d77de8",
+    "judgments_sha256": "775c2d7b7bd7b4adabd4b6692f01a68b143b27ffc9c1a3f54c744af919377832"
+  },
+  "groups": [
+    {
+      "group_id": "F001",
+      "parent_id": "G001",
+      "child_ids": [
+        "G002",
+        "G007",
+        "G008",
+        "G011",
+        "G012",
+        "G013"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "选区、网站发现与筛选、看详情和联络能推进搬迁找房。当地房源可用性和是否至少有一处符合需求在这些步骤之外待确认。",
+      "assumptions": [
+        "各步骤用于同一次搬迁找房。房源的可用性按个别房源判断。"
+      ],
+      "relation_ids": [
+        "R008",
+        "R009",
+        "R032",
+        "R033",
+        "R034"
+      ],
+      "evidence_ids": [],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "目标地区确有符合需求的可用房源。受访者用选区、过滤和阅读详情发现该选项，联络后确认情况并选择住处。",
+          "outcome": "supports",
+          "rationale": "这些步骤在合适且可用的房源存在、联系能取得真实反馈时，可以把受访者带到合适选项。",
+          "evidence_ids": []
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "受访者已选区、发现并筛选房源、浏览详情及联络。回复都说明相应单元已经出租，受访者因此缩小到零个候选。",
+          "outcome": "counterexample",
+          "rationale": "每个子目标都可完成，原定的搬迁需求仍无法在这些候选中实现，所以不能作为共同充分的组。",
+          "evidence_ids": []
+        }
+      ],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T003",
+          "quote": "Mainly when I move to a new neighborhood or to a new country, I need to find a new place. So I usually search on the Internet and use this type of web apps.",
+          "role": "basis",
+          "start_char": 907,
+          "end_char": 1063
+        },
+        {
+          "source_id": "DOC021:T005",
+          "quote": "So usually I choose a neighborhood or a place where I want to find a house in, and then I start searching by such keywords to find relevant websites for that specific area, because sometimes it's another country. So I want to be familiar with which websites are the most popular or most used there.",
+          "role": "basis",
+          "start_char": 1379,
+          "end_char": 1677
+        },
+        {
+          "source_id": "DOC021:T011",
+          "quote": "So after that steps I might start contacting like the people who offer these places, and when I contact them, sometimes like how fast they will reply might affect my choices, because sometimes we'll reply in a very fast way, and they will provide all the information that you need, and some people will not respond as quickly as the others, or not provide enough information, or sometimes they might have, like some attitude that will make you suspicious about the option, so usually, after filtering it down into several options, I'll start with the communication process, which will help me also to narrow down my options.",
+          "role": "basis",
+          "start_char": 3808,
+          "end_char": 4432
+        },
+        {
+          "source_id": "DOC021:T029",
+          "quote": "when I get interested in one of the options. I will have 2 ways either to fill the form inside the website, and I never know when they will respond to me and how efficient is this process. or just to take their location from the map, then try to find more about them, using other websites like Google Map, where I might find a phone number or an email where I can communicate directly.",
+          "role": "basis",
+          "start_char": 11926,
+          "end_char": 12311
+        },
+        {
+          "source_id": "DOC021:T049",
+          "quote": "After you specify, like the location, you will have several filters. You can filter by price range. you can filter by the number of beds and baths you can also filter by the home type whether you want a house, an apartment. and also you can filter by extra criteria, like the move-in date, or any other things that you want, like allowing pets, for example, having utilities, and so on. And I think that's very beneficial. And it's why we are using this type of websites.",
+          "role": "basis",
+          "start_char": 18015,
+          "end_char": 18486
+        },
+        {
+          "source_id": "DOC021:T057",
+          "quote": "Actually it helps me to find what I want, especially when I'm moving to another country. So I want to be able to know what are the options? And what are the price ranges, and so on. So these types of filters, and also these types of websites will collect a lot of options together will give me an overview about the price ranges about the available options, and to see the reviews, to see the locations. So at the end of the day. It will help me to to get information that I might not be able to get it without this type of website.",
+          "role": "basis",
+          "start_char": 20869,
+          "end_char": 21401
+        }
+      ]
+    },
+    {
+      "group_id": "F002",
+      "parent_id": "G023",
+      "child_ids": [
+        "G017",
+        "G031",
+        "G046"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "更新时间、评价和如实照片都能增加对详情的判断依据。当前价格、是否有房、房源所述其他条件仍可能有差异。",
+      "assumptions": [
+        "更新时间、评价和照片的信息均涉及所查看的房源。"
+      ],
+      "relation_ids": [
+        "R016",
+        "R017",
+        "R018"
+      ],
+      "evidence_ids": [],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "房源方在更新时核实了可用单元和租金。最近更新时间可见，住户评价说明相关情况，照片确实反映当前房源。",
+          "outcome": "supports",
+          "rationale": "在详情所述实际情况也得到核对时，三个输入可以共同提高受访者对所见信息的信任。",
+          "evidence_ids": []
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "照片正确，真实住户的评价也可查看。刚更新的标记仅来自编辑描述，房源实际价格和可租时间已经改变。",
+          "outcome": "counterexample",
+          "rationale": "时间戳、评价和可信照片仍可全部到位。详情里与实际情况不符的价格或可租时间会使信任目标落空。",
+          "evidence_ids": []
+        }
+      ],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T021",
+          "quote": "if I can see, like the information was last updated, for example, a week ago or 2 months ago",
+          "role": "basis",
+          "start_char": 7440,
+          "end_char": 7532
+        },
+        {
+          "source_id": "DOC021:T021",
+          "quote": "Actually, it gives you more trust, and it gives you more enthusiasm to go through the process like if I can see, like the information was last updated, for example, a week ago or 2 months ago, and I can see, like a small visual of the timeline that, like the website, can show me what are the next steps. If I fail, therefore, what should I expect? If they just show me more about what will happen? I might be more comfortable, and I will have more enthusiasm to go and engage in the activity. But if I just open the website without finding. and it seems like outdated, or it seems very. You can't just have the feeling of trust that the information is real or engaging. Well, with the owner.",
+          "role": "basis",
+          "start_char": 7341,
+          "end_char": 8033
+        },
+        {
+          "source_id": "DOC021:T033",
+          "quote": "Also, another thing that I like is providing reviews, I think reviews from people, makes. makes places feel more trusted, and could help let you have all the information together.",
+          "role": "basis",
+          "start_char": 13306,
+          "end_char": 13485
+        },
+        {
+          "source_id": "DOC021:T059",
+          "quote": "Sometimes the pictures. People don't put much effort in the pictures which could lead the person to change his mind, although the place is is good, and sometimes people try to make the pictures look better than the reality.",
+          "role": "basis",
+          "start_char": 21870,
+          "end_char": 22093
+        },
+        {
+          "source_id": "DOC021:T069",
+          "quote": "So I think, like there is sufficient information. It just. I just want to be assured that it's it's up to date.",
+          "role": "basis",
+          "start_char": 24201,
+          "end_char": 24312
+        }
+      ]
+    },
+    {
+      "group_id": "F003",
+      "parent_id": "G048",
+      "child_ids": [
+        "G020",
+        "G021",
+        "G022",
+        "G025"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "清楚的时间线、回复预期和较简短的询问有助于站内信任及持续使用。能否与相关房源方通过一个网站完成全部沟通，取决于对方渠道安排。",
+      "assumptions": [
+        "这些子目标描述同一网站内的联络流程。房源方的沟通安排可能不同。"
+      ],
+      "relation_ids": [
+        "R021",
+        "R022",
+        "R023",
+        "R024"
+      ],
+      "evidence_ids": [],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "平台给出下一步和异常提示，受访者可简单询问、预期回复并信赖站内功能。相关房源方均在站内及时回复并继续处理。",
+          "outcome": "supports",
+          "rationale": "在相关提供方能通过同一渠道完成其余沟通时，这组因素支持受访者把联络留在一个平台。",
+          "evidence_ids": []
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "平台功能清楚、快捷、易用，站内迅速回复并告知看房确认必须打电话。用户信赖站内消息功能，同时必须到站外完成看房联络。",
+          "outcome": "counterexample",
+          "rationale": "时间线、回复预期、简短询问和信任都可以满足，但沟通仍横跨两个渠道。",
+          "evidence_ids": []
+        }
+      ],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T021",
+          "quote": "I can see, like a small visual of the timeline that, like the website, can show me what are the next steps. If I fail, therefore, what should I expect? If they just show me more about what will happen?",
+          "role": "basis",
+          "start_char": 7538,
+          "end_char": 7739
+        },
+        {
+          "source_id": "DOC021:T025",
+          "quote": "so I would love like to know if I just proceeded with this option, what will happen when they would they respond to me? What will be next?",
+          "role": "basis",
+          "start_char": 10344,
+          "end_char": 10482
+        },
+        {
+          "source_id": "DOC021:T071",
+          "quote": "it will be very sufficient to communicate with the property owners through these websites. If the process was clear and fast. It will be so good like to have all the communication through a single platform. But the reason why I'm not having this experience until now is that the process is not clear. You just have a vague button called. Send a message where you will fill a form and never know what will happen next. So I think if these websites made communication easier it will be. It will be great to have all the housing communication in a single place.",
+          "role": "basis",
+          "start_char": 24890,
+          "end_char": 25448
+        },
+        {
+          "source_id": "DOC021:T073",
+          "quote": "So maybe they are responding fast. But the user experience doesn't make me trust like filling a form and never know when it will. When will they reply. They might reply like, very, very fast, but it's not clear to me. So maybe it's changing something in in the ui to make the user have some insight about, how would the communication process be? This will make him like, trust the feature more, and never try something else, and just keep the communication in in the website.",
+          "role": "basis",
+          "start_char": 25980,
+          "end_char": 26455
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "group",
+      "target_id": "F001",
+      "message": "选区、筛选和联络推进了找房。房源实际可租及最终如何确定住处，现有材料仍未说明。"
+    },
+    {
+      "target_type": "group",
+      "target_id": "F002",
+      "message": "最近更新时间、评价和照片提供判断线索。房源租金、可用性和其他条款的实际状态还需另外确认。"
+    },
+    {
+      "target_type": "group",
+      "target_id": "F003",
+      "message": "需要确认实际回复是否及时、何时必须用站外渠道，以及相关提供方能否在同一平台完成后续处理。"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R019",
+      "message": "原文只举光照和角度示例。照片拍摄范围、装饰或修饰限制与核验方式待确认。"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R027",
+      "message": "访谈解释了时间压力。集中在一个平台是否节省决策时间仍无运行证据。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R001",
+      "source_id": "G004",
+      "target_id": "G002",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "以网站上符合预算与个人要求的房源分布作为选区依据时。"
+      ],
+      "assumptions": [],
+      "rationale": "选择合适房源更集中的街区，直接落实一般的目标找房地点选择。这个情境的限制是房源分布。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T005",
+          "quote": "So usually I choose a neighborhood or a place where I want to find a house in",
+          "role": "basis",
+          "start_char": 1379,
+          "end_char": 1456
+        },
+        {
+          "source_id": "DOC021:T007",
+          "quote": "Sometimes there are options that fits my budget and fits my requirements more clustered in specific neighborhoods",
+          "role": "basis",
+          "start_char": 2138,
+          "end_char": 2251
+        }
+      ]
+    },
+    {
+      "relation_id": "R002",
+      "source_id": "G006",
+      "target_id": "G002",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "有固定或经常前往的工作、学习或其他地点时。"
+      ],
+      "assumptions": [],
+      "rationale": "选择常去地点附近的街区，与一般选区目标同为确定找房地点，适用范围取决于经常前往的地点。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T007",
+          "quote": "Another thing is, it depends on what are the things that I usually go to. For example, if I have a specific job, or if I'm studying at specific college, I will usually pick a neighborhood that's close to that area, and I'll start searching with that name.",
+          "role": "basis",
+          "start_char": 2384,
+          "end_char": 2639
+        }
+      ]
+    },
+    {
+      "relation_id": "R003",
+      "source_id": "G009",
+      "target_id": "G008",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "适用受访者所述初搜，面积或卧室数量按情况选用，同时遵守预算上限。"
+      ],
+      "assumptions": [],
+      "rationale": "初轮的面积或卧室数和预算组合是多条件筛选在基本要求阶段的具体用法。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T009",
+          "quote": "So actually, I will search by like the size of the place, or sometimes by bedroom counts. and with also a budget limit.",
+          "role": "basis",
+          "start_char": 3045,
+          "end_char": 3164
+        },
+        {
+          "source_id": "DOC021:T049",
+          "quote": "After you specify, like the location, you will have several filters. You can filter by price range. you can filter by the number of beds and baths",
+          "role": "basis",
+          "start_char": 18015,
+          "end_char": 18161
+        }
+      ]
+    },
+    {
+      "relation_id": "R004",
+      "source_id": "G010",
+      "target_id": "G008",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "基本要求筛选后还有较多房源。"
+      ],
+      "assumptions": [],
+      "rationale": "以附加特征等次要条件缩小备选是多条件找房筛选在已有过多选项时的具体结果和范围。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T009",
+          "quote": "So and after that, when I get many options, I can start filtering it down, using other non very important criteria, such as if they have, like some amenities, or if they have, like. some extra features, or like how good looking is the place, and other extra stuff like that.",
+          "role": "basis",
+          "start_char": 3165,
+          "end_char": 3439
+        },
+        {
+          "source_id": "DOC021:T049",
+          "quote": "and also you can filter by extra criteria, like the move-in date, or any other things that you want",
+          "role": "basis",
+          "start_char": 18239,
+          "end_char": 18338
+        }
+      ]
+    },
+    {
+      "relation_id": "R005",
+      "source_id": "G015",
+      "target_id": "G014",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "在原平台未得到回应，因而考虑改用找到的熟悉站外渠道。"
+      ],
+      "assumptions": [],
+      "rationale": "初次无回复后再联络是采用站外渠道联络的具体情形，其额外条件为已经尝试原平台。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T013",
+          "quote": "Oh. actually, sometimes I might get I might think that they are not using this platform, that I found them through it efficiently. So I might just research by the if their place has some name. For example, if it's an apartment that has specific name or finding their location in Google maps. Maybe they have some website, URL or phone number. So I'll try to communicate with them using other methods like email or phone. And if they didn't respond. It's just a bad sign that the management is not very good, otherwise they won't just skip any type of communication.",
+          "role": "basis",
+          "start_char": 4558,
+          "end_char": 5123
+        },
+        {
+          "source_id": "DOC021:T017",
+          "quote": "But I actually usually proceed with different type of communication outside of these apps.",
+          "role": "basis",
+          "start_char": 5891,
+          "end_char": 5981
+        }
+      ]
+    },
+    {
+      "relation_id": "R006",
+      "source_id": "G042",
+      "target_id": "G008",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "已有可用筛选条件，但部分租住要求尚未确定。"
+      ],
+      "assumptions": [],
+      "rationale": "用已确定的条件筛选仍产生按所选条件匹配的结果，在需求部分未定的情境中使用多条件筛选。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T051",
+          "quote": "Yeah. actually, it seems good. I like that. The filters are optional. They don't enforce you to enter everything, because sometimes you're not very assured about what do you want so?",
+          "role": "basis",
+          "start_char": 18858,
+          "end_char": 19040
+        },
+        {
+          "source_id": "DOC021:T049",
+          "quote": "After you specify, like the location, you will have several filters.",
+          "role": "basis",
+          "start_char": 18015,
+          "end_char": 18083
+        }
+      ]
+    },
+    {
+      "relation_id": "R007",
+      "source_id": "G005",
+      "target_id": "G002",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "选择陌生地区的街区时，把居民的推荐用于选区。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者把向住在当地的人询问可推荐地点列为选择找房地区的一种做法。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T006",
+          "quote": "How do you choose the neighborhood? To begin with.",
+          "role": "context",
+          "start_char": 1931,
+          "end_char": 1981
+        },
+        {
+          "source_id": "DOC021:T007",
+          "quote": "is asking people who lives, for example in that country, if they have any recommendation for the places.",
+          "role": "basis",
+          "start_char": 2279,
+          "end_char": 2383
+        }
+      ]
+    },
+    {
+      "relation_id": "R008",
+      "source_id": "G007",
+      "target_id": "G001",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "搬到新街区或新国家时，通过网上平台找房。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者借找房网站发现可用住处，以推进搬迁时找到新住处的目的。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T003",
+          "quote": "Mainly when I move to a new neighborhood or to a new country, I need to find a new place. So I usually search on the Internet and use this type of web apps.",
+          "role": "basis",
+          "start_char": 907,
+          "end_char": 1063
+        },
+        {
+          "source_id": "DOC021:T017",
+          "quote": "So I mainly use this type of platforms like as a way to discover places.",
+          "role": "basis",
+          "start_char": 5818,
+          "end_char": 5890
+        }
+      ]
+    },
+    {
+      "relation_id": "R009",
+      "source_id": "G008",
+      "target_id": "G007",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "通过有多项筛选的找房网站从指定地点找房。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者直接用位置和属性过滤查找房源，并称这就是使用此类网站的原因。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T049",
+          "quote": "After you specify, like the location, you will have several filters. You can filter by price range. you can filter by the number of beds and baths you can also filter by the home type whether you want a house, an apartment. and also you can filter by extra criteria, like the move-in date, or any other things that you want, like allowing pets, for example, having utilities, and so on. And I think that's very beneficial. And it's why we are using this type of websites.",
+          "role": "basis",
+          "start_char": 18015,
+          "end_char": 18486
+        },
+        {
+          "source_id": "DOC021:T017",
+          "quote": "So I mainly use this type of platforms like as a way to discover places.",
+          "role": "basis",
+          "start_char": 5818,
+          "end_char": 5890
+        }
+      ]
+    },
+    {
+      "relation_id": "R010",
+      "source_id": "G030",
+      "target_id": "G007",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "希望找指定自定义范围内的房源，尤其街区名边界可能遗漏附近选项时。"
+      ],
+      "assumptions": [],
+      "rationale": "用绘图工具限定地图范围直接改变搜索覆盖，受访者用它来发现圈内房源。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T033",
+          "quote": "One of the things that I like is that they provide sometimes a map with a drawing tool where you can just draw a circle around the place you're interested in in the map, and they will select the search inside that area because sometimes searching by the neighborhood name will be very specific, like, if there is a very good option just 2 meters away, it will not be considered so by drawing. You can like, have more flexibility on selecting the area.",
+          "role": "basis",
+          "start_char": 12854,
+          "end_char": 13305
+        }
+      ]
+    },
+    {
+      "relation_id": "R011",
+      "source_id": "G014",
+      "target_id": "G012",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "对候选房源有兴趣，能找到站外联系方式，而且偏向通过熟悉渠道联络。"
+      ],
+      "assumptions": [],
+      "rationale": "电邮、电话和提供方自有网页等站外渠道，是受访者发起实际联络的途径之一。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T029",
+          "quote": "when I get interested in one of the options. I will have 2 ways either to fill the form inside the website, and I never know when they will respond to me and how efficient is this process. or just to take their location from the map, then try to find more about them, using other websites like Google Map, where I might find a phone number or an email where I can communicate directly.",
+          "role": "basis",
+          "start_char": 11926,
+          "end_char": 12311
+        },
+        {
+          "source_id": "DOC021:T017",
+          "quote": "And usually they always rely on another type of communication like email, phone or sometime personally, websites.",
+          "role": "basis",
+          "start_char": 5704,
+          "end_char": 5817
+        }
+      ]
+    },
+    {
+      "relation_id": "R012",
+      "source_id": "G028",
+      "target_id": "G022",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "已有可选单元、受访者希望快速发起询问时。"
+      ],
+      "assumptions": [],
+      "rationale": "直接点选列出的房源单元可省去每次手写自定义消息，是受访者提出的低负担询问方式。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T023",
+          "quote": "Sometimes you don't want to write a custom message. You just want to pick the available option you like.",
+          "role": "basis",
+          "start_char": 8862,
+          "end_char": 8966
+        },
+        {
+          "source_id": "DOC021:T025",
+          "quote": "So if there is like 3 apartments. With these specifications they can just list it with their specification, and I can have something similar to the concept of. Add to cart",
+          "role": "basis",
+          "start_char": 10007,
+          "end_char": 10178
+        }
+      ]
+    },
+    {
+      "relation_id": "R013",
+      "source_id": "G008",
+      "target_id": "G044",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "从有相关房源覆盖的网站浏览当地可选房源和价格区间。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者明确表示借网站的集合和筛选了解可选住房及其价格区间。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T057",
+          "quote": "Actually it helps me to find what I want, especially when I'm moving to another country. So I want to be able to know what are the options? And what are the price ranges, and so on. So these types of filters, and also these types of websites will collect a lot of options together will give me an overview about the price ranges about the available options, and to see the reviews, to see the locations. So at the end of the day. It will help me to to get information that I might not be able to get it without this type of website.",
+          "role": "basis",
+          "start_char": 20869,
+          "end_char": 21401
+        }
+      ]
+    },
+    {
+      "relation_id": "R014",
+      "source_id": "G014",
+      "target_id": "G048",
+      "type": "operationalization",
+      "status": "rejected",
+      "conditions": [
+        "受访者比较当前实际偏好的站外做法和条件具备后希望的站内流程。"
+      ],
+      "assumptions": [],
+      "rationale": "第一项目标的沟通发生在网站以外。后一项目标要求在同一站内沟通。原文把两者表述为在不同体验情境下采用的做法。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T017",
+          "quote": "But I actually usually proceed with different type of communication outside of these apps.",
+          "role": "basis",
+          "start_char": 5891,
+          "end_char": 5981
+        },
+        {
+          "source_id": "DOC021:T071",
+          "quote": "it will be very sufficient to communicate with the property owners through these websites. If the process was clear and fast. It will be so good like to have all the communication through a single platform. But the reason why I'm not having this experience until now is that the process is not clear. You just have a vague button called. Send a message where you will fill a form and never know what will happen next. So I think if these websites made communication easier it will be. It will be great to have all the housing communication in a single place.",
+          "role": "basis",
+          "start_char": 24890,
+          "end_char": 25448
+        }
+      ]
+    },
+    {
+      "relation_id": "R015",
+      "source_id": "G017",
+      "target_id": "G018",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "受访者查看房源详情并判断资料是否可能陈旧时。"
+      ],
+      "assumptions": [],
+      "rationale": "上一次更新的时间提供判断时效的线索。仍需了解这次更新反映了哪些资料及其真实状态。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T059",
+          "quote": "Also, another thing that I would really love is to have to be able to see when it was last updated. because sometimes you just get this feeling that the information might not be accurate or not, might not be up to date, and so on.",
+          "role": "basis",
+          "start_char": 22370,
+          "end_char": 22600
+        },
+        {
+          "source_id": "DOC021:T069",
+          "quote": "So I think, like there is sufficient information. It just. I just want to be assured that it's it's up to date.",
+          "role": "basis",
+          "start_char": 24201,
+          "end_char": 24312
+        }
+      ]
+    },
+    {
+      "relation_id": "R016",
+      "source_id": "G017",
+      "target_id": "G023",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "受访者在决定是否相信详情内容反映当前情况时。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者把更新时间可见与获得信任相联系，并指出看似过时会降低对信息真实性的信心。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T021",
+          "quote": "Actually, it gives you more trust, and it gives you more enthusiasm to go through the process like if I can see, like the information was last updated",
+          "role": "basis",
+          "start_char": 7341,
+          "end_char": 7491
+        },
+        {
+          "source_id": "DOC021:T021",
+          "quote": "it seems like outdated, or it seems very. You can't just have the feeling of trust that the information is real",
+          "role": "basis",
+          "start_char": 7887,
+          "end_char": 7998
+        }
+      ]
+    },
+    {
+      "relation_id": "R017",
+      "source_id": "G031",
+      "target_id": "G023",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "有他人评价可作为理解房源的一项额外信息时。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者认为评价能帮助集中了解情况，使房源更值得信任。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T033",
+          "quote": "Also, another thing that I like is providing reviews, I think reviews from people, makes. makes places feel more trusted, and could help let you have all the information together.",
+          "role": "basis",
+          "start_char": 13306,
+          "end_char": 13485
+        }
+      ]
+    },
+    {
+      "relation_id": "R018",
+      "source_id": "G046",
+      "target_id": "G023",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "用户会查看照片判断房源，真实状况可从照片得到较忠实反映时。"
+      ],
+      "assumptions": [
+        "用户会把照片作为当前房源信息的一部分。"
+      ],
+      "rationale": "照片的两个方向的偏差都会影响判断。较如实的展示可以帮助信赖房源信息所反映的现状。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T059",
+          "quote": "Sometimes the pictures. People don't put much effort in the pictures which could lead the person to change his mind, although the place is is good, and sometimes people try to make the pictures look better than the reality.",
+          "role": "basis",
+          "start_char": 21870,
+          "end_char": 22093
+        },
+        {
+          "source_id": "DOC021:T059",
+          "quote": "So maybe if the website has some sort of rules that enforces people who own these properties to take the picture in a specific format, for example, on, for example, sunlight using like specific angles. Maybe this will give people more trust to use a website over another one.",
+          "role": "basis",
+          "start_char": 22094,
+          "end_char": 22369
+        }
+      ]
+    },
+    {
+      "relation_id": "R019",
+      "source_id": "G047",
+      "target_id": "G046",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [
+        "网站真正采用拟议光照、角度等拍摄规范时。"
+      ],
+      "assumptions": [
+        "假设即使标准落实，规范也可能只约束光照和角度。"
+      ],
+      "rationale": "统一拍摄条件可能让照片更易解读。是否会改善失真仍取决于拍摄范围、布置、修饰及后续核验。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T059",
+          "quote": "Sometimes the pictures. People don't put much effort in the pictures which could lead the person to change his mind, although the place is is good, and sometimes people try to make the pictures look better than the reality.",
+          "role": "basis",
+          "start_char": 21870,
+          "end_char": 22093
+        },
+        {
+          "source_id": "DOC021:T059",
+          "quote": "So maybe if the website has some sort of rules that enforces people who own these properties to take the picture in a specific format, for example, on, for example, sunlight using like specific angles. Maybe this will give people more trust to use a website over another one.",
+          "role": "basis",
+          "start_char": 22094,
+          "end_char": 22369
+        }
+      ]
+    },
+    {
+      "relation_id": "R020",
+      "source_id": "G020",
+      "target_id": "G024",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "选择有兴趣的房源并考虑继续站内流程时。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者直接表示看到下一步和失败后的预期会更安心、更有动力推进。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T021",
+          "quote": "I can see, like a small visual of the timeline that, like the website, can show me what are the next steps. If I fail, therefore, what should I expect? If they just show me more about what will happen?",
+          "role": "basis",
+          "start_char": 7538,
+          "end_char": 7739
+        },
+        {
+          "source_id": "DOC021:T021",
+          "quote": "I might be more comfortable, and I will have more enthusiasm to go and engage in the activity.",
+          "role": "basis",
+          "start_char": 7740,
+          "end_char": 7834
+        },
+        {
+          "source_id": "DOC021:T025",
+          "quote": "So this a sort of visibility, and like deterministic steps, will make me more happy to to engage in this process.",
+          "role": "basis",
+          "start_char": 10483,
+          "end_char": 10596
+        }
+      ]
+    },
+    {
+      "relation_id": "R021",
+      "source_id": "G020",
+      "target_id": "G025",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "网站的时间线或流程说明涵盖与房源提供方的沟通。"
+      ],
+      "assumptions": [],
+      "rationale": "能看到下一阶段和失败时怎么办，可为理解站内沟通流程提供信息。受访者将理解站内沟通与信任这个功能联系起来。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T021",
+          "quote": "I can see, like a small visual of the timeline that, like the website, can show me what are the next steps. If I fail, therefore, what should I expect? If they just show me more about what will happen?",
+          "role": "basis",
+          "start_char": 7538,
+          "end_char": 7739
+        },
+        {
+          "source_id": "DOC021:T073",
+          "quote": "maybe it's changing something in in the ui to make the user have some insight about, how would the communication process be? This will make him like, trust the feature more",
+          "role": "basis",
+          "start_char": 26201,
+          "end_char": 26373
+        }
+      ]
+    },
+    {
+      "relation_id": "R022",
+      "source_id": "G021",
+      "target_id": "G025",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "准备提交表单或正在等待对方回复时。"
+      ],
+      "assumptions": [],
+      "rationale": "看得到大致回复时点能减少等候的不确定性。受访者以当前不知道何时回应解释为何不信任这项功能。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T025",
+          "quote": "when they would they respond to me?",
+          "role": "basis",
+          "start_char": 10428,
+          "end_char": 10463
+        },
+        {
+          "source_id": "DOC021:T073",
+          "quote": "But the user experience doesn't make me trust like filling a form and never know when it will. When will they reply.",
+          "role": "basis",
+          "start_char": 26015,
+          "end_char": 26131
+        }
+      ]
+    },
+    {
+      "relation_id": "R023",
+      "source_id": "G025",
+      "target_id": "G048",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "站内沟通流程也符合受访者清楚、快捷、易用的预期时。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者说体验让其更信任功能时，会愿意继续在站内沟通。各提供方可否都在同一平台联络仍影响是否能集中。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T071",
+          "quote": "it will be very sufficient to communicate with the property owners through these websites. If the process was clear and fast. It will be so good like to have all the communication through a single platform. But the reason why I'm not having this experience until now is that the process is not clear. You just have a vague button called. Send a message where you will fill a form and never know what will happen next. So I think if these websites made communication easier it will be. It will be great to have all the housing communication in a single place.",
+          "role": "basis",
+          "start_char": 24890,
+          "end_char": 25448
+        },
+        {
+          "source_id": "DOC021:T073",
+          "quote": "This will make him like, trust the feature more, and never try something else, and just keep the communication in in the website.",
+          "role": "basis",
+          "start_char": 26326,
+          "end_char": 26455
+        }
+      ]
+    },
+    {
+      "relation_id": "R024",
+      "source_id": "G022",
+      "target_id": "G048",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "站内进行的找房沟通清楚、快捷，而且有渠道与相关提供方对话。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者认为令站内沟通更容易有助于把沟通留在一处。较简短的询问可以降低发起阶段的操作负担。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T019",
+          "quote": "You don't feel like you can communicate like in a short way.",
+          "role": "basis",
+          "start_char": 6942,
+          "end_char": 7002
+        },
+        {
+          "source_id": "DOC021:T071",
+          "quote": "it will be very sufficient to communicate with the property owners through these websites. If the process was clear and fast. It will be so good like to have all the communication through a single platform. But the reason why I'm not having this experience until now is that the process is not clear. You just have a vague button called. Send a message where you will fill a form and never know what will happen next. So I think if these websites made communication easier it will be. It will be great to have all the housing communication in a single place.",
+          "role": "basis",
+          "start_char": 24890,
+          "end_char": 25448
+        }
+      ]
+    },
+    {
+      "relation_id": "R025",
+      "source_id": "G027",
+      "target_id": "G022",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "尚不了解房源提供方且在首次沟通时。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者把要填大量个人资料列为现有表单负担。允许稍后按确认情况提供可减少最初步骤中的填写负担。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T023",
+          "quote": "And sometimes you don't want to share much information like email, phone, 1st name, last name, and all of them are required fields, and you still don't know a lot about the one who is providing this house",
+          "role": "basis",
+          "start_char": 8967,
+          "end_char": 9171
+        },
+        {
+          "source_id": "DOC021:T023",
+          "quote": "It feels like overwhelming. So it makes me just get the information from the website and skip the process of requesting it through the website.",
+          "role": "basis",
+          "start_char": 9337,
+          "end_char": 9480
+        },
+        {
+          "source_id": "DOC021:T027",
+          "quote": "Oh. I think like giving the information could be after confirming the availability from the 2 parties like if they said, this apartment is available, and I said, I'm interested. Then they confirm that we can proceed. Then I might like share my information, but before that step I think it's not necessary to give all the information. It's not beneficial for them, and I will not be comfortable to share my information with all options that I might be interested in.",
+          "role": "basis",
+          "start_char": 10908,
+          "end_char": 11373
+        }
+      ]
+    },
+    {
+      "relation_id": "R026",
+      "source_id": "G032",
+      "target_id": "G034",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "初次用找房网站主要为了直接搜索所需信息时。"
+      ],
+      "assumptions": [],
+      "rationale": "免去仅为搜索而要求的注册登录步骤，可以减少初访操作。受访者明确把这类注册看作额外步骤。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T033",
+          "quote": "one of the things that I don't like is actually these extra steps like requiring you to register in the website.",
+          "role": "basis",
+          "start_char": 13486,
+          "end_char": 13598
+        },
+        {
+          "source_id": "DOC021:T035",
+          "quote": "And also another thing is that when they require you to register just to do a research, so these things throws me off of the of the website.",
+          "role": "basis",
+          "start_char": 14680,
+          "end_char": 14820
+        },
+        {
+          "source_id": "DOC021:T046",
+          "quote": "the primary goal that you want to achieve.",
+          "role": "context",
+          "start_char": 17229,
+          "end_char": 17271
+        },
+        {
+          "source_id": "DOC021:T047",
+          "quote": "It's like to be more convenient just to search the information you want without having steps that you don't believe it's beneficial.",
+          "role": "basis",
+          "start_char": 17292,
+          "end_char": 17424
+        }
+      ]
+    },
+    {
+      "relation_id": "R027",
+      "source_id": "G048",
+      "target_id": "G049",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [
+        "希望尽快作决定，且相关房源方可通过同一站点完成沟通时。"
+      ],
+      "assumptions": [
+        "站内集中可能比换渠道更能节省联络时间，材料未比较实际耗时。"
+      ],
+      "rationale": "沟通留在一处可能节省切换渠道的时间。受访者给出较短的决定期限来说明为何重视沟通清楚，但实际选择耗时还取决于房源和对方回应。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T071",
+          "quote": "it will be very sufficient to communicate with the property owners through these websites. If the process was clear and fast. It will be so good like to have all the communication through a single platform. But the reason why I'm not having this experience until now is that the process is not clear. You just have a vague button called. Send a message where you will fill a form and never know what will happen next. So I think if these websites made communication easier it will be. It will be great to have all the housing communication in a single place.",
+          "role": "basis",
+          "start_char": 24890,
+          "end_char": 25448
+        },
+        {
+          "source_id": "DOC021:T073",
+          "quote": "I think, like finding a home. It's it's not a long process, like, sometimes you want to decide within a week or maximum a month.",
+          "role": "basis",
+          "start_char": 25851,
+          "end_char": 25979
+        },
+        {
+          "source_id": "DOC021:T073",
+          "quote": "They might reply like, very, very fast, but it's not clear to me.",
+          "role": "basis",
+          "start_char": 26132,
+          "end_char": 26197
+        }
+      ]
+    },
+    {
+      "relation_id": "R028",
+      "source_id": "G002",
+      "target_id": "G003",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "受访者采用先选区再找当地网站的通常方式时。"
+      ],
+      "assumptions": [],
+      "rationale": "先选中街区或地点，再把地点作为关键词查相关网站。同一访谈也描述了先用已知网站观察房源分布的其他情形。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T005",
+          "quote": "So usually I choose a neighborhood or a place where I want to find a house in, and then I start searching by such keywords to find relevant websites for that specific area, because sometimes it's another country. So I want to be familiar with which websites are the most popular or most used there.",
+          "role": "basis",
+          "start_char": 1379,
+          "end_char": 1677
+        }
+      ]
+    },
+    {
+      "relation_id": "R029",
+      "source_id": "G041",
+      "target_id": "G030",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "同时使用文本地点搜索及地图绘图的流程。"
+      ],
+      "assumptions": [],
+      "rationale": "先输入地点使地图缩放，再可选择圈出搜索范围。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T049",
+          "quote": "So usually the search allows you to write like something about the location that you want, and then when it zooms into the location that you want.",
+          "role": "basis",
+          "start_char": 17787,
+          "end_char": 17933
+        },
+        {
+          "source_id": "DOC021:T049",
+          "quote": "You can also use the drawing functionality I've talked about earlier after that.",
+          "role": "basis",
+          "start_char": 17934,
+          "end_char": 18014
+        }
+      ]
+    },
+    {
+      "relation_id": "R030",
+      "source_id": "G030",
+      "target_id": "G008",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "通过圈选来指定本轮搜索的位置时。"
+      ],
+      "assumptions": [],
+      "rationale": "在位置确定后继续选用筛选项，圈选只在作为位置选择方式时适用此顺序。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T049",
+          "quote": "You can also use the drawing functionality I've talked about earlier after that.",
+          "role": "basis",
+          "start_char": 17934,
+          "end_char": 18014
+        },
+        {
+          "source_id": "DOC021:T049",
+          "quote": "After you specify, like the location, you will have several filters. You can filter by price range. you can filter by the number of beds and baths you can also filter by the home type whether you want a house, an apartment. and also you can filter by extra criteria, like the move-in date, or any other things that you want, like allowing pets, for example, having utilities, and so on. And I think that's very beneficial. And it's why we are using this type of websites.",
+          "role": "basis",
+          "start_char": 18015,
+          "end_char": 18486
+        }
+      ]
+    },
+    {
+      "relation_id": "R031",
+      "source_id": "G009",
+      "target_id": "G010",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "初轮条件筛选仍得到较多结果时。"
+      ],
+      "assumptions": [],
+      "rationale": "先用预算、面积或卧室数查询，选项多时再用附加条件收窄。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T009",
+          "quote": "Okay, so the options are mainly it will be like the size of the of the house or the apartment, and also how it will cost for rent, for example. So actually, I will search by like the size of the place, or sometimes by bedroom counts. and with also a budget limit.",
+          "role": "basis",
+          "start_char": 2901,
+          "end_char": 3164
+        },
+        {
+          "source_id": "DOC021:T009",
+          "quote": "So and after that, when I get many options, I can start filtering it down, using other non very important criteria, such as if they have, like some amenities, or if they have, like. some extra features, or like how good looking is the place, and other extra stuff like that.",
+          "role": "basis",
+          "start_char": 3165,
+          "end_char": 3439
+        }
+      ]
+    },
+    {
+      "relation_id": "R032",
+      "source_id": "G008",
+      "target_id": "G011",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "受访者概述的常用网站选房流程。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者说明用过滤器处理房源选项，然后查看房源详情。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T029",
+          "quote": "I will have a search bar with several filters where I can filter my options. After that I will see the details of the options",
+          "role": "basis",
+          "start_char": 11795,
+          "end_char": 11920
+        }
+      ]
+    },
+    {
+      "relation_id": "R033",
+      "source_id": "G011",
+      "target_id": "G012",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "受访者从详情发现有兴趣的房源时。"
+      ],
+      "assumptions": [],
+      "rationale": "先看详情识别感兴趣的选项，再通过站内表单或其他渠道发起联络。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T029",
+          "quote": "After that I will see the details of the options, and when I get interested in one of the options.",
+          "role": "basis",
+          "start_char": 11872,
+          "end_char": 11970
+        },
+        {
+          "source_id": "DOC021:T029",
+          "quote": "when I get interested in one of the options. I will have 2 ways either to fill the form inside the website, and I never know when they will respond to me and how efficient is this process. or just to take their location from the map, then try to find more about them, using other websites like Google Map, where I might find a phone number or an email where I can communicate directly.",
+          "role": "basis",
+          "start_char": 11926,
+          "end_char": 12311
+        }
+      ]
+    },
+    {
+      "relation_id": "R034",
+      "source_id": "G012",
+      "target_id": "G013",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "已经筛到少数选项并发起联系，反馈表现可供判断时。"
+      ],
+      "assumptions": [],
+      "rationale": "沟通先开始，随后可以用回复速度、信息和态度继续收窄。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T011",
+          "quote": "So after that steps I might start contacting like the people who offer these places, and when I contact them, sometimes like how fast they will reply might affect my choices, because sometimes we'll reply in a very fast way, and they will provide all the information that you need, and some people will not respond as quickly as the others, or not provide enough information, or sometimes they might have, like some attitude that will make you suspicious about the option, so usually, after filtering it down into several options, I'll start with the communication process, which will help me also to narrow down my options.",
+          "role": "basis",
+          "start_char": 3808,
+          "end_char": 4432
+        }
+      ]
+    },
+    {
+      "relation_id": "R035",
+      "source_id": "G012",
+      "target_id": "G015",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "最初通过原平台尝试联络而没有收到回复时。"
+      ],
+      "assumptions": [],
+      "rationale": "首先尝试联系感兴趣的房源方，随后才因无回应另找电邮、电话等渠道追联。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T029",
+          "quote": "when I get interested in one of the options. I will have 2 ways either to fill the form inside the website, and I never know when they will respond to me and how efficient is this process. or just to take their location from the map, then try to find more about them, using other websites like Google Map, where I might find a phone number or an email where I can communicate directly.",
+          "role": "basis",
+          "start_char": 11926,
+          "end_char": 12311
+        },
+        {
+          "source_id": "DOC021:T012",
+          "quote": "if you reach out to someone? But they don't respond to you.",
+          "role": "context",
+          "start_char": 4478,
+          "end_char": 4537
+        },
+        {
+          "source_id": "DOC021:T013",
+          "quote": "Oh. actually, sometimes I might get I might think that they are not using this platform, that I found them through it efficiently. So I might just research by the if their place has some name. For example, if it's an apartment that has specific name or finding their location in Google maps. Maybe they have some website, URL or phone number. So I'll try to communicate with them using other methods like email or phone. And if they didn't respond. It's just a bad sign that the management is not very good, otherwise they won't just skip any type of communication.",
+          "role": "basis",
+          "start_char": 4558,
+          "end_char": 5123
+        }
+      ]
+    },
+    {
+      "relation_id": "R036",
+      "source_id": "G036",
+      "target_id": "G037",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "以收藏操作成功记录了该房源为条件。"
+      ],
+      "assumptions": [],
+      "rationale": "在愿望描述的收藏流程中，保存房源后才可以到导航或菜单从列表找到它。现有网站是否保存仍待确认。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T035",
+          "quote": "there is a button called favorites. It should like, I assume as a normal user that if I click on favorites it should save the thing I'm looking for. But actually, I can't find where where it's saving it. In the Menu bar there are nothing like bookmarks or saved options, so I don't find where the things I have saved.",
+          "role": "basis",
+          "start_char": 14165,
+          "end_char": 14482
+        },
+        {
+          "source_id": "DOC021:T039",
+          "quote": "It should be like on the nav bar, or at least at the menu, at the like 1st level of the menu. But if I don't find them in the nav bar and not in the 1st level of the menu. I think that's like.",
+          "role": "basis",
+          "start_char": 15705,
+          "end_char": 15897
+        }
+      ]
+    },
+    {
+      "relation_id": "R037",
+      "source_id": "G029",
+      "target_id": "G028",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "采用受访者所举按可用单元列出规格、再选择的交互方案时。"
+      ],
+      "assumptions": [],
+      "rationale": "先列出可选单元各自的规格，再让受访者选择具体选项推进询问。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC021:T025",
+          "quote": "So if there is like 3 apartments. With these specifications they can just list it with their specification, and I can have something similar to the concept of. Add to cart",
+          "role": "basis",
+          "start_char": 10007,
+          "end_char": 10178
+        }
+      ]
+    }
+  ],
+  "reassessments": [],
+  "relation_review": {
+    "status": "checked_relations_found",
+    "checked_scope": [
+      "specialization：选区、筛选、站外重试的直接特例",
+      "operationalization：当地建议、网站发现、地图与多条件筛选、联络渠道及直接选择单元的实现方式",
+      "contribution：时效线索、照片与评价的可信度、联络负担和站内信任",
+      "precedes：从选区与地图定位到筛选、查看和联络的流程，以及收藏取用、具体单元选择"
+    ],
+    "reason": "沿同一问答、跨轮澄清和主要流程回查各类关系。联系逐项检查了端点目标、适用情境、出发方向与来源。平台外联络和条件具备后留在站内为分别适用的渠道选择。精化充分性另按整组及场景检查。"
+  }
+}

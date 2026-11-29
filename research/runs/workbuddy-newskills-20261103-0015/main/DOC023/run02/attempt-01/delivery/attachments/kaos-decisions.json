@@ -1,0 +1,271 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "181532674a7967f9536a18212b988e8511a46a2201f68f20ffa95e25e68b4b60",
+    "judgments_sha256": "96529c39fbf80e91a57d2fd440316f7f44ae28e247919849be800a582fa1e0f0"
+  },
+  "groups": [
+    {
+      "group_id": "GR1",
+      "parent_id": "G002",
+      "child_ids": [
+        "G003",
+        "G004",
+        "G005",
+        "G006"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "四个子目标构成受访者寻求推荐的完整操作路径（检索→筛选→附言请求→接受后沟通），但推荐是否发生取决于对方，原句未表明这套步骤能保证获得推荐，故不足以声称共同充分，保留为待确认的候选组。",
+      "assumptions": [
+        "对方是否推荐属于其自主决定，受访者只能提高可能性"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T009",
+          "quote": "So when I send them messages I can tell them that I was also like a student in my university, and to increase the possibility that they want to refer me for the position.",
+          "role": "basis"
+        }
+      ],
+      "relation_ids": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "检索结果中存在同时满足两条条件的现任员工，对方接受邀请并愿意继续沟通",
+          "outcome": "supports",
+          "rationale": "该情形下四个子目标依次可执行，且覆盖原文描述的完整流程，没有遗漏步骤。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "对方接受连接但拒绝推荐，或始终不接受邀请",
+          "outcome": "counterexample",
+          "rationale": "推荐决定权在对方，子目标全部满足仍可能没有推荐，说明该组不能声称充分实现 G002。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "非会员检索结果中只有一两个甚至没有符合两条条件的人（原文所述最坏情况）",
+          "outcome": "counterexample",
+          "rationale": "原文 T013 说明免费检索可能无人符合，此时筛选与附言无从执行，组的覆盖出现缺口。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "group",
+      "target_id": "GR1",
+      "message": "检索—筛选—附言—沟通四步能否视为“获得推荐”的成立精化？推荐结果取决于对方意愿，组内缺少可控的保证，是否应保持候选状态？"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R6",
+      "message": "购买 Premium 与修改关键词是否其实是同一检索目的下的替代方案（OR），而非一条贡献边加一条实现方式边？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G007",
+      "message": "200 字符限制应按独立质量目标保留，还是仅作为 G005 的条件？原文把压缩措辞描述为耗时障碍，未直接陈述目标。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC023-goal-model",
+      "message": "联系发现阶段逐对检查后判定无依据、故未建边的组合及理由：(G001,G002) 原文只把扩大连接数与获取推荐并列为两个首要目标，未说前者帮助后者；(G001,G003)(G001,G004)(G001,G005)(G001,G006) 连接数量目标与推荐流程各步无交集，原文未提连接数影响检索、筛选或沟通；(G001,G007)(G001,G008)(G001,G009) 附言字符限制、购买 Premium 与修改关键词都只作用于检索或附言，未提及连接数量；(G007,G002) 字符限制只约束附言能否发出，未直接影响推荐；(G008,G002)(G009,G002) 原文只说扩大或精确检索结果，未说直接提高被推荐概率，故二者只连到 G003。以上均为同主题或同一流程内的相近关系，按规则不建联系。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC023-goal-model",
+      "message": "G001（增加连接数）与其余目标之间未找到原文支持的联系，是否需要把“展示活跃度”作为上层目的节点，还是保持孤立目标？"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G003",
+      "target_id": "G002",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "用于定位可能愿意推荐的现任员工与校友"
+      ],
+      "assumptions": [],
+      "rationale": "受访者把“用公司名+大学名检索”说成寻求推荐的流程第一步，检索是其达成推荐所采用的检索策略，而非推荐本身，故为实现方式指向目的。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T007",
+          "quote": "So when I want to connect with people for a referral. what I would 1st do is to to search on in the search bar. This company name, and also the school name that I am currently attending",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G004",
+      "target_id": "G002",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "对方为现任员工且为校友时"
+      ],
+      "assumptions": [],
+      "rationale": "受访者说明只联系同时满足两条条件的人，是为了在消息中表明校友身份以提高对方愿意推荐的可能性；有帮助但不保证推荐发生。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T009",
+          "quote": "So when I send them messages I can tell them that I was also like a student in my university, and to increase the possibility that they want to refer me for the position.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G005",
+      "target_id": "G002",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "对方已接受或即将看到附言时"
+      ],
+      "assumptions": [],
+      "rationale": "附言中的自我介绍与推荐请求是受访者向对方提出推荐诉求的具体方式，属实现方式指向目的；原句用 usually/maybe，不表示必然获推荐。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T007",
+          "quote": "and I will usually like add a message to introduce myself and I maybe will also tell them like I want to. If they will like to refer me for the position.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R4",
+      "source_id": "G006",
+      "target_id": "G002",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "对方接受邀请后"
+      ],
+      "assumptions": [],
+      "rationale": "接受后进一步沟通细节有助于把已建立的连接推进为实际推荐，但只是帮助，不构成充分条件。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T007",
+          "quote": "if they do, I can then start to chat with them for the further details.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R5",
+      "source_id": "G007",
+      "target_id": "G005",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "非会员账户、邀请未被接受时"
+      ],
+      "assumptions": [],
+      "rationale": "把附言控制在 200 字符内，才能使附言随邀请一并发出；这是对该动作的帮助/前提，而非精化。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T017",
+          "quote": "But there is also, like a character limitations for the note before you, the people you want to connect accept your connection so usually for a non-member is 200 characters.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R6",
+      "source_id": "G008",
+      "target_id": "G003",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "免费账户可见结果不足时"
+      ],
+      "assumptions": [],
+      "rationale": "购买 Premium 让受访者能访问尽可能多的潜在联系人，从而扩大检索可得到的候选范围；只提高检索产出，不保证检索到合适对象。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T015",
+          "quote": "I think, is just to purchase the linking premium, because, like this, allow me to access like as much as possible potential connections as I want to.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R7",
+      "source_id": "G009",
+      "target_id": "G003",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "不购买 Premium 时"
+      ],
+      "assumptions": [],
+      "rationale": "修改关键词是受访者在检索环节采用的替代做法，目的是让检索返回背景更精确的人，属检索目标的实现方式。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T015",
+          "quote": "Option is that to modify the keywords in my when I was doing the searching.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R8",
+      "source_id": "G003",
+      "target_id": "G004",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "检索先产出人员列表，随后才逐条查看经历做筛选；仅表示结果先后，不主张因果或精化。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T007",
+          "quote": "and then I am going to click on, click into their profile and to see about their experience.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R9",
+      "source_id": "G005",
+      "target_id": "G006",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "邀请被接受后"
+      ],
+      "assumptions": [],
+      "rationale": "先发出连接邀请，对方接受后才进入聊天；原句用 after this / then 明确先后。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T007",
+          "quote": "if they do, I can then start to chat with them for the further details.",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

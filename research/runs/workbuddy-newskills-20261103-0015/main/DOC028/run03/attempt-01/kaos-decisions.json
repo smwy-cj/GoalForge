@@ -1,0 +1,87 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "0ed03c528a3637a409517b943cfde22c030fc2f46576f0b529cc227ba28ba3ea",
+    "judgments_sha256": "f290c625594c598c3c7d6644a990cf12f64797c9d41cf3591ffec0291a352065"
+  },
+  "groups": [],
+  "questions": [
+    {
+      "target_type": "model",
+      "target_id": "DOC028-goal-model",
+      "message": "精化组判断（问题求解线）：G002 与 G007 分别作为具体情境与检索路径已在 R1/R2 登记，二者可单独成立也可并用，不构成「子目标整组共同充分实现 G001」；G001 还依赖未建模的阅读与判断行为，故不建组，检查结论为无成立组。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC028-goal-model",
+      "message": "精化组判断（移动端线）：G016、G017 只是 G015 提到的两个具体缺口，即使都满足仍不覆盖速度、直观性与整体设计，异常场景（草稿可存但应用仍卡顿、评论清晰但仍笨重）即构成反例，故不建 AND 组。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G002",
+      "target_id": "G001",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "仅当受访者卡在某个问题或需要额外输入时"
+      ],
+      "assumptions": [
+        "使用技术子版求助属于「为解决具体问题在 Reddit 找答案」这一一般目标的具体情境"
+      ],
+      "rationale": "G002 是 G001 在技术求助情境下的具体化：同为由具体问题驱动的求助，只是限定在代码/技术子版并替代 Stack Overflow；原文未称其覆盖一般目标的全部范围。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC028:T003",
+          "quote": "So I use those when I'm stuck on a problem or need like other inputs for a problem.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G007",
+      "target_id": "G001",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "针对已明确定义的问题"
+      ],
+      "assumptions": [
+        "Google 加 Reddit 得到的帖子就是用于回答该问题的材料"
+      ],
+      "rationale": "G007 是 G001 明确选定的检索路径（在 Google 查询后追加 Reddit 再打开帖子），服务于同一问题求解目的，而非独立结果。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC028:T007",
+          "quote": "So one is, if I open Reddit and I want to like, search for something specific. Then I open it through Google.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G014",
+      "target_id": "G013",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "工具能由主题描述返回对应子版，从而替代人工查找"
+      ],
+      "rationale": "G014 是 G013 的实现方式：用生成式 AI 工具找出应发布问题的特定子版；原文以 I would implement 直接说明该手段服务于找子版。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC028:T059",
+          "quote": "So I would implement, like a geni tool to find a particular subreddit.",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

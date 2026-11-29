@@ -1,0 +1,204 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "64bc41e937d883e56fb0a144cb18c5ddbaadd22779ed8ccce20109726af187e8",
+    "judgments_sha256": "c65038197f84f1af590d9aa9c5a713bac8245120c27c302def4ad21659ac0f53"
+  },
+  "groups": [
+    {
+      "group_id": "GR1",
+      "parent_id": "G001",
+      "child_ids": [
+        "G003",
+        "G011"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "曾考虑“歌单循环 + 环境音”是否共同足以支撑 G001 的持续背景声：两者都能产生持续音频，但只覆盖日常歌单与环境音两种来源，未覆盖情绪匹配检索与流媒体不可用时的兜底，异常场景存在缺口，故不成立。",
+      "assumptions": [
+        "把“持续背景声”视为可由多种音频来源共同满足的状态"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC005:T079",
+          "quote": "But I always need something playing in the background.",
+          "role": "basis"
+        }
+      ],
+      "relation_ids": [
+        "R1",
+        "R4"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "日常想听歌时打开已保存歌单循环播放，或在只需要背景声时播放环境音",
+          "outcome": "supports",
+          "rationale": "两种来源都能让音频持续播放，正常情形下该组对父目标有正向贡献。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "受访者想听与当下情绪精确匹配的公开歌单（T033），或流媒体应用完全不可用只能改用电影、电视、广播（T079）",
+          "outcome": "counterexample",
+          "rationale": "该组只有歌单循环与环境音两项，无法覆盖情绪匹配检索和外部媒介兜底，异常情形下不能保证背景声持续，故不足以声称共同充分。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "group",
+      "target_id": "GR1",
+      "message": "候选组只含歌单循环与环境音，异常场景（情绪匹配检索、流媒体不可用）存在缺口，是否接受其不成立，或需补入其他子目标？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G001",
+      "message": "把“清醒时几乎全程播放”“压力期仍需背景声”“流媒体不可用时的替代媒介”合并为一个目标是否合适，还是应拆出独立的避免静音目标？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G008",
+      "message": "“创建他人可查看的歌单”是必需能力，还是仅对现有功能的偏好？原文只说“quite easy”，未表达强制程度。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G009",
+      "message": "Jam 会话仅被称赞为“really cool”，是否应保留为目标，还是作为社交偏好的背景信息？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G013",
+      "message": "受访者本人对算法建议效果存疑（“not sure how much it would work”），该目标是否应按待确认处理？"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R4",
+      "message": "环境音是否真的用于维持全天背景声？原文只说“sometimes I like to listen”，支撑较弱，故标 proposed。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC005-goal-model",
+      "message": "全篇未找到可声称“共同充分”的 AND 精化组：候选 GR1 在异常场景出现反例，是否接受 0 个成立组的结论？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G007",
+      "message": "已检查 G007 与 G001 的联系但无依据：睡眠定时会主动停止播放（T065/T067），与“持续背景声”方向相反，故不建边。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G004",
+      "message": "已检查 G004→G002 但无依据：情绪精确匹配（T033）与“分散现实压力”（T013）是两个情境，原文未把前者说成为了后者，故不建边。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G014",
+      "message": "已检查 G014→G006 但无依据：缺 mix 时改用 YouTube Music（T031）与“搜歌→听相似→比较”的发现路径（T055）不同，原文无因果句，故不建边。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G012",
+      "message": "已检查 G012→G006 与 G013→G004 但无依据：两项建议的动机原文写作“different perspective”（T099），未说用于发现新歌或情绪匹配，故不建边。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G008",
+      "message": "已检查 G008 与 G009 之间但无依据：两者同属社交功能，原文没有“一个帮助另一个”的原句，同主题不连边。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G006",
+      "message": "已检查“父 G006 ← G010/G013”组候选但不成立：两条都是发现渠道，属 OR 替代而非共同满足；同理父 G001 ← G004/G005/G006 亦为替代关系，父 G002 与父 G010 无可分解子目标。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G003",
+      "target_id": "G001",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "when the stakeholder starts listening from a saved playlist"
+      ],
+      "assumptions": [
+        "循环整张歌单使播放不中断，符合“背景声持续”的目的"
+      ],
+      "rationale": "把已保存歌单设为 shuffle 并在结束后循环，是受访者自述的、用于让音乐持续播放的具体方式，服务 G001 的持续背景声目的。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC005:T027",
+          "quote": "I put it on shuffle. and then I put it on a repeat once the entire playlist is over.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G001",
+      "target_id": "G002",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "受访者把持续播放的背景音乐说成“分散现实压力”的来源，故 G001 对 G002 有正向帮助；仅为帮助，不主张必然带来该情绪结果。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC005:T013",
+          "quote": "I think it kind of distracts me from the stress of the real world.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G010",
+      "target_id": "G006",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "受访者所说的“Discover new”指通过 Made for you 发现新歌"
+      ],
+      "rationale": "受访者在描述 Made for you 之后紧接着说“Discover new…I really like that part”，表明个性化 mix 帮助其发现新歌，服务 G006。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC005:T083",
+          "quote": "Discover new. I really like that part about spot, spotify.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R4",
+      "source_id": "G011",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [
+        "when the stakeholder wants background sound rather than songs"
+      ],
+      "assumptions": [
+        "环境音被当作背景声的一种来源"
+      ],
+      "rationale": "环境音在 T105 中被描述为“有时想听”，与持续背景声的目的相关；但原文未直接说明其用于维持全天背景声，故标 proposed。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC005:T105",
+          "quote": "sometimes I like to listen to ambient noise",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

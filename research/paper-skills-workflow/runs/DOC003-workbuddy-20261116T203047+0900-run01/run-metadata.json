@@ -1,0 +1,79 @@
+{
+  "run_id": "DOC003-workbuddy-20261116T203047+0900-run01",
+  "run_dir_abspath": "D:/Desktop/summer_pro/GoalForge/GoalForge/research1/paper-skills-workflow/runs/DOC003-workbuddy-20261116T203047+0900-run01",
+  "created_at": "2026-11-16T20:30:47+09:00",
+  "timezone_note": "机器本地时区为 +09:00；会话注入时间为 GMT+8，同一时刻两种表示，均在同一秒内核对一致",
+  "session": {
+    "is_new_session": true,
+    "session_type": "WorkBuddy desktop chat session",
+    "prior_context_of_this_document": "none (no prior DOC003 run in this session)"
+  },
+  "platform": {
+    "os": "Microsoft Windows (win32)",
+    "shell": "bash (Git Bash)",
+    "python": "python (CPython 3)",
+    "workdir": "D:/Desktop/summer_pro/GoalForge/GoalForge"
+  },
+  "model": {
+    "declared_model_id": "DeepSeek-V4.1-Flash",
+    "declared_model_id_source": "platform-injected session banner (natural language), not an API response field",
+    "observability": "limited",
+    "temperature": "unknown",
+    "max_tokens_setting": "unknown",
+    "token_usage": "unknown",
+    "cost": "unknown",
+    "model_request_count": "unknown",
+    "note": "窗口数/脚本调用数/pass 数不等于模型请求数；本轮不统计模型请求"
+  },
+  "inputs": {
+    "source_json": "D:/Desktop/summer_pro/GoalForge/GoalForge/datasets/processed/goalforge-v1/source/DOC003.json",
+    "source_txt": "D:/Desktop/summer_pro/GoalForge/GoalForge/datasets/processed/goalforge-v1/source/DOC003.txt",
+    "document_id": "DOC003",
+    "document_hash": "3032b7ea3172c5caf65b213b02082dc97c1a99d5a9bf23baafeb27d45937f39e",
+    "turns": 163,
+    "chars": 54951,
+    "manifest": "versions/manifest.json"
+  },
+  "skills": {
+    "frozen_root": "versions/skills",
+    "source_root": "D:/Desktop/summer_pro/GoalForge/GoalForge/skills",
+    "entries": {
+      "goal-extraction": {"schema": "goalforge-extraction-3", "matches_expected": true},
+      "goal-model-building": {"model_schema": "goalforge-kaos-2", "matches_expected": true},
+      "model-review": {"check_schema": "goalforge-kaos-check-2", "matches_expected": true}
+    },
+    "skill_revision_field": "no explicit revision string in SKILL.md; identity bound by file SHA-256 in versions/manifest.json",
+    "prompt_revision": "unknown"
+  },
+  "windowing": {
+    "unit": "turn",
+    "window_size": 4,
+    "window_stride": 2,
+    "windows_expected": "ceil over 163 turns with stride 2; last window clamped to end of document",
+    "full_context_review": true
+  },
+  "budget": {
+    "main_passes": 1,
+    "local_repair_rounds_allowed": 2,
+    "local_repair_rounds_used": 0,
+    "repairs_counted_as_independent_repeats": false,
+    "stop_conditions": [
+      "budget exhausted",
+      "no new evidenced intent after consecutive focused passes",
+      "unresolved semantic doubt without new evidence -> keep uncertain, continue other objects",
+      "integrity failure after budget -> deliver actual partial + blocker, never fake passed"
+    ]
+  },
+  "context_sources_known": [
+    "task specification (02-WorkBuddy单篇全过程追踪提示词.md)",
+    "session system instructions (style/tool rules) - no case answer",
+    "auto-injected SOUL.md / IDENTITY.md / USER.md - no case answer",
+    "project_layout directory snapshot (names/counts only) - no case answer"
+  ],
+  "contamination": {
+    "status": "clean",
+    "checked_at": "2026-11-16T20:36:00+09:00",
+    "forbidden_reads_performed": []
+  },
+  "status": "in_progress"
+}

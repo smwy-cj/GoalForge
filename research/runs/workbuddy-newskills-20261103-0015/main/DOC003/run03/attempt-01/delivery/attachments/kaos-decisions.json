@@ -1,0 +1,449 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "2449e76a9b2deddfbd21af3ca86016c7d455480ed47d66c0903dd205446012bb",
+    "judgments_sha256": "85aa683f7c28055e2ba168abf4c3128dcfe5672bb8b424750b30b6a16054bdf3"
+  },
+  "groups": [
+    {
+      "group_id": "GR1",
+      "parent_id": "G004",
+      "child_ids": [
+        "G005",
+        "G008",
+        "G006"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "T119 把'好行程'部分拆成与地面交通/他人日程匹配、以及起飞时段合适，T123 又指出转机缓冲与休息室开放也是选择因素。三个子目标分别承接可核对的判断项，但受访者自称这些只是 'some examples'，且行程与地面衔接、签证限制等未单列，故不声称共同充分。",
+      "assumptions": [
+        "子目标按受访者自己列举的判断项构造，不代表其完整清单",
+        "休息室偏好只在有停留且本人想使用时适用"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T119",
+          "quote": "a way to do it would be to say that if I'm like, I said, if I'm transiting on or off from the same city, is it matching up with the schedules of the other modes of transport I'm planning to.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC003:T121",
+          "quote": "These would be some examples.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC003:T083",
+          "quote": "the cheapest flight and the most convenient for me usually worked out to be the night flight. and it used to land at around 1020 pm.",
+          "role": "basis"
+        }
+      ],
+      "relation_ids": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "一次带停留的休闲行程：所选衔接留出 2 倍 MCT、落地时段为白天、停留机场休息室在该时段开放。",
+          "outcome": "supports",
+          "rationale": "三个子目标同时满足时，转机不易被延误打断、时段不牺牲睡眠、还能进休息室，符合受访者对'好行程'列举的判断项。"
+        },
+        {
+          "kind": "exception",
+          "origin": "source",
+          "scenario": "Chennai→Kolkata 的夜间航班：衔接本身成立、时段是受访者认为最方便的夜航，但落地 22:20 距末班火车 23:45 只有约 1 小时 20 分。",
+          "outcome": "counterexample",
+          "rationale": "三个子目标即使满足，行程仍可能因赶不上末班车而失败（需改早 1 小时落地），说明与地面交通衔接这一维度未被任何子目标覆盖，故只能保留 partial。",
+          "evidence_ids": [
+            "K0003"
+          ]
+        }
+      ]
+    },
+    {
+      "group_id": "GR2",
+      "parent_id": "G025",
+      "child_ids": [
+        "G004",
+        "G001"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "T107 把'最佳结果'定义为行程、价格与灵活性三方面的组合，并说明主要看前两项。行程（G004）与价格（G001）确为其中两项，但第三方面'灵活性'未落成具备独立证据的子目标，因此不能声称两者共同充分。",
+      "assumptions": [
+        "'最佳结果'的判定以受访者 T107 的自述为准",
+        "组只适用于有可选空间的自费（revenue）行程"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T107",
+          "quote": "Best results for me is a combination of the logistics in terms of the itinerary that I want the price and the flexibility.",
+          "role": "basis"
+        }
+      ],
+      "relation_ids": [
+        "R15",
+        "R16"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "有充裕时间的自费国内行程：拿到契合日程的行程，且最终总价低于同类市场常见价位。",
+          "outcome": "supports",
+          "rationale": "两项同时满足时，受访者会认为这就是最好的结果（T107 称主要看前两项）。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "积分/奖励票行程：价格以里程计、且必须在航司官网登录办理（T055、T057），现金价格这一子目标不适用。",
+          "outcome": "unknown",
+          "rationale": "该情境下组的适用范围与'灵活性'所指均无法从原文确定，故不能认定组已完整成立。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "group",
+      "target_id": "GR1",
+      "message": "该组只覆盖转机缓冲、起飞时段与休息室三个判断项，且受访者自称只是举例；是否应把'与地面交通/他人日程衔接'单列为子目标后重评？"
+    },
+    {
+      "target_type": "group",
+      "target_id": "GR2",
+      "message": "T107 的第三方面'灵活性'未落成子目标，本组因此只到 partial；是否需要先回到提取阶段确认灵活性是否具备独立意图依据？"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R14",
+      "message": "cheapest 标签更像界面操作步骤而非独立目标；若认定它不是目标，则该联系应删除而非保留为 supported。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G025",
+      "message": "G025 是对三方面的概括，是否只是阅读用摘要而非独立意图？若判定为摘要，应删除该节点及其组。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC003-goal-model",
+      "message": "已检查 specialization 与 precedes 两类联系但未建：原文没有把某个具体情境目标指向更一般目标的表述，也没有以结果先后为内容的意图陈述（T031、T131 的步骤只是同一动作的流程环节，不构成目标间联系），故两类为空而非遗漏。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC003-goal-model",
+      "message": "已检查但未成立的精化候选：{G002,G003}→G001、{G014,G022}→G001 只是有助于而非共同充分；{G005,G008,G006} 与 {G004,G001} 已作为 proposed/partial 组保留。原文未出现其他声称整组充分的语句。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G003",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "在出发前仍有时间"
+      ],
+      "assumptions": [],
+      "rationale": "周期性复查数十个网站是为确认仍拿到最优价，属于对'拿到好价格'的帮助，不保证一定拿到。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T025",
+          "quote": "So I keep on checking at regular intervals, just to make sure. Hey, am I getting a good deal?",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G002",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "非临时行程"
+      ],
+      "assumptions": [],
+      "rationale": "受访者把提前 1 至 1.5 个月订票的直接目的说成拿到更好价格，属有依据的帮助关系。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T015",
+          "quote": "Mostly I try to aim for at least one to 1.5 months out, just to get like a better price at a better deal.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G012",
+      "target_id": "G013",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "以国家/地区作起讫点是实现'一次覆盖大量机场组合'的具体手段，服务于 G013 的组合搜索目的；它本身不是目的。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T065",
+          "quote": "I generally put in a country or a region that gives me way. More airports looked up at the same time.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R4",
+      "source_id": "G007",
+      "target_id": "G006",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "维持 Priority Pass 全球准入使得到达后能进休息室，从而支持'选休息室开放的停留点'这一偏好。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T123",
+          "quote": "Because I like to visit all sorts of different lounges in different countries. I like to maintain global access through priority pass.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R5",
+      "source_id": "G005",
+      "target_id": "G004",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "为转机留出 1.5 至 2 倍 MCT 是为了吸收延误、避免行程被打破，有助于行程契合计划。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T123",
+          "quote": "Just to be safe and to account for delays based on the flight length. I I generally tend to at least go for 1.5 x or 2 x of that for a stopover.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R6",
+      "source_id": "G008",
+      "target_id": "G004",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "'起飞时段是否合适'被受访者列为行程是否好的判断项之一，故时段偏好有助于实现好行程。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T119",
+          "quote": "I would, I mean, I don't mind taking a red eye, but I would rather get my night's sleep.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R7",
+      "source_id": "G006",
+      "target_id": "G004",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "行程包含停留"
+      ],
+      "assumptions": [],
+      "rationale": "受访者明说休息室是否开放也是影响行程选择的一个因素，属对行程满意度的帮助。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T123",
+          "quote": "So that's also one factor that goes into it.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R8",
+      "source_id": "G014",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "同一行程在不同供应商的最终价与折扣不同，横向比较有助于拿到更低总价。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T077",
+          "quote": "and you can compare discounts on different providers. The final costs on different providers.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R9",
+      "source_id": "G009",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "受访者认为频繁搜索会导致对本人抬价，此为信念而非已验证事实"
+      ],
+      "rationale": "匿名与不登录被认为可避免被跟踪抬价，因此服务于拿到好价格；只按受访者自述记录，不把该机制当事实。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T053",
+          "quote": "if you end up booking flights or searching for specific flights pretty often they might increase the flight prices for you.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R10",
+      "source_id": "G011",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "必须成行的行程"
+      ],
+      "assumptions": [],
+      "rationale": "在若干候选航线上等降价提醒再下单，是为在可接受价格上成交，属帮助关系而非充分保证。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T087",
+          "quote": "if any one of them goes down in price. I I book it in just because I have to make it there",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R11",
+      "source_id": "G018",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "对当地价格不熟悉"
+      ],
+      "assumptions": [],
+      "rationale": "用中位数对比判断报价高低，帮助判断是否已拿到好价格。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T109",
+          "quote": "I can use Google flights for it because it tells me if the price is above, below, or lower than the Median.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R12",
+      "source_id": "G017",
+      "target_id": "G004",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "发现不符预期时重跑全部选项，是为了不遗漏更合适的行程，从而有助于找到契合计划的行程。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T081",
+          "quote": "I try to just rerun through all of my options. Make sure I'm not missing something.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R13",
+      "source_id": "G024",
+      "target_id": "G025",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "在 Skyscanner 给不出最好结果时改用其它聚合器，直接服务于拿到整体最优结果。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T105",
+          "quote": "when I'm not getting the best results. That's when I go to Google flights, or to kayak, or various other options like skip lagged",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R14",
+      "source_id": "G022",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "国内行程"
+      ],
+      "assumptions": [],
+      "rationale": "国内行程主要看 cheapest 列表，是把低价选项先集中呈现的方式，有助于拿到好价格；不主张它保证最优。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T073",
+          "quote": "when I'm booking domestic, it's mostly going through the cheapest tab",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R15",
+      "source_id": "G004",
+      "target_id": "G025",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "行程契合计划是受访者定义的'最佳结果'三方面之一，故对整体结果有贡献。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T107",
+          "quote": "Best results for me is a combination of the logistics in terms of the itinerary that I want the price and the flexibility.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R16",
+      "source_id": "G001",
+      "target_id": "G025",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "价格是受访者定义的'最佳结果'三方面之一（且权重偏重），故对整体结果有贡献。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T107",
+          "quote": "the price and the flexibility. All 3 aspects combined.",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

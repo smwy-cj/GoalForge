@@ -1,0 +1,1288 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "cdeea01725e72f30de439ec631aa20b80193a4d2a6e86f36bac383f91117b713",
+    "judgments_sha256": "7e0ff689b4748eecc3d6d55853a51438b87eba85313946f23e6edaf509a77b49"
+  },
+  "groups": [
+    {
+      "group_id": "RG001",
+      "parent_id": "G001",
+      "child_ids": [
+        "G002",
+        "G003"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "先取得任务所需的说明，再从作业页上传文档，是有原句的典型流程。两项充分完成时仍可能逾期，且只覆盖以文档提交的作业。父目标还适用于其他课程要求。",
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T027",
+          "quote": "Like before the due date.",
+          "role": "basis",
+          "start_char": 3132,
+          "end_char": 3157
+        },
+        {
+          "source_id": "DOC012:T031",
+          "quote": "before I submit an assignment I will open the description for that assignment and fetch the information that I need to do the assignment first, st",
+          "role": "basis",
+          "start_char": 3806,
+          "end_char": 3952
+        },
+        {
+          "source_id": "DOC012:T031",
+          "quote": "For example, if it's a Pdf report, then I will just upload the file using the file uploaded in the, for example, canvas.",
+          "role": "basis",
+          "start_char": 4148,
+          "end_char": 4268
+        }
+      ],
+      "relation_ids": [
+        "R001",
+        "R004"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "学生取得 PDF 作业的说明，并在截止前从指定页面上传合规文件，平台接收。",
+          "outcome": "supports",
+          "rationale": "这个分析情境中呈现了按时提交。截止前的接收是额外事实，两个子目标自身并未强制这一时间条件。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "学生按说明完成文档，通过指定网页成功上传。平台允许迟交，成功上传时截止已过。",
+          "outcome": "counterexample",
+          "rationale": "说明和文档上传都满足，父目标的截止时间仍失败。补充其他格式的提交路径也不能消除逾期反例。"
+        }
+      ]
+    },
+    {
+      "group_id": "RG002",
+      "parent_id": "G028",
+      "child_ids": [
+        "G030",
+        "G032"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "把暂不观看的内容存下，再在推荐没有合适项时选择备份，是受访者的常用做法。完成保存及一次选播仍不能保证其中内容符合此刻兴趣、精力或可用时间。",
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T092",
+          "quote": "if I see one that I want to watch, but not at the moment. I'll put it in the watch later.",
+          "role": "basis",
+          "start_char": 18435,
+          "end_char": 18524
+        },
+        {
+          "source_id": "DOC012:T092",
+          "quote": "And that's where I have a bunch of videos that I stored and saved up.",
+          "role": "basis",
+          "start_char": 18103,
+          "end_char": 18172
+        },
+        {
+          "source_id": "DOC012:T104",
+          "quote": "Sometimes I don't. There's no videos I really want to watch. So then I would I solve that by usually going to the watch later.",
+          "role": "basis",
+          "start_char": 22461,
+          "end_char": 22587
+        }
+      ],
+      "relation_ids": [
+        "R024",
+        "R028"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "首页没有合适视频，稍后观看中有之前保存、此刻仍感兴趣的合适视频，成功选播。",
+          "outcome": "supports",
+          "rationale": "父目标在该情境满足。列表有合适项取决于实际收藏内容与当下选择。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "先前已保存视频，首页无想看的视频时试播一个旧收藏，发现当下兴趣或时间已经不合适。",
+          "outcome": "counterexample",
+          "rationale": "保存与选播动作均可完成，受访者仍没找到当下愿意看的视频，可能改用搜索。"
+        }
+      ]
+    },
+    {
+      "group_id": "RG003",
+      "parent_id": "G043",
+      "child_ids": [
+        "G044"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "发表前测试是试探性想法。门槛可能影响谁能留言。即使考虑或实施该做法，也没有原文可核验其对实际发言质量的共同充分性。",
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T110",
+          "quote": "Probably my biggest wish for Youtube is that they had, like smarter users in the comments",
+          "role": "basis",
+          "start_char": 23809,
+          "end_char": 23898
+        },
+        {
+          "source_id": "DOC012:T110",
+          "quote": "maybe if they had like, an IQ test, or even just like like, just sort of basic any sort of basic test before people were allowed to comment.",
+          "role": "basis",
+          "start_char": 23974,
+          "end_char": 24114
+        },
+        {
+          "source_id": "DOC012:T110",
+          "quote": "or like a sobriety test.",
+          "role": "context",
+          "start_char": 24198,
+          "end_char": 24222
+        }
+      ],
+      "relation_ids": [
+        "R034"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "评论发布前对发言者采用某种基础测试，部分人因未通过而无法发布。",
+          "outcome": "unknown",
+          "rationale": "可以让测试成为准入方式。原文没有可据以判断通过者后来评论质量的尺度或观察。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "发言者通过测试并获得发布资格，后来仍写出受访者认为质量低的评论。",
+          "outcome": "counterexample",
+          "rationale": "资格测试已通过，因而不能据此推出评论质量达标。材料没有说明能覆盖该情形的其他措施。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "group",
+      "target_id": "RG001",
+      "message": "文档流程怎样核对截止前的有效提交？现有原句同时有其他作业类型。"
+    },
+    {
+      "target_type": "group",
+      "target_id": "RG002",
+      "message": "如果旧收藏里没有符合当下兴趣或时间的内容，选择备份列表仍可能无法找到合适视频。"
+    },
+    {
+      "target_type": "group",
+      "target_id": "RG003",
+      "message": "发布测验的建议强度和验收标准还需确认。通过测验无法验证实际评论质量。"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R007",
+      "message": "受访者是否实际依据剩余时间显示调整提交安排？"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R031",
+      "message": "同频道推荐中，订阅和既往观看分别发挥什么作用？"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R034",
+      "message": "发布前测试是否为认真提出的改善方式，以及如何评价其效果？"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R001",
+      "source_id": "G003",
+      "target_id": "G001",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "作业以文档提交，受访者举 Canvas 的 PDF 上传为例。"
+      ],
+      "assumptions": [],
+      "rationale": "从课程作业页上传是完成文档作业提交的具体途径。时限仍按该次课程要求。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T031",
+          "quote": "For example, if it's a Pdf report, then I will just upload the file using the file uploaded in the, for example, canvas.",
+          "role": "basis",
+          "start_char": 4148,
+          "end_char": 4268
+        },
+        {
+          "source_id": "DOC012:T027",
+          "quote": "Like before the due date.",
+          "role": "context",
+          "start_char": 3132,
+          "end_char": 3157
+        }
+      ]
+    },
+    {
+      "relation_id": "R002",
+      "source_id": "G004",
+      "target_id": "G001",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "课程要求以代码库形式提交。"
+      ],
+      "assumptions": [],
+      "rationale": "导入 GitHub 最新提交是该场景的提交办法，平台及格式条件未普遍化。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T031",
+          "quote": "I will use the feature in the grade school to fetch my latest commit from the Github and submit the my code base",
+          "role": "basis",
+          "start_char": 4369,
+          "end_char": 4481
+        }
+      ]
+    },
+    {
+      "relation_id": "R003",
+      "source_id": "G005",
+      "target_id": "G001",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "课程发布作业的入口和指定提交入口分开。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者用教师的发布站点提供的链接进入提交应用并交作业。该途径服务于课程的具体提交要求。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T049",
+          "quote": "I need to get all the details from the website and then get a link to the gray scope, for example, and submit my assignment.",
+          "role": "basis",
+          "start_char": 9448,
+          "end_char": 9572
+        },
+        {
+          "source_id": "DOC012:T047",
+          "quote": "sometimes I just get it from canvas, and I need to submit it to grade school.",
+          "role": "context",
+          "start_char": 9056,
+          "end_char": 9133
+        }
+      ]
+    },
+    {
+      "relation_id": "R004",
+      "source_id": "G002",
+      "target_id": "G003",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "典型文档作业流程。"
+      ],
+      "assumptions": [],
+      "rationale": "先读说明取得任务信息，准备交作业时再从作业页上传文档。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T031",
+          "quote": "before I submit an assignment I will open the description for that assignment and fetch the information that I need to do the assignment first, st",
+          "role": "basis",
+          "start_char": 3806,
+          "end_char": 3952
+        },
+        {
+          "source_id": "DOC012:T031",
+          "quote": "For example, if it's a Pdf report, then I will just upload the file using the file uploaded in the, for example, canvas.",
+          "role": "context",
+          "start_char": 4148,
+          "end_char": 4268
+        }
+      ]
+    },
+    {
+      "relation_id": "R005",
+      "source_id": "G002",
+      "target_id": "G004",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "典型代码作业流程。"
+      ],
+      "assumptions": [],
+      "rationale": "取得说明发生于提交之前。代码库是受访者同一回答列出的提交类型。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T031",
+          "quote": "before I submit an assignment I will open the description for that assignment and fetch the information that I need to do the assignment first, st",
+          "role": "basis",
+          "start_char": 3806,
+          "end_char": 3952
+        },
+        {
+          "source_id": "DOC012:T031",
+          "quote": "I will use the feature in the grade school to fetch my latest commit from the Github and submit the my code base",
+          "role": "context",
+          "start_char": 4369,
+          "end_char": 4481
+        }
+      ]
+    },
+    {
+      "relation_id": "R006",
+      "source_id": "G002",
+      "target_id": "G005",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "教师将作业说明放在另一个网站。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者明确叙述先在发布网站拿到细节，再跟链接去指定应用提交。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T049",
+          "quote": "I need to get all the details from the website and then get a link to the gray scope, for example, and submit my assignment.",
+          "role": "basis",
+          "start_char": 9448,
+          "end_char": 9572
+        }
+      ]
+    },
+    {
+      "relation_id": "R007",
+      "source_id": "G010",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [
+        "提交前能看到剩余时间。"
+      ],
+      "assumptions": [
+        "了解剩余时间有机会支持个人安排。尚未观察到其据此调整行为。"
+      ],
+      "rationale": "受访者同时报告截止前提交及应用内的剩余时间。剩余时间是否实际改变提前提交的机会待确认。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T049",
+          "quote": "it can tell you how how long you have time remaining for your assignment",
+          "role": "basis",
+          "start_char": 9806,
+          "end_char": 9878
+        },
+        {
+          "source_id": "DOC012:T027",
+          "quote": "Like before the due date.",
+          "role": "context",
+          "start_char": 3132,
+          "end_char": 3157
+        }
+      ]
+    },
+    {
+      "relation_id": "R008",
+      "source_id": "G004",
+      "target_id": "G006",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "代码库提交并使用平台自动评分。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者先导入并提交代码，随后平台尝试构建及给出自动暂定成绩。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T031",
+          "quote": "submit the my code base, and then it will evaluate it like you will try to build a project and give me an auto auto auto grading, so I will know my grade immediately. But that is not a final grade.",
+          "role": "basis",
+          "start_char": 4458,
+          "end_char": 4655
+        }
+      ]
+    },
+    {
+      "relation_id": "R009",
+      "source_id": "G009",
+      "target_id": "G007",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "通过该课的作业页或评分页回访已评分作业。"
+      ],
+      "assumptions": [],
+      "rationale": "从课程和作业列表找到目标作业是打开该作业反馈详情的实际路径。需已有评论。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T039",
+          "quote": "I will choose the one that I would like to look inside to, and then Go to the link and see the detailed description about the feedback and my query.",
+          "role": "basis",
+          "start_char": 7022,
+          "end_char": 7170
+        },
+        {
+          "source_id": "DOC012:T037",
+          "quote": "I'll just be able to see the comment while I'm viewing my submitted assignment.",
+          "role": "context",
+          "start_char": 6353,
+          "end_char": 6432
+        }
+      ]
+    },
+    {
+      "relation_id": "R010",
+      "source_id": "G009",
+      "target_id": "G008",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "所选作业已评分。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者先回到对应作业页面，再查看该作业显示的成绩。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T037",
+          "quote": "I basically go to the same assignment page then after the after the assignment is graded. I will be able to see my grade",
+          "role": "basis",
+          "start_char": 5820,
+          "end_char": 5940
+        },
+        {
+          "source_id": "DOC012:T039",
+          "quote": "I will choose the one that I would like to look inside to, and then Go to the link",
+          "role": "context",
+          "start_char": 7022,
+          "end_char": 7104
+        }
+      ]
+    },
+    {
+      "relation_id": "R011",
+      "source_id": "G016",
+      "target_id": "G007",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "评论指向作业某一部分，需要联系上下文才能理解。"
+      ],
+      "assumptions": [],
+      "rationale": "能辨认反馈所指作业部分有助于结合原作理解哪里可改进。整份作业的总体评论有不同适用范围。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T061",
+          "quote": "what the comment or feedback is related to which part of my assignment",
+          "role": "basis",
+          "start_char": 12817,
+          "end_char": 12887
+        },
+        {
+          "source_id": "DOC012:T033",
+          "quote": "So I can get some more detail like information, for where I can improve.",
+          "role": "context",
+          "start_char": 5398,
+          "end_char": 5470
+        }
+      ]
+    },
+    {
+      "relation_id": "R012",
+      "source_id": "G016",
+      "target_id": "G007",
+      "type": "specialization",
+      "status": "rejected",
+      "conditions": [
+        "已评分作业上的评论既可能定位也可能适用于全局。"
+      ],
+      "assumptions": [],
+      "rationale": "辨认评论指向的是阅评时的一项理解质量。它与阅读评论这一结果的范围维度不同。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T061",
+          "quote": "what the comment or feedback is related to which part of my assignment",
+          "role": "basis",
+          "start_char": 12817,
+          "end_char": 12887
+        },
+        {
+          "source_id": "DOC012:T037",
+          "quote": "But generally I'll just be able to see the comment while I'm viewing my submitted assignment.",
+          "role": "context",
+          "start_char": 6339,
+          "end_char": 6432
+        }
+      ]
+    },
+    {
+      "relation_id": "R013",
+      "source_id": "G012",
+      "target_id": "G007",
+      "type": "operationalization",
+      "status": "rejected",
+      "conditions": [
+        "受访者提到同一作业有不同类型的反馈。"
+      ],
+      "assumptions": [],
+      "rationale": "量规能显示分项得分。获取教师或助教的文字评论走文档反馈路径，量规得分无法完成这项阅评。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T059",
+          "quote": "what part of your assignment received better grade like a subgrade. And what part of it is not as good.",
+          "role": "basis",
+          "start_char": 11760,
+          "end_char": 11863
+        },
+        {
+          "source_id": "DOC012:T033",
+          "quote": "in the form of a document with some comments",
+          "role": "context",
+          "start_char": 5320,
+          "end_char": 5364
+        }
+      ]
+    },
+    {
+      "relation_id": "R014",
+      "source_id": "G013",
+      "target_id": "G014",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "估算基于已提交且已评分的作业。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者明确说当前估算成绩有助于决定课程投入多少时间，实际决定仍由自己做。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T059",
+          "quote": "you can see a real time estimated grade for your previously submitted and graded assignments that one is also like. an indirect feedback that can be helpful to decide like how much time you are going to spend on the course",
+          "role": "basis",
+          "start_char": 12073,
+          "end_char": 12295
+        }
+      ]
+    },
+    {
+      "relation_id": "R015",
+      "source_id": "G013",
+      "target_id": "G015",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "考虑额外加分机会时，当前成绩可供参考。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者明确用估算成绩作为决定是否争取额外加分的参考。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T059",
+          "quote": "you can see a real time estimated grade for your previously submitted and graded assignments",
+          "role": "basis",
+          "start_char": 12073,
+          "end_char": 12165
+        },
+        {
+          "source_id": "DOC012:T059",
+          "quote": "whether or not you are going to try an extra extra credit to try to boost your grades.",
+          "role": "basis",
+          "start_char": 12301,
+          "end_char": 12387
+        }
+      ]
+    },
+    {
+      "relation_id": "R016",
+      "source_id": "G011",
+      "target_id": "G002",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "部分 Canvas 课程把说明和评分放在同一区域。"
+      ],
+      "assumptions": [],
+      "rationale": "可辨认的说明入口会减少从评分页取题的困惑。取得完整说明还取决于其中实际发布的信息。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T055",
+          "quote": "sometimes it's like the same with the grade page, so that can sometimes be confusing, because you need to go to see your grade, to pick up your assignment.",
+          "role": "basis",
+          "start_char": 10917,
+          "end_char": 11072
+        },
+        {
+          "source_id": "DOC012:T031",
+          "quote": "fetch the information that I need to do the assignment first",
+          "role": "context",
+          "start_char": 3888,
+          "end_char": 3948
+        }
+      ]
+    },
+    {
+      "relation_id": "R017",
+      "source_id": "G019",
+      "target_id": "G018",
+      "type": "operationalization",
+      "status": "rejected",
+      "conditions": [
+        "Canvas 无便捷的应用内复核入口时考虑外部联系。"
+      ],
+      "assumptions": [],
+      "rationale": "联系教师可传达评分疑问。它走外部渠道，无法实现通过 Canvas 应用内提交的特定目标。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T061",
+          "quote": "But there's no such feature in canvas, so I still have to try to use email or other form of communication to contact my professor, to try to explain my problem.",
+          "role": "basis",
+          "start_char": 13361,
+          "end_char": 13521
+        },
+        {
+          "source_id": "DOC012:T063",
+          "quote": "Some some of them have a set up a slack channel.",
+          "role": "context",
+          "start_char": 13904,
+          "end_char": 13952
+        }
+      ]
+    },
+    {
+      "relation_id": "R018",
+      "source_id": "G022",
+      "target_id": "G021",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "进行跑步或骑健身车等单调运动时。"
+      ],
+      "assumptions": [],
+      "rationale": "在运动时靠视频获得娱乐是多任务时用媒体消磨时间在运动场景的直接特例。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T082",
+          "quote": "I go to the gym, and I I want to be able to be entertained as I run or or go on the bike and do exercise on the bike, which can be monotonous.",
+          "role": "basis",
+          "start_char": 16007,
+          "end_char": 16149
+        },
+        {
+          "source_id": "DOC012:T127",
+          "quote": "your goal is to get entertain for many for the time you spend biking and driving and cooking and other stuff",
+          "role": "context",
+          "start_char": 29111,
+          "end_char": 29219
+        },
+        {
+          "source_id": "DOC012:T128",
+          "quote": "Yep, I'd say that's accurate.",
+          "role": "context",
+          "start_char": 29675,
+          "end_char": 29704
+        }
+      ]
+    },
+    {
+      "relation_id": "R019",
+      "source_id": "G024",
+      "target_id": "G021",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "在家做饭等活动时会选择同时播放视频。"
+      ],
+      "assumptions": [],
+      "rationale": "在家做饭时播放视频，是受访者确认的获得伴随娱乐的具体做法。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T082",
+          "quote": "sometimes at home. Maybe when I'm like cooking or like something like or something, I'll watch a video, too.",
+          "role": "basis",
+          "start_char": 16255,
+          "end_char": 16363
+        },
+        {
+          "source_id": "DOC012:T127",
+          "quote": "your goal is to get entertain for many for the time you spend biking and driving and cooking and other stuff",
+          "role": "context",
+          "start_char": 29111,
+          "end_char": 29219
+        },
+        {
+          "source_id": "DOC012:T128",
+          "quote": "Yep, I'd say that's accurate.",
+          "role": "context",
+          "start_char": 29675,
+          "end_char": 29704
+        }
+      ]
+    },
+    {
+      "relation_id": "R020",
+      "source_id": "G048",
+      "target_id": "G021",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "长途开车时，以事先下载内容的音频陪伴路程。"
+      ],
+      "assumptions": [],
+      "rationale": "用已下载音频消磨长途行程时间是伴随其他活动获得娱乐并消磨时间的驾驶情境。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T118",
+          "quote": "I'll just listen to it as I drive.",
+          "role": "basis",
+          "start_char": 27205,
+          "end_char": 27239
+        },
+        {
+          "source_id": "DOC012:T118",
+          "quote": "that's just a way to fill the time",
+          "role": "basis",
+          "start_char": 27367,
+          "end_char": 27401
+        },
+        {
+          "source_id": "DOC012:T128",
+          "quote": "Yep, I'd say that's accurate.",
+          "role": "context",
+          "start_char": 29675,
+          "end_char": 29704
+        }
+      ]
+    },
+    {
+      "relation_id": "R021",
+      "source_id": "G028",
+      "target_id": "G027",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "平常想选一部视频填时间，推荐里没有喜欢的或还没想好想看什么。"
+      ],
+      "assumptions": [],
+      "rationale": "找愿意看的视频在推荐失效时仍是同一选片结果，作用范围缩小到该触发条件。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T104",
+          "quote": "that's how I would get around like not knowing what video I want to watch and and stuff.",
+          "role": "basis",
+          "start_char": 22868,
+          "end_char": 22956
+        },
+        {
+          "source_id": "DOC012:T105",
+          "quote": "So if the recommendation does not help, then you will try to find it through searching or in your what watch later it is.",
+          "role": "context",
+          "start_char": 22983,
+          "end_char": 23104
+        },
+        {
+          "source_id": "DOC012:T106",
+          "quote": "Yes, that's right.",
+          "role": "context",
+          "start_char": 23125,
+          "end_char": 23143
+        },
+        {
+          "source_id": "DOC012:T136",
+          "quote": "And for me, I'm like trying to fill time like, find good videos.",
+          "role": "context",
+          "start_char": 30347,
+          "end_char": 30411
+        }
+      ]
+    },
+    {
+      "relation_id": "R022",
+      "source_id": "G027",
+      "target_id": "G021",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "有一段空闲时间，选择通过视频把时间填满。"
+      ],
+      "assumptions": [],
+      "rationale": "找到愿意看的好视频为打发这段时间提供内容。找到内容之后还需要实际播放或观看。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T136",
+          "quote": "And for me, I'm like trying to fill time like, find good videos.",
+          "role": "basis",
+          "start_char": 30347,
+          "end_char": 30411
+        },
+        {
+          "source_id": "DOC012:T098",
+          "quote": "I only would get on it when I have a bunch of time that I need to fill",
+          "role": "context",
+          "start_char": 21551,
+          "end_char": 21621
+        }
+      ]
+    },
+    {
+      "relation_id": "R023",
+      "source_id": "G029",
+      "target_id": "G027",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "打开平台时可从其算法推荐里挑选。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者明确依靠首页和长期个性化的推荐发现新视频，推荐对不上趣味时存在其他路径。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T092",
+          "quote": "I go on that screen, for maybe, like 5 or 10 videos, see if I see one that like calls out to me, and if not, I'll go to my watch later.",
+          "role": "basis",
+          "start_char": 17967,
+          "end_char": 18102
+        },
+        {
+          "source_id": "DOC012:T114",
+          "quote": "it kind of just matches up with what I want to watch a lot of the time, and it's like it's easy for me to find a new thing that I want to watch",
+          "role": "basis",
+          "start_char": 25872,
+          "end_char": 26015
+        }
+      ]
+    },
+    {
+      "relation_id": "R024",
+      "source_id": "G030",
+      "target_id": "G028",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "首页推荐里无合适内容且已有稍后观看列表。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者直接把去自己已有的列表选片作为解决无内容可看问题的常见途径。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T104",
+          "quote": "There's no videos I really want to watch. So then I would I solve that by usually going to the watch later.",
+          "role": "basis",
+          "start_char": 22480,
+          "end_char": 22587
+        },
+        {
+          "source_id": "DOC012:T092",
+          "quote": "And that's where I have a bunch of videos that I stored and saved up.",
+          "role": "context",
+          "start_char": 18103,
+          "end_char": 18172
+        }
+      ]
+    },
+    {
+      "relation_id": "R025",
+      "source_id": "G041",
+      "target_id": "G028",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "没有找到合适的待看视频且想到一个感兴趣的主题时。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者用按兴趣主题的手动搜索直接寻找愿意看的视频，桌游仅为示例。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T104",
+          "quote": "if I didn't have any other video I wanted to watch, I might search for videos on that to find it.",
+          "role": "basis",
+          "start_char": 22763,
+          "end_char": 22860
+        },
+        {
+          "source_id": "DOC012:T105",
+          "quote": "So if the recommendation does not help, then you will try to find it through searching or in your what watch later it is.",
+          "role": "context",
+          "start_char": 22983,
+          "end_char": 23104
+        },
+        {
+          "source_id": "DOC012:T106",
+          "quote": "Yes, that's right.",
+          "role": "context",
+          "start_char": 23125,
+          "end_char": 23143
+        }
+      ]
+    },
+    {
+      "relation_id": "R026",
+      "source_id": "G041",
+      "target_id": "G030",
+      "type": "operationalization",
+      "status": "rejected",
+      "conditions": [
+        "推荐无合适项时，有列表选片或按兴趣另搜两种应对。"
+      ],
+      "assumptions": [],
+      "rationale": "手动搜索可找列表以外的内容。它无法代替从已保存列表中取出其中一个已存条目这一指定操作。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T104",
+          "quote": "So then I would I solve that by usually going to the watch later. or if not, then I like, I would think about something that I'm interested in and try and find a video on that",
+          "role": "basis",
+          "start_char": 22522,
+          "end_char": 22697
+        }
+      ]
+    },
+    {
+      "relation_id": "R027",
+      "source_id": "G031",
+      "target_id": "G027",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "已播放首个视频并看到由它引出的感兴趣推荐时。"
+      ],
+      "assumptions": [],
+      "rationale": "在首个视频之后从相关推荐继续挑选，是受访者找到后续想看内容的具体途径。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T092",
+          "quote": "after the 1st video, if there's like a recommended for that video, I'll go and and click on that rec like, recommended, if it if I want to watch that.",
+          "role": "basis",
+          "start_char": 18193,
+          "end_char": 18343
+        }
+      ]
+    },
+    {
+      "relation_id": "R028",
+      "source_id": "G032",
+      "target_id": "G030",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "稍后观看使用此前已保存的内容。"
+      ],
+      "assumptions": [],
+      "rationale": "看到中意但此时不看的内容先保存，之后才有该条目可供选择。此前已保存的条目也可以取用。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T092",
+          "quote": "if I see one that I want to watch, but not at the moment. I'll put it in the watch later.",
+          "role": "basis",
+          "start_char": 18435,
+          "end_char": 18524
+        },
+        {
+          "source_id": "DOC012:T092",
+          "quote": "And that's where I have a bunch of videos that I stored and saved up.",
+          "role": "basis",
+          "start_char": 18103,
+          "end_char": 18172
+        }
+      ]
+    },
+    {
+      "relation_id": "R029",
+      "source_id": "G033",
+      "target_id": "G027",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "他人实际推荐了内容，尤其是较长内容。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者把接受他人推荐作为发现并选择视频的实际途径，对推荐长视频特别愿意采用。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T094",
+          "quote": "Sometimes people recommend things to me, and then I'll watch that. Especially if it's long form.",
+          "role": "basis",
+          "start_char": 18759,
+          "end_char": 18855
+        },
+        {
+          "source_id": "DOC012:T094",
+          "quote": "if someone recommends me like a long video, I would, I would almost always watch it.",
+          "role": "basis",
+          "start_char": 18989,
+          "end_char": 19073
+        }
+      ]
+    },
+    {
+      "relation_id": "R030",
+      "source_id": "G034",
+      "target_id": "G027",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "可据当下精力和兴趣在候选视频中作选择。"
+      ],
+      "assumptions": [],
+      "rationale": "选择适合当下精神状态和所关心主题的视频，有助于找到当下自己觉得合适的内容。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T096",
+          "quote": "So if something's like a really hard math content which I like, I'd only be able to do that when I'm more well rested.",
+          "role": "basis",
+          "start_char": 19338,
+          "end_char": 19456
+        },
+        {
+          "source_id": "DOC012:T096",
+          "quote": "and I feel like I want to watch that. Then I would pick a video that caters to that.",
+          "role": "basis",
+          "start_char": 19734,
+          "end_char": 19818
+        }
+      ]
+    },
+    {
+      "relation_id": "R031",
+      "source_id": "G038",
+      "target_id": "G029",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [
+        "受访者订阅一个觉得内容好的频道后，又从首页看到该频道视频。"
+      ],
+      "assumptions": [
+        "订阅可能参与推荐。原文同时提到曾观看同频道视频，不清楚各因素的作用。"
+      ],
+      "rationale": "这次订阅和同频道内容出现在同一事例。该事例可提示帮助关系，无法确认是订阅带来的推荐。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T098",
+          "quote": "the same channel that has done that which I subscribe to, because I thought it was a good video has recommended me a video on logic puzzles.",
+          "role": "basis",
+          "start_char": 20816,
+          "end_char": 20956
+        },
+        {
+          "source_id": "DOC012:T098",
+          "quote": "longer form videos that it thinks that you'll want, based on what you watched the last time.",
+          "role": "context",
+          "start_char": 20576,
+          "end_char": 20668
+        }
+      ]
+    },
+    {
+      "relation_id": "R032",
+      "source_id": "G039",
+      "target_id": "G027",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "选片是为了使用可用的空闲时间。"
+      ],
+      "assumptions": [],
+      "rationale": "时长合适帮助内容与当次可用时间相容，内容是否有趣仍需判断。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T098",
+          "quote": "If I'm I have a certain amount of time left on the bike. Then I would aim for like filling exactly that time, if not like a 10 to 30. Minute video is like a safe bet for me",
+          "role": "basis",
+          "start_char": 21692,
+          "end_char": 21864
+        },
+        {
+          "source_id": "DOC012:T136",
+          "quote": "I'm like trying to fill time like, find good videos.",
+          "role": "context",
+          "start_char": 30359,
+          "end_char": 30411
+        }
+      ]
+    },
+    {
+      "relation_id": "R033",
+      "source_id": "G042",
+      "target_id": "G040",
+      "type": "precedes",
+      "status": "rejected",
+      "conditions": [
+        "内容当下不吸引人时，可以退出或先看评论。"
+      ],
+      "assumptions": [],
+      "rationale": "两个动作在原文中被分别提出为应对。直接退出可发生在尚未看到评论时，无法确定先读评论再退出的固定顺序。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T108",
+          "quote": "And then I would just click off of the video, or I would read the comments for a bit to see if it gets better.",
+          "role": "basis",
+          "start_char": 23396,
+          "end_char": 23506
+        }
+      ]
+    },
+    {
+      "relation_id": "R034",
+      "source_id": "G044",
+      "target_id": "G043",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [
+        "受访者试探性提出评论者发表前进行基本测试。"
+      ],
+      "assumptions": [
+        "只有测试与之后的评论质量有可验证的关联时，准入做法才可能改善该结果。"
+      ],
+      "rationale": "受访者希望借试探措施改善评论体验。已有发言无法判断测试效果、严肃程度或可接受的质量标准。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T110",
+          "quote": "Probably my biggest wish for Youtube is that they had, like smarter users in the comments",
+          "role": "basis",
+          "start_char": 23809,
+          "end_char": 23898
+        },
+        {
+          "source_id": "DOC012:T110",
+          "quote": "maybe if they had like, an IQ test, or even just like like, just sort of basic any sort of basic test before people were allowed to comment.",
+          "role": "basis",
+          "start_char": 23974,
+          "end_char": 24114
+        }
+      ]
+    },
+    {
+      "relation_id": "R035",
+      "source_id": "G046",
+      "target_id": "G029",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "推荐系统有包括多种题材的大量内容可选。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者把多样供给和推荐系统并列为容易发现合口味新视频的条件。丰富供给增加候选内容，推荐匹配仍取决于其他环节。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T114",
+          "quote": "basically an endless stream of like, really like. heavily, algorithmically curated curated videos Youtube has the quantity of videos that you want. And it has, like the diversity.",
+          "role": "basis",
+          "start_char": 25550,
+          "end_char": 25729
+        },
+        {
+          "source_id": "DOC012:T114",
+          "quote": "it's easy for me to find a new thing that I want to watch",
+          "role": "context",
+          "start_char": 25958,
+          "end_char": 26015
+        }
+      ]
+    },
+    {
+      "relation_id": "R036",
+      "source_id": "G047",
+      "target_id": "G048",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "长途自驾前具备用于下载的良好 Wi-Fi。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者先下载素材，开车途中才听其中音频。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T118",
+          "quote": "if I'm going on a long trip. and I have, like really good Wi-fi beforehand. I'll download like 10Â h worth of videos or something, and I'll just listen to it as I drive.",
+          "role": "basis",
+          "start_char": 27070,
+          "end_char": 27239
+        }
+      ]
+    },
+    {
+      "relation_id": "R037",
+      "source_id": "G050",
+      "target_id": "G027",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "按自己理解的兴趣主题挑选内容时。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者明确表述更贴合自己的主题划分会让视频更容易找到。具体分类机制和数量未确定。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T126",
+          "quote": "they don't exactly square up with what, how I would subdivide my interests.",
+          "role": "basis",
+          "start_char": 28157,
+          "end_char": 28232
+        },
+        {
+          "source_id": "DOC012:T126",
+          "quote": "I would divide the content like differently. So it would be easier for me to watch",
+          "role": "basis",
+          "start_char": 28602,
+          "end_char": 28684
+        }
+      ]
+    }
+  ],
+  "reassessments": [],
+  "relation_review": {
+    "status": "checked_relations_found",
+    "checked_scope": [
+      "specialization：对照运动和驾车等伴随娱乐情境、推荐失效的选片目标，以及阅评与理解评论所指是否同一结果。",
+      "operationalization：核对两人分属的作业提交、作业详情访问及视频选择方式。核对平台内外、缓存列表与手动搜索的并列路径。",
+      "contribution：核对剩余时间、反馈定位、估算成绩支持决策、内容供给、选片条件、分类及评论准入假设。",
+      "precedes：核对先取题后提交、代码提交与自动评分、作业定位和查分、存列表与取用、旅前下载与驾车收听。另核对退出和读评论的择一性。"
+    ],
+    "reason": "按原文同问答、重复说明、明确跨轮确认与容易混同的路径核对四种联系。两个访谈主题由不同受访角色陈述，当前材料没有跨主题的目标联系依据。没有穷举全部目标对。"
+  }
+}

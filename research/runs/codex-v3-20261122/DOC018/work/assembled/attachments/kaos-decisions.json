@@ -1,0 +1,811 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "2ef8beddf2962425f8a630260b9bc5f0eaff6ceb5f699fb968f4fdd4f87144c3",
+    "judgments_sha256": "7fda1e5ab1685a542a18bede37ef5203ff0b06381b383c7bb98816025e8cfea2"
+  },
+  "groups": [
+    {
+      "group_id": "RF001",
+      "parent_id": "G013",
+      "child_ids": [
+        "G014",
+        "G026"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "门户材料汇出到一处与教师发文直达 iPad 分别处理两类来源。原文提供了两种减步骤的方式，学校资料的覆盖范围以及从单一目的地到 iPad 的剩余步骤仍需确认。",
+      "assumptions": [
+        "以受访者的现行下载、上传、打开和按需导出作为比较起点。两条路径在同一环境能否并存待确认。"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC018:T037",
+          "quote": "I think that I I can use less steps to actually import this content to my ipad.",
+          "role": "basis",
+          "start_char": 6722,
+          "end_char": 6801
+        },
+        {
+          "source_id": "DOC018:T037",
+          "quote": "I can actually export it to to drive like very easily and not to download it to my computer.",
+          "role": "basis",
+          "start_char": 6900,
+          "end_char": 6992
+        },
+        {
+          "source_id": "DOC018:T057",
+          "quote": "the professors just send out to you the articles right, and you have it right there in your in your ipad to read it.",
+          "role": "basis",
+          "start_char": 13594,
+          "end_char": 13710
+        }
+      ],
+      "relation_ids": [
+        "R008",
+        "R011"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "某课程的门户 PDF 能直接进 iPad 可取用的 Drive，教师随后发出的另一篇文章直接进入学校阅读应用。",
+          "outcome": "supports",
+          "rationale": "在这两类指定来源中，分别可省去电脑中转下载或学生再上传，支持继续考察这一组合。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "门户可导出到一个独立应用，但此处仍须通过电脑再转到 iPad。教师直达只覆盖教师经学校应用发出的部分文章。",
+          "outcome": "counterexample",
+          "rationale": "两项子目标在其各自范围里可以满足，部分课程材料导入 iPad 的步骤仍可能和现行流程相同。"
+        }
+      ]
+    },
+    {
+      "group_id": "RF002",
+      "parent_id": "G015",
+      "child_ids": [
+        "G002",
+        "G016"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "受访者已用 Kindle 读电子书，并提议加上 PDF 管理。能否在同一应用打开学校的两类材料，以及可行时覆盖更广范围，需要验证相关材料的可读性和导入能力。",
+      "assumptions": [
+        "现用 Kindle 继续可打开现有账户内已经在读的电子书。校内材料的格式、权限和可导入性留作场景检查。"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC018:T007",
+          "quote": "An avid book, reader, so I use kindle for that.",
+          "role": "basis",
+          "start_char": 1813,
+          "end_char": 1860
+        },
+        {
+          "source_id": "DOC018:T039",
+          "quote": "At least for the school. It would be very, very good if the if the same and application can handle both Pdfs and Ebook format. so I can open them in just one single place.",
+          "role": "basis",
+          "start_char": 7410,
+          "end_char": 7581
+        },
+        {
+          "source_id": "DOC018:T043",
+          "quote": "I would say, it will be easier if my existing kindle app can manages Pdfs.",
+          "role": "basis",
+          "start_char": 7886,
+          "end_char": 7960
+        }
+      ],
+      "relation_ids": [
+        "R010"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "某门课的电子书已能在现用 Kindle 打开，教师发的 PDF 也可被同一应用导入并打开。",
+          "outcome": "supports",
+          "rationale": "该课程的典型双格式材料可从同一个应用阅读。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "仍可在 Kindle 阅读日常电子书并管理课程 PDF，但另一门课的电子书只可在校方阅读器打开。",
+          "outcome": "counterexample",
+          "rationale": "两项子目标满足时，学校范围内仍须用另一处打开一类材料。"
+        }
+      ]
+    },
+    {
+      "group_id": "RF003",
+      "parent_id": "G020",
+      "child_ids": [
+        "G021",
+        "G023"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "个人资料库留存能够解决部分课件获取问题，按阅读时间可辅助定位。源课程授权失效后的资料权限、保存对象是否可直接读取、持续时间仍缺依据。",
+      "assumptions": [
+        "个人库可以保存用户有权保留的资料；阅读时间用于筛查。"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC018:T051",
+          "quote": "there were some valuable Pdfs that I have no longer access, so I need to request them. I need to get to ask for permission, so I think it will be very valuable if we can, as students save them into a personal library.",
+          "role": "basis",
+          "start_char": 10345,
+          "end_char": 10562
+        },
+        {
+          "source_id": "DOC018:T055",
+          "quote": "to save these valuable resources somewhere to for me to be able to check them later",
+          "role": "basis",
+          "start_char": 11921,
+          "end_char": 12004
+        },
+        {
+          "source_id": "DOC018:T055",
+          "quote": "either by the the month or the year. You remember you read it right.",
+          "role": "basis",
+          "start_char": 12483,
+          "end_char": 12551
+        }
+      ],
+      "relation_ids": [
+        "R015",
+        "R017"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "课程期间学生把一个允许课后保留和阅读的 PDF 保存进个人资料库，课程后记得阅读学期并用它查回。",
+          "outcome": "supports",
+          "rationale": "保存和按时间定位共同让这份已获准的资料可在课后回看。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "学生仍能在个人库保存条目和文件，并可用阅读日期定位；课程结束后原有阅览许可随之失效。",
+          "outcome": "counterexample",
+          "rationale": "留存操作和定位能力都实现，学生仍可能打不开有用文件。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "relation",
+      "target_id": "R004",
+      "message": "网页 Kindle 入口是否需要打开受访者现有账户中的电子书？"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R013",
+      "message": "学校自有阅读应用是否要承担在同一处打开 PDF 与电子书的目标？"
+    },
+    {
+      "target_type": "group",
+      "target_id": "RF001",
+      "message": "哪些课程材料入口能真正减少转到 iPad 的总步骤？直达与门户导出能覆盖哪些来源？"
+    },
+    {
+      "target_type": "group",
+      "target_id": "RF002",
+      "message": "现用 Kindle 能否打开学校实际使用的两种格式及所需资料，并覆盖仍分散的相关来源？"
+    },
+    {
+      "target_type": "group",
+      "target_id": "RF003",
+      "message": "个人库保存后的实际阅览权限、保留期限和时间检索信息如何确认？"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R001",
+      "source_id": "G008",
+      "target_id": "G012",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "所读对象是课程或作业 PDF。"
+      ],
+      "assumptions": [],
+      "rationale": "平板上的课业 PDF 阅读是受访者目前以 iPad 为主要设备阅读的一个具体材料场景。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC018:T031",
+          "quote": "And from them I ultimately open the application in the in the tablet. In this case I have an ipad for.",
+          "role": "basis",
+          "start_char": 5804,
+          "end_char": 5906
+        },
+        {
+          "source_id": "DOC018:T033",
+          "quote": "Yeah, yeah, that's my main way of reading right now. An ipad.",
+          "role": "basis",
+          "start_char": 6178,
+          "end_char": 6239
+        }
+      ]
+    },
+    {
+      "relation_id": "R002",
+      "source_id": "G006",
+      "target_id": "G001",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "新闻网站提供试用，受访者选择使用它。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者描述通过试用模式继续访问所读新闻的实际方式，部分其它订阅可能付费。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC018:T015",
+          "quote": "the news, yes, I read news on online places, mainly news official pages.",
+          "role": "basis",
+          "start_char": 2906,
+          "end_char": 2978
+        },
+        {
+          "source_id": "DOC018:T015",
+          "quote": "I just go or yeah into trial mode and never pay for them anymore. So that's how I'd use them.",
+          "role": "basis",
+          "start_char": 3101,
+          "end_char": 3194
+        }
+      ]
+    },
+    {
+      "relation_id": "R003",
+      "source_id": "G003",
+      "target_id": "G002",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "继续能使用受访者存有电子书的账户。"
+      ],
+      "assumptions": [],
+      "rationale": "维持账户所存书籍的可取用性，为继续线上读书提供了现成资源。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC018:T005",
+          "quote": "I also read a lot of online books, right?",
+          "role": "basis",
+          "start_char": 1107,
+          "end_char": 1148
+        },
+        {
+          "source_id": "DOC018:T005",
+          "quote": "but be mainly because all my books are stored in a in a online account. You know, I use different providers for this.",
+          "role": "basis",
+          "start_char": 1231,
+          "end_char": 1348
+        }
+      ]
+    },
+    {
+      "relation_id": "R004",
+      "source_id": "G005",
+      "target_id": "G002",
+      "type": "operationalization",
+      "status": "proposed",
+      "conditions": [
+        "网页入口可供受访者阅读所需电子书。"
+      ],
+      "assumptions": [],
+      "rationale": "问答把网页入口列作与现用平板并行的可能渠道。网页端能否打开所需书籍尚未具体讨论。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC018:T007",
+          "quote": "An avid book, reader, so I use kindle for that.",
+          "role": "context",
+          "start_char": 1813,
+          "end_char": 1860
+        },
+        {
+          "source_id": "DOC018:T010",
+          "quote": "do you use it on both the tablet and the and online, or just on the tablet?",
+          "role": "context",
+          "start_char": 2168,
+          "end_char": 2243
+        },
+        {
+          "source_id": "DOC018:T011",
+          "quote": "No, just on the tablet. I mean as online access. I don't think there is a web application which, by the way, will will be. It will be cool.",
+          "role": "basis",
+          "start_char": 2264,
+          "end_char": 2403
+        }
+      ]
+    },
+    {
+      "relation_id": "R005",
+      "source_id": "G009",
+      "target_id": "G011",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "受访者的 Canvas 课程 PDF 转取流程。"
+      ],
+      "assumptions": [],
+      "rationale": "先访问教师在门户提供的 PDF 链接并点击取得文件，继而放到学校账户的 Google Drive。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC018:T029",
+          "quote": "the professor sent some links to some Pdfs in my school portal. Then I click download.",
+          "role": "basis",
+          "start_char": 5282,
+          "end_char": 5368
+        },
+        {
+          "source_id": "DOC018:T031",
+          "quote": "So what I do there, it's downloaded to my personal drive in this. In this case, my school account email account. There, I have like a file storage. In this case I use Google Drive.",
+          "role": "basis",
+          "start_char": 5623,
+          "end_char": 5803
+        }
+      ]
+    },
+    {
+      "relation_id": "R006",
+      "source_id": "G011",
+      "target_id": "G008",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "现行 Google Drive 转取路径。"
+      ],
+      "assumptions": [],
+      "rationale": "资料在 Drive 存放之后，受访者在 iPad 打开存储应用，选择默认阅读器或导出到 Adobe Reader 阅读。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC018:T031",
+          "quote": "In this case I use Google Drive. And from them I ultimately open the application in the in the tablet. In this case I have an ipad for. So once there, I have 2 options. The Google drive has a Pdf default reader, which it's okay. And sometimes I actually exported to to this adobe. Reader.",
+          "role": "basis",
+          "start_char": 5771,
+          "end_char": 6059
+        }
+      ]
+    },
+    {
+      "relation_id": "R007",
+      "source_id": "G008",
+      "target_id": "G010",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "所需课业 PDF 能通过 Drive 到 iPad；默认阅读器或 Adobe Reader 可打开。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者在说明门户阅读繁琐后，给出了经 Drive 转取并用 iPad 完成阅读的替代方式。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC018:T029",
+          "quote": "I mean, I can read them in the in the school portal.",
+          "role": "context",
+          "start_char": 5369,
+          "end_char": 5421
+        },
+        {
+          "source_id": "DOC018:T031",
+          "quote": "Cumbersome. I don't like the experience there. So I try to, actually, mainly because I don't use the computer to read this type of books or articles.",
+          "role": "basis",
+          "start_char": 5473,
+          "end_char": 5622
+        },
+        {
+          "source_id": "DOC018:T031",
+          "quote": "And from them I ultimately open the application in the in the tablet. In this case I have an ipad for.",
+          "role": "basis",
+          "start_char": 5804,
+          "end_char": 5906
+        }
+      ]
+    },
+    {
+      "relation_id": "R008",
+      "source_id": "G014",
+      "target_id": "G013",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "学校发来材料可从网页门户直接导出，目的地能在 iPad 取用。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者明确用直接导到 Drive 作为减少导入步骤的例子，可跳过电脑中转下载。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC018:T037",
+          "quote": "I think that I I can use less steps to actually import this content to my ipad.",
+          "role": "basis",
+          "start_char": 6722,
+          "end_char": 6801
+        },
+        {
+          "source_id": "DOC018:T037",
+          "quote": "if my in in my course, or in my assignment. They send some articles I can actually export it to to drive like very easily and not to download it to my computer.",
+          "role": "basis",
+          "start_char": 6832,
+          "end_char": 6992
+        }
+      ]
+    },
+    {
+      "relation_id": "R009",
+      "source_id": "G014",
+      "target_id": "G015",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "目前分散的学校课业材料能够导出到统一位置，并可供所用阅读应用取用。"
+      ],
+      "assumptions": [],
+      "rationale": "汇出部分课业材料至一处可减少材料分散。双格式能否在同一应用直接打开仍取决于阅读应用的格式支持。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC018:T037",
+          "quote": "Because, like right now, I feel all my all. My reading is is scattered among many places.",
+          "role": "basis",
+          "start_char": 7268,
+          "end_char": 7357
+        },
+        {
+          "source_id": "DOC018:T039",
+          "quote": "so I can open them in just one single place.",
+          "role": "context",
+          "start_char": 7537,
+          "end_char": 7581
+        },
+        {
+          "source_id": "DOC018:T055",
+          "quote": "It's like the export somehow export this material to to one only place I don't know Google Drive, or another one standalone application.",
+          "role": "basis",
+          "start_char": 11598,
+          "end_char": 11734
+        }
+      ]
+    },
+    {
+      "relation_id": "R010",
+      "source_id": "G016",
+      "target_id": "G015",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "现用 Kindle 用于读电子书；如能接收并打开这些 PDF，则可一起阅读。"
+      ],
+      "assumptions": [],
+      "rationale": "在讨论双格式需要落到何种应用时，受访者提出在现有 Kindle 增加 PDF 管理会更简单。这是其点明的实施选择。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC018:T039",
+          "quote": "At least for the school. It would be very, very good if the if the same and application can handle both Pdfs and Ebook format. so I can open them in just one single place.",
+          "role": "basis",
+          "start_char": 7410,
+          "end_char": 7581
+        },
+        {
+          "source_id": "DOC018:T042",
+          "quote": "Just as like one standalone app? Or do you think it would be best?",
+          "role": "context",
+          "start_char": 7752,
+          "end_char": 7818
+        },
+        {
+          "source_id": "DOC018:T043",
+          "quote": "I would say, it will be easier if my existing kindle app can manages Pdfs.",
+          "role": "basis",
+          "start_char": 7886,
+          "end_char": 7960
+        }
+      ]
+    },
+    {
+      "relation_id": "R011",
+      "source_id": "G026",
+      "target_id": "G013",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "学校阅读应用中可接收到教师发来的文章，且可从 iPad 直接取用。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者把教师发送后直接在 iPad 得到文章作为少经学生重复下载、上传的一种具体路径。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC018:T057",
+          "quote": "the professors just send out to you the articles right, and you have it right there in your in your ipad to read it.",
+          "role": "basis",
+          "start_char": 13594,
+          "end_char": 13710
+        },
+        {
+          "source_id": "DOC018:T057",
+          "quote": "I need to download upload. So it's it's very cumbersome.",
+          "role": "basis",
+          "start_char": 13746,
+          "end_char": 13802
+        }
+      ]
+    },
+    {
+      "relation_id": "R012",
+      "source_id": "G026",
+      "target_id": "G014",
+      "type": "operationalization",
+      "status": "rejected",
+      "conditions": [
+        "比较学校阅读应用直收与从网页门户汇出。"
+      ],
+      "assumptions": [],
+      "rationale": "起点是在学校阅读应用收到教师发出的材料。终点要求在网页门户主动导出到一个位置。原文分别讨论两条路径，没有说明前者完成后者的导出动作。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC018:T044",
+          "quote": "I mean the like the the web portal.",
+          "role": "context",
+          "start_char": 7981,
+          "end_char": 8016
+        },
+        {
+          "source_id": "DOC018:T047",
+          "quote": "I am thinking right now as export feature, like export to yeah export to Google drive or export to.",
+          "role": "basis",
+          "start_char": 8180,
+          "end_char": 8279
+        },
+        {
+          "source_id": "DOC018:T057",
+          "quote": "the professors just send out to you the articles right, and you have it right there in your in your ipad to read it.",
+          "role": "basis",
+          "start_char": 13594,
+          "end_char": 13710
+        }
+      ]
+    },
+    {
+      "relation_id": "R013",
+      "source_id": "G025",
+      "target_id": "G015",
+      "type": "operationalization",
+      "status": "proposed",
+      "conditions": [
+        "校内应用若要实现一处打开资料，需要支持学校场景中的两种格式。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者设想在 iPad 用学校自有应用收取并阅读教师发文。该设想与之前双格式愿望相邻，访谈未确定学校应用会承担双格式集中。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC018:T039",
+          "quote": "the same and application can handle both Pdfs and Ebook format.",
+          "role": "context",
+          "start_char": 7473,
+          "end_char": 7536
+        },
+        {
+          "source_id": "DOC018:T057",
+          "quote": "Typically ipad. So all of these features I will love.",
+          "role": "basis",
+          "start_char": 13320,
+          "end_char": 13373
+        },
+        {
+          "source_id": "DOC018:T057",
+          "quote": "the school should have its own application for for online reading right? That will be interesting.",
+          "role": "basis",
+          "start_char": 13489,
+          "end_char": 13587
+        }
+      ]
+    },
+    {
+      "relation_id": "R014",
+      "source_id": "G018",
+      "target_id": "G019",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "读者因整书尺度感觉完成遥远而焦虑时。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者明确把查看章内百分比作为让阅读进展更容易感知、从而缓解焦虑的途径。可验证的是其设想的路径。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC018:T049",
+          "quote": "But sometimes this feel like very long to accomplish. So I would love to have like by chapter, you know, by chapter. This way I get less anxious.",
+          "role": "basis",
+          "start_char": 9003,
+          "end_char": 9148
+        }
+      ]
+    },
+    {
+      "relation_id": "R015",
+      "source_id": "G021",
+      "target_id": "G020",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "学生选择有用的课业材料留存，访问期限和许可仍待确认。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者明确希望借个人资料库保存有用课程资料供以后再查。该方式针对失去材料访问的现状。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC018:T051",
+          "quote": "there were some valuable Pdfs that I have no longer access, so I need to request them. I need to get to ask for permission, so I think it will be very valuable if we can, as students save them into a personal library.",
+          "role": "basis",
+          "start_char": 10345,
+          "end_char": 10562
+        },
+        {
+          "source_id": "DOC018:T055",
+          "quote": "to save these valuable resources somewhere to for me to be able to check them later",
+          "role": "basis",
+          "start_char": 11921,
+          "end_char": 12004
+        }
+      ]
+    },
+    {
+      "relation_id": "R016",
+      "source_id": "G022",
+      "target_id": "G020",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "部分 PDF 已失去访问且仍可提出请求；恢复查阅要相关方同意。"
+      ],
+      "assumptions": [],
+      "rationale": "已失去访问后，请求资料或许可是受访者所说的重获查看途径。能否恢复取决于请求结果。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC018:T051",
+          "quote": "there were some valuable Pdfs that I have no longer access, so I need to request them. I need to get to ask for permission",
+          "role": "basis",
+          "start_char": 10345,
+          "end_char": 10467
+        }
+      ]
+    },
+    {
+      "relation_id": "R017",
+      "source_id": "G023",
+      "target_id": "G020",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "要回看的资料仍可访问，读者记得较粗的阅读时间或课程学期。"
+      ],
+      "assumptions": [],
+      "rationale": "用记得的阅读时间筛查能帮助定位旧课程材料，是否有访问权仍影响其后的查阅。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC018:T055",
+          "quote": "to for me to be able to check them later, either because I need them in the in my current job",
+          "role": "context",
+          "start_char": 11964,
+          "end_char": 12057
+        },
+        {
+          "source_id": "DOC018:T055",
+          "quote": "either by the the month or the year. You remember you read it right.",
+          "role": "basis",
+          "start_char": 12483,
+          "end_char": 12551
+        },
+        {
+          "source_id": "DOC018:T055",
+          "quote": "oh, I read this in my course of spring 2023. And that's the 1st reference I get not even the name of the book",
+          "role": "basis",
+          "start_char": 12621,
+          "end_char": 12730
+        }
+      ]
+    },
+    {
+      "relation_id": "R018",
+      "source_id": "G024",
+      "target_id": "G012",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "拟议应用可在该受访者目前的 iPad 上阅读。"
+      ],
+      "assumptions": [],
+      "rationale": "给拟议应用保留 iPad 使用端有助于受访者延续目前在主要设备上的用法，范围限于其阅读习惯。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC018:T033",
+          "quote": "Yeah, yeah, that's my main way of reading right now. An ipad.",
+          "role": "basis",
+          "start_char": 6178,
+          "end_char": 6239
+        },
+        {
+          "source_id": "DOC018:T056",
+          "quote": "Would you primarily use this on your computer, or on your ipad, or on your kindle?",
+          "role": "context",
+          "start_char": 13168,
+          "end_char": 13250
+        },
+        {
+          "source_id": "DOC018:T057",
+          "quote": "Typically ipad.",
+          "role": "basis",
+          "start_char": 13320,
+          "end_char": 13335
+        }
+      ]
+    },
+    {
+      "relation_id": "R019",
+      "source_id": "G026",
+      "target_id": "G015",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "学校阅读应用作为该部分教师资料的共同接收和读取地点。"
+      ],
+      "assumptions": [],
+      "rationale": "让教师所发文章在同一阅读应用出现可减少这部分课业材料的分散。学校的电子书和其他来源的 PDF 仍需纳入。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC018:T037",
+          "quote": "I feel all my all. My reading is is scattered among many places.",
+          "role": "context",
+          "start_char": 7293,
+          "end_char": 7357
+        },
+        {
+          "source_id": "DOC018:T057",
+          "quote": "the professors just send out to you the articles right, and you have it right there in your in your ipad to read it.",
+          "role": "basis",
+          "start_char": 13594,
+          "end_char": 13710
+        }
+      ]
+    }
+  ],
+  "reassessments": [],
+  "relation_review": {
+    "status": "checked_relations_found",
+    "checked_scope": [
+      "specialization：学校 PDF 的 iPad 阅读与日常主要设备使用范围。",
+      "operationalization：现用新闻渠道与试用、现行课业阅读；新导出、校内投递、Kindle、章内进度及资料回查的方式。",
+      "contribution：在线藏书、拟议 iPad 端、集中部分课件与时间索引对结果的帮助。",
+      "precedes：Canvas 取件、Drive 转移、iPad 打开的实际流程。"
+    ],
+    "reason": "优先同一问答、同一流程和明确跨轮承接。已核对类型、两端主体与范围、条件和方向，核对替代方式之间是否互相实现，保留有依据、待确认和已否定状态。"
+  }
+}

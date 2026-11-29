@@ -1,0 +1,516 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "e0a7008ae4e6c194bda8f6dabcc12b79327bc53f325e7fa52b270c3b511cc625",
+    "judgments_sha256": "0e5c0ad9933a4122fca1e11ff1fabf7e2d00d99dab75f0bb14220ba292ebcb1e"
+  },
+  "groups": [
+    {
+      "group_id": "A001",
+      "parent_id": "G041",
+      "child_ids": [
+        "G039",
+        "G040"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "可减少切换，但不能从添加与聚合推出所有应用任务的切换时间均减少。",
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC027:T105",
+          "quote": "Okay. so I'd say that I would be really happy if there was like this common platform which. Like I can design for myself. So it's it's an app, let's say, but it will have all of my favorite applications in one place, and give me, like an assortment of different kind of content, let's say, some good content from Twitter, some good content from Reddit, some good content from Instagram, and give it all in one place, because all of these applications are very good in their own way. But if there was like one just specific platform that maybe I can just add some social media on that. And that particular platform will show me content from that one particular app that I just added. So so it's basically like, maybe a common platform, so that I don't have to like juggle between apps and stuff like that.",
+          "role": "basis",
+          "start_char": 25840,
+          "end_char": 26644
+        },
+        {
+          "source_id": "DOC027:T107",
+          "quote": "Because I kind of like waste a lot of time just switching between apps which I don't want. I just want to open 1 1 app and get all the content and be done with it.",
+          "role": "basis",
+          "start_char": 26691,
+          "end_char": 26854
+        }
+      ],
+      "relation_ids": [
+        "R008",
+        "R014"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "需要的所选平台内容都在聚合应用中可读。",
+          "outcome": "supports",
+          "rationale": "可减少仅为阅读内容而切换应用。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "所需互动或部分内容仍需打开原应用。",
+          "outcome": "counterexample",
+          "rationale": "原文没有说明全部操作被聚合，子目标不足以保证减少全部切换耗时。"
+        }
+      ]
+    },
+    {
+      "group_id": "A002",
+      "parent_id": "G043",
+      "child_ids": [
+        "G035",
+        "G036"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "鉴别和修正有帮助，但未保证鉴别正确及真相及时可得。",
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC027:T099",
+          "quote": "In this way, like various platforms kind of like have an impact on my opinion as well for Reddit, even though it's like random people recommending a new restaurant, an Indian restaurant in the city actually go to the that particular restaurant and eat food there. And yeah, me, I might have a good experience. I might not have a good experience, so it kind of it kind of makes me biased towards whatever the people are saying. Whatever I'm seeing is true. Oh. so it kind of is negative in a way, but also positive. But for me, I would say it has been positive, because whatever is on social media. I can kind of easily filter out what is authentic and what is not authentic. And in that way I'm never misinformed because of social media. And even if I am, I'm happy to be like. I'm happy to modify my opinion, based on whatever is the actual truth.",
+          "role": "basis",
+          "start_char": 23186,
+          "end_char": 24034
+        }
+      ],
+      "relation_ids": [
+        "R011",
+        "R012"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "明显错误可识别且有可靠事实可用于修正。",
+          "outcome": "supports",
+          "rationale": "两项行为帮助避免继续受误导。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "可信外观的错误信息被误判为真，且没有新事实纠正。",
+          "outcome": "counterexample",
+          "rationale": "检查执行不保证质量达标，保留部分候选组。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "group",
+      "target_id": "A001",
+      "message": "聚合是否涵盖所需互动与全部内容未知，组保持proposed/partial。"
+    },
+    {
+      "target_type": "group",
+      "target_id": "A002",
+      "message": "真实性辨别准确性与纠错依据未知，组保持proposed/partial。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G008",
+      "message": "原文开头疑似缺失否定；依据紧随的保留至本人删除或归档句解释，建议人审核对转写。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G038",
+      "message": "两条广告是演示方案，未确认统一次数；当前保留少量试投和跳过即停。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R001",
+      "source_id": "G003",
+      "target_id": "G023",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "仅指受访者所述个人使用情境。"
+      ],
+      "assumptions": [],
+      "rationale": "兴趣子版块的匿名查找是一般具体问题搜索的更窄情境。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC027:T005",
+          "quote": "Yeah. that's a very good question. Actually. So I use so many other social networking platforms because, each platform caters to like a specific need of mine. So right now, like, I use a lot of Reddit Twitter Snapchat over, let's say the traditional ones like Instagram. Facebook, etc. The goal of like doing this for me is Twitter is kind of like my go to news app because there are a lot of trends that are happening around the world, and Twitter just makes it very easy for me to just tap like one particular hashtag whatever is trending, and then go through everything that is happening around the world. For Snapchat. It's very easy for me to connect to stay connected to my friends in real time. So Snapchat basically allows you to like, take pictures and just send it instantaneously to your friends. They are just view one's photos photos or videos. So right now, like, I'm in us. But my friends back in India they they still know, like what I ate yesterday for my dinner, because I just send them that picture through Snapchat. Oh. next is Reddit. So Reddit is really good because it helps me keep my anonymity intact, and I can almost always like find different kind of questions or different kind of issues that I'm stuck in, like, let's say. I'm trying to figure out like one particular recipe. But I'm not sure where to find a particular item in the city. I can just like Google it in like a subreddit. So on Reddit. There are like these subreddits which basically cater to one particular interest groups. And I can join those interest groups and ask like, maybe a question, or maybe help other people. And all of this while be while maintaining my anonymity so like in this way. I have like different kind of social media apps that kind of cater to different needs of mind.",
+          "role": "basis",
+          "start_char": 1104,
+          "end_char": 2891
+        }
+      ]
+    },
+    {
+      "relation_id": "R002",
+      "source_id": "G001",
+      "target_id": "G029",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "仅指受访者所述个人使用情境。"
+      ],
+      "assumptions": [],
+      "rationale": "用趋势标签阅读新闻是实现了解世界事件的直接方式。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC027:T005",
+          "quote": "Yeah. that's a very good question. Actually. So I use so many other social networking platforms because, each platform caters to like a specific need of mine. So right now, like, I use a lot of Reddit Twitter Snapchat over, let's say the traditional ones like Instagram. Facebook, etc. The goal of like doing this for me is Twitter is kind of like my go to news app because there are a lot of trends that are happening around the world, and Twitter just makes it very easy for me to just tap like one particular hashtag whatever is trending, and then go through everything that is happening around the world. For Snapchat. It's very easy for me to connect to stay connected to my friends in real time. So Snapchat basically allows you to like, take pictures and just send it instantaneously to your friends. They are just view one's photos photos or videos. So right now, like, I'm in us. But my friends back in India they they still know, like what I ate yesterday for my dinner, because I just send them that picture through Snapchat. Oh. next is Reddit. So Reddit is really good because it helps me keep my anonymity intact, and I can almost always like find different kind of questions or different kind of issues that I'm stuck in, like, let's say. I'm trying to figure out like one particular recipe. But I'm not sure where to find a particular item in the city. I can just like Google it in like a subreddit. So on Reddit. There are like these subreddits which basically cater to one particular interest groups. And I can join those interest groups and ask like, maybe a question, or maybe help other people. And all of this while be while maintaining my anonymity so like in this way. I have like different kind of social media apps that kind of cater to different needs of mind.",
+          "role": "basis",
+          "start_char": 1104,
+          "end_char": 2891
+        },
+        {
+          "source_id": "DOC027:T075",
+          "quote": "I'd say on social media connections for me, is basically being connected to the world, like what is the world, I just don't I? I wouldn't like the fact that something really big has happened, and I just didn't. I just did not know about it like that won't be a feeling that I would want to experience. That's 1 of my biggest motivation to be on like different social media platforms, so that I know what's happening in the world. Like talking more about it. It's also about knowing what's happening in my friend Circle, or with the with my friends back in India.",
+          "role": "basis",
+          "start_char": 18446,
+          "end_char": 19008
+        }
+      ]
+    },
+    {
+      "relation_id": "R003",
+      "source_id": "G011",
+      "target_id": "G007",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "仅指受访者所述个人使用情境。"
+      ],
+      "assumptions": [],
+      "rationale": "备份码认证是受访者用来防止他人访问账户的方式；不保证绝对安全。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC027:T023",
+          "quote": "You have to put it back in. You have to keep it saved somewhere, maybe in like a digital vault or something. So that's something that is really that really like provides the trust to their customers. Like to me, especially to me, of of course. Because that kind of makes me feel like my particular account cannot be accessed by anyone else other than me. because I have those particular code.",
+          "role": "basis",
+          "start_char": 7045,
+          "end_char": 7437
+        },
+        {
+          "source_id": "DOC027:T021",
+          "quote": "Once you create your account, and once you sign in you'll be you'll be inside that app until you log out by yourself. or maybe switch the device in those scenarios. What signal will do is whenever you try to log back in from a new device. Or let's say you start a new session on your on your web app for the same particular for the same signal application it will ask you to give you the backup code that it gave you for the the 1st time you logged in, and you have.",
+          "role": "basis",
+          "start_char": 6528,
+          "end_char": 6994
+        },
+        {
+          "source_id": "DOC027:T011",
+          "quote": "the the most important feature for me is the important feature for me, is authentication, because I don't want anyone else accessing my accounts on any social media platforms. Next is my data, basically.",
+          "role": "basis",
+          "start_char": 4584,
+          "end_char": 4787
+        }
+      ]
+    },
+    {
+      "relation_id": "R004",
+      "source_id": "G014",
+      "target_id": "G020",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "仅指受访者所述个人使用情境。"
+      ],
+      "assumptions": [],
+      "rationale": "加密是受访者保护私人对话免被陌生人查看的所选方式。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC027:T039",
+          "quote": "Okay, got it? So my like, my main frustration would be my, the privacy thing that I talked about like for any person like for me, especially like I don't want other people to other people as in the people that I don't even know like kind of like see through my text or my conversation with my friends.",
+          "role": "basis",
+          "start_char": 11691,
+          "end_char": 11992
+        },
+        {
+          "source_id": "DOC027:T047",
+          "quote": "Like especially data encryption. apart from that, I would say, the lack of content like whenever I scroll through like reddit or twitter. At 1 point there will be like kind of like a lag where the data isn't being loaded or the.",
+          "role": "basis",
+          "start_char": 12612,
+          "end_char": 12840
+        }
+      ]
+    },
+    {
+      "relation_id": "R005",
+      "source_id": "G026",
+      "target_id": "G028",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "仅指受访者所述个人使用情境。"
+      ],
+      "assumptions": [],
+      "rationale": "集中保存凭据帮助自动填写登录；保存本身不执行填写。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC027:T065",
+          "quote": "True. So I do have like a a digital vault that I keep on my phone which helps me to keep. Keep a track of all the accounts, my credentials for all the social networking platforms. And that particular digital vault is kind of important, because if I lose that particular vault then it'll probably I'll probably end up losing most of my account details so right now, what I use is, I use the Google authenticator like the Google Password manager.",
+          "role": "basis",
+          "start_char": 17084,
+          "end_char": 17528
+        },
+        {
+          "source_id": "DOC027:T069",
+          "quote": "That, and it'll Autofill everything for me, and I just have to press login. and that is pretty much it.",
+          "role": "basis",
+          "start_char": 17885,
+          "end_char": 17988
+        }
+      ]
+    },
+    {
+      "relation_id": "R006",
+      "source_id": "G028",
+      "target_id": "G044",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "仅指受访者所述个人使用情境。"
+      ],
+      "assumptions": [],
+      "rationale": "自动填写凭据直接服务于登录流程，仍需点击登录及按需双因素。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC027:T069",
+          "quote": "That, and it'll Autofill everything for me, and I just have to press login. and that is pretty much it.",
+          "role": "basis",
+          "start_char": 17885,
+          "end_char": 17988
+        }
+      ]
+    },
+    {
+      "relation_id": "R007",
+      "source_id": "G038",
+      "target_id": "G021",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "仅指受访者所述个人使用情境。"
+      ],
+      "assumptions": [],
+      "rationale": "跳过后停止同类广告是降低重复广告的直接策略。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC027:T103",
+          "quote": "So kind of like, find a balance like, okay, maybe this person wants to buy a refrigerator. So let's just give them 2 ads. And if they skip those ads, then we will stop showing refrigerator ads. So so basically modifying their current advertising algorithm so that they they just find the right balance, because the moment I keep seeing like these advertisements on Instagram or any other social media apps, I'll just easily get frustrated, and I'll exit the app and go to somewhere else, which which doesn't have ads.",
+          "role": "basis",
+          "start_char": 25075,
+          "end_char": 25592
+        },
+        {
+          "source_id": "DOC027:T045",
+          "quote": "I'm kind of like annoyed like I don't want to see the same kind of ads over and over again, just because I talked about it one time. So the 1st important thing is, I think, data privacy for me.",
+          "role": "basis",
+          "start_char": 12373,
+          "end_char": 12566
+        }
+      ]
+    },
+    {
+      "relation_id": "R008",
+      "source_id": "G040",
+      "target_id": "G041",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "仅指受访者所述个人使用情境。"
+      ],
+      "assumptions": [],
+      "rationale": "一个应用获取所选平台内容是减少跨应用切换时间的明确方式。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC027:T107",
+          "quote": "Because I kind of like waste a lot of time just switching between apps which I don't want. I just want to open 1 1 app and get all the content and be done with it.",
+          "role": "basis",
+          "start_char": 26691,
+          "end_char": 26854
+        },
+        {
+          "source_id": "DOC027:T105",
+          "quote": "Okay. so I'd say that I would be really happy if there was like this common platform which. Like I can design for myself. So it's it's an app, let's say, but it will have all of my favorite applications in one place, and give me, like an assortment of different kind of content, let's say, some good content from Twitter, some good content from Reddit, some good content from Instagram, and give it all in one place, because all of these applications are very good in their own way. But if there was like one just specific platform that maybe I can just add some social media on that. And that particular platform will show me content from that one particular app that I just added. So so it's basically like, maybe a common platform, so that I don't have to like juggle between apps and stuff like that.",
+          "role": "basis",
+          "start_char": 25840,
+          "end_char": 26644
+        }
+      ]
+    },
+    {
+      "relation_id": "R009",
+      "source_id": "G033",
+      "target_id": "G029",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "仅指受访者所述个人使用情境。"
+      ],
+      "assumptions": [],
+      "rationale": "内容多样性帮助接触不同世界趋势，不能保证完整掌握世界事件。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC027:T081",
+          "quote": "So that I get different kind of like trends that are happening in the world, things that are happening. If I'm seeing just like food videos on Instagram or food pictures on Instagram. I don't want to. I don't want Instagram to just keep showing me that over and over again.",
+          "role": "basis",
+          "start_char": 20238,
+          "end_char": 20511
+        }
+      ]
+    },
+    {
+      "relation_id": "R010",
+      "source_id": "G022",
+      "target_id": "G018",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "仅指受访者所述个人使用情境。"
+      ],
+      "assumptions": [],
+      "rationale": "滚动及时加载使首页浏览得以继续并减少遗漏。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC027:T049",
+          "quote": "Like more posts are being aren't being loaded. So it's easier for me to just go at like the top and then start like a new kind of like a refresh, instead of just like going through the same kind of my session. So that's kind of annoying, because I have to like go back up. And I'm just like, Oh, maybe I just missed one particular post or one particular item because.",
+          "role": "basis",
+          "start_char": 12885,
+          "end_char": 13252
+        }
+      ]
+    },
+    {
+      "relation_id": "R011",
+      "source_id": "G035",
+      "target_id": "G043",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "仅指受访者所述个人使用情境。"
+      ],
+      "assumptions": [],
+      "rationale": "辨别真实性帮助避免误导，但辨别动作本身不保证判断正确。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC027:T099",
+          "quote": "In this way, like various platforms kind of like have an impact on my opinion as well for Reddit, even though it's like random people recommending a new restaurant, an Indian restaurant in the city actually go to the that particular restaurant and eat food there. And yeah, me, I might have a good experience. I might not have a good experience, so it kind of it kind of makes me biased towards whatever the people are saying. Whatever I'm seeing is true. Oh. so it kind of is negative in a way, but also positive. But for me, I would say it has been positive, because whatever is on social media. I can kind of easily filter out what is authentic and what is not authentic. And in that way I'm never misinformed because of social media. And even if I am, I'm happy to be like. I'm happy to modify my opinion, based on whatever is the actual truth.",
+          "role": "basis",
+          "start_char": 23186,
+          "end_char": 24034
+        }
+      ]
+    },
+    {
+      "relation_id": "R012",
+      "source_id": "G036",
+      "target_id": "G043",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "仅指受访者所述个人使用情境。"
+      ],
+      "assumptions": [],
+      "rationale": "根据真相修正观点帮助纠正已发生的误导，不消除全部风险。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC027:T099",
+          "quote": "In this way, like various platforms kind of like have an impact on my opinion as well for Reddit, even though it's like random people recommending a new restaurant, an Indian restaurant in the city actually go to the that particular restaurant and eat food there. And yeah, me, I might have a good experience. I might not have a good experience, so it kind of it kind of makes me biased towards whatever the people are saying. Whatever I'm seeing is true. Oh. so it kind of is negative in a way, but also positive. But for me, I would say it has been positive, because whatever is on social media. I can kind of easily filter out what is authentic and what is not authentic. And in that way I'm never misinformed because of social media. And even if I am, I'm happy to be like. I'm happy to modify my opinion, based on whatever is the actual truth.",
+          "role": "basis",
+          "start_char": 23186,
+          "end_char": 24034
+        }
+      ]
+    },
+    {
+      "relation_id": "R013",
+      "source_id": "G012",
+      "target_id": "G011",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "仅指受访者所述个人使用情境。"
+      ],
+      "assumptions": [],
+      "rationale": "先保存备份码，后续新设备或会话才可使用所存码认证。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC027:T023",
+          "quote": "You have to put it back in. You have to keep it saved somewhere, maybe in like a digital vault or something. So that's something that is really that really like provides the trust to their customers. Like to me, especially to me, of of course. Because that kind of makes me feel like my particular account cannot be accessed by anyone else other than me. because I have those particular code.",
+          "role": "basis",
+          "start_char": 7045,
+          "end_char": 7437
+        }
+      ]
+    },
+    {
+      "relation_id": "R014",
+      "source_id": "G039",
+      "target_id": "G040",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "仅指受访者所述个人使用情境。"
+      ],
+      "assumptions": [],
+      "rationale": "先添加应用，聚合平台随后展示该应用内容。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC027:T105",
+          "quote": "Okay. so I'd say that I would be really happy if there was like this common platform which. Like I can design for myself. So it's it's an app, let's say, but it will have all of my favorite applications in one place, and give me, like an assortment of different kind of content, let's say, some good content from Twitter, some good content from Reddit, some good content from Instagram, and give it all in one place, because all of these applications are very good in their own way. But if there was like one just specific platform that maybe I can just add some social media on that. And that particular platform will show me content from that one particular app that I just added. So so it's basically like, maybe a common platform, so that I don't have to like juggle between apps and stuff like that.",
+          "role": "basis",
+          "start_char": 25840,
+          "end_char": 26644
+        }
+      ]
+    },
+    {
+      "relation_id": "R015",
+      "source_id": "G018",
+      "target_id": "G019",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "仅指受访者所述个人使用情境。"
+      ],
+      "assumptions": [],
+      "rationale": "日常流程先浏览首页发现兴趣帖子，再打开阅读线程。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC027:T037",
+          "quote": "I'll probably like go through like, just scroll, my homepage. And if I find something really good or something that's interesting. let's say I'm in a university's subreddit. And there's like some kind of like event happening. And people are asking like, Is our people going here? Or How do we dress around like Halloween on campus. So I'll probably I'm right now interested about that, so I'll probably click that I'll go through the threads that are happening. and that's like my general way of like, interacting with reddit.",
+          "role": "basis",
+          "start_char": 10814,
+          "end_char": 11340
+        }
+      ]
+    }
+  ],
+  "reassessments": [],
+  "relation_review": {
+    "status": "checked_relations_found",
+    "checked_scope": [
+      "specialization：查找一般问题与匿名子版块查找。",
+      "operationalization：新闻、认证、隐私、自动填写、广告和聚合途径。",
+      "contribution：内容多样、及时加载、凭据保存和信息真假处理。",
+      "precedes：保存后使用、添加后显示、浏览后打开线程。"
+    ],
+    "reason": "逐主题检查端点原义与方向；不以匿名偏好或同主题直接生成精化，不将两种查找方式相互操作化。"
+  }
+}

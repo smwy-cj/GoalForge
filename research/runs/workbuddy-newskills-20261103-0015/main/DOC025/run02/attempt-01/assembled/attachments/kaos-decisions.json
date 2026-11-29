@@ -1,0 +1,330 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "04a90a851a99307a87615ad28ef1ac8aba00765fe5b400dde80eff408036bd85",
+    "judgments_sha256": "1a24970134ecb01032ac816790d896dc2cd283d44ac8fbf8cc2ef6648a32482d"
+  },
+  "groups": [
+    {
+      "group_id": "GR1",
+      "parent_id": "G001",
+      "child_ids": [
+        "G002",
+        "G004",
+        "G005"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "在 LinkedIn 内，定向搜索（G002）、浏览职位与推荐（G004）、按保存筛选接收推荐清单（G005）三条通道共同覆盖主动检索、机会浏览与被动推送，可支撑该平台内的机会发现；但 G001 的范围包括 LinkedIn 之外的招聘网站，本组不足以共同满足父目标，故保留为候选并标为不完整。",
+      "assumptions": [
+        "G001 的范围包括 LinkedIn 之外的招聘网站",
+        "三条通道在正常账号与网络条件下可用"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC025:T003",
+          "quote": "But I still like explored the opportunities on various job boards.",
+          "role": "basis"
+        }
+      ],
+      "relation_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "求职者只用 LinkedIn 找工作：先用关键词、地点与筛选定向搜索，再浏览应用内职位与推荐，并按保存筛选接收提醒中的推荐清单。",
+          "outcome": "supports",
+          "rationale": "三条通道分别覆盖主动检索、机会浏览与被动推送，正常使用下能在该平台内持续获得职位信息。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "求职者需要在 LinkedIn 之外的招聘网站寻找机会（原文提到 various job boards），或尚无任何保存筛选与提醒。",
+          "outcome": "counterexample",
+          "rationale": "该组只覆盖 LinkedIn 内通道，无法满足父目标所述多个招聘网站的范围；缺少保存筛选时提醒通道也失效，完整性不成立。"
+        }
+      ]
+    },
+    {
+      "group_id": "GR2",
+      "parent_id": "G011",
+      "child_ids": [
+        "G012",
+        "G014"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "向已认识的人发送带留言请求（G012）与在已加入群组内连接他人（G014）两条路径都能新增连接，可部分支撑人脉扩张；但原文同时指出与网络外、隐私设置严格的人连接会被忽略或限制，该路径尚未解决，故本组不足以共同满足 G011。",
+      "assumptions": [
+        "G011 的人脉扩张包含网络外的新联系人",
+        "两条路径的请求会被对方接受"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC025:T003",
+          "quote": "and I also use Linkedin because Linkedin helped me expand my professional network and stay updated with the industry.",
+          "role": "basis"
+        }
+      ],
+      "relation_ids": [
+        "R4",
+        "R5"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "求职者既有已认识的联系人可发送带留言请求，也能在已加入的群组内连接他人。",
+          "outcome": "supports",
+          "rationale": "两条路径各能新增连接，连接数因此增加，对 G011 有实际帮助。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "目标对象是网络外、隐私设置严格的陌生人，请求被忽略或受直接连接额度限制。",
+          "outcome": "counterexample",
+          "rationale": "原文 T021 明确该情境下请求无回应或被忽略，G015 尚未解决，本组无法保证人脉继续扩张。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "goal",
+      "target_id": "G015",
+      "message": "原文只说明带留言的连接请求会被忽略或受限，未说明希望采用何种可接受方式（如调整额度、改用其他联系渠道）；是否保留该受阻目的及其可接受方式？"
+    },
+    {
+      "target_type": "group",
+      "target_id": "GR1",
+      "message": "该组只覆盖 LinkedIn 内三条职位发现通道，未覆盖原文提到的其他 job boards；是否应补充其他渠道目标，或将父目标 G001 的范围收窄到 LinkedIn？"
+    },
+    {
+      "target_type": "group",
+      "target_id": "GR2",
+      "message": "人脉扩张组缺少网络外陌生人路径，且依赖尚未解决的 G015；请确认该组是否应保持候选而不作为成立精化。"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R7",
+      "message": "提醒频率/通知类型的配置（G006）是否应视为对提醒接收（G005）的帮助，还是仅为同一目标的设置细节？当前按帮助关系保留，待确认。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G002",
+      "target_id": "G001",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "仅在 LinkedIn 内以关键词、地点与筛选定向搜索"
+      ],
+      "assumptions": [
+        "定向搜索服务于“发现职位机会”这一目的"
+      ],
+      "rationale": "G002 是在 LinkedIn 内定向搜索特定职位的具体情境，G001 是在包括其他招聘网站在内探索机会的一般目标；具体情境落入一般目标范围，但不声称覆盖其全部适用范围。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC025:T003",
+          "quote": "But I still like explored the opportunities on various job boards.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC025:T005",
+          "quote": "And after that I can just tap on the search bar at the top. And I'll just type in keywords.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G004",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "应用内确实存在可供浏览的职位与推荐"
+      ],
+      "assumptions": [
+        "看到更多职位信息有助于发现机会"
+      ],
+      "rationale": "浏览应用内职位与收到的推荐会让求职者接触更多机会，属对 G001 的帮助；帮助不等于保证发现合适职位，也不构成充分精化。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC025:T003",
+          "quote": "every time I open the app, I'm I usually want to either connect with someone new",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC025:T003",
+          "quote": "And also I can explore job opportunities there.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G005",
+      "target_id": "G004",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "已按求职意图保存筛选并开启提醒"
+      ],
+      "assumptions": [
+        "提醒中的清单会成为浏览对象"
+      ],
+      "rationale": "提醒把推荐职位以清单形式推到用户面前，为 G004 的浏览提供候选内容；推荐质量与是否点击仍未知，故仅为帮助关系。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC025:T013",
+          "quote": "if you turn it on. Then Linkedin will send you notification. With the list of the recommended job postings.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC025:T013",
+          "quote": "So I believe the recommendations are based on the saved filters for the jobs",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R4",
+      "source_id": "G012",
+      "target_id": "G011",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "对方接受请求"
+      ],
+      "assumptions": [
+        "新增连接计入职业人脉扩张"
+      ],
+      "rationale": "向已认识的人发送带留言的连接请求会增加连接数，从而有助于 G011；该路径不覆盖陌生人，也不保证请求被接受。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC025:T011",
+          "quote": "So when I want to connect with someone that I already know who they are, then I'll just tap on the search bar which is located at the top center of the screen.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC025:T003",
+          "quote": "and I also use Linkedin because Linkedin helped me expand my professional network and stay updated with the industry.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R5",
+      "source_id": "G014",
+      "target_id": "G011",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "已加入相关群组"
+      ],
+      "assumptions": [
+        "群内连接同样扩大职业人脉"
+      ],
+      "rationale": "在已加入群组内连接他人可新增连接，帮助 G011 的人脉扩张；范围限于群组成员。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC025:T011",
+          "quote": "and once I'm a member I can see the post from the group. And also I can like connect with people within the same group.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R6",
+      "source_id": "G013",
+      "target_id": "G016",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "加入后群组帖子进入首页动态"
+      ],
+      "assumptions": [
+        "群组帖子是动态内容的来源之一"
+      ],
+      "rationale": "原文把“the post, from the groups that I joined”列为动态来源，加入相关群组因此为 G016 提供内容来源；不决定动态排序或数量。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC025:T011",
+          "quote": "I can click on the join button. If I find a group that looks active and relevant.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC025:T007",
+          "quote": "the posts are usually from the updates of my connections. Companies that I follow or Linkedin suggested Post, or like the post, from the groups that I joined",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R7",
+      "source_id": "G006",
+      "target_id": "G005",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "提醒已存在并可被配置"
+      ],
+      "assumptions": [
+        "按需频率能让提醒更可用"
+      ],
+      "rationale": "按每个保存筛选调整频率与通知类型，使 G005 的提醒按所需节奏与渠道到达；配置本身不产生推荐内容，故只算帮助。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC025:T015",
+          "quote": "So to manage the frequency, you can go to the jobs tab. And at the top of the screen. You can select preferences.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC025:T015",
+          "quote": "you can set like, whether you want to receive the recommendation on a daily basis, or like once a week.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R8",
+      "source_id": "G002",
+      "target_id": "G003",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "申请对象来自搜索结果"
+      ],
+      "assumptions": [
+        "先后顺序来自受访者自述的操作次序"
+      ],
+      "rationale": "原句以“after that after the search results come out”明示先出现搜索结果、再对具体职位申请；顺序不代表因果，也不构成精化。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC025:T005",
+          "quote": "And after that after the search results come out, I'll just. I can just click on any of the job opportunities that I'm interested in and Linkedin provides, and a feature that is called easy apply.",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

@@ -1,0 +1,275 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "463ac24152498a2f7797d3a7e4f0c0544c95f944d1c772e30c6f542fb99b405c",
+    "judgments_sha256": "f90dc648855c0f769a7c07a385c56852a8838d45223dee32802e736242d9aac3"
+  },
+  "groups": [
+    {
+      "group_id": "GR1",
+      "parent_id": "G003",
+      "child_ids": [
+        "G004",
+        "G005",
+        "G006",
+        "G007"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "搜索、筛选、发邀请附言、接受后对话构成受访者获得推荐的完整操作链，可视为对G003的共同支撑候选；但推荐取决于对方是否接受邀请与是否愿意推荐，四个子目标只能准备条件，不能声称共同满足即足以实现父目标，故保留 proposed/partial。",
+      "assumptions": [
+        "受访者的流程描述即其实际做法",
+        "对方有自主决定是否推荐的权利"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T007",
+          "quote": "and if they do, I can then start to chat with them for the further details.",
+          "role": "basis"
+        }
+      ],
+      "relation_ids": [
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "搜索结果中出现现职且本校校友，备注在200字符内表达清楚，对方接受邀请并在对话中同意推荐。",
+          "outcome": "supports",
+          "rationale": "在此路径下四个子目标依次覆盖找人、筛人、提出请求与后续沟通，推荐请求可被送达并推进。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "搜索到的合格人选拒绝邀请，或接受后仍不愿推荐；或结果列表中没有任何现职且本校校友。",
+          "outcome": "counterexample",
+          "rationale": "子目标全部完成仍可能拿不到推荐，说明该组不构成充分条件；异常场景无对应子目标可弥补，故完整性为 partial。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "goal",
+      "target_id": "G003",
+      "message": "\"for my 3rd company\"是否确指第三家公司？当前按正在申请的公司理解，若有误需收窄或改写目标范围。"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R3",
+      "message": "同校背景提高推荐意愿是受访者信念，是否保留为贡献关系的假设而非事实依据？"
+    },
+    {
+      "target_type": "group",
+      "target_id": "GR1",
+      "message": "该组因推荐取决于对方意愿而保持 proposed/partial；是否需要补充其他子目标（如后续跟进）才可视为共同充分？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G008",
+      "message": "Premium购买的费用顾虑是否应升为独立目标（控制成本），还是仅作为该方式的条件？"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC023-goal-model",
+      "message": "G001→G002与G004/G005/G006/G007→G003两条链路构成两个独立根，是否接受该多根结构而不另造总根？"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G001",
+      "target_id": "G002",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "在LinkedIn个人主页范围内"
+      ],
+      "assumptions": [
+        "连接数展示是他人判断活跃度的可见线索"
+      ],
+      "rationale": "扩大连接数量是受访者明确选用来让人看到自己活跃的方式，属实现方式→目的；不声称该方式充分保证活跃感知。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T003",
+          "quote": "I think it's pretty important to to increase the numbers, to make sure that I to to show people that I'm active on Linkedin.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G004",
+      "target_id": "G003",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "搜索结果中可能包含可提供推荐的现职员工"
+      ],
+      "rationale": "关键词搜索产出同背景人员列表，为获得推荐提供候选联系人；只是帮助，不保证推荐。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T007",
+          "quote": "I will like type my company and my university in the search bar to and then Kim will give me the list of people who has the same background is me",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G005",
+      "target_id": "G003",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "仅保留现职且本校校友"
+      ],
+      "assumptions": [
+        "同校背景会提高对方愿意推荐的可能性（受访者信念）"
+      ],
+      "rationale": "筛选出具备推荐资格且更可能愿意帮忙的人，有助于获得推荐；该信念为受访者判断，非已证事实。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T009",
+          "quote": "So when I send them messages I can tell them that I was also like a student in my university, and to increase the possibility that they want to refer me for the position.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R4",
+      "source_id": "G006",
+      "target_id": "G003",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "对方会阅读备注并据此决定是否推荐"
+      ],
+      "rationale": "在邀请备注中自我介绍并询问推荐，是把请求送达候选推荐人的直接手段，有助于获得推荐。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T007",
+          "quote": "I will usually like add a message to introduce myself and I maybe will also tell them like I want to. If they will like to refer me for the position.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R5",
+      "source_id": "G007",
+      "target_id": "G003",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "邀请已被接受"
+      ],
+      "assumptions": [
+        "进一步细节的沟通围绕推荐展开"
+      ],
+      "rationale": "接受后的对话用于获取进一步细节，是推进推荐的实际场合；原文未细述对话内容，故仅记为帮助而非充分。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T007",
+          "quote": "and if they do, I can then start to chat with them for the further details.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R6",
+      "source_id": "G008",
+      "target_id": "G004",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "在搜索潜在连接时"
+      ],
+      "assumptions": [
+        "结果可见范围扩大后能检索到更多同背景人员"
+      ],
+      "rationale": "购买Premium扩大可访问结果范围，帮助关键词搜索找到更多候选联系人；不为保证检索到目标人员。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T015",
+          "quote": "So usually I would just like as a most ease, like simplest way, I think, is just to purchase the linking premium, because, like this, allow me to access like as much as possible potential connections as I want to.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R7",
+      "source_id": "G009",
+      "target_id": "G004",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "结果不精确或数量不足时"
+      ],
+      "assumptions": [
+        "关键词调整会改变结果集的精确度"
+      ],
+      "rationale": "调整关键词以获得更精确的同背景结果，帮助搜索目标达成；与R6为不同替代手段，互不蕴含。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T015",
+          "quote": "so I may kind of like delete one or 2 of the keyword. or like to be more specific, so to see like, if Lincoln is giving me so like a more precise people with like a more precise background that I'm looking for.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R8",
+      "source_id": "G006",
+      "target_id": "G007",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "邀请被接受"
+      ],
+      "assumptions": [],
+      "rationale": "先发出带备注的邀请，被接受后才进入对话，属先后结果关系，不表示因果或精化。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T007",
+          "quote": "and if they do, I can then start to chat with them for the further details.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R9",
+      "source_id": "G004",
+      "target_id": "G005",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "先由关键词搜索产出列表，再逐个查看资料筛选，属先后结果关系。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T007",
+          "quote": "and then I am going to click on, click into their profile and to see about their experience.",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

@@ -1,0 +1,343 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "6a61bdbefe85bc3aaae567cf67e84b2ddd18d69b61f789e3298fe01f19d961c5",
+    "judgments_sha256": "a072705331ee994f4b095640ae7e0ecc84fb464ea11ad0ce39c83a22fbde63e4"
+  },
+  "groups": [
+    {
+      "group_id": "A001",
+      "parent_id": "G031",
+      "child_ids": [
+        "G030",
+        "G005"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "互动异常检查和先交货后付款可降低访谈所述损失，但风险检查可能漏报，且卖家可能不接受先交货，无法证明共同充分。",
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC036:T014",
+          "start_char": 3919,
+          "end_char": 5526,
+          "quote": "It. It shows me it would show me the accounts. Yeah. And you're right. They they actually like vendors, but, unlike, you know, platforms like Amazon, where. you know, you don't really need to have any physical contact with the with with a vendor. Right? What I mean is, if you, if if let's say I was to use Amazon because I've used Amazon sometimes as well, but not as often as Instagram. you you just go and see the product you swipe your card and you purchase, and it gets delivered to you. Now with this one, even though you've seen the product. What happens is you need to still get in touch with the vendor right? to get the the product sent to you. So I think that that use case. I'm sure it's definitely good that way, especially like my side of the world where in in some cases people. And and this has happened to me once I actually saw some products like Louis flowers and cakes. I wanted to buy, you know, but it it appears that this Instagram account was actually a malicious account. And so what will happen is, they will tell you to send the money. and when you send that money you will not get the product delivered to you right, and you've lost the money, and there is no way you can track who has this account, you know, even if they're in Rwanda. Rwanda is a very big country, so that happened to me once. I didn't lose my money, because maybe I was very wise to understand that. You know you have to deliver before I pay you. Right. But yeah, I think that's the difference between doing my purchases through Instagram as opposed to doing them on on on a platform like Amazon, for example.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC036:T062",
+          "start_char": 27688,
+          "end_char": 28930,
+          "quote": "Yeah. Well, the the feature for the ranking. It's really it it doesn't. It doesn't really run. What it does is. you see if you are a seller right? And like, I was saying, if you have different products. the amount of likes you would have if you are actually a reputable business is going to be reasonable, right? So for example, if you have a hundred products and we just uploaded 2 products today. I would not expect 2 products today to have as many likes as products you uploaded 6 months ago. Right? The the products you uploaded 6 months ago would probably have more likes and more engagement than the 2 products you just uploaded today. However, if I go to your gallery, and I realize that your products more or less have similar likes and similar comments. It. It is fishy. It looks like it's a malicious site or a malicious account, and you're just trying to see who you can bait to pay, and then they never get the product they want. So in that way, it helps me. And this is probably just social engineering. It just helps me to know which accounts are probably good and which ones are not good I should buy from, and I should not buy from. Yeah. And it saved me some money actually with, there was one account. Yeah, so yeah, that's.",
+          "role": "basis"
+        }
+      ],
+      "relation_ids": [
+        "R005",
+        "R006"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "买家注意到互动异常，并能坚持收货后付款。",
+          "outcome": "supports",
+          "rationale": "不预先转账可避免这个典型未交货损失。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "恶意账号的互动分布看似正常，买家未触发延付做法。",
+          "outcome": "counterexample",
+          "rationale": "仍可能按常规预付后收不到货。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "goal",
+      "target_id": "G032",
+      "message": "匿名发帖是否是独立诉求，匿名面向哪些人？"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R001",
+      "source_id": "G003",
+      "target_id": "G001",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "已明确希望找到的礼物类型"
+      ],
+      "assumptions": [],
+      "rationale": "用商品名查询账号是找到特定礼物商家的直接做法。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC036:T012",
+          "start_char": 2715,
+          "end_char": 3754,
+          "quote": "Yeah, I see. I think there is a there's this search bar on. So when you once you open is the Instagram especially the Instagram web on the left panel. You have, you know, like your profile, you have, like a lot of other things there. But then, when you go on the top right, you have a part where you can do like a search, and there you can now enter the name of of what you want to look for. So in my case, I would be like cakes. and it's really good, because what happens is, I don't know if this is a feature that is really integrated in the system is it will search for like cake vendors in the area you are in right. So like right now, I'm sure if I went to search for cakes in the Us. I would see like people who are doing cakes like just around me. So I found that really useful. and if I don't see immediately what I'm looking for, I'll just add maybe the name of the location. Maybe cakes in Rwanda or cake sellers in wonder. Or you know those those kind of terms, and and it can easily pull that kind of information. for me. Yeah.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R002",
+      "source_id": "G004",
+      "target_id": "G022",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "初次未立即发现有用结果"
+      ],
+      "assumptions": [],
+      "rationale": "搜索词附加地名直接用于收窄到目标地区的商家。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC036:T012",
+          "start_char": 2715,
+          "end_char": 3754,
+          "quote": "Yeah, I see. I think there is a there's this search bar on. So when you once you open is the Instagram especially the Instagram web on the left panel. You have, you know, like your profile, you have, like a lot of other things there. But then, when you go on the top right, you have a part where you can do like a search, and there you can now enter the name of of what you want to look for. So in my case, I would be like cakes. and it's really good, because what happens is, I don't know if this is a feature that is really integrated in the system is it will search for like cake vendors in the area you are in right. So like right now, I'm sure if I went to search for cakes in the Us. I would see like people who are doing cakes like just around me. So I found that really useful. and if I don't see immediately what I'm looking for, I'll just add maybe the name of the location. Maybe cakes in Rwanda or cake sellers in wonder. Or you know those those kind of terms, and and it can easily pull that kind of information. for me. Yeah.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R003",
+      "source_id": "G010",
+      "target_id": "G009",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "无特定购买对象"
+      ],
+      "assumptions": [],
+      "rationale": "同一商家的商品多样性为开放浏览提供选择。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC036:T022",
+          "start_char": 7621,
+          "end_char": 8459,
+          "quote": "Yeah, definitely. I think there are some times when I go with a very open mind. I don't have a particular product in mind. I I just go, and I would, you know, shuffle through like a bunch of images and a bunch of products they have. and I might end up picking something that you know I not imagine I'll pick like when when I was, you know, going to the platform. So I think in that way it's a good way, you know, to see, like what is available, and see what you might, you might, you know, choose in the moment of things as opposed to, you know, having something planned and then going to buy it. So that gives you some kind of flexibility in your choices. And I think it's it's also something I like about it. The fact that I can see like a bunch of products from one vendor with different varieties. It's it's a really good thing. Yeah.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R004",
+      "source_id": "G014",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "在商家图集中筛选礼物"
+      ],
+      "assumptions": [],
+      "rationale": "评论提供商品是否适合送礼的参考。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC036:T024",
+          "start_char": 8742,
+          "end_char": 11314,
+          "quote": "All right. So the time I opened the app, and one of the things that I did not feel to mention is one of the things I do not like with Instagram is for me to use the application right I have to sign in. so I would have loved to use the application without signing in right, but I but each time I have to use it I have to sign it. and that takes time. and some. Sometimes I don't want someone to know online. I just want to go and search for what I'm searching for. I get it. And I'm and I'm out of it right? So we that is one thing I don't like. Okay. But now, moving forward. let's say I have signed in. I've gone to the search bar, and I've searched for you know the vendor I want to get the kicks from. Oh, flowers form I I would automatically. It's gonna save my search results right in a dropdown. So if I come back to Instagram, maybe after one month it will show me the vendor I, you know, searched for like one month prior right, which is also a good feature, because then I don't have to. Always, you know, search for vendors. I can just pick one I used in the past. Now the next thing I go and I go to their page, their page would have their bio, and you would have a section where you have highlights. Maybe they were. They are posting about you know, events they have created with their products and things like that. And then there's a part where you have, like a gallery of of those images. The good with the gallery is that when you go to the gallery you have people commenting, and you also have likes. This is a really good feature. Because if you see engagement, then you'd actually know that actually, people are using this site. People love their products, and and people would would like to recommend people to use it as well. That that was, that was, I think, an important feature. I that helped me to spot that you know. The the other account I I just mentioned to you was a malicious account. because you expect that if an account, you know, has been there for a long time, and they have, let's say, a list of a thousand products, then the products right at the bottom should have more likes. you know. But then, if you are seeing just one like and maybe 0 comments, then it just means that this person came one day and then uploaded all the images and left right for someone to fall on them. So that feature really, really, it's It's good. So once I peruse, and I see the people who have spoken about it, and the comments can say, Oh, yeah, maybe this is what you know I might need for for my girlfriend, or whoever I'm buying the product for yeah.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R005",
+      "source_id": "G030",
+      "target_id": "G031",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "使用图集互动作为风险线索"
+      ],
+      "assumptions": [],
+      "rationale": "互动异常帮助受访者避开可疑账号，可靠性仍取决于信号。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC036:T062",
+          "start_char": 27688,
+          "end_char": 28930,
+          "quote": "Yeah. Well, the the feature for the ranking. It's really it it doesn't. It doesn't really run. What it does is. you see if you are a seller right? And like, I was saying, if you have different products. the amount of likes you would have if you are actually a reputable business is going to be reasonable, right? So for example, if you have a hundred products and we just uploaded 2 products today. I would not expect 2 products today to have as many likes as products you uploaded 6 months ago. Right? The the products you uploaded 6 months ago would probably have more likes and more engagement than the 2 products you just uploaded today. However, if I go to your gallery, and I realize that your products more or less have similar likes and similar comments. It. It is fishy. It looks like it's a malicious site or a malicious account, and you're just trying to see who you can bait to pay, and then they never get the product they want. So in that way, it helps me. And this is probably just social engineering. It just helps me to know which accounts are probably good and which ones are not good I should buy from, and I should not buy from. Yeah. And it saved me some money actually with, there was one account. Yeah, so yeah, that's.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R006",
+      "source_id": "G005",
+      "target_id": "G031",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "怀疑商家不可信并能约定先交货"
+      ],
+      "assumptions": [],
+      "rationale": "先收货再付款可降低预付未收到货的风险。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC036:T014",
+          "start_char": 3919,
+          "end_char": 5526,
+          "quote": "It. It shows me it would show me the accounts. Yeah. And you're right. They they actually like vendors, but, unlike, you know, platforms like Amazon, where. you know, you don't really need to have any physical contact with the with with a vendor. Right? What I mean is, if you, if if let's say I was to use Amazon because I've used Amazon sometimes as well, but not as often as Instagram. you you just go and see the product you swipe your card and you purchase, and it gets delivered to you. Now with this one, even though you've seen the product. What happens is you need to still get in touch with the vendor right? to get the the product sent to you. So I think that that use case. I'm sure it's definitely good that way, especially like my side of the world where in in some cases people. And and this has happened to me once I actually saw some products like Louis flowers and cakes. I wanted to buy, you know, but it it appears that this Instagram account was actually a malicious account. And so what will happen is, they will tell you to send the money. and when you send that money you will not get the product delivered to you right, and you've lost the money, and there is no way you can track who has this account, you know, even if they're in Rwanda. Rwanda is a very big country, so that happened to me once. I didn't lose my money, because maybe I was very wise to understand that. You know you have to deliver before I pay you. Right. But yeah, I think that's the difference between doing my purchases through Instagram as opposed to doing them on on on a platform like Amazon, for example.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R007",
+      "source_id": "G006",
+      "target_id": "G007",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "商家公布电话号码"
+      ],
+      "assumptions": [],
+      "rationale": "先从简介取得联系信息，再用这些信息联系。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC036:T016",
+          "start_char": 5799,
+          "end_char": 6695,
+          "quote": "Yes, so I would search in the box, and then the account would come up. And then in the account, bio, that that is where I would see, like, maybe their phone number and their and and their contact information. If it's a business account you can actually reach out to them, they will tell you if they if they are reachable on Whatsapp or through normal call, and then you can. You can just reach out to to them. Usually the response time. If it's a if it's a very active account, is not that it's it's actually quick. There is low latency. Another thing is, you can also reach out on the app itself. You can. You can do a Instagram chat to that number, and then they will get back to you right, but I would. I would always prefer to, you know, reach out to the number they've specified, because that way the communication is quicker. Since I I don't expect them to always be online, you know. yeah.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R008",
+      "source_id": "G007",
+      "target_id": "G025",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "页面没有商品价格"
+      ],
+      "assumptions": [],
+      "rationale": "联系商家后询价。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC036:T058",
+          "start_char": 25183,
+          "end_char": 26410,
+          "quote": "Yeah. So what I do is, once I see your bio information, I get your phone number. Once I get your phone number, what I do is I would go to. I would either go to Whatsapp or, you know, direct, call you. And I would say, I saw this product and this product can I know the cost of it? And that is also something I feel like they should put on the website on. I'm sorry on the pages, the business. What you put there is. They don't put the price of the products. They just show you what the products are. But I I would imagine that if they did that, then maybe people would not ask about the products, and so they will not get the feedback they need on pricing. And so once I find out, figure out the price of the product. I would go ahead to ask for the phone number I can use for the payment. And I once I conduct that payment. I would confirm my address where the whatever I'm buying, you know, should be delivered to. And then I basically just wait. Once the product comes, or is it or is about to be dispatched? They'll give me a phone call. Tell me, you know they are about to reach my my home, or they are at my home. I should come pick it up so. That is generally how I think, ordering and delivering and pickup works. Yeah.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R009",
+      "source_id": "G025",
+      "target_id": "G026",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "未标价并决定付款"
+      ],
+      "assumptions": [],
+      "rationale": "明确价格后询问付款号码。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC036:T058",
+          "start_char": 25183,
+          "end_char": 26410,
+          "quote": "Yeah. So what I do is, once I see your bio information, I get your phone number. Once I get your phone number, what I do is I would go to. I would either go to Whatsapp or, you know, direct, call you. And I would say, I saw this product and this product can I know the cost of it? And that is also something I feel like they should put on the website on. I'm sorry on the pages, the business. What you put there is. They don't put the price of the products. They just show you what the products are. But I I would imagine that if they did that, then maybe people would not ask about the products, and so they will not get the feedback they need on pricing. And so once I find out, figure out the price of the product. I would go ahead to ask for the phone number I can use for the payment. And I once I conduct that payment. I would confirm my address where the whatever I'm buying, you know, should be delivered to. And then I basically just wait. Once the product comes, or is it or is about to be dispatched? They'll give me a phone call. Tell me, you know they are about to reach my my home, or they are at my home. I should come pick it up so. That is generally how I think, ordering and delivering and pickup works. Yeah.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R010",
+      "source_id": "G026",
+      "target_id": "G027",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "常规订单流程"
+      ],
+      "assumptions": [],
+      "rationale": "取得付款号码后付款。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC036:T058",
+          "start_char": 25183,
+          "end_char": 26410,
+          "quote": "Yeah. So what I do is, once I see your bio information, I get your phone number. Once I get your phone number, what I do is I would go to. I would either go to Whatsapp or, you know, direct, call you. And I would say, I saw this product and this product can I know the cost of it? And that is also something I feel like they should put on the website on. I'm sorry on the pages, the business. What you put there is. They don't put the price of the products. They just show you what the products are. But I I would imagine that if they did that, then maybe people would not ask about the products, and so they will not get the feedback they need on pricing. And so once I find out, figure out the price of the product. I would go ahead to ask for the phone number I can use for the payment. And I once I conduct that payment. I would confirm my address where the whatever I'm buying, you know, should be delivered to. And then I basically just wait. Once the product comes, or is it or is about to be dispatched? They'll give me a phone call. Tell me, you know they are about to reach my my home, or they are at my home. I should come pick it up so. That is generally how I think, ordering and delivering and pickup works. Yeah.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R011",
+      "source_id": "G027",
+      "target_id": "G028",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "常规订单流程"
+      ],
+      "assumptions": [],
+      "rationale": "受访者先付款后确认收货地址。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC036:T058",
+          "start_char": 25183,
+          "end_char": 26410,
+          "quote": "Yeah. So what I do is, once I see your bio information, I get your phone number. Once I get your phone number, what I do is I would go to. I would either go to Whatsapp or, you know, direct, call you. And I would say, I saw this product and this product can I know the cost of it? And that is also something I feel like they should put on the website on. I'm sorry on the pages, the business. What you put there is. They don't put the price of the products. They just show you what the products are. But I I would imagine that if they did that, then maybe people would not ask about the products, and so they will not get the feedback they need on pricing. And so once I find out, figure out the price of the product. I would go ahead to ask for the phone number I can use for the payment. And I once I conduct that payment. I would confirm my address where the whatever I'm buying, you know, should be delivered to. And then I basically just wait. Once the product comes, or is it or is about to be dispatched? They'll give me a phone call. Tell me, you know they are about to reach my my home, or they are at my home. I should come pick it up so. That is generally how I think, ordering and delivering and pickup works. Yeah.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R012",
+      "source_id": "G028",
+      "target_id": "G029",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "商家配送到住所"
+      ],
+      "assumptions": [],
+      "rationale": "确认配送地址后等待来电收货。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC036:T058",
+          "start_char": 25183,
+          "end_char": 26410,
+          "quote": "Yeah. So what I do is, once I see your bio information, I get your phone number. Once I get your phone number, what I do is I would go to. I would either go to Whatsapp or, you know, direct, call you. And I would say, I saw this product and this product can I know the cost of it? And that is also something I feel like they should put on the website on. I'm sorry on the pages, the business. What you put there is. They don't put the price of the products. They just show you what the products are. But I I would imagine that if they did that, then maybe people would not ask about the products, and so they will not get the feedback they need on pricing. And so once I find out, figure out the price of the product. I would go ahead to ask for the phone number I can use for the payment. And I once I conduct that payment. I would confirm my address where the whatever I'm buying, you know, should be delivered to. And then I basically just wait. Once the product comes, or is it or is about to be dispatched? They'll give me a phone call. Tell me, you know they are about to reach my my home, or they are at my home. I should come pick it up so. That is generally how I think, ordering and delivering and pickup works. Yeah.",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": [],
+  "relation_review": {
+    "status": "checked_relations_found",
+    "checked_scope": [
+      "specialization",
+      "operationalization",
+      "contribution",
+      "precedes"
+    ],
+    "reason": "复查定向购礼、旅行中通过搜索找本地商家、匿名浏览、付款配送及防骗。现有对象没有需要新增的同一结果维度特例。"
+  }
+}

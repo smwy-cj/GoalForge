@@ -1,0 +1,51 @@
+import json, collections
+d=json.load(open('source/DOC011.json',encoding='utf-8'))
+texts={t['source_id']:t['text'] for t in d['turns']}
+Q=[
+("DOC011:T023","It's also other like my teammates as well. And essentially, we're like, we are asynchronous collab, asynchronously collaborating on this code."),
+("DOC011:T103","It really did help facilitate our asynchronous workflows."),
+("DOC011:T017","so I can monitor my students code and actually look through and see how they're doing on their in their projects."),
+("DOC011:T007","I use it as a student, as an independent developer, and I also use it as a teaching assistant for my undergraduate courses."),
+("DOC011:T075","Yeah, actually, I guess another use case is just having a convenient place to store my code in a in a in a safe manner."),
+("DOC011:T075","I would still have my work in a cloud environment that I could simply I'm gonna use the keyword pull onto a different machine and continue working on my code base."),
+("DOC011:T083","it's a great way to make sure that the main repository stays safe from unknown code changes before they are reviewed by others."),
+("DOC011:T107","In terms of like having people collaborate on my code. I want to ensure that I review their code. If I am collaborating someone else's code. They review my code."),
+("DOC011:T101","We would look at each other's code, for, like a collaborator, reviews and help ensure, we had top quality code going into the main repository"),
+("DOC011:T031","Or, like the code, is up to standard of the team or their personal standard, to have those changes made in the main branch of the Repository."),
+("DOC011:T083","It's also a very convenient way to track history. because once a pull request is made, it is it's not deleted."),
+("DOC011:T053","Layout or a Kanban board where you're actually assigning tasks, and you can facilitate team management that way."),
+("DOC011:T059","we would meet together as a team. discuss who should be assigned, what? And move those those issues that I mentioned, those entities from the backlog to another part of the combine board."),
+("DOC011:T055","we would most certainly be using the combine board which I just mentioned."),
+("DOC011:T069","So then, when that port request is merged, the Kanban board would automatically reflect that."),
+("DOC011:T067","You just have to make sure that the canva board the project is actually linked to the repository"),
+("DOC011:T043","I personally prefer to do it incrementally, because it."),
+("DOC011:T045","It provides less content for my collaborators to have to review. and it keeps a more flowing process."),
+("DOC011:T045","But me individually well, I wouldn't even use pull requests, in the 1st place, because I don't have any collaborators except for myself."),
+("DOC011:T085","The issue I have with this feature is their documentation overall is a little broad. or it's it's very. It's very difficult to find."),
+("DOC011:T085","So if they. Could have a forum or such, or like a a blog, tab forward discussions or information on building these action workflows. It'd be great."),
+("DOC011:T087","It would be to see a visual mapping of the repository history."),
+("DOC011:T087","It's not an essential feature, it's more so. Just like convenience. Nice to have feature."),
+("DOC011:T093","I think if a Github was to integrate such an assistant to allow users to consult with it to have better to use all the resources available on Github. It'd be really nice."),
+("DOC011:T097","But if I was to have maybe an AI assistant or something that would review help me with code reviews, provide suggestions. I have another source of feedback that I can incorporate"),
+("DOC011:T097","or I could have a almost like an assistant to guide me through. maybe making a pull request, or, as I mentioned earlier, making like, you know, sending an action file."),
+("DOC011:T095","Yeah. AI, for sure."),
+("DOC011:T101","We set up our project boards to make issues to plan out the development process."),
+("DOC011:T101","We said in terms of the code, we always use our pull request to merge and changes."),
+("DOC011:T101","So we decided that we were going to develop asynchronously, and we did so through githubs."),
+("DOC011:T073","Well, I would probably revert to a different platform that actually has the same very vote, not exact same, but very, very similar features to Github to manage git repositories."),
+("DOC011:T077","They can store their work on that branch, for example. and if I was to allow changes. It's just simply a copy of the existing repository, but it has its own."),
+("DOC011:T081","I can look at code that matches, that string repositories, pull requests that are public issues that are public."),
+("DOC011:T099","I can confidently say, like, Github has everything that has to offer."),
+("DOC011:T015","But you would have to manually synchronize it by running commands, such as get pull, which will pull in the latest code from the repository"),
+("DOC011:T019","I would argue that I use it in like a medium large cap, large capacity in the sense that it's."),
+("DOC011:T025","So if I were to have a repository, let's call it example."),
+("DOC011:T033","Either approved, or they can also be denied if they don't meet the standards."),
+("DOC011:T037","and below that there would be a button that says Merge, pull, request, and once you click, that your code changes will be reflected in the main branch."),
+("DOC011:T061","To do, or ready to pick up or ready to, you know, develop."),
+("DOC011:T051","a project is essentially just a tracking board."),
+("DOC011:T011","So Repository just refers to like a folder that contains files or other like more folders of code."),
+]
+for sid,q in Q:
+    t=texts[sid]
+    c=t.count(q)
+    print(('OK ' if c==1 else ('MISS' if c==0 else 'AMB%d'%c)), sid, repr(q[:60]))

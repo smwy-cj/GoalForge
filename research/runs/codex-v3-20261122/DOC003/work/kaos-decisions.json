@@ -1,0 +1,2358 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "5ce3cea58a74011ef29cf53a3eee8d5966610b93c93baf1b428ffd40de25bf66",
+    "judgments_sha256": "1f26db80b5f490ba2bb972d1558bbd2471ec281a51669d39254509bf4ee8ee6a"
+  },
+  "groups": [
+    {
+      "group_id": "A001",
+      "parent_id": "G002",
+      "child_ids": [
+        "G003",
+        "G014",
+        "G017"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "价格、时刻和可调整的候选组合分别支撑整体选择，但三个子目标可能分别在不同的候选上满足。现有资料也未界定本次出行涉及的其他取舍。",
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T107",
+          "quote": "Best results for me is a combination of the logistics in terms of the itinerary that I want the price and the flexibility. All 3 aspects combined. mostly focusing on the 1st 2.",
+          "role": "basis",
+          "start_char": 39706,
+          "end_char": 39882
+        },
+        {
+          "source_id": "DOC003:T103",
+          "quote": "They allow me to have more flexibility in terms of finding the right itinerary.",
+          "role": "basis",
+          "start_char": 38192,
+          "end_char": 38271
+        },
+        {
+          "source_id": "DOC003:T129",
+          "quote": "It should give me a good itinerary in terms of times, and it should match my situations.",
+          "role": "basis",
+          "start_char": 46866,
+          "end_char": 46954
+        },
+        {
+          "source_id": "DOC003:T129",
+          "quote": "It should show me what the ideal prices are, what sort of combinations of different cities, dates, and times and other filters are available to me that work best for me.",
+          "role": "basis",
+          "start_char": 46955,
+          "end_char": 47124
+        },
+        {
+          "source_id": "DOC003:T131",
+          "quote": "Once I've settled on a couple of itineraries, I would check out which one of them is giving me the best price which one of them works out best for me overall.",
+          "role": "basis",
+          "start_char": 47834,
+          "end_char": 47992
+        }
+      ],
+      "relation_ids": [
+        "R029",
+        "R030",
+        "R028"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "候选中有一个可承受且时刻和后勤均合适的航班，并留有受访者本次需要的调整余地。",
+          "outcome": "supports",
+          "rationale": "在此示例中，这些信息可以共同帮助选到符合所述主要维度的同一行程。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "低价航班赶不上衔接安排，另一航班时刻合用但不可负担。两个价格和时刻子目标各有命中的候选。",
+          "outcome": "counterexample",
+          "rationale": "同时扩大了候选集合，仍不能推出存在一班同时符合个人预算及行程要求的航班。"
+        }
+      ]
+    },
+    {
+      "group_id": "A002",
+      "parent_id": "G017",
+      "child_ids": [
+        "G018",
+        "G028"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "时段过滤和核对详情是可测试的选择路径；筛选完成和查看详情本身并不说明实际后续安排能够衔接。",
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T069",
+          "quote": "I don't use it very often unless I'm connecting onto something. So if I'm connecting to something, then I can put the like, change the departure and the arrival time to be in the zone. I want it to be.",
+          "role": "basis",
+          "start_char": 21886,
+          "end_char": 22087
+        },
+        {
+          "source_id": "DOC003:T077",
+          "quote": "I use both of these very extensively.",
+          "role": "basis",
+          "start_char": 25756,
+          "end_char": 25793
+        },
+        {
+          "source_id": "DOC003:T077",
+          "quote": "All the connections and all the times are right for me, and they work for my schedule. specifically based on what my plans are",
+          "role": "basis",
+          "start_char": 25842,
+          "end_char": 25968
+        },
+        {
+          "source_id": "DOC003:T083",
+          "quote": "something that just maybe lands like 1",
+          "role": "basis",
+          "start_char": 29127,
+          "end_char": 29165
+        },
+        {
+          "source_id": "DOC003:T083",
+          "quote": "I don't miss my train, and I don't end up having to stay up for like 6, 7",
+          "role": "basis",
+          "start_char": 29247,
+          "end_char": 29320
+        },
+        {
+          "source_id": "DOC003:T083",
+          "quote": "but it again depends on the price differential.",
+          "role": "basis",
+          "start_char": 29407,
+          "end_char": 29454
+        },
+        {
+          "source_id": "DOC003:T083",
+          "quote": "Differential was way too high. Then I just couldn't afford",
+          "role": "basis",
+          "start_char": 29469,
+          "end_char": 29527
+        }
+      ],
+      "relation_ids": [
+        "R025",
+        "R011"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "已有明确衔接计划，时段过滤后核对到达、航站楼和车站交通，匹配的一班受到选择。",
+          "outcome": "supports",
+          "rationale": "时段过滤与详情核对在这个示例中帮助找到和选择匹配行程。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "通过过滤的航班随后查到需在航站楼提取行李，前往末班车的时间不足。",
+          "outcome": "counterexample",
+          "rationale": "两项操作都已完成，核对结果反而表明这趟航班无法与实际后续安排衔接。"
+        }
+      ]
+    },
+    {
+      "group_id": "A003",
+      "parent_id": "G051",
+      "child_ids": [
+        "G049",
+        "G054",
+        "G055"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "并行查询、集中资料和熟悉界面处理访谈中的三种耗时来源。界面与搜索操作已经可用时，仍可能需要等待来源或人工复核，因此整体耗时改善待证。",
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T095",
+          "quote": "you want to do around 500 searches at the same time, because you're doing combinations of city pairs, country pairs, dates. travelers, different classes, all sorts of combinations to make sure what's the best.",
+          "role": "basis",
+          "start_char": 34294,
+          "end_char": 34503
+        },
+        {
+          "source_id": "DOC003:T095",
+          "quote": "You want to do hundreds of searches at the same time, but nobody wants to let you do those searches at the same time.",
+          "role": "basis",
+          "start_char": 34536,
+          "end_char": 34653
+        },
+        {
+          "source_id": "DOC003:T095",
+          "quote": "So it ends up being a very time intensive thing.",
+          "role": "basis",
+          "start_char": 34654,
+          "end_char": 34702
+        },
+        {
+          "source_id": "DOC003:T095",
+          "quote": "You need to find all the possible routes you need to know the different tricks for getting cheaper prices, better pathways, better deals. So all of that goes into play. And it does end up being a significant time investment.",
+          "role": "basis",
+          "start_char": 34766,
+          "end_char": 34990
+        },
+        {
+          "source_id": "DOC003:T137",
+          "quote": "I don't get to have all of my information at one pace I end up having to visit at least 10 to 12 different sites at a mostly at a minimum. just to make sure I'm hitting all of the right things while making my booking.",
+          "role": "basis",
+          "start_char": 49886,
+          "end_char": 50103
+        },
+        {
+          "source_id": "DOC003:T143",
+          "quote": "because the website doesn't change very often the interface remains the same. So I know what's the path I want to take, and how I'm able to do that pretty quickly.",
+          "role": "basis",
+          "start_char": 50981,
+          "end_char": 51144
+        },
+        {
+          "source_id": "DOC003:T145",
+          "quote": "you're quickly able to subconsciously grasp the option that you need and follow that path instead of actively having to search for it.",
+          "role": "basis",
+          "start_char": 52119,
+          "end_char": 52253
+        },
+        {
+          "source_id": "DOC003:T147",
+          "quote": "when you are having to do dozens and dozens of searches, being familiar with the user interface and being able to quickly key in things and search for things just saves you time.",
+          "role": "basis",
+          "start_char": 52494,
+          "end_char": 52672
+        },
+        {
+          "source_id": "DOC003:T149",
+          "quote": "I was able to do research at a much quicker pace. look for much, much more combinations.",
+          "role": "basis",
+          "start_char": 53009,
+          "end_char": 53097
+        },
+        {
+          "source_id": "DOC003:T149",
+          "quote": "if I was able to more accurately research for things while spending less time at it.",
+          "role": "basis",
+          "start_char": 53116,
+          "end_char": 53200
+        }
+      ],
+      "relation_ids": [
+        "R037",
+        "R038",
+        "R039"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "研究所需报价可批量取得，集中视图提供原本需跨站比对的可靠资料，受访者熟悉搜索路径。",
+          "outcome": "supports",
+          "rationale": "可测示例中的重复录入、跨站核对和定位选项负担一起下降，支持形成节时效果。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "批量搜索已覆盖，大部分信息已集中，界面也熟悉，但实际准备下订时来源刷新慢且必须逐一核实最终价。",
+          "outcome": "counterexample",
+          "rationale": "多个子目标完成仍可能保有最大的等待和人工复核成本，不能推出整体研究时间下降。"
+        }
+      ]
+    },
+    {
+      "group_id": "A004",
+      "parent_id": "G005",
+      "child_ids": [
+        "G020",
+        "G023",
+        "G024"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "资料说明先选订票商、录入旅客信息并刷卡的现有流程。受访者为本人订票的总目标仍取决于可订航班、出票确认等，以及另有积分兑换路径。",
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T017",
+          "quote": "mostly it's it's booking flights. For myself. I would say it's like 80 20 like myself to everybody else.",
+          "role": "basis",
+          "start_char": 3852,
+          "end_char": 3956
+        },
+        {
+          "source_id": "DOC003:T031",
+          "quote": "Once I've finalized on an itinerary and on a provider. I just fill out my information. If they need my passport details, my date of birth. My legal name and other details fill out the declaration forms. And I just pay the amount through my credit card website.",
+          "role": "basis",
+          "start_char": 10439,
+          "end_char": 10699
+        },
+        {
+          "source_id": "DOC003:T131",
+          "quote": "once I've finalized my itinerary as well as the booking provider, I would then just go ahead, enter in all my details and pay for the booking through my card.",
+          "role": "basis",
+          "start_char": 48315,
+          "end_char": 48473
+        },
+        {
+          "source_id": "DOC003:T057",
+          "quote": "if I have to make a points or an award booking, I'd log on to the airline that I have a loyalty account with where I have my points.",
+          "role": "basis",
+          "start_char": 17580,
+          "end_char": 17712
+        },
+        {
+          "source_id": "DOC003:T057",
+          "quote": "But I don't personally use those.",
+          "role": "basis",
+          "start_char": 17543,
+          "end_char": 17576
+        },
+        {
+          "source_id": "DOC003:T057",
+          "quote": "I use skyscatter when I'm not planning to make an award booking.",
+          "role": "basis",
+          "start_char": 17713,
+          "end_char": 17777
+        }
+      ],
+      "relation_ids": [
+        "R047",
+        "R049"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "本人选择了尚有座位的现金航班，所选服务商接收旅客资料并确认刷卡和订单。",
+          "outcome": "supports",
+          "rationale": "这是所述现金票流程顺利达成订票结果的例子。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "已确定最合适的订票商、填写资料且信用卡扣款，订票商在扣款后未确认座位或出票。",
+          "outcome": "counterexample",
+          "rationale": "三项动作完成仍无法确认本人得到航班预订，现金流程也不能覆盖积分兑换情形。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "group",
+      "target_id": "A001",
+      "message": "要确认同一行程的综合优选，需要澄清一个候选同时满足哪些个人条件，以及在预算和行程冲突时如何取舍。"
+    },
+    {
+      "target_type": "group",
+      "target_id": "A002",
+      "message": "需要当前后续安排与可用航班的实际时间匹配依据，例如机场到站的所需时间。"
+    },
+    {
+      "target_type": "group",
+      "target_id": "A003",
+      "message": "需区分减少重复操作和实际总用时，尤其是来源刷新时延及人工最终查价。"
+    },
+    {
+      "target_type": "group",
+      "target_id": "A004",
+      "message": "需确认在受访者所用服务商的支付、订单确认及出票怎样界定成功预订。"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R018",
+      "message": "变动行程下的规则、输入边界及人工选择何时仍然必要尚未确定。"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R036",
+      "message": "权益整合能否反映实际开放、适用范围及在特定时段的可用额度。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R001",
+      "source_id": "G007",
+      "target_id": "G006",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "用闲置积分或礼券为朋友本人订票。"
+      ],
+      "assumptions": [],
+      "rationale": "这项操作把为亲友订票限定到有余券或积分并希望为朋友省钱的情形。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T017",
+          "quote": "I absolutely use it for friends and family family more so than friends.",
+          "role": "basis",
+          "start_char": 3302,
+          "end_char": 3373
+        },
+        {
+          "source_id": "DOC003:T017",
+          "quote": "if I've got like extra points, or like gift vouchers left over, so I can help friends book their own flights, or like their relatives, flights. That helps them saving money as well. And it I get rid of the gift voucher as well.",
+          "role": "basis",
+          "start_char": 3590,
+          "end_char": 3817
+        }
+      ]
+    },
+    {
+      "relation_id": "R002",
+      "source_id": "G027",
+      "target_id": "G017",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "接末班地面交通，且可选更早航班的价差可以承担。"
+      ],
+      "assumptions": [],
+      "rationale": "末班交通是一类更具体的后续安排，两端都要求选择与后续安排相衔接的时刻。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T083",
+          "quote": "something that just maybe lands like 1",
+          "role": "basis",
+          "start_char": 29127,
+          "end_char": 29165
+        },
+        {
+          "source_id": "DOC003:T083",
+          "quote": "I don't miss my train, and I don't end up having to stay up for like 6, 7",
+          "role": "basis",
+          "start_char": 29247,
+          "end_char": 29320
+        },
+        {
+          "source_id": "DOC003:T083",
+          "quote": "but it again depends on the price differential.",
+          "role": "basis",
+          "start_char": 29407,
+          "end_char": 29454
+        },
+        {
+          "source_id": "DOC003:T083",
+          "quote": "Differential was way too high. Then I just couldn't afford",
+          "role": "basis",
+          "start_char": 29469,
+          "end_char": 29527
+        },
+        {
+          "source_id": "DOC003:T119",
+          "quote": "is it matching up with the schedules of the other modes of transport I'm planning to.",
+          "role": "basis",
+          "start_char": 42557,
+          "end_char": 42642
+        }
+      ]
+    },
+    {
+      "relation_id": "R003",
+      "source_id": "G050",
+      "target_id": "G049",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "适用积分票独立的可用性规则。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者希望把并行查询的多维度搜索具体应用到积分票。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T095",
+          "quote": "you want to do around 500 searches at the same time, because you're doing combinations of city pairs, country pairs, dates. travelers, different classes, all sorts of combinations to make sure what's the best.",
+          "role": "basis",
+          "start_char": 34294,
+          "end_char": 34503
+        },
+        {
+          "source_id": "DOC003:T099",
+          "quote": "I'd like to search for all possible airports",
+          "role": "basis",
+          "start_char": 35633,
+          "end_char": 35677
+        },
+        {
+          "source_id": "DOC003:T099",
+          "quote": "a date range of 7 days on one side, 7 days on the return side.",
+          "role": "basis",
+          "start_char": 35871,
+          "end_char": 35933
+        },
+        {
+          "source_id": "DOC003:T099",
+          "quote": "sometimes premium economy works out to be cheaper than economy.",
+          "role": "basis",
+          "start_char": 36002,
+          "end_char": 36065
+        },
+        {
+          "source_id": "DOC003:T099",
+          "quote": "also repeated for the points segment, which works completely differently.",
+          "role": "basis",
+          "start_char": 36122,
+          "end_char": 36195
+        }
+      ]
+    },
+    {
+      "relation_id": "R004",
+      "source_id": "G038",
+      "target_id": "G014",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "尚未确定目的地时。"
+      ],
+      "assumptions": [],
+      "rationale": "从一处出发搜索任意目的地并约束出游时期或时长，是保留多组选项的一种特定搜索场景。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T101",
+          "quote": "Google flights does it differently. It allows you to search everywhere. You can fly from one place to everywhere, and you can give specific months. You can give specific weeks.",
+          "role": "basis",
+          "start_char": 37451,
+          "end_char": 37627
+        },
+        {
+          "source_id": "DOC003:T101",
+          "quote": "I'd like to go on a 1 week vacation. and I'd like it to be in this month or that month or in that period.",
+          "role": "basis",
+          "start_char": 37669,
+          "end_char": 37774
+        },
+        {
+          "source_id": "DOC003:T103",
+          "quote": "They allow me to have more flexibility in terms of finding the right itinerary.",
+          "role": "basis",
+          "start_char": 38192,
+          "end_char": 38271
+        }
+      ]
+    },
+    {
+      "relation_id": "R005",
+      "source_id": "G018",
+      "target_id": "G017",
+      "type": "specialization",
+      "status": "rejected",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "核对可发现时刻不适合，完成核对和选到与后续计划相衔接的航班是不同结果。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T077",
+          "quote": "I use both of these very extensively.",
+          "role": "basis",
+          "start_char": 25756,
+          "end_char": 25793
+        },
+        {
+          "source_id": "DOC003:T077",
+          "quote": "All the connections and all the times are right for me, and they work for my schedule. specifically based on what my plans are",
+          "role": "basis",
+          "start_char": 25842,
+          "end_char": 25968
+        },
+        {
+          "source_id": "DOC003:T081",
+          "quote": "I end up doing a lot more research, though, when I run into a situation where things are not as conveniently working out to be the way I wished they were in those cases. I try to just rerun through all of my options. Make sure I'm not missing something.",
+          "role": "basis",
+          "start_char": 27403,
+          "end_char": 27656
+        },
+        {
+          "source_id": "DOC003:T129",
+          "quote": "It should give me a good itinerary in terms of times, and it should match my situations.",
+          "role": "basis",
+          "start_char": 46866,
+          "end_char": 46954
+        }
+      ]
+    },
+    {
+      "relation_id": "R006",
+      "source_id": "G004",
+      "target_id": "G003",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "出行可提前安排时。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者说明尽早订票是用来争取更好的价格，现实中的急订可无法使用此做法。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T009",
+          "quote": "to book things early so that I can get it at a better price.",
+          "role": "basis",
+          "start_char": 1631,
+          "end_char": 1691
+        },
+        {
+          "source_id": "DOC003:T015",
+          "quote": "Ideally, I like to do it at least a couple of months before.",
+          "role": "basis",
+          "start_char": 2616,
+          "end_char": 2676
+        },
+        {
+          "source_id": "DOC003:T015",
+          "quote": "Mostly I try to aim for at least one to 1.5 months out, just to get like a better price at a better deal.",
+          "role": "basis",
+          "start_char": 2910,
+          "end_char": 3015
+        },
+        {
+          "source_id": "DOC003:T015",
+          "quote": "my last few domestic flights, it's always ended up being like a 1 or 2 weeks before making them pretty pricey",
+          "role": "basis",
+          "start_char": 2707,
+          "end_char": 2816
+        }
+      ]
+    },
+    {
+      "relation_id": "R007",
+      "source_id": "G011",
+      "target_id": "G003",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "预订前仍有时间持续查找。"
+      ],
+      "assumptions": [],
+      "rationale": "定期复查报价直接用于确认是否遇到了合算的交易。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T025",
+          "quote": "I keep on checking at regular intervals, just to make sure. Hey, am I getting a good deal?",
+          "role": "basis",
+          "start_char": 6194,
+          "end_char": 6284
+        },
+        {
+          "source_id": "DOC003:T027",
+          "quote": "When I have got a little bit more time, though, I try to look out for like a better deal sometimes that's over weeks, sometimes it's just over days. It's not a consistent pattern. It is very situationally dependent.",
+          "role": "basis",
+          "start_char": 6736,
+          "end_char": 6951
+        }
+      ]
+    },
+    {
+      "relation_id": "R008",
+      "source_id": "G013",
+      "target_id": "G003",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "能够跨站查候选航班。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者明确跨网站比查是为了找到尽可能好的交易。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T025",
+          "quote": "I check like dozens of different websites to just make sure I'm having the best deal possible.",
+          "role": "basis",
+          "start_char": 6285,
+          "end_char": 6379
+        },
+        {
+          "source_id": "DOC003:T031",
+          "quote": "depending on how expensive they are, I might check out other aggregators like Google flights, Kayak.",
+          "role": "basis",
+          "start_char": 9383,
+          "end_char": 9483
+        }
+      ]
+    },
+    {
+      "relation_id": "R009",
+      "source_id": "G020",
+      "target_id": "G003",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "已定下适合的航班行程；该行程有可对照的订票报价。"
+      ],
+      "assumptions": [],
+      "rationale": "比较订票渠道的真实报价与可用折扣，用于为该行程找到合算价格。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T103",
+          "quote": "once I've found the right itinerary. For myself, they allow me to find the best price for that itinerary. comparing all of the different booking options.",
+          "role": "basis",
+          "start_char": 38280,
+          "end_char": 38433
+        },
+        {
+          "source_id": "DOC003:T077",
+          "quote": "Sometimes prices increase, though that's pretty rare, and you can compare discounts on different providers. The final costs on different providers.",
+          "role": "basis",
+          "start_char": 26343,
+          "end_char": 26490
+        },
+        {
+          "source_id": "DOC003:T077",
+          "quote": "Some providers have, like special discount codes for coming through a sky scanner.",
+          "role": "basis",
+          "start_char": 26491,
+          "end_char": 26573
+        }
+      ]
+    },
+    {
+      "relation_id": "R010",
+      "source_id": "G033",
+      "target_id": "G003",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "必须成行、原报价难以接受，数条路线仍可替代。"
+      ],
+      "assumptions": [],
+      "rationale": "在报告的案例中，给多个路线设置降价提醒是等待任一合算选项出现后下订的主动策略。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T087",
+          "quote": "I needed a reminder on a few different routes, just to make sure that if any one of them goes down in price.",
+          "role": "basis",
+          "start_char": 31622,
+          "end_char": 31730
+        },
+        {
+          "source_id": "DOC003:T087",
+          "quote": "I have to make it there, and I have to find a relatively cheap flight to make it there.",
+          "role": "basis",
+          "start_char": 31759,
+          "end_char": 31846
+        },
+        {
+          "source_id": "DOC003:T087",
+          "quote": "that was the only time I set up an alert. And that was through Google flights.",
+          "role": "basis",
+          "start_char": 31850,
+          "end_char": 31928
+        }
+      ]
+    },
+    {
+      "relation_id": "R011",
+      "source_id": "G028",
+      "target_id": "G017",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "已有明确的衔接时段。"
+      ],
+      "assumptions": [],
+      "rationale": "将希望的到达与出发窗口放入筛选，可直接收窄到可能满足时程的航班供选。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T069",
+          "quote": "I don't use it very often unless I'm connecting onto something. So if I'm connecting to something, then I can put the like, change the departure and the arrival time to be in the zone. I want it to be.",
+          "role": "basis",
+          "start_char": 21886,
+          "end_char": 22087
+        },
+        {
+          "source_id": "DOC003:T119",
+          "quote": "is it matching up with the schedules of the other modes of transport I'm planning to.",
+          "role": "basis",
+          "start_char": 42557,
+          "end_char": 42642
+        },
+        {
+          "source_id": "DOC003:T119",
+          "quote": "Is it matching up with the schedules of the person who, if I'm going to meet somebody, and that's it. Is it matching up with their schedules.",
+          "role": "basis",
+          "start_char": 42643,
+          "end_char": 42784
+        }
+      ]
+    },
+    {
+      "relation_id": "R012",
+      "source_id": "G030",
+      "target_id": "G002",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "国际行程常选价格与速度折中榜单，国内行程常选低价榜单。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者明确用合适的排序入口来寻找更可能符合需求的航班候选。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T069",
+          "quote": "mostly I just switch over to the cheapest or the best tabs. Those are the 2 ones I'm taking a look at.",
+          "role": "basis",
+          "start_char": 21770,
+          "end_char": 21872
+        },
+        {
+          "source_id": "DOC003:T073",
+          "quote": "the cheapest section ends up being filled with a lot of stuff that's like 40, 50, 60",
+          "role": "basis",
+          "start_char": 23576,
+          "end_char": 23660
+        },
+        {
+          "source_id": "DOC003:T073",
+          "quote": "the best is like a more medium section, like something that balances between price and the time taken.",
+          "role": "basis",
+          "start_char": 23703,
+          "end_char": 23805
+        },
+        {
+          "source_id": "DOC003:T073",
+          "quote": "when I'm booking international, when I'm booking domestic, it's mostly going through the cheapest tab.",
+          "role": "basis",
+          "start_char": 23832,
+          "end_char": 23934
+        }
+      ]
+    },
+    {
+      "relation_id": "R013",
+      "source_id": "G022",
+      "target_id": "G020",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "同一行程可从伙伴列表访问服务商网页。"
+      ],
+      "assumptions": [],
+      "rationale": "原文明确说进入预填同一行程的不同服务商页面是为了比较价格及折扣。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T077",
+          "quote": "You can click for every provider, and it takes you to their page with all the itinerary already loaded in, so you can compare prices.",
+          "role": "basis",
+          "start_char": 26209,
+          "end_char": 26342
+        },
+        {
+          "source_id": "DOC003:T077",
+          "quote": "Sometimes prices increase, though that's pretty rare, and you can compare discounts on different providers. The final costs on different providers.",
+          "role": "basis",
+          "start_char": 26343,
+          "end_char": 26490
+        },
+        {
+          "source_id": "DOC003:T077",
+          "quote": "Some providers have, like special discount codes for coming through a sky scanner.",
+          "role": "basis",
+          "start_char": 26491,
+          "end_char": 26573
+        }
+      ]
+    },
+    {
+      "relation_id": "R014",
+      "source_id": "G037",
+      "target_id": "G003",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "可接受的行程候选包含在 Kayak 矩阵内。"
+      ],
+      "assumptions": [],
+      "rationale": "矩阵直接显示相关日期与城市组合中的最低价，是受访者描述的查价方式。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T101",
+          "quote": "It makes like a whole matrix for you, where you can see the cheapest option among the entire matrix. So that is one of the more convenient options.",
+          "role": "basis",
+          "start_char": 37303,
+          "end_char": 37450
+        }
+      ]
+    },
+    {
+      "relation_id": "R015",
+      "source_id": "G014",
+      "target_id": "G001",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "有路线或出行日期的大致范围时。"
+      ],
+      "assumptions": [],
+      "rationale": "区域配对、附近机场及可选日期能直接形成用于航班研究的初始集合。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T031",
+          "quote": "I generally do country to country pairs",
+          "role": "basis",
+          "start_char": 8143,
+          "end_char": 8182
+        },
+        {
+          "source_id": "DOC003:T031",
+          "quote": "So like nearby airports, potential dates. So I try to mix it up with all sorts of options.",
+          "role": "basis",
+          "start_char": 8326,
+          "end_char": 8416
+        },
+        {
+          "source_id": "DOC003:T131",
+          "quote": "I would start off by putting a country or a region in the. From then the 2. Then I'd fill out the relative dates. the passenger details and just search for different options.",
+          "role": "basis",
+          "start_char": 47586,
+          "end_char": 47760
+        },
+        {
+          "source_id": "DOC003:T007",
+          "quote": "So to plan out different itineraries. I take a look at different traveling related websites",
+          "role": "basis",
+          "start_char": 568,
+          "end_char": 659
+        }
+      ]
+    },
+    {
+      "relation_id": "R016",
+      "source_id": "G015",
+      "target_id": "G001",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "已有感兴趣的线路或日期时。"
+      ],
+      "assumptions": [],
+      "rationale": "缩到具体城市对并进一步看周边组合，是原文说明的深入研究操作。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T031",
+          "quote": "if I'm finding something that I'm liking, I might search for that in more detail. Let's say I'm liking a certain city pair, or I'm liking a specific date. Then I might search for options around that I look around the timings that are available.",
+          "role": "basis",
+          "start_char": 8421,
+          "end_char": 8665
+        },
+        {
+          "source_id": "DOC003:T131",
+          "quote": "I would narrow them down based on my filters and different combinations.",
+          "role": "basis",
+          "start_char": 47761,
+          "end_char": 47833
+        }
+      ]
+    },
+    {
+      "relation_id": "R017",
+      "source_id": "G047",
+      "target_id": "G044",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "第三方信息更新不可靠且发卡方或通行证官方渠道给出营业时段。"
+      ],
+      "assumptions": [],
+      "rationale": "按机场及航站楼查官方时段，提供核对中转期间是否营业的直接信息。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T125",
+          "quote": "I know a few apps that have tried that, but generally it doesn't update well, and it doesn't work well. So I prefer going to the source of the truth for the lounge access and get my information from there, instead of like relying on any 3rd party service to give me that information.",
+          "role": "basis",
+          "start_char": 45262,
+          "end_char": 45545
+        },
+        {
+          "source_id": "DOC003:T127",
+          "quote": "Depends on the issuer of the card. or whatever pass I'm holding.",
+          "role": "basis",
+          "start_char": 45663,
+          "end_char": 45727
+        },
+        {
+          "source_id": "DOC003:T127",
+          "quote": "go to the airport, go to the correct terminal, figure out. What's the lounge. What's their access policy? What's their timings? Is the renovation going on?",
+          "role": "basis",
+          "start_char": 45830,
+          "end_char": 45985
+        }
+      ]
+    },
+    {
+      "relation_id": "R018",
+      "source_id": "G053",
+      "target_id": "G002",
+      "type": "operationalization",
+      "status": "proposed",
+      "conditions": [
+        "平台可接受本次涉及价格、行程和灵活性的参数。"
+      ],
+      "assumptions": [
+        "平台能获取该次出行会影响选择的条件。"
+      ],
+      "rationale": "一键输入参数查找适合航班是受访者提及的潜在途径。资料未给出规则如何处理不同情境、冲突和取舍。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T137",
+          "quote": "There's no one click platform where I can just give it all of my parameters, and it will find the best option for me. I have to invest a lot of time into finding. What's the ideal option?",
+          "role": "basis",
+          "start_char": 49695,
+          "end_char": 49882
+        },
+        {
+          "source_id": "DOC003:T107",
+          "quote": "Best results for me is a combination of the logistics in terms of the itinerary that I want the price and the flexibility. All 3 aspects combined. mostly focusing on the 1st 2.",
+          "role": "basis",
+          "start_char": 39706,
+          "end_char": 39882
+        }
+      ]
+    },
+    {
+      "relation_id": "R019",
+      "source_id": "G040",
+      "target_id": "G041",
+      "type": "operationalization",
+      "status": "rejected",
+      "conditions": [
+        "市场报价不熟悉。"
+      ],
+      "assumptions": [],
+      "rationale": "Google Flights 能给出当前参考。它的查价流程无法在 Skyscanner 内呈现该比较，后者仍是独立的改进愿望。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T109",
+          "quote": "if I really wanted to get a range where I'm not familiar with the ranges.",
+          "role": "basis",
+          "start_char": 40854,
+          "end_char": 40927
+        },
+        {
+          "source_id": "DOC003:T109",
+          "quote": "I can use Google flights for it because it tells me if the price is above, below, or lower than the Median.",
+          "role": "basis",
+          "start_char": 40985,
+          "end_char": 41092
+        },
+        {
+          "source_id": "DOC003:T110",
+          "quote": "would it help if this comparison was also showed on skyscanner.",
+          "role": "context",
+          "start_char": 41124,
+          "end_char": 41187
+        },
+        {
+          "source_id": "DOC003:T111",
+          "quote": "Sure. Yeah, it would help out for the times when I'm not familiar with the specific market.",
+          "role": "basis",
+          "start_char": 41208,
+          "end_char": 41299
+        },
+        {
+          "source_id": "DOC003:T111",
+          "quote": "I won't really need that feature. But yeah, it's it's nice to have.",
+          "role": "basis",
+          "start_char": 41432,
+          "end_char": 41499
+        }
+      ]
+    },
+    {
+      "relation_id": "R020",
+      "source_id": "G047",
+      "target_id": "G046",
+      "type": "operationalization",
+      "status": "rejected",
+      "conditions": [
+        "现有的第三方准入信息更新不可靠。"
+      ],
+      "assumptions": [],
+      "rationale": "直接向发行方查询是目前自助做法。手动查证没有提供持续更新持有权益并把结果集成到 Skyscanner 的机制。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T125",
+          "quote": "various combinations of these cards that can get me into various lounges at various costs and times during the day.",
+          "role": "basis",
+          "start_char": 44675,
+          "end_char": 44790
+        },
+        {
+          "source_id": "DOC003:T125",
+          "quote": "if I could, input there would be a website that keeps everything updated about what I have and what that would grant me access to. and that would be integrated with skyscanner. That would be wonderful.",
+          "role": "basis",
+          "start_char": 45060,
+          "end_char": 45261
+        },
+        {
+          "source_id": "DOC003:T125",
+          "quote": "I know a few apps that have tried that, but generally it doesn't update well, and it doesn't work well. So I prefer going to the source of the truth for the lounge access and get my information from there, instead of like relying on any 3rd party service to give me that information.",
+          "role": "basis",
+          "start_char": 45262,
+          "end_char": 45545
+        }
+      ]
+    },
+    {
+      "relation_id": "R021",
+      "source_id": "G025",
+      "target_id": "G003",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "获得并试用适用于本次查票的找低价技巧。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者把论坛技巧带入搜索，并说低价及路线技巧影响结果。其作用依具体技巧。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T033",
+          "quote": "there's like a forum called Flyer. Talk right. There's a lot of different tricks that you end up getting to know about. And you you just try to apply them as as you're doing your own searches.",
+          "role": "basis",
+          "start_char": 11189,
+          "end_char": 11381
+        },
+        {
+          "source_id": "DOC003:T095",
+          "quote": "You need to find all the possible routes you need to know the different tricks for getting cheaper prices, better pathways, better deals. So all of that goes into play. And it does end up being a significant time investment.",
+          "role": "basis",
+          "start_char": 34766,
+          "end_char": 34990
+        }
+      ]
+    },
+    {
+      "relation_id": "R022",
+      "source_id": "G039",
+      "target_id": "G003",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "曾在该区域积累价位经验。"
+      ],
+      "assumptions": [],
+      "rationale": "过往价格经验有助于判断当前报价是不是偏高。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T109",
+          "quote": "I have a pretty decent understanding of what ideal low cost flight for a certain region, or a certain set of bumps might be.",
+          "role": "basis",
+          "start_char": 40636,
+          "end_char": 40760
+        },
+        {
+          "source_id": "DOC003:T109",
+          "quote": "I know what I'm looking for in terms of price when when I feel like it's too high.",
+          "role": "basis",
+          "start_char": 40767,
+          "end_char": 40849
+        }
+      ]
+    },
+    {
+      "relation_id": "R023",
+      "source_id": "G040",
+      "target_id": "G003",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "对所搜地区的价格缺少经验。"
+      ],
+      "assumptions": [],
+      "rationale": "市场中位价帮助判断所见价格是否合理，为选择合算报价提供参考。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T109",
+          "quote": "if I really wanted to get a range where I'm not familiar with the ranges.",
+          "role": "basis",
+          "start_char": 40854,
+          "end_char": 40927
+        },
+        {
+          "source_id": "DOC003:T109",
+          "quote": "I can use Google flights for it because it tells me if the price is above, below, or lower than the Median.",
+          "role": "basis",
+          "start_char": 40985,
+          "end_char": 41092
+        }
+      ]
+    },
+    {
+      "relation_id": "R024",
+      "source_id": "G041",
+      "target_id": "G003",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "对所搜地区不熟且 Skyscanner 提供可用对照时。"
+      ],
+      "assumptions": [],
+      "rationale": "当前实施是愿望，但受访者明确认为该价格参考在不熟市场时有助于判断。从资料看，达成价格目标仍需有适合的报价。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T109",
+          "quote": "if I really wanted to get a range where I'm not familiar with the ranges.",
+          "role": "basis",
+          "start_char": 40854,
+          "end_char": 40927
+        },
+        {
+          "source_id": "DOC003:T109",
+          "quote": "I can use Google flights for it because it tells me if the price is above, below, or lower than the Median.",
+          "role": "basis",
+          "start_char": 40985,
+          "end_char": 41092
+        },
+        {
+          "source_id": "DOC003:T110",
+          "quote": "would it help if this comparison was also showed on skyscanner.",
+          "role": "context",
+          "start_char": 41124,
+          "end_char": 41187
+        },
+        {
+          "source_id": "DOC003:T111",
+          "quote": "Sure. Yeah, it would help out for the times when I'm not familiar with the specific market.",
+          "role": "basis",
+          "start_char": 41208,
+          "end_char": 41299
+        },
+        {
+          "source_id": "DOC003:T111",
+          "quote": "I won't really need that feature. But yeah, it's it's nice to have.",
+          "role": "basis",
+          "start_char": 41432,
+          "end_char": 41499
+        }
+      ]
+    },
+    {
+      "relation_id": "R025",
+      "source_id": "G018",
+      "target_id": "G017",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "对照所选行程与实际后续安排时。"
+      ],
+      "assumptions": [],
+      "rationale": "当地时刻和衔接细节可帮助判定是否顺利接上计划；检查完仍可能发现冲突。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T075",
+          "quote": "All the times are given in the local timestamps as well. So that you're sort of aware, how to plan things around that if you would want to go out during these stops at different airports.",
+          "role": "basis",
+          "start_char": 25148,
+          "end_char": 25335
+        },
+        {
+          "source_id": "DOC003:T075",
+          "quote": "they do the same exact process for the return journey as well. They tell you all sorts of times and important information that you might need to understand if this is the right flight for you.",
+          "role": "basis",
+          "start_char": 25340,
+          "end_char": 25532
+        },
+        {
+          "source_id": "DOC003:T075",
+          "quote": "it also tells me which day I arrive at. And what is the journey? Duration?",
+          "role": "basis",
+          "start_char": 25073,
+          "end_char": 25147
+        },
+        {
+          "source_id": "DOC003:T077",
+          "quote": "I use both of these very extensively.",
+          "role": "basis",
+          "start_char": 25756,
+          "end_char": 25793
+        },
+        {
+          "source_id": "DOC003:T077",
+          "quote": "All the connections and all the times are right for me, and they work for my schedule. specifically based on what my plans are",
+          "role": "basis",
+          "start_char": 25842,
+          "end_char": 25968
+        },
+        {
+          "source_id": "DOC003:T081",
+          "quote": "I end up doing a lot more research, though, when I run into a situation where things are not as conveniently working out to be the way I wished they were in those cases. I try to just rerun through all of my options. Make sure I'm not missing something.",
+          "role": "basis",
+          "start_char": 27403,
+          "end_char": 27656
+        }
+      ]
+    },
+    {
+      "relation_id": "R026",
+      "source_id": "G042",
+      "target_id": "G002",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "行程需要机场中转。"
+      ],
+      "assumptions": [],
+      "rationale": "较充裕的转机缓冲能减少延误使行程失配的风险，属于整体合适性的一项考虑。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T123",
+          "quote": "as long as the I am at least 1.5 x the Mct. For that airport.",
+          "role": "basis",
+          "start_char": 43228,
+          "end_char": 43289
+        },
+        {
+          "source_id": "DOC003:T123",
+          "quote": "Just to be safe and to account for delays based on the flight length.",
+          "role": "basis",
+          "start_char": 43796,
+          "end_char": 43865
+        },
+        {
+          "source_id": "DOC003:T123",
+          "quote": "I I generally tend to at least go for 1.5 x or 2 x of that for a stopover.",
+          "role": "basis",
+          "start_char": 43866,
+          "end_char": 43940
+        },
+        {
+          "source_id": "DOC003:T107",
+          "quote": "Best results for me is a combination of the logistics in terms of the itinerary that I want the price and the flexibility. All 3 aspects combined. mostly focusing on the 1st 2.",
+          "role": "basis",
+          "start_char": 39706,
+          "end_char": 39882
+        }
+      ]
+    },
+    {
+      "relation_id": "R027",
+      "source_id": "G043",
+      "target_id": "G002",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "本次出行希望保留正常夜间休息。"
+      ],
+      "assumptions": [],
+      "rationale": "理想时段和夜间休息是受访者举出的合适行程考虑因素，红眼仍可为其他条件让步。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T119",
+          "quote": "I don't mind taking a red eye, but I would rather get my night's sleep.",
+          "role": "basis",
+          "start_char": 42839,
+          "end_char": 42910
+        },
+        {
+          "source_id": "DOC003:T119",
+          "quote": "Is it a good time of the day to fly?",
+          "role": "basis",
+          "start_char": 42785,
+          "end_char": 42821
+        },
+        {
+          "source_id": "DOC003:T107",
+          "quote": "Best results for me is a combination of the logistics in terms of the itinerary that I want the price and the flexibility. All 3 aspects combined. mostly focusing on the 1st 2.",
+          "role": "basis",
+          "start_char": 39706,
+          "end_char": 39882
+        }
+      ]
+    },
+    {
+      "relation_id": "R028",
+      "source_id": "G017",
+      "target_id": "G002",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "时刻能配合实际安排是受访者择取合适行程时的重要方面，整体仍要权衡价格与灵活性。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T129",
+          "quote": "It should give me a good itinerary in terms of times, and it should match my situations.",
+          "role": "basis",
+          "start_char": 46866,
+          "end_char": 46954
+        },
+        {
+          "source_id": "DOC003:T107",
+          "quote": "Best results for me is a combination of the logistics in terms of the itinerary that I want the price and the flexibility. All 3 aspects combined. mostly focusing on the 1st 2.",
+          "role": "basis",
+          "start_char": 39706,
+          "end_char": 39882
+        }
+      ]
+    },
+    {
+      "relation_id": "R029",
+      "source_id": "G003",
+      "target_id": "G002",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "受访者把合用价格作为整体选择的主要维度之一，是否合适也依赖行程与灵活性。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T115",
+          "quote": "finding, doing research, and I would do that in terms of finding a good itinerary and finding a good price that works for me. I would also use it to compare different booking websites, just to figure out which one is giving me the best possible combination of options.",
+          "role": "basis",
+          "start_char": 41788,
+          "end_char": 42056
+        },
+        {
+          "source_id": "DOC003:T107",
+          "quote": "Best results for me is a combination of the logistics in terms of the itinerary that I want the price and the flexibility. All 3 aspects combined. mostly focusing on the 1st 2.",
+          "role": "basis",
+          "start_char": 39706,
+          "end_char": 39882
+        }
+      ]
+    },
+    {
+      "relation_id": "R030",
+      "source_id": "G014",
+      "target_id": "G002",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "扩大和保留可调整的候选组合，为找到出行所需的合适方案提供更多机会。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T103",
+          "quote": "They allow me to have more flexibility in terms of finding the right itinerary.",
+          "role": "basis",
+          "start_char": 38192,
+          "end_char": 38271
+        },
+        {
+          "source_id": "DOC003:T107",
+          "quote": "Best results for me is a combination of the logistics in terms of the itinerary that I want the price and the flexibility. All 3 aspects combined. mostly focusing on the 1st 2.",
+          "role": "basis",
+          "start_char": 39706,
+          "end_char": 39882
+        },
+        {
+          "source_id": "DOC003:T129",
+          "quote": "It should show me what the ideal prices are, what sort of combinations of different cities, dates, and times and other filters are available to me that work best for me.",
+          "role": "basis",
+          "start_char": 46955,
+          "end_char": 47124
+        }
+      ]
+    },
+    {
+      "relation_id": "R031",
+      "source_id": "G029",
+      "target_id": "G002",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "本次行程有不可接受的时长。"
+      ],
+      "assumptions": [],
+      "rationale": "过滤超出个人上限的方案能更集中地研究可接受的行程。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T069",
+          "quote": "If I also have a hard limit on the number of hours I want to spend in the sky.",
+          "role": "basis",
+          "start_char": 22088,
+          "end_char": 22166
+        },
+        {
+          "source_id": "DOC003:T069",
+          "quote": "so I can just set that to a more reasonable limit.",
+          "role": "basis",
+          "start_char": 22258,
+          "end_char": 22308
+        },
+        {
+          "source_id": "DOC003:T073",
+          "quote": "the cheapest section ends up being filled with a lot of stuff that's like 40, 50, 60",
+          "role": "basis",
+          "start_char": 23576,
+          "end_char": 23660
+        },
+        {
+          "source_id": "DOC003:T073",
+          "quote": "the best is like a more medium section, like something that balances between price and the time taken.",
+          "role": "basis",
+          "start_char": 23703,
+          "end_char": 23805
+        },
+        {
+          "source_id": "DOC003:T073",
+          "quote": "when I'm booking international, when I'm booking domestic, it's mostly going through the cheapest tab.",
+          "role": "basis",
+          "start_char": 23832,
+          "end_char": 23934
+        }
+      ]
+    },
+    {
+      "relation_id": "R032",
+      "source_id": "G010",
+      "target_id": "G002",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "本次转机时把休息室体验纳入选航班因素。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者明确把能否体验不同机场休息室作为考虑之一，仍须符合本次的主要行程及价格条件。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T123",
+          "quote": "will the lounge at that airport be open at that point of time?",
+          "role": "basis",
+          "start_char": 43998,
+          "end_char": 44060
+        },
+        {
+          "source_id": "DOC003:T123",
+          "quote": "Because I like to visit all sorts of different lounges in different countries.",
+          "role": "basis",
+          "start_char": 44061,
+          "end_char": 44139
+        },
+        {
+          "source_id": "DOC003:T123",
+          "quote": "if I'm in a different city, I wanted to check it out.",
+          "role": "basis",
+          "start_char": 44200,
+          "end_char": 44253
+        },
+        {
+          "source_id": "DOC003:T107",
+          "quote": "Best results for me is a combination of the logistics in terms of the itinerary that I want the price and the flexibility. All 3 aspects combined. mostly focusing on the 1st 2.",
+          "role": "basis",
+          "start_char": 39706,
+          "end_char": 39882
+        }
+      ]
+    },
+    {
+      "relation_id": "R033",
+      "source_id": "G044",
+      "target_id": "G010",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "正在考虑访问某个经停机场的休息室。"
+      ],
+      "assumptions": [],
+      "rationale": "确认开放时段能降低转机时到场却无法访问的风险，还须考虑准入及时间余量。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T123",
+          "quote": "will the lounge at that airport be open at that point of time?",
+          "role": "basis",
+          "start_char": 43998,
+          "end_char": 44060
+        },
+        {
+          "source_id": "DOC003:T123",
+          "quote": "Because I like to visit all sorts of different lounges in different countries.",
+          "role": "basis",
+          "start_char": 44061,
+          "end_char": 44139
+        },
+        {
+          "source_id": "DOC003:T123",
+          "quote": "if I'm in a different city, I wanted to check it out.",
+          "role": "basis",
+          "start_char": 44200,
+          "end_char": 44253
+        },
+        {
+          "source_id": "DOC003:T127",
+          "quote": "go to the airport, go to the correct terminal, figure out. What's the lounge. What's their access policy? What's their timings? Is the renovation going on?",
+          "role": "basis",
+          "start_char": 45830,
+          "end_char": 45985
+        }
+      ]
+    },
+    {
+      "relation_id": "R034",
+      "source_id": "G045",
+      "target_id": "G010",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "计划访问该通行证适用的休息室。"
+      ],
+      "assumptions": [],
+      "rationale": "维持通行证权益扩大能考虑的休息室范围；还需查在经停时段是否营业。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T123",
+          "quote": "I like to maintain global access through priority pass.",
+          "role": "basis",
+          "start_char": 44140,
+          "end_char": 44195
+        },
+        {
+          "source_id": "DOC003:T123",
+          "quote": "will the lounge at that airport be open at that point of time?",
+          "role": "basis",
+          "start_char": 43998,
+          "end_char": 44060
+        },
+        {
+          "source_id": "DOC003:T123",
+          "quote": "Because I like to visit all sorts of different lounges in different countries.",
+          "role": "basis",
+          "start_char": 44061,
+          "end_char": 44139
+        },
+        {
+          "source_id": "DOC003:T123",
+          "quote": "if I'm in a different city, I wanted to check it out.",
+          "role": "basis",
+          "start_char": 44200,
+          "end_char": 44253
+        }
+      ]
+    },
+    {
+      "relation_id": "R035",
+      "source_id": "G048",
+      "target_id": "G010",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "拟使用次数受限卡访问休息室。"
+      ],
+      "assumptions": [],
+      "rationale": "先确认卡是否适用且尚有额度，可避免到达后发现无可用次数。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T127",
+          "quote": "If it's a card with limited access? I need to make sure. Oh, this card does still work at this airport, and it still has remaining balance in terms of usages",
+          "role": "basis",
+          "start_char": 46134,
+          "end_char": 46291
+        },
+        {
+          "source_id": "DOC003:T123",
+          "quote": "will the lounge at that airport be open at that point of time?",
+          "role": "basis",
+          "start_char": 43998,
+          "end_char": 44060
+        },
+        {
+          "source_id": "DOC003:T123",
+          "quote": "Because I like to visit all sorts of different lounges in different countries.",
+          "role": "basis",
+          "start_char": 44061,
+          "end_char": 44139
+        },
+        {
+          "source_id": "DOC003:T123",
+          "quote": "if I'm in a different city, I wanted to check it out.",
+          "role": "basis",
+          "start_char": 44200,
+          "end_char": 44253
+        }
+      ]
+    },
+    {
+      "relation_id": "R036",
+      "source_id": "G046",
+      "target_id": "G010",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [
+        "航班研究时能获取本人的最新可用准入数据。"
+      ],
+      "assumptions": [],
+      "rationale": "在查票时及时看到个人准入可能帮助确定可访问的休息室。现有资料不足以确认该服务可提供实际营业、限额等实时信息。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T125",
+          "quote": "various combinations of these cards that can get me into various lounges at various costs and times during the day.",
+          "role": "basis",
+          "start_char": 44675,
+          "end_char": 44790
+        },
+        {
+          "source_id": "DOC003:T125",
+          "quote": "if I could, input there would be a website that keeps everything updated about what I have and what that would grant me access to. and that would be integrated with skyscanner. That would be wonderful.",
+          "role": "basis",
+          "start_char": 45060,
+          "end_char": 45261
+        },
+        {
+          "source_id": "DOC003:T125",
+          "quote": "I know a few apps that have tried that, but generally it doesn't update well, and it doesn't work well. So I prefer going to the source of the truth for the lounge access and get my information from there, instead of like relying on any 3rd party service to give me that information.",
+          "role": "basis",
+          "start_char": 45262,
+          "end_char": 45545
+        },
+        {
+          "source_id": "DOC003:T127",
+          "quote": "Depends on the issuer of the card. or whatever pass I'm holding.",
+          "role": "basis",
+          "start_char": 45663,
+          "end_char": 45727
+        },
+        {
+          "source_id": "DOC003:T127",
+          "quote": "go to the airport, go to the correct terminal, figure out. What's the lounge. What's their access policy? What's their timings? Is the renovation going on?",
+          "role": "basis",
+          "start_char": 45830,
+          "end_char": 45985
+        },
+        {
+          "source_id": "DOC003:T127",
+          "quote": "If it's a card with limited access? I need to make sure. Oh, this card does still work at this airport, and it still has remaining balance in terms of usages",
+          "role": "basis",
+          "start_char": 46134,
+          "end_char": 46291
+        }
+      ]
+    },
+    {
+      "relation_id": "R037",
+      "source_id": "G049",
+      "target_id": "G051",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "并行查询能代替原本逐一提交的搜索。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者直接把无法同时进行大量组合的搜索与所需时间联系起来。减少重复录入有助于节省用时。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T095",
+          "quote": "you want to do around 500 searches at the same time, because you're doing combinations of city pairs, country pairs, dates. travelers, different classes, all sorts of combinations to make sure what's the best.",
+          "role": "basis",
+          "start_char": 34294,
+          "end_char": 34503
+        },
+        {
+          "source_id": "DOC003:T095",
+          "quote": "You want to do hundreds of searches at the same time, but nobody wants to let you do those searches at the same time.",
+          "role": "basis",
+          "start_char": 34536,
+          "end_char": 34653
+        },
+        {
+          "source_id": "DOC003:T095",
+          "quote": "So it ends up being a very time intensive thing.",
+          "role": "basis",
+          "start_char": 34654,
+          "end_char": 34702
+        },
+        {
+          "source_id": "DOC003:T095",
+          "quote": "You need to find all the possible routes you need to know the different tricks for getting cheaper prices, better pathways, better deals. So all of that goes into play. And it does end up being a significant time investment.",
+          "role": "basis",
+          "start_char": 34766,
+          "end_char": 34990
+        },
+        {
+          "source_id": "DOC003:T149",
+          "quote": "I was able to do research at a much quicker pace. look for much, much more combinations.",
+          "role": "basis",
+          "start_char": 53009,
+          "end_char": 53097
+        },
+        {
+          "source_id": "DOC003:T149",
+          "quote": "if I was able to more accurately research for things while spending less time at it.",
+          "role": "basis",
+          "start_char": 53116,
+          "end_char": 53200
+        }
+      ]
+    },
+    {
+      "relation_id": "R038",
+      "source_id": "G054",
+      "target_id": "G051",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [
+        "集中视图可取得原先需跨站核实的资料。"
+      ],
+      "assumptions": [],
+      "rationale": "减少来回打开网站有望节省用时。若集中资料仍需逐一回源，节时规模无法从原文确定。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T137",
+          "quote": "I don't get to have all of my information at one pace I end up having to visit at least 10 to 12 different sites at a mostly at a minimum. just to make sure I'm hitting all of the right things while making my booking.",
+          "role": "basis",
+          "start_char": 49886,
+          "end_char": 50103
+        },
+        {
+          "source_id": "DOC003:T137",
+          "quote": "There's no one click platform where I can just give it all of my parameters, and it will find the best option for me. I have to invest a lot of time into finding. What's the ideal option?",
+          "role": "basis",
+          "start_char": 49695,
+          "end_char": 49882
+        }
+      ]
+    },
+    {
+      "relation_id": "R039",
+      "source_id": "G055",
+      "target_id": "G051",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "需反复提交搜索时。"
+      ],
+      "assumptions": [],
+      "rationale": "照熟悉路径录入和找筛选项会减少重新学习及定位的时间，受访者明确说多次查询时能节省用时。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T143",
+          "quote": "because the website doesn't change very often the interface remains the same. So I know what's the path I want to take, and how I'm able to do that pretty quickly.",
+          "role": "basis",
+          "start_char": 50981,
+          "end_char": 51144
+        },
+        {
+          "source_id": "DOC003:T145",
+          "quote": "you're quickly able to subconsciously grasp the option that you need and follow that path instead of actively having to search for it.",
+          "role": "basis",
+          "start_char": 52119,
+          "end_char": 52253
+        },
+        {
+          "source_id": "DOC003:T147",
+          "quote": "when you are having to do dozens and dozens of searches, being familiar with the user interface and being able to quickly key in things and search for things just saves you time.",
+          "role": "basis",
+          "start_char": 52494,
+          "end_char": 52672
+        },
+        {
+          "source_id": "DOC003:T151",
+          "quote": "It also depends on how busy I am at that specific moment. If I'm not busy, I don't mind taking slightly longer instead of having to go through the learning curve of learning the new system.",
+          "role": "basis",
+          "start_char": 53606,
+          "end_char": 53795
+        },
+        {
+          "source_id": "DOC003:T155",
+          "quote": "If I'm doing it long term I would definitely do it, even if it's saving me just a couple of minutes, because they add up. but if it's for a specific instance, I might not find it worth it.",
+          "role": "basis",
+          "start_char": 54171,
+          "end_char": 54359
+        }
+      ]
+    },
+    {
+      "relation_id": "R040",
+      "source_id": "G053",
+      "target_id": "G051",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [
+        "一次输入能覆盖当前人工查找需要的参数。"
+      ],
+      "assumptions": [],
+      "rationale": "若一键功能能减少重复比较，可能降低研究时间。仍可能要手动验证足够合适的结果。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T137",
+          "quote": "There's no one click platform where I can just give it all of my parameters, and it will find the best option for me. I have to invest a lot of time into finding. What's the ideal option?",
+          "role": "basis",
+          "start_char": 49695,
+          "end_char": 49882
+        },
+        {
+          "source_id": "DOC003:T149",
+          "quote": "I was able to do research at a much quicker pace. look for much, much more combinations.",
+          "role": "basis",
+          "start_char": 53009,
+          "end_char": 53097
+        },
+        {
+          "source_id": "DOC003:T149",
+          "quote": "if I was able to more accurately research for things while spending less time at it.",
+          "role": "basis",
+          "start_char": 53116,
+          "end_char": 53200
+        }
+      ]
+    },
+    {
+      "relation_id": "R041",
+      "source_id": "G032",
+      "target_id": "G003",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [
+        "行程仍有效，提醒及时且能表达相关约束。"
+      ],
+      "assumptions": [],
+      "rationale": "提醒有助于把握降价，但计划和价格变化很快；受访者也指出难以形成准确的规则。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T085",
+          "quote": "there could be better alert options to just let me know when flight prices drop down. But it's very difficult to come up with accurate rules for exactly what you want.",
+          "role": "basis",
+          "start_char": 30134,
+          "end_char": 30301
+        },
+        {
+          "source_id": "DOC003:T085",
+          "quote": "flight prices are very dynamic as well as your life. Situations are also pretty dynamic.",
+          "role": "basis",
+          "start_char": 30310,
+          "end_char": 30398
+        },
+        {
+          "source_id": "DOC003:T085",
+          "quote": "I don't see much scope for improvement here.",
+          "role": "basis",
+          "start_char": 30952,
+          "end_char": 30996
+        },
+        {
+          "source_id": "DOC003:T087",
+          "quote": "I needed a reminder on a few different routes, just to make sure that if any one of them goes down in price.",
+          "role": "basis",
+          "start_char": 31622,
+          "end_char": 31730
+        },
+        {
+          "source_id": "DOC003:T087",
+          "quote": "I have to make it there, and I have to find a relatively cheap flight to make it there.",
+          "role": "basis",
+          "start_char": 31759,
+          "end_char": 31846
+        },
+        {
+          "source_id": "DOC003:T087",
+          "quote": "that was the only time I set up an alert. And that was through Google flights.",
+          "role": "basis",
+          "start_char": 31850,
+          "end_char": 31928
+        }
+      ]
+    },
+    {
+      "relation_id": "R042",
+      "source_id": "G014",
+      "target_id": "G015",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "先有出发、目的地或时间的大致搜索情境。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者先试多个地理和日期组合，得到感兴趣的线路或日期后才细查。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T031",
+          "quote": "I generally do country to country pairs",
+          "role": "basis",
+          "start_char": 8143,
+          "end_char": 8182
+        },
+        {
+          "source_id": "DOC003:T031",
+          "quote": "So like nearby airports, potential dates. So I try to mix it up with all sorts of options.",
+          "role": "basis",
+          "start_char": 8326,
+          "end_char": 8416
+        },
+        {
+          "source_id": "DOC003:T031",
+          "quote": "if I'm finding something that I'm liking, I might search for that in more detail. Let's say I'm liking a certain city pair, or I'm liking a specific date. Then I might search for options around that I look around the timings that are available.",
+          "role": "basis",
+          "start_char": 8421,
+          "end_char": 8665
+        },
+        {
+          "source_id": "DOC003:T131",
+          "quote": "I would start off by putting a country or a region in the. From then the 2. Then I'd fill out the relative dates. the passenger details and just search for different options.",
+          "role": "basis",
+          "start_char": 47586,
+          "end_char": 47760
+        },
+        {
+          "source_id": "DOC003:T131",
+          "quote": "I would narrow them down based on my filters and different combinations.",
+          "role": "basis",
+          "start_char": 47761,
+          "end_char": 47833
+        }
+      ]
+    },
+    {
+      "relation_id": "R043",
+      "source_id": "G015",
+      "target_id": "G019",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "缩出的候选中有要展开的具体行程。"
+      ],
+      "assumptions": [],
+      "rationale": "先筛出可考虑的航班，打开具体航班后才取得可办理该行程的服务商。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T131",
+          "quote": "I would narrow them down based on my filters and different combinations.",
+          "role": "basis",
+          "start_char": 47761,
+          "end_char": 47833
+        },
+        {
+          "source_id": "DOC003:T131",
+          "quote": "Once I've settled on a couple of itineraries, I would check out which one of them is giving me the best price which one of them works out best for me overall.",
+          "role": "basis",
+          "start_char": 47834,
+          "end_char": 47992
+        },
+        {
+          "source_id": "DOC003:T075",
+          "quote": "It shows me different websites that can allow me to book this itinerary. In this specific case it's only the airline. Sometimes there are various other trip providers that provide this trip.",
+          "role": "basis",
+          "start_char": 24452,
+          "end_char": 24642
+        }
+      ]
+    },
+    {
+      "relation_id": "R044",
+      "source_id": "G019",
+      "target_id": "G020",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "同一行程已选定供比价。"
+      ],
+      "assumptions": [],
+      "rationale": "所描述的流程先获得该行程的服务商列表，再看多个服务商的价、评分和实际成本。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T075",
+          "quote": "It shows me different websites that can allow me to book this itinerary. In this specific case it's only the airline. Sometimes there are various other trip providers that provide this trip.",
+          "role": "basis",
+          "start_char": 24452,
+          "end_char": 24642
+        },
+        {
+          "source_id": "DOC003:T077",
+          "quote": "I look at the price. I take a look at the rating, and I often visit multiple providers from this page.",
+          "role": "basis",
+          "start_char": 26073,
+          "end_char": 26175
+        },
+        {
+          "source_id": "DOC003:T077",
+          "quote": "Sometimes prices increase, though that's pretty rare, and you can compare discounts on different providers. The final costs on different providers.",
+          "role": "basis",
+          "start_char": 26343,
+          "end_char": 26490
+        }
+      ]
+    },
+    {
+      "relation_id": "R045",
+      "source_id": "G019",
+      "target_id": "G022",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "从聚合站的具体服务商列表办理。"
+      ],
+      "assumptions": [],
+      "rationale": "先显示选中行程的服务商，随后针对所选服务商跳到已带入的行程页面。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T075",
+          "quote": "It shows me different websites that can allow me to book this itinerary. In this specific case it's only the airline. Sometimes there are various other trip providers that provide this trip.",
+          "role": "basis",
+          "start_char": 24452,
+          "end_char": 24642
+        },
+        {
+          "source_id": "DOC003:T077",
+          "quote": "You can click for every provider, and it takes you to their page with all the itinerary already loaded in, so you can compare prices.",
+          "role": "basis",
+          "start_char": 26209,
+          "end_char": 26342
+        }
+      ]
+    },
+    {
+      "relation_id": "R046",
+      "source_id": "G018",
+      "target_id": "G031",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "查看所选行程后发现时间或其他安排不符合预期。"
+      ],
+      "assumptions": [],
+      "rationale": "同一轮研究中先检查详情才发现不合适，这一发现触发后续回头重查。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T077",
+          "quote": "I use both of these very extensively.",
+          "role": "basis",
+          "start_char": 25756,
+          "end_char": 25793
+        },
+        {
+          "source_id": "DOC003:T077",
+          "quote": "All the connections and all the times are right for me, and they work for my schedule. specifically based on what my plans are",
+          "role": "basis",
+          "start_char": 25842,
+          "end_char": 25968
+        },
+        {
+          "source_id": "DOC003:T081",
+          "quote": "I end up doing a lot more research, though, when I run into a situation where things are not as conveniently working out to be the way I wished they were in those cases. I try to just rerun through all of my options. Make sure I'm not missing something.",
+          "role": "basis",
+          "start_char": 27403,
+          "end_char": 27656
+        }
+      ]
+    },
+    {
+      "relation_id": "R047",
+      "source_id": "G020",
+      "target_id": "G023",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "已有行程，且经比较选定服务商。"
+      ],
+      "assumptions": [],
+      "rationale": "原文流程先决定行程和服务商，之后在选定服务商处录入旅客资料。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T131",
+          "quote": "Once I've settled on a couple of itineraries, I would check out which one of them is giving me the best price which one of them works out best for me overall.",
+          "role": "basis",
+          "start_char": 47834,
+          "end_char": 47992
+        },
+        {
+          "source_id": "DOC003:T131",
+          "quote": "once I've finalized my itinerary as well as the booking provider, I would then just go ahead, enter in all my details and pay for the booking through my card.",
+          "role": "basis",
+          "start_char": 48315,
+          "end_char": 48473
+        },
+        {
+          "source_id": "DOC003:T103",
+          "quote": "once I've found the right itinerary. For myself, they allow me to find the best price for that itinerary. comparing all of the different booking options.",
+          "role": "basis",
+          "start_char": 38280,
+          "end_char": 38433
+        }
+      ]
+    },
+    {
+      "relation_id": "R048",
+      "source_id": "G022",
+      "target_id": "G023",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "从聚合站进入服务商订票端时。"
+      ],
+      "assumptions": [],
+      "rationale": "从聚合站进入带航班的行程页之后，才开始填写个人资料。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T133",
+          "quote": "It links you to the others who can do the bookings.",
+          "role": "basis",
+          "start_char": 48664,
+          "end_char": 48715
+        },
+        {
+          "source_id": "DOC003:T135",
+          "quote": "It will take me to the itinerary page of whichever partner I've selected.",
+          "role": "basis",
+          "start_char": 48962,
+          "end_char": 49035
+        },
+        {
+          "source_id": "DOC003:T135",
+          "quote": "the flight details will already be filled in the day I'm flying which flight I'm taking. Which flight I'm returning on.",
+          "role": "basis",
+          "start_char": 49039,
+          "end_char": 49158
+        },
+        {
+          "source_id": "DOC003:T135",
+          "quote": "the page that you land on, where you start to put in your details.",
+          "role": "basis",
+          "start_char": 49277,
+          "end_char": 49343
+        }
+      ]
+    },
+    {
+      "relation_id": "R049",
+      "source_id": "G023",
+      "target_id": "G024",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "采用受访者所说的现金付费流程。"
+      ],
+      "assumptions": [],
+      "rationale": "当事人明确说在选定两者后先补必要个人信息，随后用信用卡付款。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T031",
+          "quote": "Once I've finalized on an itinerary and on a provider. I just fill out my information. If they need my passport details, my date of birth. My legal name and other details fill out the declaration forms. And I just pay the amount through my credit card website.",
+          "role": "basis",
+          "start_char": 10439,
+          "end_char": 10699
+        },
+        {
+          "source_id": "DOC003:T131",
+          "quote": "once I've finalized my itinerary as well as the booking provider, I would then just go ahead, enter in all my details and pay for the booking through my card.",
+          "role": "basis",
+          "start_char": 48315,
+          "end_char": 48473
+        }
+      ]
+    },
+    {
+      "relation_id": "R050",
+      "source_id": "G035",
+      "target_id": "G036",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "所选航班拟用积分兑换。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者描述登录后先看是否有有限的奖赏座位，有位可用时再预订兑换。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T055",
+          "quote": "log into the airline website to check the availability on whatever itinerary that you've decided on.",
+          "role": "basis",
+          "start_char": 16652,
+          "end_char": 16752
+        },
+        {
+          "source_id": "DOC003:T055",
+          "quote": "they're limited in quantity. So you need to be logged in to be able to see those and to be able to book those.",
+          "role": "basis",
+          "start_char": 16817,
+          "end_char": 16927
+        },
+        {
+          "source_id": "DOC003:T057",
+          "quote": "if I have to make a points or an award booking, I'd log on to the airline that I have a loyalty account with where I have my points.",
+          "role": "basis",
+          "start_char": 17580,
+          "end_char": 17712
+        },
+        {
+          "source_id": "DOC003:T057",
+          "quote": "But I don't personally use those.",
+          "role": "basis",
+          "start_char": 17543,
+          "end_char": 17576
+        },
+        {
+          "source_id": "DOC003:T057",
+          "quote": "I use skyscatter when I'm not planning to make an award booking.",
+          "role": "basis",
+          "start_char": 17713,
+          "end_char": 17777
+        }
+      ]
+    }
+  ],
+  "reassessments": [],
+  "relation_review": {
+    "status": "checked_relations_found",
+    "checked_scope": [
+      "specialization",
+      "operationalization",
+      "contribution",
+      "precedes",
+      "本人及亲友订票用途、综合行程条件、时刻和末班车的条件特例",
+      "初搜细查、服务商跳转、填资料及支付；现金购票和积分兑换的阶段边界",
+      "现行降价提醒及改进、价格参照的替代方式、休息室的现用来源与集成愿望",
+      "并行覆盖、效率和准确性，以及汇总资料、一键与熟悉界面"
+    ],
+    "reason": "按同一问答、连续操作与跨轮澄清逐项检查方向与结果。对照四类联系，保留明确依据和实际评过的待定或否定项。相似主题、替代工具、个别质量维度及先后操作不足以证明整组充分。"
+  }
+}

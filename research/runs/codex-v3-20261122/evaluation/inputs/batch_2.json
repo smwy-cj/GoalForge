@@ -1,0 +1,5367 @@
+{
+  "batch": "batch_2",
+  "documents": [
+    {
+      "document": "DOC014",
+      "ref_set": "rq2",
+      "goal_count": 42,
+      "relation_count": 26,
+      "group_count": 3,
+      "goals": [
+        {
+          "goal_id": "G001",
+          "statement": "按小时查看次日实际出门时段的气温",
+          "actor": "受访者",
+          "conditions": [
+            "日常通常提前一天查，主要看早晨上课前实际外出时的气温。天气页通常优先看气温和降雨机会。",
+            "需要精细到小时，使用小时标签。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC014:T001",
+            "DOC014:T003",
+            "DOC014:T005",
+            "DOC014:T033"
+          ]
+        },
+        {
+          "goal_id": "G002",
+          "statement": "按小时查看次日出门时段的降雨概率",
+          "actor": "受访者",
+          "conditions": [
+            "天气页通常优先看这一信息与气温。受访者通常将 25% 以上当作较可能下雨的个人判断。",
+            "这项查询服务日常出门准备。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC014:T001",
+            "DOC014:T003",
+            "DOC014:T005"
+          ]
+        },
+        {
+          "goal_id": "G003",
+          "statement": "按次日户外气温提前选择厚外套或薄外套",
+          "actor": "受访者",
+          "conditions": [
+            "日常通常前一天为出门做准备。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC014:T001"
+          ]
+        },
+        {
+          "goal_id": "G004",
+          "statement": "遇到特别冷的天气时可改乘公交以避免骑车受冷",
+          "actor": "受访者",
+          "conditions": [
+            "这是受访者根据气温可能采取的选择，严寒程度没有给出数值阈值。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC014:T001"
+          ]
+        },
+        {
+          "goal_id": "G005",
+          "statement": "预报有雨时出门带伞",
+          "actor": "受访者",
+          "conditions": [
+            "依据降雨预报做日常出门准备。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC014:T001"
+          ]
+        },
+        {
+          "goal_id": "G006",
+          "statement": "在打开网站时直接看到自己所查城市的天气，无需先登录",
+          "actor": "受访者",
+          "conditions": [
+            "受访者通常经 Google 打开网站，且很少登录。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC014:T005",
+            "DOC014:T061"
+          ]
+        },
+        {
+          "goal_id": "G007",
+          "statement": "本地有重要恶劣天气且尚未从新闻得知时，可先从天气网站获知事件",
+          "actor": "受访者",
+          "conditions": [
+            "假设性使用。受访者没在自己所在城市亲历过所问的极端情境。佛罗里达、台湾及美国龙卷风是访谈例子。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC014:T011"
+          ]
+        },
+        {
+          "goal_id": "G008",
+          "statement": "收到本地恶劣天气警报后，打开通知查看严重程度及事件详情",
+          "actor": "受访者",
+          "conditions": [
+            "受访者的假设做法，台风举例。此动作以已经收到警报为前提。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC014:T014",
+            "DOC014:T015"
+          ]
+        },
+        {
+          "goal_id": "G009",
+          "statement": "在本地恶劣天气的警报场景中查阅防护建议，以判断合适的应对措施",
+          "actor": "受访者",
+          "conditions": [
+            "受访者通常想到地方当局或政府气象机构等来源，按严重程度与所给信息判断。撤离、就地避难、不外出或携带伞与雨衣是举例。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC014:T014",
+            "DOC014:T015"
+          ]
+        },
+        {
+          "goal_id": "G010",
+          "statement": "根据已知的恶劣天气严重程度和详情调整当天安排",
+          "actor": "受访者",
+          "conditions": [
+            "假设收到本地恶劣天气警报并了解情况。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC014:T014",
+            "DOC014:T015"
+          ]
+        },
+        {
+          "goal_id": "G011",
+          "statement": "刚知道会去旅行时就粗估目的地天气",
+          "actor": "受访者",
+          "conditions": [
+            "通常提前几周开始。可以查询能找到的历史天气，或查看可用的未来预报，包括月度预报。提前数周的结果仅供估计。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC014:T017",
+            "DOC014:T019"
+          ]
+        },
+        {
+          "goal_id": "G012",
+          "statement": "用目的地天气评估计划中的旅行活动是否合适",
+          "actor": "受访者",
+          "conditions": [
+            "旅行准备会关注气温、降水，也会按活动需要查看云量。云量影响需要阳光或晴空的活动，可能导致重新考虑或取消，受访者以海滩度假和天文观测为例。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC014:T017"
+          ]
+        },
+        {
+          "goal_id": "G013",
+          "statement": "临近出发前几天复核目的地天气，获得更可靠的最终判断依据",
+          "actor": "受访者",
+          "conditions": [
+            "受访者按经验认为至少提前约两三天时通常已较可靠。这个时长是约数，未保证准确性。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC014:T017",
+            "DOC014:T019"
+          ]
+        },
+        {
+          "goal_id": "G014",
+          "statement": "尽量到临近日期再根据出发前几天的最终气温判断是否成行",
+          "actor": "受访者",
+          "conditions": [
+            "受访者给的是建议。即使较小的预报误差也可能改变决定。提前约两三天读数通常较可靠，仍存在偏差。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC014:T019"
+          ]
+        },
+        {
+          "goal_id": "G015",
+          "statement": "看到天气页面显示低于 0°C 的气温时，想用截图在社交平台分享",
+          "actor": "受访者",
+          "conditions": [
+            "家乡少有零下气温。已在考虑，尚未实际分享。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC014:T027"
+          ]
+        },
+        {
+          "goal_id": "G016",
+          "statement": "查看当日最低和最高气温，掌握全天气温范围",
+          "actor": "受访者",
+          "conditions": [
+            "天气页面作为主要信息之一显示日最低及最高气温。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC014:T031"
+          ]
+        },
+        {
+          "goal_id": "G017",
+          "statement": "查看天气页面的晴天或多云等天空状况",
+          "actor": "受访者",
+          "conditions": [
+            "属页面能满足基本查看需求的主要信息。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC014:T031"
+          ]
+        },
+        {
+          "goal_id": "G018",
+          "statement": "按早上、下午、傍晚和夜间查看表格中的日内天气变化",
+          "actor": "受访者",
+          "conditions": [
+            "通过分时段表格直接获取主要天气信息，包括各时段的气温、云量和降雨概率。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC014:T031",
+            "DOC014:T033"
+          ]
+        },
+        {
+          "goal_id": "G019",
+          "statement": "在需要更细时间粒度时通过小时标签查看逐小时天气",
+          "actor": "受访者",
+          "conditions": [
+            "与分时段预报相同的气温、云量和降雨概率可逐小时查看，同一视图还有风速。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC014:T033"
+          ]
+        },
+        {
+          "goal_id": "G020",
+          "statement": "点开具体小时以查看该时刻更细的天气指标",
+          "actor": "受访者",
+          "conditions": [
+            "指标包括湿度、紫外线指数、体感温度。受访者用湿度会影响对温度的感受解释详情的作用。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC014:T033"
+          ]
+        },
+        {
+          "goal_id": "G021",
+          "statement": "按所需天气信息切换不同标签",
+          "actor": "受访者",
+          "conditions": [
+            "当前标签提供多种信息。受访者举出小时、周末、月度与雷达等。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC014:T033"
+          ]
+        },
+        {
+          "goal_id": "G022",
+          "statement": "偏好使用纯黑或纯白背景的天气页面，以改善观感",
+          "actor": "受访者",
+          "conditions": [
+            "个人提议，源于不喜欢当前的暗淡蓝色。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC014:T035"
+          ]
+        },
+        {
+          "goal_id": "G023",
+          "statement": "查看天气时尽量少受到过多广告分散注意力",
+          "actor": "受访者",
+          "conditions": [
+            "受访者可理解一两个广告，认为多条广告叠加视频广告太多。数字是接受程度的例子。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC014:T037"
+          ]
+        },
+        {
+          "goal_id": "G024",
+          "statement": "滚动浏览天气页面时避免突然弹出的广告视频打断查看",
+          "actor": "受访者",
+          "conditions": [
+            "受访者描述滚动触发弹窗使快速查询分心。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC014:T037"
+          ]
+        },
+        {
+          "goal_id": "G025",
+          "statement": "维持能迅速看完所需天气信息并离开网页的日常用法",
+          "actor": "受访者",
+          "conditions": [
+            "早晨通常只查几十秒，极端天气时可能多看几分钟。时长用于说明个人用法。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC014:T037",
+            "DOC014:T041"
+          ]
+        },
+        {
+          "goal_id": "G026",
+          "statement": "日常短时查询继续使用免费方式",
+          "actor": "受访者",
+          "conditions": [
+            "不经常用时个人认为无须为免广告升级。如果每天使用超过约二三十分钟才可能考虑，这个时长是举例的个人权衡。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC014:T041"
+          ]
+        },
+        {
+          "goal_id": "G027",
+          "statement": "希望在天气网站的雷达图上查看更细的天气分布和更多参数",
+          "actor": "受访者",
+          "conditions": [
+            "云量之外，雪覆盖和降水是举例，受访者以其他服务的更详细雷达作为对照。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC014:T043"
+          ]
+        },
+        {
+          "goal_id": "G028",
+          "statement": "希望天气网站的雷达地图更直观易懂",
+          "actor": "受访者",
+          "conditions": [
+            "受访者以另一款服务的直观雷达地图作对照。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC014:T043"
+          ]
+        },
+        {
+          "goal_id": "G029",
+          "statement": "查看天气时方便访问自己已设的常看城市",
+          "actor": "受访者",
+          "conditions": [
+            "个人常看现居城市和来自的印度城市。网站可通过星标标记偏爱的城市，受访者本人是否用过星标未确认。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC014:T045",
+            "DOC014:T071"
+          ]
+        },
+        {
+          "goal_id": "G030",
+          "statement": "通过网站单位下拉选项切换为偏好的摄氏气温",
+          "actor": "受访者",
+          "conditions": [
+            "受访者当前遇到的默认单位为华氏。现有选项可在摄氏和华氏之间切换。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC014:T047"
+          ]
+        },
+        {
+          "goal_id": "G031",
+          "statement": "从天气网站主页获取各地的重要天气事件提示",
+          "actor": "受访者",
+          "conditions": [
+            "现有主页板块可见全球重要事件，范围包含本地以外的地方。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC014:T051"
+          ]
+        },
+        {
+          "goal_id": "G032",
+          "statement": "点开天气网站的新闻页查看重要天气事件详情",
+          "actor": "受访者",
+          "conditions": [
+            "从主页中的事件入口打开站内新闻。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC014:T051",
+            "DOC014:T053"
+          ]
+        },
+        {
+          "goal_id": "G033",
+          "statement": "日常在电脑浏览网页时通常把天气推送保持关闭",
+          "actor": "受访者",
+          "conditions": [
+            "受访者已关闭，符合个人偏好。选择开启时有例外。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC014:T055",
+            "DOC014:T057"
+          ]
+        },
+        {
+          "goal_id": "G034",
+          "statement": "选择开启日常通知时，获取通常每天一条次日天气重点摘要",
+          "actor": "受访者",
+          "conditions": [
+            "受访者平时关闭日常通知。这里保留的是主动开启选项的情形。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC014:T055",
+            "DOC014:T057"
+          ]
+        },
+        {
+          "goal_id": "G035",
+          "statement": "通过 Chrome 的天气网站权限控制是否接收通知",
+          "actor": "受访者",
+          "conditions": [
+            "Chrome 站点设置有通知权限，设为允许时网站可以给受访者发通知。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC014:T057",
+            "DOC014:T058",
+            "DOC014:T059"
+          ]
+        },
+        {
+          "goal_id": "G036",
+          "statement": "在位置数据确实只保存在个人本地缓存的情况下，能自行清除该数据",
+          "actor": "受访者",
+          "conditions": [
+            "受访者猜测其城市设置存在本地 Chrome 缓存且没有其他副本，希望能清除后不必担心存在别处。缓存和存储架构未经确认。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC014:T061"
+          ]
+        },
+        {
+          "goal_id": "G037",
+          "statement": "在登录情境中避免邮箱和已设置城市一起泄露，让他人据此辨认或推测其来自哪里",
+          "actor": "受访者",
+          "conditions": [
+            "受访者的担忧限于登录后资料可能泄露的情境，整体对隐私没有太大顾虑。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC014:T061"
+          ]
+        },
+        {
+          "goal_id": "G038",
+          "statement": "继续用 Windy 浏览细致、含动画的雷达信息",
+          "actor": "受访者",
+          "conditions": [
+            "目前会并用该服务，主要为雷达。受访者尤其喜欢雷达动画。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC014:T067"
+          ]
+        },
+        {
+          "goal_id": "G039",
+          "statement": "希望也能在 Weather.com 查看雷达动画",
+          "actor": "受访者",
+          "conditions": [
+            "受访者参考在并行产品看到的动画，提出可以考虑。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC014:T066",
+            "DOC014:T067"
+          ]
+        },
+        {
+          "goal_id": "G040",
+          "statement": "希望为出行或户外活动查到具体地点的细粒度天气信息",
+          "actor": "受访者",
+          "conditions": [
+            "在城市级或州级预报代表不了地点时使用。偏远酒店、徒步线路、登山处为例。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC014:T067"
+          ]
+        },
+        {
+          "goal_id": "G041",
+          "statement": "切换天气标签后希望更容易读到更新信息，无须为确认变化反复滚动",
+          "actor": "受访者",
+          "conditions": [
+            "受访者建议让相关界面内容更紧凑、放得更近，以减少大块广告隔断，并将此列作优先事项。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC014:T069"
+          ]
+        },
+        {
+          "goal_id": "G042",
+          "statement": "希望 Weather.com 的雷达整体更好用，让自己愿意浏览和享用雷达信息",
+          "actor": "受访者",
+          "conditions": [
+            "受访者说若雷达做得足够好，可能考虑仅为它付费。这是条件性意愿。没有给出改善充分程度的标准。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC014:T043",
+            "DOC014:T067"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "relation_id": "R001",
+          "type": "specialization",
+          "status": "supported",
+          "source_id": "G001",
+          "target_id": "G019",
+          "rationale": "同是获取逐小时预报，起点把时段和所查项目具体到日常出门时的气温。"
+        },
+        {
+          "relation_id": "R002",
+          "type": "specialization",
+          "status": "supported",
+          "source_id": "G002",
+          "target_id": "G019",
+          "rationale": "查询逐小时预报具体到受访者次日外出那段时间的降雨概率。"
+        },
+        {
+          "relation_id": "R003",
+          "type": "specialization",
+          "status": "proposed",
+          "source_id": "G007",
+          "target_id": "G031",
+          "rationale": "两端结果都是见到重要天气事件。本地严重事件可属全球性入口覆盖范围，但首次得知的场景并未说一定经主页。"
+        },
+        {
+          "relation_id": "R004",
+          "type": "specialization",
+          "status": "proposed",
+          "source_id": "G040",
+          "target_id": "G011",
+          "rationale": "具体地点天气可以是目的地天气的更窄对象。受访者举例明确地点粒度，但没有说明此类查询发生在行程刚确定时。"
+        },
+        {
+          "relation_id": "R005",
+          "type": "operationalization",
+          "status": "supported",
+          "source_id": "G001",
+          "target_id": "G003",
+          "rationale": "受访者把查户外气温明确作为厚薄外套选择的具体做法。"
+        },
+        {
+          "relation_id": "R006",
+          "type": "operationalization",
+          "status": "supported",
+          "source_id": "G035",
+          "target_id": "G033",
+          "rationale": "受访者讲述保持关闭，并在追问中指出可通过 Chrome 的站点通知权限设置。"
+        },
+        {
+          "relation_id": "R007",
+          "type": "operationalization",
+          "status": "rejected",
+          "source_id": "G038",
+          "target_id": "G039",
+          "rationale": "Windy 的动画查看发生在另一服务，只能替代获取动画的渠道。目标是 Weather.com 中的动画查看能力。"
+        },
+        {
+          "relation_id": "R008",
+          "type": "operationalization",
+          "status": "rejected",
+          "source_id": "G019",
+          "target_id": "G018",
+          "rationale": "小时标签提供更细粒度的替代查看路径。使用它不会提供早、午、晚和夜间的分时段表格。"
+        },
+        {
+          "relation_id": "R009",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G001",
+          "target_id": "G004",
+          "rationale": "出门时段的气温读数帮助决定是否放弃骑行，查询本身不改变出行方式。"
+        },
+        {
+          "relation_id": "R010",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G002",
+          "target_id": "G005",
+          "rationale": "降雨概率可帮助提前知道应准备伞，带伞仍需受访者实际行动。"
+        },
+        {
+          "relation_id": "R011",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G018",
+          "target_id": "G025",
+          "rationale": "分时段表把主要天气项放在同一处，帮助受访者快速看完所需信息。"
+        },
+        {
+          "relation_id": "R012",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G023",
+          "target_id": "G025",
+          "rationale": "受访者直接指出过多广告分心，减少这类干扰有助于维持短时查询。"
+        },
+        {
+          "relation_id": "R013",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G024",
+          "target_id": "G025",
+          "rationale": "受访者将滚动弹出的视频描述为分心原因之一。避免这种弹出有助于延续快速查看。"
+        },
+        {
+          "relation_id": "R014",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G041",
+          "target_id": "G025",
+          "rationale": "读到切换后的信息而无需上下反复滚动，减少快速查完过程中的额外步骤。"
+        },
+        {
+          "relation_id": "R015",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G008",
+          "target_id": "G010",
+          "rationale": "受访者说明事件严重程度与信息会影响其当天安排。打开并读到详情有助于后续调整。"
+        },
+        {
+          "relation_id": "R016",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G009",
+          "target_id": "G010",
+          "rationale": "了解建议如何行动可帮助受访者调整安排，可能的措施随严重程度不同。"
+        },
+        {
+          "relation_id": "R017",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G027",
+          "target_id": "G042",
+          "rationale": "受访者用更细内容、更多参数举例说明雷达如何改进。它们可以增添雷达体验的价值。"
+        },
+        {
+          "relation_id": "R018",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G028",
+          "target_id": "G042",
+          "rationale": "受访者把直观作为较好雷达的特征，改善直观性有助于总体好用。"
+        },
+        {
+          "relation_id": "R019",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G039",
+          "target_id": "G042",
+          "rationale": "受访者喜欢在并行产品看动画，愿考虑将其加入，说明动画可提升其浏览和享用雷达的体验。"
+        },
+        {
+          "relation_id": "R020",
+          "type": "precedes",
+          "status": "supported",
+          "source_id": "G019",
+          "target_id": "G020",
+          "rationale": "受访者依次讲到进入小时标签，再点击具体小时看更多指标。"
+        },
+        {
+          "relation_id": "R021",
+          "type": "precedes",
+          "status": "supported",
+          "source_id": "G021",
+          "target_id": "G041",
+          "rationale": "受访者描述点击下一个标签之后，上下滚动确认内容变化。切换先于目标中的更新内容阅读。"
+        },
+        {
+          "relation_id": "R022",
+          "type": "precedes",
+          "status": "supported",
+          "source_id": "G035",
+          "target_id": "G034",
+          "rationale": "站点通知权限先被允许，之后天气站才会按其用法发通知摘要。"
+        },
+        {
+          "relation_id": "R023",
+          "type": "precedes",
+          "status": "supported",
+          "source_id": "G031",
+          "target_id": "G032",
+          "rationale": "受访者描述先有首页重要事件入口，再点开看新闻页的详情。"
+        },
+        {
+          "relation_id": "R024",
+          "type": "precedes",
+          "status": "proposed",
+          "source_id": "G008",
+          "target_id": "G009",
+          "rationale": "受访者先提读通知详情再提建议，但建议可能同时显示或来自其他渠道。实际结果是否有固定先后待确认。"
+        },
+        {
+          "relation_id": "R025",
+          "type": "precedes",
+          "status": "supported",
+          "source_id": "G011",
+          "target_id": "G013",
+          "rationale": "受访者给出从刚知道时估计，到越近日期越可靠并在前几天复核的时间顺序。"
+        },
+        {
+          "relation_id": "R026",
+          "type": "precedes",
+          "status": "supported",
+          "source_id": "G013",
+          "target_id": "G014",
+          "rationale": "受访者建议临近时先获得最终气温读数，再据此定是否成行。"
+        }
+      ],
+      "refinement_groups": [
+        {
+          "group_id": "F001",
+          "parent_id": "G042",
+          "child_ids": [
+            "G027",
+            "G028",
+            "G039"
+          ],
+          "status": "proposed",
+          "completeness": "partial",
+          "rationale": "访谈提出更多和更细的雷达参数、更直观的地图及动画。这些都能提升浏览体验。受访者未说明它们是否共同构成充分的雷达改善。",
+          "checks": [
+            {
+              "kind": "normal",
+              "origin": "analysis_assumption",
+              "outcome": "supports",
+              "scenario": "假设受访者在浏览雨雪分布时能够看见细致数据、轻松读图并回放变化。",
+              "rationale": "三项改进共同覆盖受访者举的参数和浏览体验示例。"
+            },
+            {
+              "kind": "exception",
+              "origin": "analysis_assumption",
+              "outcome": "counterexample",
+              "scenario": "假设雷达已具备三项改进，但数据更新过迟，受访者仍认为它无法用于所需查看。",
+              "rationale": "三项结果可以同时实现，整体雷达体验仍可能达不到受访者所希望的程度。"
+            }
+          ]
+        },
+        {
+          "group_id": "F002",
+          "parent_id": "G025",
+          "child_ids": [
+            "G023",
+            "G024",
+            "G041"
+          ],
+          "status": "proposed",
+          "completeness": "partial",
+          "rationale": "减少广告量和视频弹窗，改善切换后内容的可读性，能够减少访谈列出的三个查阅障碍。快速看完所需信息仍依赖页面本身能否及时提供内容。",
+          "checks": [
+            {
+              "kind": "normal",
+              "origin": "analysis_assumption",
+              "outcome": "supports",
+              "scenario": "假设网站当前提供所需的基本天气，且标签迅速响应，受访者能在去除显著干扰后快速看完。",
+              "rationale": "广告、弹窗和间距改善可以减少分心和反复滚动。"
+            },
+            {
+              "kind": "exception",
+              "origin": "analysis_assumption",
+              "outcome": "counterexample",
+              "scenario": "假设广告少、没有弹出视频且界面紧凑，但次日出门时段的气温始终加载不出来。",
+              "rationale": "三个子目标都可达到，受访者仍不能迅速看完需要的天气。"
+            }
+          ]
+        },
+        {
+          "group_id": "F003",
+          "parent_id": "G010",
+          "child_ids": [
+            "G008",
+            "G009"
+          ],
+          "status": "proposed",
+          "completeness": "partial",
+          "rationale": "查明事件详情和查阅防护建议经原文支持，可为调整一天提供依据。受访者能采取何种安排调整，与仅取得信息不同。",
+          "checks": [
+            {
+              "kind": "normal",
+              "origin": "analysis_assumption",
+              "outcome": "supports",
+              "scenario": "假设警报是当地事件且明确给出避免外出的建议，受访者可改变原本安排。",
+              "rationale": "事件详情和建议共同帮助选择调整，但实际改变安排仍要由人执行。"
+            },
+            {
+              "kind": "exception",
+              "origin": "analysis_assumption",
+              "outcome": "counterexample",
+              "scenario": "假设受访者已经读到事件严重程度与防护建议，但当天活动受不可改变的外部约束，仍沿用原有安排。",
+              "rationale": "查阅结果全部满足时，实际调整可以仍未发生。"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "set": "rq2",
+          "reference_id": "G1",
+          "reference_text": "Daily Weather Check: The user wants to check the temperature daily to decide on clothing and transportation, such as using a bike or bus.",
+          "reference_kind": "human_goal",
+          "source_turns": [
+            "DOC014:T001"
+          ],
+          "reference_status": "supported",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC014-G01+DOC014-G02",
+            "run01": "G001+G003",
+            "run02": "G001+G002",
+            "run03": "G001+G003+G004"
+          },
+          "prev_rationale": "衣物与交通",
+          "paper_rq2_score": 2
+        },
+        {
+          "set": "rq2",
+          "reference_id": "G2",
+          "reference_text": "Rain Forecast Monitoring: To prepare for rain, the user checks precipitation probabilities, ensuring they carry an umbrella if necessary.",
+          "reference_kind": "human_goal",
+          "source_turns": [
+            "DOC014:T001",
+            "DOC014:T005"
+          ],
+          "reference_status": "supported",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC014-G03",
+            "run01": "G002",
+            "run02": "G003",
+            "run03": "G002+G005"
+          },
+          "prev_rationale": "雨具与降雨",
+          "paper_rq2_score": 2
+        },
+        {
+          "set": "rq2",
+          "reference_id": "G3",
+          "reference_text": "Weather Alerts for Extreme Conditions: In cases of severe weather events, they rely on weather.com to provide essential safety information.",
+          "reference_kind": "human_goal",
+          "source_turns": [
+            "DOC014:T011",
+            "DOC014:T013",
+            "DOC014:T015"
+          ],
+          "reference_status": "qualified",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC014-G05+DOC014-G06",
+            "run01": "G004+G006",
+            "run02": "G006+G007+G008",
+            "run03": "G006+G007+G009"
+          },
+          "prev_rationale": "本人从未经历，安全信息为假设用途，不当现实保证",
+          "paper_rq2_score": 1
+        },
+        {
+          "set": "rq2",
+          "reference_id": "G4",
+          "reference_text": "Trip Planning: For travel, the user looks at long-term forecasts, including cloud coverage, temperature, and historical weather data, to adjust plans.",
+          "reference_kind": "human_goal",
+          "source_turns": [
+            "DOC014:T017",
+            "DOC014:T019"
+          ],
+          "reference_status": "supported",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC014-G04",
+            "run01": "G008+G009+G010",
+            "run02": "G010+G011+G012",
+            "run03": "G012+G013+G014"
+          },
+          "prev_rationale": "长期估计与临近决定",
+          "paper_rq2_score": 2
+        },
+        {
+          "set": "rq2",
+          "reference_id": "G5",
+          "reference_text": "Interest in Advanced Radar Features: They would use weather.com more if it offered a detailed radar with interactive animations like other weather apps.",
+          "reference_kind": "human_goal",
+          "source_turns": [
+            "DOC014:T043",
+            "DOC014:T067"
+          ],
+          "reference_status": "qualified",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 1
+          },
+          "prev_goal_maps": {
+            "old": "DOC014-G11",
+            "run01": "G014",
+            "run02": "G018",
+            "run03": "G020"
+          },
+          "prev_rationale": "run03有雷达参数缺明确动画，付费/更多使用仅条件性愿望",
+          "paper_rq2_score": 0
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A1",
+          "reference_text": "Checking temperature and precipitation levels for the day.",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC014:T001",
+            "DOC014:T005"
+          ],
+          "reference_status": "background",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC014-G01+DOC014-G03",
+            "run01": "G001+G002",
+            "run02": "G001+G003",
+            "run03": "G001+G002"
+          },
+          "prev_rationale": "温度降雨",
+          "paper_rq2_score": 2
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A2",
+          "reference_text": "Googling \"weather.com\" and accessing it from the first few links.",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC014:T005"
+          ],
+          "reference_status": "background",
+          "prev_scores": {
+            "old": 0,
+            "run01": 0,
+            "run02": 0,
+            "run03": 0
+          },
+          "prev_goal_maps": {
+            "old": "",
+            "run01": "",
+            "run02": "",
+            "run03": ""
+          },
+          "prev_rationale": "Google进入网站路径全未表达，属于当前步骤不等于需求缺失",
+          "paper_rq2_score": 0
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A3",
+          "reference_text": "Looking at hourly forecasts, especially around the time they’ll be outdoors.",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC014:T005",
+            "DOC014:T033"
+          ],
+          "reference_status": "background",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC014-G08",
+            "run01": "G001",
+            "run02": "G005",
+            "run03": "G001+G015"
+          },
+          "prev_rationale": "run02另有G005小时预报，修正为完整",
+          "paper_rq2_score": 0
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A4",
+          "reference_text": "Using pre-set location data to pull up relevant weather without manual adjustments.",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC014:T007",
+            "DOC014:T045",
+            "DOC014:T071"
+          ],
+          "reference_status": "background",
+          "prev_scores": {
+            "old": 2,
+            "run01": 0,
+            "run02": 0,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC014-G13",
+            "run01": "",
+            "run02": "",
+            "run03": "G024"
+          },
+          "prev_rationale": "旧G13条件及run03明确常用/保存城市；run01/02未承接预设城市能力。",
+          "paper_rq2_score": 2
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A5",
+          "reference_text": "Verifying extreme weather notifications, if any.",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC014:T011",
+            "DOC014:T015"
+          ],
+          "reference_status": "qualified",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC014-G05+DOC014-G06",
+            "run01": "G004+G006",
+            "run02": "G006+G007",
+            "run03": "G006+G008"
+          },
+          "prev_rationale": "假设警报应对",
+          "paper_rq2_score": 1
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A6",
+          "reference_text": "Referencing weather data during the decision-making process, especially for wardrobe and transportation.",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC014:T001"
+          ],
+          "reference_status": "duplicate",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC014-G01+DOC014-G02",
+            "run01": "G001+G003",
+            "run02": "G001+G002",
+            "run03": "G003+G004"
+          },
+          "prev_rationale": "与G1相同核心",
+          "paper_rq2_score": 2
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A7",
+          "reference_text": "Checking other parameters like cloud coverage and UV index through the app’s detailed view.",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC014:T033"
+          ],
+          "reference_status": "background",
+          "prev_scores": {
+            "old": 2,
+            "run01": 0,
+            "run02": 0,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC014-G08",
+            "run01": "",
+            "run02": "",
+            "run03": "G015"
+          },
+          "prev_rationale": "run01/02未表达UV等详细参数",
+          "paper_rq2_score": 1
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A8",
+          "reference_text": "Reviewing radar data for interest, although noting its limitations on weather.com.",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC014:T043"
+          ],
+          "reference_status": "qualified",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC014-G11",
+            "run01": "G014",
+            "run02": "G018",
+            "run03": "G020"
+          },
+          "prev_rationale": "雷达改进对应评价意图，不证明现实数据完整",
+          "paper_rq2_score": 0
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A9",
+          "reference_text": "Considering alternative weather sources, like windy.com, for radar animations.",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC014:T067"
+          ],
+          "reference_status": "background",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 1
+          },
+          "prev_goal_maps": {
+            "old": "DOC014-G11",
+            "run01": "G014",
+            "run02": "G018",
+            "run03": "G020"
+          },
+          "prev_rationale": "旧和前两轮保留动画，run03缺动画明确方式",
+          "paper_rq2_score": 0
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A10",
+          "reference_text": "Disabling notifications to avoid unnecessary updates.",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC014:T055",
+            "DOC014:T057",
+            "DOC014:T059"
+          ],
+          "reference_status": "supported",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC014-G14",
+            "run01": "G017",
+            "run02": "G020",
+            "run03": "G022"
+          },
+          "prev_rationale": "桌面通知关闭",
+          "paper_rq2_score": 2
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A11",
+          "reference_text": "Adjusting the temperature setting from Fahrenheit to Celsius when accessing weather data.",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC014:T047"
+          ],
+          "reference_status": "supported",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC014-G12",
+            "run01": "G016",
+            "run02": "G019",
+            "run03": "G023"
+          },
+          "prev_rationale": "摄氏偏好",
+          "paper_rq2_score": 2
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A12",
+          "reference_text": "Occasionally exploring other cities’ weather for potential travel.",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC014:T017",
+            "DOC014:T045"
+          ],
+          "reference_status": "qualified",
+          "prev_scores": {
+            "old": 1,
+            "run01": 1,
+            "run02": 1,
+            "run03": 1
+          },
+          "prev_goal_maps": {
+            "old": "DOC014-G04+DOC014-G13",
+            "run01": "G008",
+            "run02": "G010",
+            "run03": "G012+G024"
+          },
+          "prev_rationale": "旅行天气与两个常用城市有，偶尔探索其他城市非独立明确要求",
+          "paper_rq2_score": 1
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A13",
+          "reference_text": "Identifying, but not engaging with, ads that disrupt the app’s user experience.",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC014:T037"
+          ],
+          "reference_status": "unsupported_part",
+          "prev_scores": {
+            "old": 1,
+            "run01": 1,
+            "run02": 1,
+            "run03": 1
+          },
+          "prev_goal_maps": {
+            "old": "DOC014-G10",
+            "run01": "G012",
+            "run02": "G015",
+            "run03": "G018"
+          },
+          "prev_rationale": "减少广告有原文，识别但不互动为参考推断",
+          "paper_rq2_score": 0
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A14",
+          "reference_text": "Exploring other apps for more precise location-based weather if needed.",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC014:T067"
+          ],
+          "reference_status": "unsupported_part",
+          "prev_scores": {
+            "old": 1,
+            "run01": 1,
+            "run02": 1,
+            "run03": 1
+          },
+          "prev_goal_maps": {
+            "old": "DOC014-G16",
+            "run01": "G015",
+            "run02": "G022",
+            "run03": "G021"
+          },
+          "prev_rationale": "局部天气有支持，改用其他app查精确位置未明说",
+          "paper_rq2_score": 0
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A15",
+          "reference_text": "Checking government sources or alternative channels for extreme weather updates if weather.com lacks sufficient information.",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC014:T015"
+          ],
+          "reference_status": "unsupported_part",
+          "prev_scores": {
+            "old": 1,
+            "run01": 1,
+            "run02": 1,
+            "run03": 1
+          },
+          "prev_goal_maps": {
+            "old": "DOC014-G06",
+            "run01": "G006",
+            "run02": "G008",
+            "run03": "G009"
+          },
+          "prev_rationale": "读官方建议有支持；weather.com不足时转其他渠道未明说",
+          "paper_rq2_score": 0
+        }
+      ]
+    },
+    {
+      "document": "DOC017",
+      "ref_set": "rq2",
+      "goal_count": 45,
+      "relation_count": 35,
+      "group_count": 3,
+      "goals": [
+        {
+          "goal_id": "G001",
+          "statement": "收到符合本人目标领域、技能和筛选条件的岗位更新。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "软件工程和机器学习是受访者举的领域例子。",
+            "希望避免随机、无关的岗位通知。曾有门户近乎对所有岗位推通知，受访者因而漏过重要机会。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC017:T003",
+            "DOC017:T025",
+            "DOC017:T027",
+            "DOC017:T069",
+            "DOC017:T099"
+          ]
+        },
+        {
+          "goal_id": "G002",
+          "statement": "正在积极求职时，希望在岗位发布到平台时立即收到更新。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "受访者形容当时市场冷清，约每天有一两条岗位。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC017:T005"
+          ]
+        },
+        {
+          "goal_id": "G003",
+          "statement": "没有积极求职时，每周收到一次岗位更新可以接受。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "彼时受访者感觉市场每天约有一两条岗位，这是频率偏好的背景。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC017:T005"
+          ]
+        },
+        {
+          "goal_id": "G004",
+          "statement": "通常优先通过电子邮件接收职位更新。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "原话特别偏好 professional emails，具体指何种邮件或邮箱尚不明确。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC017:T006",
+            "DOC017:T007"
+          ]
+        },
+        {
+          "goal_id": "G005",
+          "statement": "在通知简单且不会占满手机通知栏时，也愿意接收岗位手机通知。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "这是可接受渠道，受访者通常优先选择邮件。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC017:T007"
+          ]
+        },
+        {
+          "goal_id": "G006",
+          "statement": "直接从简洁的通知邮件取得本人原本要在平台查看的必要岗位详情。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "适用于邮件通知。希望信息齐全到足以直接在邮件中了解岗位。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC017:T009"
+          ]
+        },
+        {
+          "goal_id": "G007",
+          "statement": "从通知邮件内的直接申请按钮进入岗位申请，省去先打开招聘应用再跳转公司门户的操作。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "适用于通过邮件收到的岗位通知。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC017:T009"
+          ]
+        },
+        {
+          "goal_id": "G008",
+          "statement": "继续能按目标岗位、公司和地点等条件手动筛出岗位清单。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "这是受访者叙述的现用 LinkedIn 查找流程。与希望档案自动预设筛选的情境并存。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC017:T011",
+            "DOC017:T039"
+          ]
+        },
+        {
+          "goal_id": "G009",
+          "statement": "在职位发布中看到明列的所需技能，以了解该岗位的要求。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "这是评估岗位相关性时既有的检查动作，理想岗位更新也希望包含技能信息。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC017:T033",
+            "DOC017:T100",
+            "DOC017:T101"
+          ]
+        },
+        {
+          "goal_id": "G010",
+          "statement": "核对岗位所需技能与本人技能的匹配程度，以决定是否考虑申请。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "从清单选出岗位后查看详情。会借助平台、工具或插件查看匹配百分比。",
+            "受访者举过匹配度大于 50% 或大于 60% 时会考虑的例子，阈值是犹豫表达的个人参考。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC017:T011",
+            "DOC017:T033"
+          ]
+        },
+        {
+          "goal_id": "G011",
+          "statement": "对选定的岗位，能够完成相应公司门户要求的正式申请。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "目前从招聘平台跳转到公司门户办理。受访者认为额外跳转耗时。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC017:T011",
+            "DOC017:T059",
+            "DOC017:T061"
+          ]
+        },
+        {
+          "goal_id": "G012",
+          "statement": "在完成岗位申请时，尽量减少耗费的时间和操作。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "受访者着急申请时觉得个人招聘帖的等待帮不上忙。",
+            "通过 LinkedIn 申请时又跳到别的页面带来额外操作。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC017:T013",
+            "DOC017:T015",
+            "DOC017:T059",
+            "DOC017:T061"
+          ]
+        },
+        {
+          "goal_id": "G013",
+          "statement": "从个人发布的招聘帖更快取得申请链接，减少先表明意向再等待发帖人回复的往返。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "受访者说个人帖子常先询问是否有意向，再发送链接。着急申请时这一流程帮助有限。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC017:T013",
+            "DOC017:T015"
+          ]
+        },
+        {
+          "goal_id": "G014",
+          "statement": "继续能通过个人招聘帖联系发帖人，争取岗位内推。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "受访者说个人帖对快速申请帮助有限，也肯定其提供建立联系、争取内推的渠道。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC017:T015",
+            "DOC017:T017"
+          ]
+        },
+        {
+          "goal_id": "G015",
+          "statement": "继续根据岗位兴趣和胜任程度、报酬、地点及公司声誉判断优先申请哪些岗位。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "受访者先看岗位兴趣和适合度，其次报酬，再看地点，另外也考虑公司声誉。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC017:T019"
+          ]
+        },
+        {
+          "goal_id": "G016",
+          "statement": "查看现职员工的评价。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "这类评价用来辅助判断是否考虑该岗位。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC017:T021",
+            "DOC017:T022"
+          ]
+        },
+        {
+          "goal_id": "G017",
+          "statement": "了解员工或团队具体在做哪些工作，以判断岗位内容。",
+          "actor": "受访者（求职者）",
+          "conditions": [],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC017:T021"
+          ]
+        },
+        {
+          "goal_id": "G018",
+          "statement": "了解岗位涉及的技术栈，以判断岗位内容。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "当前常需在长帖里翻找该信息。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC017:T021",
+            "DOC017:T022",
+            "DOC017:T023"
+          ]
+        },
+        {
+          "goal_id": "G019",
+          "statement": "了解自己会怎样为所在团队或公司做贡献，以判断岗位。",
+          "actor": "受访者（求职者）",
+          "conditions": [],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC017:T021"
+          ]
+        },
+        {
+          "goal_id": "G020",
+          "statement": "用简明、易导航的结构阅读岗位详情，便于定位具体信息。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "列表、卡片或表格是可读形式的例子，适合查找技术栈等细节。",
+            "希望岗位描述和职责等信息有分开的界面区块。当前长帖需上下翻找。"
+          ],
+          "origin": "explicit",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC017:T022",
+            "DOC017:T023",
+            "DOC017:T065"
+          ]
+        },
+        {
+          "goal_id": "G021",
+          "statement": "降低因岗位通知量过大而错过重要机会的风险。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "受访者曾遇到近乎对所有岗位发通知的门户，其中部分岗位与本人无关。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC017:T025",
+            "DOC017:T027"
+          ]
+        },
+        {
+          "goal_id": "G022",
+          "statement": "愿意使用 AI 辅助识别适合自己的岗位，参考其匹配建议决定是否进一步考虑。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "受访者赞赏 LinkedIn 的此类能力及其匹配方面的帮助。",
+            "该用途是识别岗位，受访者对用 AI 撰写申请另有人工核验要求。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC017:T033",
+            "DOC017:T035",
+            "DOC017:T037",
+            "DOC017:T081",
+            "DOC017:T087",
+            "DOC017:T092",
+            "DOC017:T093",
+            "DOC017:T095",
+            "DOC017:T096",
+            "DOC017:T097"
+          ]
+        },
+        {
+          "goal_id": "G023",
+          "statement": "考虑是否申请时，继续核对自己是否符合该岗位的工作资格。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "检查包括签证身份等政策条件和按本人经验判断的工作资格。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC017:T037"
+          ]
+        },
+        {
+          "goal_id": "G024",
+          "statement": "在个人档案中预设自己想找的岗位类别。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "用于之后提供岗位清单时的默认筛选。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC017:T039"
+          ]
+        },
+        {
+          "goal_id": "G025",
+          "statement": "在个人档案中记录做过的工作、经历、技能和项目，并能详填工作经历和教育背景。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "这些材料用于自身的求职条件与列表匹配。受访者提到 Handshake 的自定义不足，尤其缺少写入更详尽工作或教育资料的空间。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC017:T039",
+            "DOC017:T087",
+            "DOC017:T089"
+          ]
+        },
+        {
+          "goal_id": "G026",
+          "statement": "看到符合本人求职条件的岗位清单，优先用预设的个人档案条件筛出结果，省去反复加过滤条件。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "档案条件包括目标岗位及经历、技能和项目。",
+            "受访者赞赏 LinkedIn 按兴趣和技能找合适岗位，也对 Handshake 资料较少时出现无关岗位感到挫折。",
+            "列表相关性和岗位是否更新是受访者分别重视的属性。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC017:T039",
+            "DOC017:T055",
+            "DOC017:T071",
+            "DOC017:T091"
+          ]
+        },
+        {
+          "goal_id": "G027",
+          "statement": "在个人档案自定义求职关键词，以取得更相关的搜索结果。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "希望关键词在档案中自定义。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC017:T041",
+            "DOC017:T043"
+          ]
+        },
+        {
+          "goal_id": "G028",
+          "statement": "受访者设想企业 HR 可利用岗位平台为相应职位找到合适的候选人。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "招聘方是此用途的行为主体。当前只有求职者就潜在受益者提出的设想。实际招聘流程和判断标准待确认。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC017:T044",
+            "DOC017:T047"
+          ]
+        },
+        {
+          "goal_id": "G029",
+          "statement": "把不感兴趣的岗位标记并移出本人可见结果，以便同一岗位之后不再出现。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "受访者目前有时使用拉黑、移除或标记不感兴趣。适用于遇到与自己条件不匹配的岗位。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC017:T055",
+            "DOC017:T057"
+          ]
+        },
+        {
+          "goal_id": "G030",
+          "statement": "让岗位列表的规模易于处理，便于本人判断申请哪些职位。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "受访者在列表很长时会不知道如何选择。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC017:T059"
+          ]
+        },
+        {
+          "goal_id": "G031",
+          "statement": "在招聘平台当前页查看公司对应岗位的申请门户。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "受访者接受页内集成来解决离开招聘平台另开公司网站的负担。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC017:T066",
+            "DOC017:T067"
+          ]
+        },
+        {
+          "goal_id": "G032",
+          "statement": "申请具体职位时，希望将已在求职门户填写的个人资料预先带到相应公司申请网站。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "受访者希望已填写的资料能预先带入。适用对象是正在申请的那个公司的申请站点。细化字段范围和授权方式尚待确定。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC017:T066",
+            "DOC017:T067"
+          ]
+        },
+        {
+          "goal_id": "G033",
+          "statement": "尽量避免在求职平台收到不相关人士或与自己条件无关的岗位联络。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "受访者把 LinkedIn 上随机人士的触达视为可能放弃使用平台的原因。",
+            "受访者猜测在 Handshake 上无法写更详细的工作和教育经历会导致不相关岗位联络。这是其对原因的理解。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC017:T069",
+            "DOC017:T089"
+          ]
+        },
+        {
+          "goal_id": "G034",
+          "statement": "看到更新过的岗位列表，避免继续申请发布时间太早的岗位。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "受访者举发布于半年或一年前的岗位为不会继续申请的例子，未说明适用于所有岗位的统一过期门槛。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC017:T071"
+          ]
+        },
+        {
+          "goal_id": "G035",
+          "statement": "上传简历后，尽量免于为岗位申请再次手填简历中已经提供的相同信息。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "重点是减少重新输入的时间与人力。受访者有些岗位仍愿意主动改资料。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC017:T072",
+            "DOC017:T073"
+          ]
+        },
+        {
+          "goal_id": "G036",
+          "statement": "有些岗位仍可按具体岗位要求自行调整提交的个人资料。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "这是受访者偶尔有的偏好，且仍希望总体手动填表的工作尽量少。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC017:T073"
+          ]
+        },
+        {
+          "goal_id": "G037",
+          "statement": "打算晚些时候申请时，继续能记录并找回感兴趣的岗位以供后续跟进。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "现阶段受访者不确定是否有站内收藏，会把岗位 ID 等信息记到外部文档，如 Notion，等同周晚些时候再跟进。该做法用于目前的情况。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC017:T074",
+            "DOC017:T075"
+          ]
+        },
+        {
+          "goal_id": "G038",
+          "statement": "在招聘门户内保存一份感兴趣的岗位记录，便于日后直接跟进。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "希望记录保存在门户内，不必为此切到另一应用。采访者提出与外部 Notion 同步作比较，受访者倾向在门户内完成。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC017:T075",
+            "DOC017:T076",
+            "DOC017:T077",
+            "DOC017:T079"
+          ]
+        },
+        {
+          "goal_id": "G039",
+          "statement": "保留已配置的个人资料，使本人无需反复重新设置。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "受访者赞赏 LinkedIn 在设好个人资料后会持续保有设置。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC017:T081"
+          ]
+        },
+        {
+          "goal_id": "G040",
+          "statement": "对本人申请过哪些岗位保持私密，避免其他人获悉。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "受访者在讨论求职隐私时提到竞争。信息可见范围和向实际申请接收方的披露方式需确认。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC017:T082",
+            "DOC017:T083"
+          ]
+        },
+        {
+          "goal_id": "G041",
+          "statement": "避免个人求职数据向平台外部暴露，以免因此在其他平台收到联系。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "受访者反对平台外暴露与联系。具体申请时向相应公司站点带入资料是另一情境，需要核对两种情境的共享边界。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC017:T067",
+            "DOC017:T085"
+          ]
+        },
+        {
+          "goal_id": "G042",
+          "statement": "写申请材料时保持人工控制，若借助 AI 撰写，应先由本人核验，避免全自动撰写。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "受访者觉得 AI 生成申请内容的可靠性不确定，接受由本人核验的辅助。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC017:T093",
+            "DOC017:T095",
+            "DOC017:T096",
+            "DOC017:T097"
+          ]
+        },
+        {
+          "goal_id": "G043",
+          "statement": "从岗位更新使用快速申请按钮发起申请。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "快速入口是理想岗位更新里的功能。只记录发起申请，后续必填步骤仍未知。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC017:T099",
+            "DOC017:T100",
+            "DOC017:T101"
+          ]
+        },
+        {
+          "goal_id": "G044",
+          "statement": "跟踪本人已提交申请的当前状态。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "受访者在一至十分的提问中把查看申请状态的重要性评为十分。当前投递后是否会接到面试邀约不确定。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC017:T104",
+            "DOC017:T105",
+            "DOC017:T109",
+            "DOC017:T111"
+          ]
+        },
+        {
+          "goal_id": "G045",
+          "statement": "有申请反馈时，希望获取反馈来改进后续申请。",
+          "actor": "受访者（求职者）",
+          "conditions": [
+            "受访者说现用招聘门户或公司门户往往不提供适当反馈。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC017:T105",
+            "DOC017:T107"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "relation_id": "R001",
+          "type": "operationalization",
+          "status": "supported",
+          "source_id": "G004",
+          "target_id": "G001",
+          "rationale": "邮件是受访者选出的直接投递渠道，可用于接收已选好的岗位更新。筛选条件由岗位内容侧保障。"
+        },
+        {
+          "relation_id": "R002",
+          "type": "operationalization",
+          "status": "supported",
+          "source_id": "G005",
+          "target_id": "G001",
+          "rationale": "移动端通知在操作简单且不会占满通知栏时可接受。作为通道可实现接收环节，相关内容需预先选出。"
+        },
+        {
+          "relation_id": "R003",
+          "type": "specialization",
+          "status": "supported",
+          "source_id": "G007",
+          "target_id": "G043",
+          "rationale": "两个端点都是用岗位更新内的按钮发起申请。邮件内直达按钮对应其中的邮件场景。"
+        },
+        {
+          "relation_id": "R004",
+          "type": "precedes",
+          "status": "supported",
+          "source_id": "G008",
+          "target_id": "G010",
+          "rationale": "筛出列表后才从其中选岗位查看详情和技能匹配，顺序由受访者明确叙述。"
+        },
+        {
+          "relation_id": "R005",
+          "type": "precedes",
+          "status": "supported",
+          "source_id": "G009",
+          "target_id": "G010",
+          "rationale": "这一已用流程先确认所需技能，再拿这些技能与本人技能作比较。"
+        },
+        {
+          "relation_id": "R006",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G010",
+          "target_id": "G015",
+          "rationale": "技能匹配是本人判断是否适合岗位的参考，申请先后还取决于岗位兴趣、报酬、地点和声誉。"
+        },
+        {
+          "relation_id": "R007",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G013",
+          "target_id": "G012",
+          "rationale": "少等待发帖人提供链接能够降低申请路径前段的耗时，之后的页面和提交步骤仍可能耗时。"
+        },
+        {
+          "relation_id": "R008",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G016",
+          "target_id": "G015",
+          "rationale": "现职员工的评价是受访者明确会用于考虑申请的参考，其中的内容可以帮助判断岗位背景。"
+        },
+        {
+          "relation_id": "R009",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G017",
+          "target_id": "G015",
+          "rationale": "知道团队做什么有助受访者判断岗位兴趣和适合度。受访者把它作为考虑一项职位的资料。"
+        },
+        {
+          "relation_id": "R010",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G018",
+          "target_id": "G015",
+          "rationale": "技术栈作为独立信息有助了解岗位技术内容并考虑申请。当前职位仍要结合其他个人因素评价。"
+        },
+        {
+          "relation_id": "R011",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G019",
+          "target_id": "G015",
+          "rationale": "预期个人贡献是受访者会参考的信息，可帮助其判断岗位是否合适或有兴趣。"
+        },
+        {
+          "relation_id": "R012",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G020",
+          "target_id": "G018",
+          "rationale": "结构化格式可让已有技术栈信息更好找。岗位详情没有技术栈内容时，仅调整版式仍无法读到该内容。"
+        },
+        {
+          "relation_id": "R013",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G001",
+          "target_id": "G021",
+          "rationale": "更相关的匹配内容有助减少无关通知干扰，降低重要机会被淹没的风险。总量与提醒安排仍影响漏过机会。"
+        },
+        {
+          "relation_id": "R014",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G022",
+          "target_id": "G015",
+          "rationale": "AI 给出的适合度建议帮助本人考虑是否申请，兴趣、报酬以及地点等其他决策因素仍由本人权衡。"
+        },
+        {
+          "relation_id": "R015",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G022",
+          "target_id": "G026",
+          "rationale": "受访者认可 AI 识别岗位，也认可平台按兴趣和技能找岗位的效果。识别辅助有助列表相关性，但没有给出它自动沿用全部档案条件的机制。"
+        },
+        {
+          "relation_id": "R016",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G023",
+          "target_id": "G015",
+          "rationale": "签证与经验资格影响哪些职位合适和能继续考虑，是本人选择申请的另一个依据。"
+        },
+        {
+          "relation_id": "R017",
+          "type": "precedes",
+          "status": "supported",
+          "source_id": "G024",
+          "target_id": "G026",
+          "rationale": "受访者先给出目标岗位，然后希望在拿到列表时筛选条件已经生效。"
+        },
+        {
+          "relation_id": "R018",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G025",
+          "target_id": "G026",
+          "rationale": "档案详情提供筛出相关岗位所需的信息。资料填得充分时仍需要匹配和过滤工作，不能由录入直接推出整张清单相关。"
+        },
+        {
+          "relation_id": "R019",
+          "type": "operationalization",
+          "status": "supported",
+          "source_id": "G027",
+          "target_id": "G026",
+          "rationale": "设置并使用自选关键词，是受访者选择的直接取得更相关搜索结果的方式。此判断限于关键词参与的查找。"
+        },
+        {
+          "relation_id": "R020",
+          "type": "precedes",
+          "status": "supported",
+          "source_id": "G025",
+          "target_id": "G039",
+          "rationale": "受访者先配置资料，随后观察到已配置内容持续保存。"
+        },
+        {
+          "relation_id": "R021",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G039",
+          "target_id": "G026",
+          "rationale": "档案长期保有可给之后生成的列表提供原先条件，从而减少反复配置。仍需匹配步骤应用资料。"
+        },
+        {
+          "relation_id": "R022",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G029",
+          "target_id": "G026",
+          "rationale": "移除已明确不感兴趣的岗位能让本人之后看到的列表更贴合取舍，帮助限于已标记的岗位。"
+        },
+        {
+          "relation_id": "R023",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G030",
+          "target_id": "G015",
+          "rationale": "受访者说列表过大时会难以选择。将规模保持在易处理的范围有助挑选要申请的岗位。"
+        },
+        {
+          "relation_id": "R024",
+          "type": "operationalization",
+          "status": "supported",
+          "source_id": "G031",
+          "target_id": "G012",
+          "rationale": "页内接入是为减少另开公司页面而认可的直接操作途径。办完后续申请仍取决于具体门户。"
+        },
+        {
+          "relation_id": "R025",
+          "type": "operationalization",
+          "status": "supported",
+          "source_id": "G032",
+          "target_id": "G035",
+          "rationale": "预带可复用资料是直接消除这部分手填的方式。覆盖不了未保存、需另验证或者本人想主动调整的项目。"
+        },
+        {
+          "relation_id": "R026",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G035",
+          "target_id": "G012",
+          "rationale": "减少重复填写能减少部分申请耗时和操作。受访者直接说明当前重填费时费力。"
+        },
+        {
+          "relation_id": "R027",
+          "type": "contribution",
+          "status": "proposed",
+          "source_id": "G025",
+          "target_id": "G033",
+          "rationale": "受访者猜测缺少详细教育和工作背景会引来无关岗位联络。若成立，较完整资料可能减少这部分联络，仍需确认实际筛选及资料可见方式。"
+        },
+        {
+          "relation_id": "R028",
+          "type": "operationalization",
+          "status": "supported",
+          "source_id": "G038",
+          "target_id": "G037",
+          "rationale": "将岗位记录保存在招聘门户是受访者选出的直接保留途径，延续之前在外部文档记职位 ID 以便跟进的用途。"
+        },
+        {
+          "relation_id": "R029",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G043",
+          "target_id": "G012",
+          "rationale": "快速入口有助节省找入口的时间，受访者以邮件内按钮说明可减少跳转。按钮所处阶段止于发起申请，整个办理还受申请表等因素影响。"
+        },
+        {
+          "relation_id": "R030",
+          "type": "precedes",
+          "status": "supported",
+          "source_id": "G011",
+          "target_id": "G044",
+          "rationale": "受访者描述先投递，再希望跟踪该申请的状态，后续是否收到面试邀约不确定。"
+        },
+        {
+          "relation_id": "R031",
+          "type": "precedes",
+          "status": "supported",
+          "source_id": "G011",
+          "target_id": "G045",
+          "rationale": "反馈针对实际申请，出现在提交之后以便改善后续申请。保留是否有反馈的条件。"
+        },
+        {
+          "relation_id": "R032",
+          "type": "operationalization",
+          "status": "rejected",
+          "source_id": "G008",
+          "target_id": "G026",
+          "rationale": "手工添加条件是当前路径。预设列表依赖已填资料并希望省去重复添加，手动路径无法实现这一选定方式。"
+        },
+        {
+          "relation_id": "R033",
+          "type": "specialization",
+          "status": "rejected",
+          "source_id": "G009",
+          "target_id": "G001",
+          "rationale": "显示所需技能使本人能检查岗位要求。收到的岗位仍可能与自己条件不符，两个端点的结果不同。"
+        },
+        {
+          "relation_id": "R034",
+          "type": "contribution",
+          "status": "proposed",
+          "source_id": "G026",
+          "target_id": "G001",
+          "rationale": "档案预筛若用于挑选推送内容，可帮助避免无关通知。列表和通知各自有依据，共用筛选及条件传递需核对。"
+        },
+        {
+          "relation_id": "R035",
+          "type": "specialization",
+          "status": "rejected",
+          "source_id": "G031",
+          "target_id": "G011",
+          "rationale": "受访者在旧路径提到去公司门户申请，也接受新路径的页内展示。能页内查看无法推出能够完成提交，两项结果不同。"
+        }
+      ],
+      "refinement_groups": [
+        {
+          "group_id": "A001",
+          "parent_id": "G012",
+          "child_ids": [
+            "G031",
+            "G032",
+            "G035",
+            "G043"
+          ],
+          "status": "proposed",
+          "completeness": "partial",
+          "rationale": "这些做法可省去找入口、离开页面和重填已有字段等耗时动作，可组成候选申请流程。各项均达到时，若页内门户又要求多次验证等额外操作，完整申请仍可能更费时，整组尚不充分。",
+          "checks": [
+            {
+              "kind": "normal",
+              "origin": "analysis_assumption",
+              "outcome": "supports",
+              "scenario": "用户从岗位更新点快速入口。在原页打开公司门户，表单接收已保存而且与简历相同的资料。申请表只需用户确认便可正常提交。",
+              "rationale": "该假设中三类可替代的操作确实被省掉，并能在公司流程中提交，因此更少耗时和操作。"
+            },
+            {
+              "kind": "exception",
+              "origin": "analysis_assumption",
+              "outcome": "counterexample",
+              "scenario": "四项子目标均达到。但页内门户无法沿用本人已有的公司网站登录状态，需要重复登录和多一步验证。直接在公司原网页办理可以沿用已有会话。",
+              "rationale": "新增操作可能抵消节省的时间和工作。即使已经快速进入、页内查看、预填并免去重复录入，仍无法推出全程办完申请更省耗时和操作。"
+            }
+          ]
+        },
+        {
+          "group_id": "A002",
+          "parent_id": "G026",
+          "child_ids": [
+            "G024",
+            "G025",
+            "G027",
+            "G039"
+          ],
+          "status": "proposed",
+          "completeness": "partial",
+          "rationale": "预设目标岗位、详填个人资料、关键词设置和跨次保有为自动筛选提供条件。访谈说明受访者希望直接拿到相关列表，没有证明列表会在每次生成时处理并正确应用已保存的条件。",
+          "checks": [
+            {
+              "kind": "normal",
+              "origin": "analysis_assumption",
+              "outcome": "supports",
+              "scenario": "用户设置角色、档案详情及关键词并保有这些资料。每次打开默认列表，系统均按本人条件正确匹配职位。",
+              "rationale": "在有额外匹配步骤且执行正确的情形，子目标提供所需输入，用户直接拿到相关清单并无须再加条件。"
+            },
+            {
+              "kind": "exception",
+              "origin": "analysis_assumption",
+              "outcome": "counterexample",
+              "scenario": "资料和目标岗位均已配置并保有，关键词搜索也能得出相关结果，但默认列表忽略档案里的技能条件，仍给出一批不相关职位。",
+              "rationale": "设置输入和关键词搜索可分别满足，默认列表依然没有可靠应用本人条件，整组不足以推出父目标。"
+            }
+          ]
+        },
+        {
+          "group_id": "A003",
+          "parent_id": "G001",
+          "child_ids": [
+            "G026",
+            "G004"
+          ],
+          "status": "proposed",
+          "completeness": "partial",
+          "rationale": "按档案预设得到相关清单和通过首选邮件收更新是可以组合的候选途径。资料没有确认邮件会采用列表筛选结果，这一缺口也无法由邮件通道单独解决。",
+          "checks": [
+            {
+              "kind": "normal",
+              "origin": "analysis_assumption",
+              "outcome": "supports",
+              "scenario": "站内默认清单正确采用本人条件，系统从这批匹配岗位挑选更新并发到本人选定的邮箱。",
+              "rationale": "当推送的岗位沿用正确的筛选结果时，所收邮件可以提供符合条件的更新。选内容的步骤是额外条件。"
+            },
+            {
+              "kind": "exception",
+              "origin": "analysis_assumption",
+              "outcome": "counterexample",
+              "scenario": "默认清单符合档案条件，邮件也能送达，但邮件触发规则仅看新发布，未沿用任何个人条件。",
+              "rationale": "两项子目标可分别满足，投递内容仍不相关。需要查明清单和通知的条件是否贯通。"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "set": "rq2",
+          "reference_id": "G1",
+          "reference_text": " The customer should be able to get job updates on roles based on various criteria like skillsets, experience, projects, job location, visa status, etc.",
+          "reference_kind": "human_goal",
+          "source_turns": [
+            "DOC017:T003",
+            "DOC017:T011",
+            "DOC017:T037"
+          ],
+          "reference_status": "supported",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC017-G01",
+            "run01": "G001+G031",
+            "run02": "G001+G013",
+            "run03": "G001+G002+G013"
+          },
+          "prev_rationale": "匹配技能资格岗位",
+          "paper_rq2_score": 1
+        },
+        {
+          "set": "rq2",
+          "reference_id": "G2",
+          "reference_text": " Provide extensive filtering options to allow users to customize their job search through the criteria mentioned above.",
+          "reference_kind": "human_goal",
+          "source_turns": [
+            "DOC017:T039",
+            "DOC017:T041"
+          ],
+          "reference_status": "qualified",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC017-G08",
+            "run01": "G004+G005",
+            "run02": "G014+G015",
+            "run03": "G014+G015"
+          },
+          "prev_rationale": "原文希望profile预设避免另加筛选，非每次手动过滤",
+          "paper_rq2_score": 2
+        },
+        {
+          "set": "rq2",
+          "reference_id": "G3",
+          "reference_text": " Minimize the repitive actions by allowing direct applications through the app, without having to visit the company's website and potentially pre-filled data.",
+          "reference_kind": "human_goal",
+          "source_turns": [
+            "DOC017:T067",
+            "DOC017:T073"
+          ],
+          "reference_status": "supported",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC017-G05+DOC017-G11",
+            "run01": "G014+G016+G017",
+            "run02": "G007+G019+G021",
+            "run03": "G008+G017+G018+G021"
+          },
+          "prev_rationale": "快捷申请与资料转移",
+          "paper_rq2_score": 1
+        },
+        {
+          "set": "rq2",
+          "reference_id": "G4",
+          "reference_text": " Integrate bookmarking system in the job portal applications itself or integration of third party applications like Notion etc.",
+          "reference_kind": "human_goal",
+          "source_turns": [
+            "DOC017:T075",
+            "DOC017:T077",
+            "DOC017:T079"
+          ],
+          "reference_status": "qualified",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC017-G12",
+            "run01": "G032",
+            "run02": "G022",
+            "run03": "G023"
+          },
+          "prev_rationale": "希望门户内存储，Notion是当前绕路而非必须集成",
+          "paper_rq2_score": 0
+        },
+        {
+          "set": "rq2",
+          "reference_id": "G5",
+          "reference_text": " Respect user's privacy where you don't share a users application with other applicants.",
+          "reference_kind": "human_goal",
+          "source_turns": [
+            "DOC017:T083",
+            "DOC017:T085"
+          ],
+          "reference_status": "supported",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC017-G13",
+            "run01": "G036+G037",
+            "run02": "G024+G025",
+            "run03": "G024+G025"
+          },
+          "prev_rationale": "申请隐私",
+          "paper_rq2_score": 2
+        },
+        {
+          "set": "rq2",
+          "reference_id": "G6",
+          "reference_text": " Display application status updates and employer responsiveness to give users a sense of progress and urgency in the application process.",
+          "reference_kind": "human_goal",
+          "source_turns": [
+            "DOC017:T105",
+            "DOC017:T107",
+            "DOC017:T111"
+          ],
+          "reference_status": "qualified",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC017-G15+DOC017-G16",
+            "run01": "G034+G035",
+            "run02": "G029+G030",
+            "run03": "G027+G028"
+          },
+          "prev_rationale": "状态反馈有，雇主响应评分非明确要求",
+          "paper_rq2_score": 2
+        },
+        {
+          "set": "rq2",
+          "reference_id": "G7",
+          "reference_text": " Integration of AI tools to help users find jobs but not assistive in writing the application materials.",
+          "reference_kind": "human_goal",
+          "source_turns": [
+            "DOC017:T093",
+            "DOC017:T095"
+          ],
+          "reference_status": "qualified",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC017-G14",
+            "run01": "G029+G030",
+            "run02": "G026+G027",
+            "run03": "G012+G026"
+          },
+          "prev_rationale": "允许本人验证的AI写作，不能解释成一概禁止辅助写作",
+          "paper_rq2_score": 0
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A1",
+          "reference_text": " Create a user-friendly interface that allows users to input their criteria and preferences.",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC017:T039",
+            "DOC017:T041"
+          ],
+          "reference_status": "supported",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC017-G08",
+            "run01": "G004+G005",
+            "run02": "G014+G015",
+            "run03": "G014+G015"
+          },
+          "prev_rationale": "profile条件输入",
+          "paper_rq2_score": 2
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A2",
+          "reference_text": " Develop a robust search algorithm that can filter jobs based on the user's criteria.",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC017:T003",
+            "DOC017:T039"
+          ],
+          "reference_status": "qualified",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC017-G01+DOC017-G08",
+            "run01": "G004+G006",
+            "run02": "G001+G014",
+            "run03": "G011+G014"
+          },
+          "prev_rationale": "条件匹配可支持，算法实现技术不是唯一承诺",
+          "paper_rq2_score": 2
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A3",
+          "reference_text": " Create a user interface such that it shows all the relevant details to the applicant easily the user does not have to find the details through heaps of text in the job description.",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC017:T023",
+            "DOC017:T065"
+          ],
+          "reference_status": "supported",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC017-G07",
+            "run01": "G025+G026",
+            "run02": "G010+G018",
+            "run03": "G010+G029"
+          },
+          "prev_rationale": "清晰岗位信息",
+          "paper_rq2_score": 1
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A4",
+          "reference_text": " Design an automated alert system that delivers job updates matching the user’s specified preferences directly to their chosen channels (email, app notifications).",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC017:T005",
+            "DOC017:T007"
+          ],
+          "reference_status": "supported",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC017-G02+DOC017-G03",
+            "run01": "G002+G003+G009+G010",
+            "run02": "G002+G003+G004+G005",
+            "run03": "G003+G004+G005+G006"
+          },
+          "prev_rationale": "通知时效和渠道",
+          "paper_rq2_score": 2
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A5",
+          "reference_text": " Design the mailing system in such a way that it doesn't spam the user and a mail that dosent get recognized as spam.",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC017:T025",
+            "DOC017:T027"
+          ],
+          "reference_status": "unsupported_part",
+          "prev_scores": {
+            "old": 1,
+            "run01": 1,
+            "run02": 1,
+            "run03": 1
+          },
+          "prev_goal_maps": {
+            "old": "DOC017-G03+DOC017-G18",
+            "run01": "G010+G011",
+            "run02": "G005+G011",
+            "run03": "G006+G019"
+          },
+          "prev_rationale": "减少无关通知有；邮件不被垃圾箱识别未明确提出",
+          "paper_rq2_score": 1
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A6",
+          "reference_text": " Integrate quick apply features that minimize repetitive data entry, possibly allowing users to save basic information for streamlined applications.",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC017:T067",
+            "DOC017:T073"
+          ],
+          "reference_status": "supported",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC017-G11",
+            "run01": "G017+G018",
+            "run02": "G019+G021",
+            "run03": "G018+G021+G022"
+          },
+          "prev_rationale": "减少重复信息输入",
+          "paper_rq2_score": 1
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A7",
+          "reference_text": " Include a feature for bookmarking job postings with the ability to set reminders and receive notifications when a bookmarked job is close to its application deadline.",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC017:T075",
+            "DOC017:T077"
+          ],
+          "reference_status": "unsupported_part",
+          "prev_scores": {
+            "old": 1,
+            "run01": 1,
+            "run02": 1,
+            "run03": 1
+          },
+          "prev_goal_maps": {
+            "old": "DOC017-G12",
+            "run01": "G032",
+            "run02": "G022",
+            "run03": "G023"
+          },
+          "prev_rationale": "保存职位有，截止提醒功能未明确",
+          "paper_rq2_score": 0
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A8",
+          "reference_text": " Give options to the user to control the visibility of their applications and profile to other users.",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC017:T083",
+            "DOC017:T085"
+          ],
+          "reference_status": "unsupported_part",
+          "prev_scores": {
+            "old": 1,
+            "run01": 1,
+            "run02": 1,
+            "run03": 1
+          },
+          "prev_goal_maps": {
+            "old": "DOC017-G13",
+            "run01": "G036+G037",
+            "run02": "G024+G025",
+            "run03": "G024+G025"
+          },
+          "prev_rationale": "隐私结果有，精细可见性控制UI未明说",
+          "paper_rq2_score": 1
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A9",
+          "reference_text": " Train and implement AI tools to analyze user preferences and job listings to provide personalized job recommendations without compromising user privacy.",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC017:T083",
+            "DOC017:T085",
+            "DOC017:T091",
+            "DOC017:T093"
+          ],
+          "reference_status": "qualified",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC017-G13+DOC017-G14",
+            "run01": "G029+G036+G037",
+            "run02": "G024+G025+G026",
+            "run03": "G012+G024+G025"
+          },
+          "prev_rationale": "匹配与隐私分别承接，训练实现非需强制",
+          "paper_rq2_score": 0
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A10",
+          "reference_text": " Create and Design a flow where real-time updates are given on application status and, if possible, a rating of employer responsiveness, to help users prioritize follow-ups.",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC017:T105",
+            "DOC017:T107",
+            "DOC017:T111"
+          ],
+          "reference_status": "overstated",
+          "prev_scores": {
+            "old": 1,
+            "run01": 1,
+            "run02": 1,
+            "run03": 1
+          },
+          "prev_goal_maps": {
+            "old": "DOC017-G15",
+            "run01": "G034",
+            "run02": "G029",
+            "run03": "G027"
+          },
+          "prev_rationale": "状态有，实时及雇主响应评分未证实",
+          "paper_rq2_score": 1
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A11",
+          "reference_text": " Designing a updates algorithm where if a user is actively seeking a job, send job updates instantly as new postings appear,else default to sending updates once a week.",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC017:T005"
+          ],
+          "reference_status": "supported",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC017-G02",
+            "run01": "G002+G003",
+            "run02": "G002+G003",
+            "run03": "G003+G004"
+          },
+          "prev_rationale": "积极求职即时，否则每周",
+          "paper_rq2_score": 2
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A12",
+          "reference_text": " Develop a system to send mobile notifications selectively, ensuring they are easily manageable and do not overwhelm the user’s notification tab.",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC017:T007"
+          ],
+          "reference_status": "supported",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC017-G03",
+            "run01": "G010",
+            "run02": "G005",
+            "run03": "G006"
+          },
+          "prev_rationale": "手机通知不过载",
+          "paper_rq2_score": 0
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A13",
+          "reference_text": " Develop a system to send tailor job recommendations to closely match user-defined criteria to avoid sending irrelevant suggestions and if irrelevant job postings are send, give an option to the user to report the job posting as irrelevant.",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC017:T055",
+            "DOC017:T057",
+            "DOC017:T071"
+          ],
+          "reference_status": "qualified",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC017-G09+DOC017-G10",
+            "run01": "G006+G008",
+            "run02": "G016+G020",
+            "run03": "G011+G016"
+          },
+          "prev_rationale": "不相关可标不感兴趣，避免反复出现；非必须另造举报机制",
+          "paper_rq2_score": 1
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A14",
+          "reference_text": " Implement a feature that allows users to apply from other user's post where they can connect with the user posting about the hiring.",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC017:T013",
+            "DOC017:T015",
+            "DOC017:T017"
+          ],
+          "reference_status": "qualified",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 0,
+            "run03": 0
+          },
+          "prev_goal_maps": {
+            "old": "DOC017-G17",
+            "run01": "G019+G020",
+            "run02": "",
+            "run03": ""
+          },
+          "prev_rationale": "旧和run01同时保留联系内推及避免等链接；run02/03缺此路径",
+          "paper_rq2_score": 0
+        }
+      ]
+    },
+    {
+      "document": "DOC018",
+      "ref_set": "rq2",
+      "goal_count": 27,
+      "relation_count": 19,
+      "group_count": 3,
+      "goals": [
+        {
+          "goal_id": "G001",
+          "statement": "继续在线阅读新闻",
+          "actor": "受访者",
+          "conditions": [
+            "目前主要通过媒体官网阅读，例如《华尔街日报》和《纽约时报》。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC018:T005",
+            "DOC018:T015"
+          ]
+        },
+        {
+          "goal_id": "G002",
+          "statement": "继续在线阅读电子书",
+          "actor": "受访者",
+          "conditions": [
+            "目前主要用平板上的 Kindle。提到 Kindle 用量大时曾报约 95%，随后在书籍、新闻和设备的问答中给过约 60/40 与约 70/30 的估计。这些是不同问答中的自述比例。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC018:T005",
+            "DOC018:T007",
+            "DOC018:T009",
+            "DOC018:T011",
+            "DOC018:T015",
+            "DOC018:T016",
+            "DOC018:T017",
+            "DOC018:T033"
+          ]
+        },
+        {
+          "goal_id": "G003",
+          "statement": "让自己的电子书继续保存在可使用的在线账户里",
+          "actor": "受访者",
+          "conditions": [
+            "受访者称自己的书籍存放在在线账户中，使用了不同提供商，手边纸质藏书相对少。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC018:T005"
+          ]
+        },
+        {
+          "goal_id": "G004",
+          "statement": "继续少量阅读 Wikipedia 等公开网页上的内容",
+          "actor": "受访者",
+          "conditions": [
+            "在 Kindle 之外偶尔通过公开网页阅读，过去使用 Wikipedia 更多。Wikipedia 在这里是公开网页的例子。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC018:T007"
+          ]
+        },
+        {
+          "goal_id": "G005",
+          "statement": "希望能通过网页应用访问 Kindle",
+          "actor": "受访者",
+          "conditions": [
+            "目前只在平板用 Kindle。网页访问是受访者觉得不错的补充，其认为可能没有网页应用。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC018:T010",
+            "DOC018:T011"
+          ]
+        },
+        {
+          "goal_id": "G006",
+          "statement": "在部分新闻网站通过试用继续读新闻，避免续付这类订阅",
+          "actor": "受访者",
+          "conditions": [
+            "仅适用于提供试用的部分新闻网站。受访者也提到有的网站已付过订阅费。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC018:T015"
+          ]
+        },
+        {
+          "goal_id": "G007",
+          "statement": "有时争取每天阅读约一小时",
+          "actor": "受访者",
+          "conditions": [
+            "这是个人安排。课程作业要求的阅读较长时，实际阅读可能超过一小时。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC018:T019"
+          ]
+        },
+        {
+          "goal_id": "G008",
+          "statement": "继续在 iPad 上阅读课程或作业的 PDF",
+          "actor": "受访者",
+          "conditions": [
+            "PDF 取自网上课程或学校作业。目前常通过 Google Drive 转取，在平板上可用默认阅读器，有时从 Drive 导出至 Adobe Reader。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC018:T019",
+            "DOC018:T025",
+            "DOC018:T031"
+          ]
+        },
+        {
+          "goal_id": "G009",
+          "statement": "通过教师在学校门户提供的链接取得课程 PDF",
+          "actor": "受访者",
+          "conditions": [
+            "需求工程课程是受访者举的现行实例，门户经其确认为 Canvas。可在门户内直接阅读，目前也在此处点击下载以便在别处读。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC018:T029",
+            "DOC018:T035"
+          ]
+        },
+        {
+          "goal_id": "G010",
+          "statement": "倾向避开在学校门户里直接读这类课程材料",
+          "actor": "受访者",
+          "conditions": [
+            "受访者已体验过较繁琐的门户阅读，平常也不用电脑读这类书籍或文章。现行做法把材料转到 iPad 阅读。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC018:T029",
+            "DOC018:T031"
+          ]
+        },
+        {
+          "goal_id": "G011",
+          "statement": "在现有流程下把课程 PDF 放到学校账户的 Google Drive，供 iPad 取用",
+          "actor": "受访者",
+          "conditions": [
+            "学校电子邮箱账户对应当前使用的 Google Drive。学校门户的直接阅读体验较繁琐，现行转取过程仍涉及下载、打开或导出等步骤。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC018:T031",
+            "DOC018:T037"
+          ]
+        },
+        {
+          "goal_id": "G012",
+          "statement": "继续将 iPad 作为主要阅读设备",
+          "actor": "受访者",
+          "conditions": [
+            "包括学校材料的阅读，是受访者当前的主要阅读方式。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC018:T032",
+            "DOC018:T033"
+          ]
+        },
+        {
+          "goal_id": "G013",
+          "statement": "希望用更少步骤把课程或作业材料导入 iPad",
+          "actor": "受访者",
+          "conditions": [
+            "包括课程或作业发来的文章、PDF 等。目前反复下载、上传、打开和按需导出较繁琐。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC018:T037",
+            "DOC018:T057",
+            "DOC018:T064",
+            "DOC018:T065"
+          ]
+        },
+        {
+          "goal_id": "G014",
+          "statement": "希望从学校门户把课程材料导出到一个统一取用的位置",
+          "actor": "受访者",
+          "conditions": [
+            "选项包括例如无需先下载到电脑就直接导出到 Google Drive，也可以考虑导到 Kindle 账户或一个独立应用。Kindle 账户是试探性选项。受访者将汇出到一处列为个人首要愿望。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC018:T037",
+            "DOC018:T044",
+            "DOC018:T046",
+            "DOC018:T047",
+            "DOC018:T055"
+          ]
+        },
+        {
+          "goal_id": "G015",
+          "statement": "希望在同一个应用打开分散的阅读材料，至少覆盖学校场景下的 PDF 和电子书",
+          "actor": "受访者",
+          "conditions": [
+            "如果可行，希望覆盖更多阅读材料。可考虑在 iPad 的一个应用中聚在资料库式的入口，新应用是谈到的可能途径。学校场景的两种格式都需可打开。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC018:T037",
+            "DOC018:T039",
+            "DOC018:T040",
+            "DOC018:T041",
+            "DOC018:T064",
+            "DOC018:T065"
+          ]
+        },
+        {
+          "goal_id": "G016",
+          "statement": "如果可行，希望在现用的 Kindle 应用里也能管理 PDF",
+          "actor": "受访者",
+          "conditions": [
+            "使用现有 Kindle 应用是受访者觉得更省事的偏好。其对现状下能否把课程 PDF 转入 Kindle 并不确定。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC018:T022",
+            "DOC018:T023",
+            "DOC018:T043"
+          ]
+        },
+        {
+          "goal_id": "G017",
+          "statement": "继续在 Kindle 阅读时查看本章剩余阅读时间",
+          "actor": "受访者",
+          "conditions": [
+            "保留受访者明确欣赏的现有提示。收尾复述也提到这项功能，拟议学校应用是否也需要同样提示未逐项确认。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC018:T049",
+            "DOC018:T064",
+            "DOC018:T065"
+          ]
+        },
+        {
+          "goal_id": "G018",
+          "statement": "希望在 Kindle 阅读时额外查看本章已读百分比",
+          "actor": "受访者",
+          "conditions": [
+            "在现有章节剩余时间和全书进度提示之外增加本章尺度。第 2 章和 20% 是示例。受访者在个人排序最后提出这项应用内功能。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC018:T049",
+            "DOC018:T055"
+          ]
+        },
+        {
+          "goal_id": "G019",
+          "statement": "希望缓解由全书阅读进度显得漫长而引起的焦虑",
+          "actor": "受访者",
+          "conditions": [
+            "特指 Kindle 阅读中看到全书百分比后感觉完成遥远的情境。章节级百分比是受访者明确期待有帮助的途径。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC018:T049"
+          ]
+        },
+        {
+          "goal_id": "G020",
+          "statement": "希望课程或作业结束后仍能回看有用的课程资料",
+          "actor": "学生",
+          "conditions": [
+            "包括学期结束后供日后工作需要或回想时查阅的资料。软件架构课的指定书籍仍可访问，受访者报告失去的是一些有价值的 PDF。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC018:T051",
+            "DOC018:T052",
+            "DOC018:T053",
+            "DOC018:T055"
+          ]
+        },
+        {
+          "goal_id": "G021",
+          "statement": "希望把日后可能要查的有用课程资料保存到个人资料库",
+          "actor": "学生",
+          "conditions": [
+            "例如校内面向学生的个人资料保存空间，由学生选择相关内容保存。日后工作需要或想起曾读内容时可再查。受访者把保存资源列为个人第二项愿望。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC018:T051",
+            "DOC018:T055"
+          ]
+        },
+        {
+          "goal_id": "G022",
+          "statement": "课程 PDF 已失去访问时，提交请求以争取重新取得",
+          "actor": "受访者",
+          "conditions": [
+            "目前需要另行请求相关资料或申请访问许可。以软件架构课中已不能访问的部分有用 PDF 为实际例子。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC018:T051"
+          ]
+        },
+        {
+          "goal_id": "G023",
+          "statement": "希望用记得的阅读时间筛查读过的资料",
+          "actor": "受访者",
+          "conditions": [
+            "可用所记得的月份、年份等线索，也可能先记得读该材料的课程学期。找回材料时可能想不起书名或 ISBN。此项是受访者个人排序第三。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC018:T055"
+          ]
+        },
+        {
+          "goal_id": "G024",
+          "statement": "希望拟议的阅读应用可在自己主要使用的 iPad 上使用",
+          "actor": "受访者",
+          "conditions": [
+            "受访者说通常会用 iPad。讨论的是拟议应用的个人主要使用端。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC018:T056",
+            "DOC018:T057"
+          ]
+        },
+        {
+          "goal_id": "G025",
+          "statement": "希望学校提供自己的在线阅读应用供学生阅读课程材料",
+          "actor": "学校",
+          "conditions": [
+            "这是受访者针对校内场景提出的方案，背景是目前反复下载、上传课件较繁琐。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC018:T057"
+          ]
+        },
+        {
+          "goal_id": "G026",
+          "statement": "希望在学校阅读应用的 iPad 端直接收到教师发来的文章以供阅读",
+          "actor": "学生",
+          "conditions": [
+            "这是学校应用的设想。教师是发出文章的一方，学生在 iPad 取得文章用于阅读。现行流程要由学生下载和上传。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC018:T057"
+          ]
+        },
+        {
+          "goal_id": "G027",
+          "statement": "希望在已付费用内使用拟议的学校阅读应用",
+          "actor": "受访者",
+          "conditions": [
+            "受访者称自己已经付出许多费用，对另行付费犹豫。未具体说明应并入哪类费用。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC018:T058",
+            "DOC018:T059"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "relation_id": "R001",
+          "type": "specialization",
+          "status": "supported",
+          "source_id": "G008",
+          "target_id": "G012",
+          "rationale": "平板上的课业 PDF 阅读是受访者目前以 iPad 为主要设备阅读的一个具体材料场景。"
+        },
+        {
+          "relation_id": "R002",
+          "type": "operationalization",
+          "status": "supported",
+          "source_id": "G006",
+          "target_id": "G001",
+          "rationale": "受访者描述通过试用模式继续访问所读新闻的实际方式，部分其它订阅可能付费。"
+        },
+        {
+          "relation_id": "R003",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G003",
+          "target_id": "G002",
+          "rationale": "维持账户所存书籍的可取用性，为继续线上读书提供了现成资源。"
+        },
+        {
+          "relation_id": "R004",
+          "type": "operationalization",
+          "status": "proposed",
+          "source_id": "G005",
+          "target_id": "G002",
+          "rationale": "问答把网页入口列作与现用平板并行的可能渠道。网页端能否打开所需书籍尚未具体讨论。"
+        },
+        {
+          "relation_id": "R005",
+          "type": "precedes",
+          "status": "supported",
+          "source_id": "G009",
+          "target_id": "G011",
+          "rationale": "先访问教师在门户提供的 PDF 链接并点击取得文件，继而放到学校账户的 Google Drive。"
+        },
+        {
+          "relation_id": "R006",
+          "type": "precedes",
+          "status": "supported",
+          "source_id": "G011",
+          "target_id": "G008",
+          "rationale": "资料在 Drive 存放之后，受访者在 iPad 打开存储应用，选择默认阅读器或导出到 Adobe Reader 阅读。"
+        },
+        {
+          "relation_id": "R007",
+          "type": "operationalization",
+          "status": "supported",
+          "source_id": "G008",
+          "target_id": "G010",
+          "rationale": "受访者在说明门户阅读繁琐后，给出了经 Drive 转取并用 iPad 完成阅读的替代方式。"
+        },
+        {
+          "relation_id": "R008",
+          "type": "operationalization",
+          "status": "supported",
+          "source_id": "G014",
+          "target_id": "G013",
+          "rationale": "受访者明确用直接导到 Drive 作为减少导入步骤的例子，可跳过电脑中转下载。"
+        },
+        {
+          "relation_id": "R009",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G014",
+          "target_id": "G015",
+          "rationale": "汇出部分课业材料至一处可减少材料分散。双格式能否在同一应用直接打开仍取决于阅读应用的格式支持。"
+        },
+        {
+          "relation_id": "R010",
+          "type": "operationalization",
+          "status": "supported",
+          "source_id": "G016",
+          "target_id": "G015",
+          "rationale": "在讨论双格式需要落到何种应用时，受访者提出在现有 Kindle 增加 PDF 管理会更简单。这是其点明的实施选择。"
+        },
+        {
+          "relation_id": "R011",
+          "type": "operationalization",
+          "status": "supported",
+          "source_id": "G026",
+          "target_id": "G013",
+          "rationale": "受访者把教师发送后直接在 iPad 得到文章作为少经学生重复下载、上传的一种具体路径。"
+        },
+        {
+          "relation_id": "R012",
+          "type": "operationalization",
+          "status": "rejected",
+          "source_id": "G026",
+          "target_id": "G014",
+          "rationale": "起点是在学校阅读应用收到教师发出的材料。终点要求在网页门户主动导出到一个位置。原文分别讨论两条路径，没有说明前者完成后者的导出动作。"
+        },
+        {
+          "relation_id": "R013",
+          "type": "operationalization",
+          "status": "proposed",
+          "source_id": "G025",
+          "target_id": "G015",
+          "rationale": "受访者设想在 iPad 用学校自有应用收取并阅读教师发文。该设想与之前双格式愿望相邻，访谈未确定学校应用会承担双格式集中。"
+        },
+        {
+          "relation_id": "R014",
+          "type": "operationalization",
+          "status": "supported",
+          "source_id": "G018",
+          "target_id": "G019",
+          "rationale": "受访者明确把查看章内百分比作为让阅读进展更容易感知、从而缓解焦虑的途径。可验证的是其设想的路径。"
+        },
+        {
+          "relation_id": "R015",
+          "type": "operationalization",
+          "status": "supported",
+          "source_id": "G021",
+          "target_id": "G020",
+          "rationale": "受访者明确希望借个人资料库保存有用课程资料供以后再查。该方式针对失去材料访问的现状。"
+        },
+        {
+          "relation_id": "R016",
+          "type": "operationalization",
+          "status": "supported",
+          "source_id": "G022",
+          "target_id": "G020",
+          "rationale": "已失去访问后，请求资料或许可是受访者所说的重获查看途径。能否恢复取决于请求结果。"
+        },
+        {
+          "relation_id": "R017",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G023",
+          "target_id": "G020",
+          "rationale": "用记得的阅读时间筛查能帮助定位旧课程材料，是否有访问权仍影响其后的查阅。"
+        },
+        {
+          "relation_id": "R018",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G024",
+          "target_id": "G012",
+          "rationale": "给拟议应用保留 iPad 使用端有助于受访者延续目前在主要设备上的用法，范围限于其阅读习惯。"
+        },
+        {
+          "relation_id": "R019",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G026",
+          "target_id": "G015",
+          "rationale": "让教师所发文章在同一阅读应用出现可减少这部分课业材料的分散。学校的电子书和其他来源的 PDF 仍需纳入。"
+        }
+      ],
+      "refinement_groups": [
+        {
+          "group_id": "RF001",
+          "parent_id": "G013",
+          "child_ids": [
+            "G014",
+            "G026"
+          ],
+          "status": "proposed",
+          "completeness": "partial",
+          "rationale": "门户材料汇出到一处与教师发文直达 iPad 分别处理两类来源。原文提供了两种减步骤的方式，学校资料的覆盖范围以及从单一目的地到 iPad 的剩余步骤仍需确认。",
+          "checks": [
+            {
+              "kind": "normal",
+              "origin": "analysis_assumption",
+              "outcome": "supports",
+              "scenario": "某课程的门户 PDF 能直接进 iPad 可取用的 Drive，教师随后发出的另一篇文章直接进入学校阅读应用。",
+              "rationale": "在这两类指定来源中，分别可省去电脑中转下载或学生再上传，支持继续考察这一组合。"
+            },
+            {
+              "kind": "exception",
+              "origin": "analysis_assumption",
+              "outcome": "counterexample",
+              "scenario": "门户可导出到一个独立应用，但此处仍须通过电脑再转到 iPad。教师直达只覆盖教师经学校应用发出的部分文章。",
+              "rationale": "两项子目标在其各自范围里可以满足，部分课程材料导入 iPad 的步骤仍可能和现行流程相同。"
+            }
+          ]
+        },
+        {
+          "group_id": "RF002",
+          "parent_id": "G015",
+          "child_ids": [
+            "G002",
+            "G016"
+          ],
+          "status": "proposed",
+          "completeness": "partial",
+          "rationale": "受访者已用 Kindle 读电子书，并提议加上 PDF 管理。能否在同一应用打开学校的两类材料，以及可行时覆盖更广范围，需要验证相关材料的可读性和导入能力。",
+          "checks": [
+            {
+              "kind": "normal",
+              "origin": "analysis_assumption",
+              "outcome": "supports",
+              "scenario": "某门课的电子书已能在现用 Kindle 打开，教师发的 PDF 也可被同一应用导入并打开。",
+              "rationale": "该课程的典型双格式材料可从同一个应用阅读。"
+            },
+            {
+              "kind": "exception",
+              "origin": "analysis_assumption",
+              "outcome": "counterexample",
+              "scenario": "仍可在 Kindle 阅读日常电子书并管理课程 PDF，但另一门课的电子书只可在校方阅读器打开。",
+              "rationale": "两项子目标满足时，学校范围内仍须用另一处打开一类材料。"
+            }
+          ]
+        },
+        {
+          "group_id": "RF003",
+          "parent_id": "G020",
+          "child_ids": [
+            "G021",
+            "G023"
+          ],
+          "status": "proposed",
+          "completeness": "partial",
+          "rationale": "个人资料库留存能够解决部分课件获取问题，按阅读时间可辅助定位。源课程授权失效后的资料权限、保存对象是否可直接读取、持续时间仍缺依据。",
+          "checks": [
+            {
+              "kind": "normal",
+              "origin": "analysis_assumption",
+              "outcome": "supports",
+              "scenario": "课程期间学生把一个允许课后保留和阅读的 PDF 保存进个人资料库，课程后记得阅读学期并用它查回。",
+              "rationale": "保存和按时间定位共同让这份已获准的资料可在课后回看。"
+            },
+            {
+              "kind": "exception",
+              "origin": "analysis_assumption",
+              "outcome": "counterexample",
+              "scenario": "学生仍能在个人库保存条目和文件，并可用阅读日期定位；课程结束后原有阅览许可随之失效。",
+              "rationale": "留存操作和定位能力都实现，学生仍可能打不开有用文件。"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "set": "rq2",
+          "reference_id": "G1",
+          "reference_text": "Application needs to be embedded into student's Canvas",
+          "reference_kind": "human_goal",
+          "source_turns": [
+            "DOC018:T035",
+            "DOC018:T037",
+            "DOC018:T047"
+          ],
+          "reference_status": "qualified",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC018-G05",
+            "run01": "G003",
+            "run02": "G002",
+            "run03": "G001"
+          },
+          "prev_rationale": "从Canvas导出能力有，不限定技术必须嵌入单一插件",
+          "paper_rq2_score": 0
+        },
+        {
+          "set": "rq2",
+          "reference_id": "G2",
+          "reference_text": "Application needs to be accessible for students, not needed for faculty/staff/etc",
+          "reference_kind": "human_goal",
+          "source_turns": [
+            "DOC018:T051",
+            "DOC018:T057"
+          ],
+          "reference_status": "overstated",
+          "prev_scores": {
+            "old": 1,
+            "run01": 1,
+            "run02": 1,
+            "run03": 1
+          },
+          "prev_goal_maps": {
+            "old": "DOC018-G08+DOC018-G10",
+            "run01": "G004+G007",
+            "run02": "G005+G008",
+            "run03": "G003+G007"
+          },
+          "prev_rationale": "学生适用有依据，不需要教职工并未明确排除",
+          "paper_rq2_score": 0
+        },
+        {
+          "set": "rq2",
+          "reference_id": "G3",
+          "reference_text": "Application needs to one click export PDFs file type",
+          "reference_kind": "human_goal",
+          "source_turns": [
+            "DOC018:T037",
+            "DOC018:T047"
+          ],
+          "reference_status": "overstated",
+          "prev_scores": {
+            "old": 1,
+            "run01": 1,
+            "run02": 1,
+            "run03": 1
+          },
+          "prev_goal_maps": {
+            "old": "DOC018-G05",
+            "run01": "G003",
+            "run02": "G002",
+            "run03": "G001"
+          },
+          "prev_rationale": "方便直接导出有，一次点击阈值未确立",
+          "paper_rq2_score": 1
+        },
+        {
+          "set": "rq2",
+          "reference_id": "G4",
+          "reference_text": "Application needs to one click export Ebooks file type",
+          "reference_kind": "human_goal",
+          "source_turns": [
+            "DOC018:T037",
+            "DOC018:T039",
+            "DOC018:T047"
+          ],
+          "reference_status": "overstated",
+          "prev_scores": {
+            "old": 1,
+            "run01": 1,
+            "run02": 1,
+            "run03": 1
+          },
+          "prev_goal_maps": {
+            "old": "DOC018-G03+DOC018-G05",
+            "run01": "G001+G003",
+            "run02": "G002+G003",
+            "run03": "G001+G002"
+          },
+          "prev_rationale": "统一电子书PDF有，逐格式一键导出未明确",
+          "paper_rq2_score": 1
+        },
+        {
+          "set": "rq2",
+          "reference_id": "G5",
+          "reference_text": "Application needs to export to Google Drive or a Kindle account",
+          "reference_kind": "human_goal",
+          "source_turns": [
+            "DOC018:T047"
+          ],
+          "reference_status": "qualified",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC018-G05",
+            "run01": "G003",
+            "run02": "G002",
+            "run03": "G001"
+          },
+          "prev_rationale": "候选目的地非全部强制",
+          "paper_rq2_score": 1
+        },
+        {
+          "set": "rq2",
+          "reference_id": "G6",
+          "reference_text": "Application needs to be supported on iPad or Computer",
+          "reference_kind": "human_goal",
+          "source_turns": [
+            "DOC018:T009",
+            "DOC018:T033",
+            "DOC018:T057"
+          ],
+          "reference_status": "qualified",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC018-G10",
+            "run01": "G007",
+            "run02": "G008",
+            "run03": "G007"
+          },
+          "prev_rationale": "iPad是主要意图，computer为替代分支不要求双端强制",
+          "paper_rq2_score": 2
+        },
+        {
+          "set": "rq2",
+          "reference_id": "G7",
+          "reference_text": "Application needs to a notify the reader, while reading, what percentage done they are with the chapter",
+          "reference_kind": "human_goal",
+          "source_turns": [
+            "DOC018:T049"
+          ],
+          "reference_status": "supported",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC018-G07",
+            "run01": "G006",
+            "run02": "G007",
+            "run03": "G005"
+          },
+          "prev_rationale": "当前章节百分比",
+          "paper_rq2_score": 2
+        },
+        {
+          "set": "rq2",
+          "reference_id": "G8",
+          "reference_text": "Application needs a library feature to store the desired reading materials",
+          "reference_kind": "human_goal",
+          "source_turns": [
+            "DOC018:T051"
+          ],
+          "reference_status": "supported",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC018-G08",
+            "run01": "G004",
+            "run02": "G005",
+            "run03": "G003"
+          },
+          "prev_rationale": "个人资料库",
+          "paper_rq2_score": 1
+        },
+        {
+          "set": "rq2",
+          "reference_id": "G9",
+          "reference_text": "Application needs to be able to categorize the reading materials in the library",
+          "reference_kind": "human_goal",
+          "source_turns": [
+            "DOC018:T055"
+          ],
+          "reference_status": "supported",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC018-G09",
+            "run01": "G005",
+            "run02": "G006",
+            "run03": "G004"
+          },
+          "prev_rationale": "按时间分类检索",
+          "paper_rq2_score": 2
+        },
+        {
+          "set": "rq2",
+          "reference_id": "G10",
+          "reference_text": "Application needs to be free to students",
+          "reference_kind": "human_goal",
+          "source_turns": [
+            "DOC018:T059"
+          ],
+          "reference_status": "qualified",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC018-G11",
+            "run01": "G009",
+            "run02": "G009",
+            "run03": "G008"
+          },
+          "prev_rationale": "含学费不另付费，不等于所有外部服务永远免费",
+          "paper_rq2_score": 0
+        },
+        {
+          "set": "rq2",
+          "reference_id": "G11",
+          "reference_text": "Application needs to store readings indefinitely, even if original source in Canvas is lost",
+          "reference_kind": "human_goal",
+          "source_turns": [
+            "DOC018:T051",
+            "DOC018:T055"
+          ],
+          "reference_status": "overstated",
+          "prev_scores": {
+            "old": 1,
+            "run01": 1,
+            "run02": 1,
+            "run03": 1
+          },
+          "prev_goal_maps": {
+            "old": "DOC018-G08",
+            "run01": "G004",
+            "run02": "G005",
+            "run03": "G003"
+          },
+          "prev_rationale": "课后继续访问有，永久无限保存强于原话",
+          "paper_rq2_score": 0
+        },
+        {
+          "set": "rq2",
+          "reference_id": "G12",
+          "reference_text": "Application needs to be act as a personalized library unique to every student",
+          "reference_kind": "human_goal",
+          "source_turns": [
+            "DOC018:T051"
+          ],
+          "reference_status": "supported",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC018-G08",
+            "run01": "G004",
+            "run02": "G005",
+            "run03": "G003"
+          },
+          "prev_rationale": "个人学生库",
+          "paper_rq2_score": 1
+        }
+      ]
+    },
+    {
+      "document": "DOC023",
+      "ref_set": "rq2",
+      "goal_count": 22,
+      "relation_count": 24,
+      "group_count": 3,
+      "goals": [
+        {
+          "goal_id": "G001",
+          "statement": "增加个人资料上显示的 LinkedIn 人脉数量。",
+          "actor": "受访者",
+          "conditions": [
+            "受访者关注浏览个人资料时显示的人脉数量。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC023:T003"
+          ]
+        },
+        {
+          "goal_id": "G002",
+          "statement": "让浏览其个人资料的人看出受访者活跃于 LinkedIn。",
+          "actor": "受访者",
+          "conditions": [
+            "受访者以个人资料显示的人脉数量作为活跃信号。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC023:T003"
+          ]
+        },
+        {
+          "goal_id": "G003",
+          "statement": "为申请实习或全职职位，取得意向公司现任员工的内推。",
+          "actor": "受访者",
+          "conditions": [
+            "受访者把内推视为提高简历被看见机会的途径；所指公司由后续找对应公司员工的说明确定。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC023:T003",
+            "DOC023:T011"
+          ]
+        },
+        {
+          "goal_id": "G004",
+          "statement": "提高申请实习或全职职位时简历被招聘人员看到的机会。",
+          "actor": "受访者",
+          "conditions": [
+            "受访者认为求职竞争激烈，现任员工内推有时有帮助。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC023:T003"
+          ]
+        },
+        {
+          "goal_id": "G005",
+          "statement": "为寻找内推对象，继续使用意向公司名和自己就读的大学名称在 LinkedIn 搜索可能的人选。",
+          "actor": "受访者",
+          "conditions": [
+            "受访者通常把两项一起输入。搜索结果曾出现当前或曾任职的人员、在校生或校友，需进一步核对。",
+            "公司名用于找有资格内推的人。受访者相信同校经历可能提高对方帮忙的意愿。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC023:T007",
+            "DOC023:T011"
+          ]
+        },
+        {
+          "goal_id": "G006",
+          "statement": "继续查阅搜索所得候选人的个人资料，判断其经历是否符合自己找内推的要求。",
+          "actor": "受访者",
+          "conditions": [
+            "受访者从搜索结果打开个人资料查看经历。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC023:T007"
+          ]
+        },
+        {
+          "goal_id": "G007",
+          "statement": "向经历符合内推需求的候选人发出建立 LinkedIn 联系的邀请。",
+          "actor": "受访者",
+          "conditions": [
+            "受访者看过资料并判断经历符合需求后才发出邀请。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC023:T007"
+          ]
+        },
+        {
+          "goal_id": "G008",
+          "statement": "发出联系邀请时，通常用可选附言向潜在联系人自我介绍。",
+          "actor": "受访者",
+          "conditions": [
+            "联系场景是争取内推；附言是建立联系邀请中的可选方式。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC023:T007"
+          ]
+        },
+        {
+          "goal_id": "G009",
+          "statement": "视情况在联系邀请的附言中询问对方能否内推目标职位。",
+          "actor": "受访者",
+          "conditions": [
+            "该询问是邀请阶段的可选做法；邀请获接受后仍可继续交流细节。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC023:T007"
+          ]
+        },
+        {
+          "goal_id": "G010",
+          "statement": "发出联系邀请后，查看邀请是否获接受。",
+          "actor": "受访者",
+          "conditions": [
+            "受访者会等待结果。其描述中，对方尚未接受时，界面保持待处理状态，能看到的信息仅到这一状态。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC023:T007"
+          ]
+        },
+        {
+          "goal_id": "G011",
+          "statement": "邀请获接受后，与对方在 LinkedIn 沟通内推细节。",
+          "actor": "受访者",
+          "conditions": [
+            "交流发生在建立联系获接受后；细节围绕寻求内推。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC023:T007"
+          ]
+        },
+        {
+          "goal_id": "G012",
+          "statement": "为内推筛选联系人时，挑出同时在意向公司任职并在自己大学有就读经历的人。",
+          "actor": "受访者",
+          "conditions": [
+            "受访者的例子选择同时具备两项的现任员工，排除前员工以及只符合一项或两项都不符合的人。",
+            "例子明确提到曾在自己的大学就读的人；正在就读者是否符合这一筛选条件仍待确认。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC023:T007",
+            "DOC023:T009",
+            "DOC023:T011"
+          ]
+        },
+        {
+          "goal_id": "G013",
+          "statement": "给有同校背景的潜在联系人发消息时，提及自己的同校经历，以提高对方愿意内推的可能性。",
+          "actor": "受访者",
+          "conditions": [
+            "受访者认为可对筛出的人这样介绍自己。邀请附言与接受邀请后的聊天都是受访者提到的沟通方式，此处媒介待确认。",
+            "同校经历可能带来帮助是受访者的判断。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC023:T009",
+            "DOC023:T011"
+          ]
+        },
+        {
+          "goal_id": "G014",
+          "statement": "寻找内推对象时，希望 LinkedIn 的人员搜索结果更贴合筛选条件。",
+          "actor": "受访者",
+          "conditions": [
+            "受访者遇到的偏差包括前员工，以及只符合一项或两项都不符合的人，有时要查阅许多条目才发现不合适。",
+            "非会员可浏览的名单可能只有一两名合适人选或没有；这是受访者描述的最差体验。",
+            "在受访者的例子中，匹配指目标公司现任员工与同校背景同时满足。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC023:T009",
+            "DOC023:T013"
+          ]
+        },
+        {
+          "goal_id": "G015",
+          "statement": "希望未购买 LinkedIn Premium 时也能查看足以继续筛选的潜在联系人名单。",
+          "actor": "受访者",
+          "conditions": [
+            "受访者报告，非会员可浏览名单有限，最差情形下名单中只有一两人符合或无人符合。",
+            "受访者认为购买 Premium 是增加可查看人数的最简单办法，但觉得费用高，有时改为调整搜索关键词以改善匹配。",
+            "足够指能继续寻找内推对象，具体数量和适用情形待确认。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC023:T013",
+            "DOC023:T015"
+          ]
+        },
+        {
+          "goal_id": "G016",
+          "statement": "需要查看更多潜在联系人时，通常通过购买 LinkedIn Premium 扩大可浏览的名单。",
+          "actor": "受访者",
+          "conditions": [
+            "受访者认为这是当前最简单的办法，并指出费用较高。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC023:T013",
+            "DOC023:T015"
+          ]
+        },
+        {
+          "goal_id": "G017",
+          "statement": "视情况调整 LinkedIn 人员搜索关键词，以尝试找出背景更符合条件的人。",
+          "actor": "受访者",
+          "conditions": [
+            "觉得付费会员费用高时有时采用此法。可以删掉一两个词，或改用更具体的词。",
+            "对受访者而言，换词是试探更精准人选的办法。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC023:T015"
+          ]
+        },
+        {
+          "goal_id": "G018",
+          "statement": "为筛选内推联系人，能查看足够多的潜在人脉搜索结果。",
+          "actor": "受访者",
+          "conditions": [
+            "可浏览范围影响受访者有多少人可供后续核对。付费方式扩大可浏览结果；非会员名单受限。",
+            "这里关心可查看人数，真实符合条件的人数另取决于结果匹配。足够的具体数量待确认。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC023:T013",
+            "DOC023:T015"
+          ]
+        },
+        {
+          "goal_id": "G019",
+          "statement": "减少为内推逐个查看不符合条件的搜索条目所耗费的精力。",
+          "actor": "受访者",
+          "conditions": [
+            "受访者有时查看许多条目后才发现候选人不符合目标。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC023:T013"
+          ]
+        },
+        {
+          "goal_id": "G020",
+          "statement": "发送 LinkedIn 联系邀请时，能用附言充分传达想说明的内推相关信息。",
+          "actor": "受访者",
+          "conditions": [
+            "受访者有时会在发出邀请时附言，指出非会员通常限 200 个字符，因而可以传达的内容有限。",
+            "200 个字符是访谈报告的通常限制。期望的长度和具体改善方式尚未明确。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC023:T017"
+          ]
+        },
+        {
+          "goal_id": "G021",
+          "statement": "减少为了符合邀请附言字符限制而删减文字的耗时。",
+          "actor": "受访者",
+          "conditions": [
+            "针对发出内推相关联系邀请时给尚未建立联系的潜在联系人写附言。受访者报告非会员通常限 200 个字符。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC023:T017"
+          ]
+        },
+        {
+          "goal_id": "G022",
+          "statement": "与符合条件的潜在联系人建立 LinkedIn 联系，便于后续沟通内推。",
+          "actor": "受访者",
+          "conditions": [
+            "受访者在经历符合要求时发邀请，等对方接受后建立联系，才开始进一步沟通。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC023:T007"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "relation_id": "R001",
+          "type": "operationalization",
+          "status": "supported",
+          "source_id": "G001",
+          "target_id": "G002",
+          "rationale": "受访者明确以增加资料显示的人脉数量来表现活跃。联系记录的是受访者采用的信号，访客解读取决于对数量的判断。"
+        },
+        {
+          "relation_id": "R002",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G003",
+          "target_id": "G004",
+          "rationale": "受访者说内推有时有助于简历被招聘人员看见，原话支持提高可能性的贡献。"
+        },
+        {
+          "relation_id": "R003",
+          "type": "precedes",
+          "status": "supported",
+          "source_id": "G005",
+          "target_id": "G006",
+          "rationale": "人员搜索先得到列表，受访者随后从该列表打开候选人的个人资料查阅经历。"
+        },
+        {
+          "relation_id": "R004",
+          "type": "operationalization",
+          "status": "proposed",
+          "source_id": "G006",
+          "target_id": "G012",
+          "rationale": "资料核对发生在筛选附近。还需确认是否以个人资料核实当前任职和同校两项，以及资料缺项时如何处理。"
+        },
+        {
+          "relation_id": "R005",
+          "type": "precedes",
+          "status": "supported",
+          "source_id": "G012",
+          "target_id": "G007",
+          "rationale": "受访者先选符合条件的潜在联系人，在认为候选人经历符合后才发邀请。"
+        },
+        {
+          "relation_id": "R006",
+          "type": "precedes",
+          "status": "supported",
+          "source_id": "G006",
+          "target_id": "G007",
+          "rationale": "受访者说先看候选人资料，经历符合需求才点击建立联系。"
+        },
+        {
+          "relation_id": "R007",
+          "type": "precedes",
+          "status": "supported",
+          "source_id": "G007",
+          "target_id": "G010",
+          "rationale": "等待查看邀请有无获接受的状态发生在发出邀请之后。"
+        },
+        {
+          "relation_id": "R008",
+          "type": "operationalization",
+          "status": "supported",
+          "source_id": "G007",
+          "target_id": "G022",
+          "rationale": "向符合条件的人发送邀请是受访者使用的建立联系路径。在这一路径上，对方响应决定是否形成联系。"
+        },
+        {
+          "relation_id": "R009",
+          "type": "precedes",
+          "status": "supported",
+          "source_id": "G022",
+          "target_id": "G011",
+          "rationale": "受访者的流程中，成立联系的状态先于后续内推细节沟通。"
+        },
+        {
+          "relation_id": "R010",
+          "type": "precedes",
+          "status": "supported",
+          "source_id": "G009",
+          "target_id": "G011",
+          "rationale": "附言中的询问随邀请发出，内推细节是在接受后才继续沟通。这条顺序针对选择在附言询问的情况。"
+        },
+        {
+          "relation_id": "R011",
+          "type": "operationalization",
+          "status": "supported",
+          "source_id": "G009",
+          "target_id": "G003",
+          "rationale": "在附言直接询问对方是否愿意为该职位内推，是受访者可能采取的争取内推途径。"
+        },
+        {
+          "relation_id": "R012",
+          "type": "operationalization",
+          "status": "supported",
+          "source_id": "G011",
+          "target_id": "G003",
+          "rationale": "为内推而建立联系之后，受访者以聊天进一步讨论相关细节。这一步是直接向该员工争取内推的沟通方式。"
+        },
+        {
+          "relation_id": "R013",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G012",
+          "target_id": "G003",
+          "rationale": "受访者根据前员工可能无法内推来排查资格，并把同校可能提高助人意愿当作进一步取舍依据。筛选有助于找到既可能有资格也可能愿意的人。"
+        },
+        {
+          "relation_id": "R014",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G013",
+          "target_id": "G003",
+          "rationale": "受访者希望借介绍同校经历增进对方帮忙的意愿。该联系表达其个人预期，实际能否获得内推仍取决于对方。"
+        },
+        {
+          "relation_id": "R015",
+          "type": "specialization",
+          "status": "supported",
+          "source_id": "G015",
+          "target_id": "G018",
+          "rationale": "两项目标都要求有足量可浏览的候选。免费使用情形是查看足量名单的一种具体适用范围。"
+        },
+        {
+          "relation_id": "R016",
+          "type": "operationalization",
+          "status": "supported",
+          "source_id": "G016",
+          "target_id": "G018",
+          "rationale": "购买会员是受访者用来扩大可浏览候选范围的当前手段。名单能否足以完成特定搜索仍取决于候选和访问条件。"
+        },
+        {
+          "relation_id": "R017",
+          "type": "operationalization",
+          "status": "supported",
+          "source_id": "G017",
+          "target_id": "G014",
+          "rationale": "删掉不合适的词或改得更具体是受访者明确用来尝试得到背景更贴合人选的方法。"
+        },
+        {
+          "relation_id": "R018",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G014",
+          "target_id": "G019",
+          "rationale": "受访者将搜索偏差与大量无效查阅联系在一起。减少无关条目进入要检查的范围可减轻这部分负担。"
+        },
+        {
+          "relation_id": "R019",
+          "type": "operationalization",
+          "status": "rejected",
+          "source_id": "G017",
+          "target_id": "G015",
+          "rationale": "访谈给换词的直接用途是改变人选背景的匹配程度。非会员可浏览名单受访问额度影响，因此换词作为扩大免费访问量的直接手段缺乏依据。"
+        },
+        {
+          "relation_id": "R020",
+          "type": "contribution",
+          "status": "proposed",
+          "source_id": "G018",
+          "target_id": "G012",
+          "rationale": "受访者报告在可见名单受限时偶有极少或找不到合适人；扩大可浏览范围可能提高筛中概率，额外条目的实际匹配情况待确认。"
+        },
+        {
+          "relation_id": "R021",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G020",
+          "target_id": "G009",
+          "rationale": "表达空间可让受访者更完整地说出内推相关事项。原文分别确认发送邀请时可选询问和当时内容表达受限。"
+        },
+        {
+          "relation_id": "R022",
+          "type": "contribution",
+          "status": "proposed",
+          "source_id": "G020",
+          "target_id": "G021",
+          "rationale": "受访者认为长度限制既影响传达范围，又带来缩字耗时。能否在传达完整内容的同时少花时间，取决于用扩充空间、反复压缩或其他方法。"
+        },
+        {
+          "relation_id": "R023",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G005",
+          "target_id": "G012",
+          "rationale": "双关键词产生供挑选的候选。受访者随后说明会从该列表中筛掉前员工和不符合组合条件的人。"
+        },
+        {
+          "relation_id": "R024",
+          "type": "contribution",
+          "status": "proposed",
+          "source_id": "G022",
+          "target_id": "G001",
+          "rationale": "成功建立新联系可能增加资料上的数量，访谈没有确认这类内推联系的接受会怎样更新所见数字。"
+        }
+      ],
+      "refinement_groups": [
+        {
+          "group_id": "F001",
+          "parent_id": "G003",
+          "child_ids": [
+            "G012",
+            "G022",
+            "G011"
+          ],
+          "status": "proposed",
+          "completeness": "partial",
+          "rationale": "访谈中的筛选、建立链接和沟通是受访者争取内推的连续结果，实际提出和完成内推仍需对方决策。",
+          "checks": [
+            {
+              "kind": "normal",
+              "origin": "analysis_assumption",
+              "outcome": "supports",
+              "scenario": "受访者选出符合两项条件的人，对方接受邀请，双方讨论职位内推，随后员工愿意并完成公司内推流程。",
+              "rationale": "三项共同促成沟通，员工完成内推是该情形中的额外事件。"
+            },
+            {
+              "kind": "exception",
+              "origin": "analysis_assumption",
+              "outcome": "counterexample",
+              "scenario": "合适的现任员工接受邀请且就职位进行了沟通，后来婉拒内推。",
+              "rationale": "三个子目标都可以完成，但父目标仍未满足。"
+            }
+          ]
+        },
+        {
+          "group_id": "F002",
+          "parent_id": "G012",
+          "child_ids": [
+            "G005",
+            "G006"
+          ],
+          "status": "proposed",
+          "completeness": "partial",
+          "rationale": "关键词提供核查对象，查阅资料提供判断线索。共同完成搜索和查阅后，还需要证据可靠且受访者实际作出正确筛选。",
+          "checks": [
+            {
+              "kind": "normal",
+              "origin": "analysis_assumption",
+              "outcome": "supports",
+              "scenario": "两项关键词找到多名候选，个人资料准确展示当前任职与同校就读信息，受访者据此留出符合两项的人。",
+              "rationale": "说明搜索和资料阅读在有足够可信信息、随后进行选择时能够协助筛选。"
+            },
+            {
+              "kind": "exception",
+              "origin": "analysis_assumption",
+              "outcome": "counterexample",
+              "scenario": "习惯的双关键词搜索已有结果，也逐一打开资料检查，但资料的任职信息已过期。",
+              "rationale": "实际身份仍无法正确确定，两项检查动作都完成也不能保证选出符合两项的人。"
+            }
+          ]
+        },
+        {
+          "group_id": "F003",
+          "parent_id": "G002",
+          "child_ids": [
+            "G001"
+          ],
+          "status": "proposed",
+          "completeness": "partial",
+          "rationale": "受访者使用人脉数量表达活跃度。观看者从数量作出何种判断仍未知。",
+          "checks": [
+            {
+              "kind": "normal",
+              "origin": "analysis_assumption",
+              "outcome": "supports",
+              "scenario": "查看者看到数量增加，恰好将增长理解为受访者最近更活跃。",
+              "rationale": "该读法与受访者使用数量展示活跃度的目的相符。"
+            },
+            {
+              "kind": "exception",
+              "origin": "analysis_assumption",
+              "outcome": "counterexample",
+              "scenario": "资料中显示的人脉数量已增加，但一位首次浏览的查看者将人数看成以前积累的结果。",
+              "rationale": "父目标涉及看出活跃，单看人数无法保证观看者得出这一印象。"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "set": "rq2",
+          "reference_id": "G1",
+          "reference_text": "Increase the number of LinkedIn connections.",
+          "reference_kind": "human_goal",
+          "source_turns": [
+            "DOC023:T003"
+          ],
+          "reference_status": "supported",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "G01",
+            "run01": "G001",
+            "run02": "G001",
+            "run03": "G001"
+          },
+          "prev_rationale": "连接数量均有表达",
+          "paper_rq2_score": 2
+        },
+        {
+          "set": "rq2",
+          "reference_id": "G2",
+          "reference_text": "Show the community that I am active on LinkedIn.",
+          "reference_kind": "human_goal",
+          "source_turns": [
+            "DOC023:T003"
+          ],
+          "reference_status": "supported",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "G02",
+            "run01": "G002",
+            "run02": "G001",
+            "run03": "G002"
+          },
+          "prev_rationale": "允许目的与数量合并在同一节点",
+          "paper_rq2_score": 0
+        },
+        {
+          "set": "rq2",
+          "reference_id": "G3",
+          "reference_text": "Get referrals from current employees from my target company.",
+          "reference_kind": "human_goal",
+          "source_turns": [
+            "DOC023:T003",
+            "DOC023:T011"
+          ],
+          "reference_status": "supported",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "G03",
+            "run01": "G003",
+            "run02": "G002",
+            "run03": "G003"
+          },
+          "prev_rationale": "限定现任目标公司员工",
+          "paper_rq2_score": 2
+        },
+        {
+          "set": "rq2",
+          "reference_id": "G4",
+          "reference_text": "Get my resume being seen by recruiters.",
+          "reference_kind": "human_goal",
+          "source_turns": [
+            "DOC023:T003"
+          ],
+          "reference_status": "qualified",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "G04",
+            "run01": "G003",
+            "run02": "G002",
+            "run03": "G003"
+          },
+          "prev_rationale": "原文为增加被看到机会；新前两轮在条件内，第三轮在陈述内",
+          "paper_rq2_score": 0
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A1",
+          "reference_text": "Search in the search bar with the company name and the school I am attending. Click on their profile and see their experience. Hit the connect button to send a connection request. Add a note along with the connection request with brief introduction about myself and ask if they would be open to referring me for a position in their company. Wait for the connection request to get accepted. If the connection request is accepted, chat with them regarding the referral process and talk about relevant information. If they don;t accept the connection request, LinkedIn just shows it as a pending connection request and it is left like that.",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC023:T007"
+          ],
+          "reference_status": "qualified",
+          "prev_scores": {
+            "old": 1,
+            "run01": 2,
+            "run02": 1,
+            "run03": 1
+          },
+          "prev_goal_maps": {
+            "old": "G05+G08+G09",
+            "run01": "G004+G005+G006+G007",
+            "run02": "G003+G004+G005+G006",
+            "run03": "G004+G006+G007"
+          },
+          "prev_rationale": "旧缺明确公司学校组合搜索；run02未保留不接受则pending；run03缺接受后的聊天且maybe变成确定请求。按钮位置不单独扣分",
+          "paper_rq2_score": 1
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A2",
+          "reference_text": "Search in the search bar with the company name and the school I am currently attending. Filter people out on the basis of their current working company. So for example, if people are no longer working for Meta, they won’t be able to refer me for any position, so I don’t connect with them.",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC023:T009",
+            "DOC023:T011"
+          ],
+          "reference_status": "supported",
+          "prev_scores": {
+            "old": 1,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "G05+G06",
+            "run01": "G004+G005",
+            "run02": "G003+G004",
+            "run03": "G004+G005"
+          },
+          "prev_rationale": "旧版有筛选条件，但缺明确双关键词查询动作",
+          "paper_rq2_score": 2
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A3",
+          "reference_text": "Choose to connect with people who are currently working at my company and are students of my university. Send an attached note along with the connection request that says that I am currently a student at the university, thereby increasing my chances of getting a referral due to the alumni network.",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC023:T009",
+            "DOC023:T011"
+          ],
+          "reference_status": "qualified",
+          "prev_scores": {
+            "old": 2,
+            "run01": 1,
+            "run02": 1,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "G05+G07+G08",
+            "run01": "G005+G006",
+            "run02": "G004+G005",
+            "run03": "G005+G007"
+          },
+          "prev_rationale": "run01有校友身份但未表达提升帮助概率；run02条件筛选与请求有，概率目的未表达应计部分",
+          "paper_rq2_score": 1
+        }
+      ]
+    },
+    {
+      "document": "DOC025",
+      "ref_set": "rq2",
+      "goal_count": 24,
+      "relation_count": 11,
+      "group_count": 1,
+      "goals": [
+        {
+          "goal_id": "G001",
+          "statement": "通过 LinkedIn 扩展职业人脉",
+          "actor": "Stakeholder",
+          "conditions": [
+            "受访者的日常核心用途；实现效果不保证其他人回应。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC025:T003"
+          ]
+        },
+        {
+          "goal_id": "G002",
+          "statement": "通过 LinkedIn 了解行业动态",
+          "actor": "Stakeholder",
+          "conditions": [
+            "受访者的日常核心用途。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC025:T003"
+          ]
+        },
+        {
+          "goal_id": "G003",
+          "statement": "浏览职位发布及应用推荐的职位",
+          "actor": "Stakeholder",
+          "conditions": [
+            "日常浏览职位及收到的推荐；不限定软件工程师示例。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC025:T003"
+          ]
+        },
+        {
+          "goal_id": "G005",
+          "statement": "按关键词、地点及适用筛选条件查找感兴趣的职位",
+          "actor": "Stakeholder",
+          "conditions": [
+            "日期、经验级别为举例；筛选适用于受访者要查找的职位。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC025:T005"
+          ]
+        },
+        {
+          "goal_id": "G006",
+          "statement": "通过 Easy Apply 自动使用 LinkedIn 资料提交职位申请以节省时间",
+          "actor": "Stakeholder",
+          "conditions": [
+            "感兴趣的职位；提交前检查资料，按提示可能需补充简历或回答特定问题。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC025:T005"
+          ]
+        },
+        {
+          "goal_id": "G007",
+          "statement": "浏览包含人脉、关注公司、推荐及已加入群组动态的信息流",
+          "actor": "Stakeholder",
+          "conditions": [
+            "频繁使用的信息流，包括人脉、关注公司、平台推荐及加入群组的帖子。",
+            "承接日常查看人脉动态用途。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC025:T003",
+            "DOC025:T007"
+          ]
+        },
+        {
+          "goal_id": "G008",
+          "statement": "对感兴趣的信息流帖子点赞",
+          "actor": "Stakeholder",
+          "conditions": [
+            "感兴趣的帖子，如技术文章；点赞属于受访者实际使用。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC025:T007"
+          ]
+        },
+        {
+          "goal_id": "G009",
+          "statement": "对感兴趣的信息流帖子发表评论",
+          "actor": "Stakeholder",
+          "conditions": [
+            "感兴趣时有时评论；不要求每帖评论。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC025:T007"
+          ]
+        },
+        {
+          "goal_id": "G010",
+          "statement": "按姓名找到希望建立联系的人的个人资料",
+          "actor": "Stakeholder",
+          "conditions": [
+            "已经知道希望联系的人是谁时。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC025:T011"
+          ]
+        },
+        {
+          "goal_id": "G011",
+          "statement": "向希望联系的人发送可附个人留言的连接请求",
+          "actor": "Stakeholder",
+          "conditions": [
+            "留言可选；不得保证连接请求被接受。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC025:T011"
+          ]
+        },
+        {
+          "goal_id": "G012",
+          "statement": "查看基于个人资料和人脉推荐的群组",
+          "actor": "Stakeholder",
+          "conditions": [
+            "推荐依据为受访者描述的平台现状。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC025:T011"
+          ]
+        },
+        {
+          "goal_id": "G013",
+          "statement": "加入看起来活跃且相关的群组",
+          "actor": "Stakeholder",
+          "conditions": [
+            "群组看起来活跃且与自己相关时。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC025:T011"
+          ]
+        },
+        {
+          "goal_id": "G014",
+          "statement": "加入群组后查看群组帖子",
+          "actor": "Stakeholder",
+          "conditions": [
+            "已经加入群组。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC025:T011"
+          ]
+        },
+        {
+          "goal_id": "G015",
+          "statement": "与同一群组中的人建立联系",
+          "actor": "Stakeholder",
+          "conditions": [
+            "与同一群组成员建立联系。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC025:T011"
+          ]
+        },
+        {
+          "goal_id": "G016",
+          "statement": "开启已设置职位搜索的提醒后接收推荐职位通知",
+          "actor": "Stakeholder",
+          "conditions": [
+            "开启搜索提醒后；按设置经应用或邮件接收；关于推荐依据是受访者信念。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC025:T013"
+          ]
+        },
+        {
+          "goal_id": "G017",
+          "statement": "按每个已保存职位筛选条件设置每日或每周的提醒频率",
+          "actor": "Stakeholder",
+          "conditions": [
+            "每项已保存筛选分别设置；每日或每周为原文可选频率。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC025:T015"
+          ]
+        },
+        {
+          "goal_id": "G018",
+          "statement": "设置职位提醒的通知类型",
+          "actor": "Stakeholder",
+          "conditions": [
+            "按偏好选择通知类型；应用或邮件见通知用途。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC025:T013",
+            "DOC025:T015"
+          ]
+        },
+        {
+          "goal_id": "G019",
+          "statement": "访问已保存的职位列表",
+          "actor": "Stakeholder",
+          "conditions": [
+            "维持访问已保存职位的流程。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC025:T017"
+          ]
+        },
+        {
+          "goal_id": "G020",
+          "statement": "查看进行中、已申请或已归档等类别的职位",
+          "actor": "Stakeholder",
+          "conditions": [
+            "在我的职位分类中查看；从功能介绍推断为有用的维持意图。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC025:T017"
+          ]
+        },
+        {
+          "goal_id": "G021",
+          "statement": "编辑并保存个人资料的相关栏目",
+          "actor": "Stakeholder",
+          "conditions": [
+            "按需要编辑关于、教育、职位等栏目；保存使更改生效。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC025:T019"
+          ]
+        },
+        {
+          "goal_id": "G022",
+          "statement": "将简历上传到 LinkedIn",
+          "actor": "Stakeholder",
+          "conditions": [
+            "受访者在求职资料维护场景介绍的能力；维持意图为推断。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC025:T019"
+          ]
+        },
+        {
+          "goal_id": "G023",
+          "statement": "在个人资料中标示求职状态并设置求职偏好",
+          "actor": "Stakeholder",
+          "conditions": [
+            "个人资料中的 open to 设置，标明正在寻找新工作并保留偏好。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC025:T019"
+          ]
+        },
+        {
+          "goal_id": "G024",
+          "statement": "按特定技能或技术筛选包含所需软件或编程语言的职位",
+          "actor": "Stakeholder",
+          "conditions": [
+            "愿望目标；现有过滤选项不足，不据此推断唯一技术实现。"
+          ],
+          "origin": "explicit",
+          "support_label": "direct",
+          "source_ids": [
+            "DOC025:T021"
+          ]
+        },
+        {
+          "goal_id": "G025",
+          "statement": "改善与网络外且隐私设置严格的人建立联系时的受阻状况",
+          "actor": "Stakeholder",
+          "conditions": [
+            "受访者报告请求可能被忽略且将其归因于网络外限制和隐私设置；改善意图为推断，限制成因未独立验证，不推出绕过隐私。"
+          ],
+          "origin": "inferred",
+          "support_label": "inferred",
+          "source_ids": [
+            "DOC025:T021"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "relation_id": "R001",
+          "type": "operationalization",
+          "status": "supported",
+          "source_id": "G011",
+          "target_id": "G001",
+          "rationale": "发送连接请求是扩展职业人脉的直接手段，接受请求仍依赖对方。"
+        },
+        {
+          "relation_id": "R002",
+          "type": "specialization",
+          "status": "supported",
+          "source_id": "G015",
+          "target_id": "G001",
+          "rationale": "同群成员连接是扩展职业人脉在群组对象上的具体情境。"
+        },
+        {
+          "relation_id": "R003",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G007",
+          "target_id": "G002",
+          "rationale": "受访者日常信息流中感兴趣的技术文章可帮助了解行业，但普通帖子不保证行业信息覆盖。"
+        },
+        {
+          "relation_id": "R004",
+          "type": "specialization",
+          "status": "supported",
+          "source_id": "G024",
+          "target_id": "G005",
+          "rationale": "按特定技术过滤属于职位查找在技能条件下的特例；现有缺失不否定愿望。"
+        },
+        {
+          "relation_id": "R005",
+          "type": "precedes",
+          "status": "supported",
+          "source_id": "G010",
+          "target_id": "G011",
+          "rationale": "在知道对象是谁的流程中，先搜索找到资料，再发送连接请求。"
+        },
+        {
+          "relation_id": "R006",
+          "type": "precedes",
+          "status": "supported",
+          "source_id": "G012",
+          "target_id": "G013",
+          "rationale": "此推荐群组流程先浏览推荐，再选择活跃相关群组加入。"
+        },
+        {
+          "relation_id": "R007",
+          "type": "precedes",
+          "status": "supported",
+          "source_id": "G013",
+          "target_id": "G014",
+          "rationale": "已成为群组成员之后查看群组帖子。"
+        },
+        {
+          "relation_id": "R008",
+          "type": "precedes",
+          "status": "supported",
+          "source_id": "G013",
+          "target_id": "G015",
+          "rationale": "受访者描述入组后可连接同群成员。"
+        },
+        {
+          "relation_id": "R009",
+          "type": "precedes",
+          "status": "supported",
+          "source_id": "G005",
+          "target_id": "G006",
+          "rationale": "该申请流程先搜索职位，再对感兴趣职位采用Easy Apply申请。"
+        },
+        {
+          "relation_id": "R010",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G016",
+          "target_id": "G003",
+          "rationale": "接收推荐职位列表的通知帮助找到可浏览的推荐，通知本身不完成浏览。"
+        },
+        {
+          "relation_id": "R011",
+          "type": "contribution",
+          "status": "supported",
+          "source_id": "G021",
+          "target_id": "G006",
+          "rationale": "Easy Apply采用个人资料，维护该资料有助于申请时使用当前信息；不保证被录用。"
+        }
+      ],
+      "refinement_groups": [
+        {
+          "group_id": "AG001",
+          "parent_id": "G001",
+          "child_ids": [
+            "G011",
+            "G015"
+          ],
+          "status": "proposed",
+          "completeness": "partial",
+          "rationale": "连接请求和群组连接均服务扩展人脉，但请求发送不保证接受，且两种渠道不穷尽扩展职业人脉。",
+          "checks": [
+            {
+              "kind": "normal",
+              "origin": "analysis_assumption",
+              "outcome": "supports",
+              "scenario": "对方接受请求且同群连接成功。",
+              "rationale": "在这个构造情形中可增加职业连接；未将该条件设为父目标限制。"
+            },
+            {
+              "kind": "exception",
+              "origin": "analysis_assumption",
+              "outcome": "counterexample",
+              "scenario": "请求被忽略，同群成员亦不接受连接。",
+              "rationale": "完成发送及尝试连接仍不能保证职业网络扩大，故不能成立充分精化。"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "set": "rq2",
+          "reference_id": "G1",
+          "reference_text": "Find Job Opportunities: Identify and apply for relevant positions",
+          "reference_kind": "human_goal",
+          "source_turns": [
+            "DOC025:T003",
+            "DOC025:T005"
+          ],
+          "reference_status": "supported",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC025-G01+DOC025-G05",
+            "run01": "G001+G008",
+            "run02": "G001+G003",
+            "run03": "G004+G006"
+          },
+          "prev_rationale": "找工作和申请",
+          "paper_rq2_score": 2
+        },
+        {
+          "set": "rq2",
+          "reference_id": "G2",
+          "reference_text": "Expand Professional Network: Connect with industry professionals and peers to enhance networking opportunities.",
+          "reference_kind": "human_goal",
+          "source_turns": [
+            "DOC025:T003",
+            "DOC025:T011"
+          ],
+          "reference_status": "supported",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC025-G02",
+            "run01": "G002+G009+G011",
+            "run02": "G011+G012+G014",
+            "run03": "G002+G009+G011"
+          },
+          "prev_rationale": "职业连接",
+          "paper_rq2_score": 2
+        },
+        {
+          "set": "rq2",
+          "reference_id": "G3",
+          "reference_text": "Monitoring Industry Trends with LinkedIn’s feed and professional groups to follow industry developments.",
+          "reference_kind": "human_goal",
+          "source_turns": [
+            "DOC025:T003",
+            "DOC025:T007"
+          ],
+          "reference_status": "supported",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC025-G03",
+            "run01": "G003+G005",
+            "run02": "G016",
+            "run03": "G003+G007"
+          },
+          "prev_rationale": "行业信息",
+          "paper_rq2_score": 2
+        },
+        {
+          "set": "rq2",
+          "reference_id": "G4",
+          "reference_text": "Access and Manage Job Recommendations: Receive job alerts and customize notifications for relevant roles.",
+          "reference_kind": "human_goal",
+          "source_turns": [
+            "DOC025:T013",
+            "DOC025:T015"
+          ],
+          "reference_status": "supported",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC025-G07",
+            "run01": "G012+G013",
+            "run02": "G005+G006",
+            "run03": "G012+G013"
+          },
+          "prev_rationale": "匹配提醒设置",
+          "paper_rq2_score": 2
+        },
+        {
+          "set": "rq2",
+          "reference_id": "G5",
+          "reference_text": "Manage LinkedIn Profile: Keep profile current to increase job search effectiveness and signal openness to jobs.",
+          "reference_kind": "human_goal",
+          "source_turns": [
+            "DOC025:T019"
+          ],
+          "reference_status": "supported",
+          "prev_scores": {
+            "old": 2,
+            "run01": 1,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC025-G08",
+            "run01": "G014",
+            "run02": "G008+G010",
+            "run03": "G015+G017"
+          },
+          "prev_rationale": "run01缺open to work",
+          "paper_rq2_score": 2
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A1",
+          "reference_text": "Search for Jobs on LinkedIn. Go to the \"Jobs\" tab. Type keywords and location in search bar. Apply filters (e.g., date posted, experience level). Click \"Easy Apply\".",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC025:T005"
+          ],
+          "reference_status": "background",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC025-G04+DOC025-G05",
+            "run01": "G007+G008",
+            "run02": "G002+G003",
+            "run03": "G005+G006"
+          },
+          "prev_rationale": "检索筛选申请核心步骤",
+          "paper_rq2_score": 1
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A2",
+          "reference_text": "Set Up Job Alerts. Toggle \"Get job alerts for this search\" for filter-based notifications. Select \"Preferences\". Set alert frequency. Select alert method (e.g., in-app or email).",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC025:T013",
+            "DOC025:T015"
+          ],
+          "reference_status": "background",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC025-G07",
+            "run01": "G012+G013",
+            "run02": "G005+G006",
+            "run03": "G012+G013"
+          },
+          "prev_rationale": "保存搜索与渠道频次",
+          "paper_rq2_score": 1
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A3",
+          "reference_text": "Engage with LinkedIn Feed: Browse the \"Home\" tab. Like, comment, or share posts.",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC025:T007"
+          ],
+          "reference_status": "background",
+          "prev_scores": {
+            "old": 1,
+            "run01": 0,
+            "run02": 1,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC025-G03",
+            "run01": "",
+            "run02": "G016+G017",
+            "run03": "G007+G008"
+          },
+          "prev_rationale": "旧点赞评论但缺分享；run01只浏览；run02缺分享",
+          "paper_rq2_score": 2
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A4",
+          "reference_text": "Connect with people: If known, search by name otherwise find in groups. Send connection request",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC025:T011"
+          ],
+          "reference_status": "supported",
+          "prev_scores": {
+            "old": 2,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC025-G02",
+            "run01": "G009+G011",
+            "run02": "G012+G014",
+            "run03": "G009+G011"
+          },
+          "prev_rationale": "已知姓名或群组连接",
+          "paper_rq2_score": 1
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A5",
+          "reference_text": "Find and Join Groups: Click \"My Network\" tab. Scroll to \"Groups You May Be Interested In.\" View suggested groups. 'Join' relevant group",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC025:T011"
+          ],
+          "reference_status": "background",
+          "prev_scores": {
+            "old": 1,
+            "run01": 2,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC025-G02",
+            "run01": "G010",
+            "run02": "G013",
+            "run03": "G010"
+          },
+          "prev_rationale": "旧仅群组内结识，缺推荐后加入操作",
+          "paper_rq2_score": 2
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A6",
+          "reference_text": "Access Saved Jobs: Go to \"My Jobs\" in the \"Jobs\" tab. View saved jobs.",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC025:T017"
+          ],
+          "reference_status": "background",
+          "prev_scores": {
+            "old": 0,
+            "run01": 0,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "",
+            "run01": "",
+            "run02": "G007",
+            "run03": "G014"
+          },
+          "prev_rationale": "旧run01缺保存职位入口",
+          "paper_rq2_score": 2
+        },
+        {
+          "set": "rq2",
+          "reference_id": "A7",
+          "reference_text": "Update Profile: Click on the profile picture. Select \"View Profile.\" Use \"Add Section\" to update sections like About, Education, or Experience. Mark profile as \"Open to Work\"",
+          "reference_kind": "human_action",
+          "source_turns": [
+            "DOC025:T019"
+          ],
+          "reference_status": "supported",
+          "prev_scores": {
+            "old": 2,
+            "run01": 1,
+            "run02": 2,
+            "run03": 2
+          },
+          "prev_goal_maps": {
+            "old": "DOC025-G08",
+            "run01": "G014",
+            "run02": "G008+G010",
+            "run03": "G015+G017"
+          },
+          "prev_rationale": "run01缺开放求职状态",
+          "paper_rq2_score": 2
+        }
+      ]
+    }
+  ]
+}

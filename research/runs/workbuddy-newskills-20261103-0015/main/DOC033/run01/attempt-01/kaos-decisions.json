@@ -1,0 +1,113 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "aecaf166bc66ea6861c41a4bf260189f0425b112dcbf3ca778a7c2d76aeb29a7",
+    "judgments_sha256": "3cbccec531c662c20f7eb46c9a60b19f337781330cf50e00e34988f628cc1be6"
+  },
+  "groups": [],
+  "questions": [
+    {
+      "target_type": "model",
+      "target_id": "DOC033-goal-model",
+      "message": "关系检查（已检查但无依据）：G007（大内容库/可得性）→ G002（深入学习）与 G007 → G001（放松消遣）。原文 T121/T123 只说大库让人能一直找到喜欢的内容，未把可得性说成服务于某一具体目的的手段，方向不唯一；故未建边，保留为待确认。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC033-goal-model",
+      "message": "关系检查（已检查但无依据）：G003（后台播放长内容）与 G002（深入学习）已回查 T023/T065。同一批长内容被用于两种不同目的（背景占用注意力 vs 主动深入），原文未说后台播放服务深入学习，故既不建 operationalization 边，也不合并目标。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC033-goal-model",
+      "message": "精化组检查（已评估未成立）：{G008, G007} → G002。有大量视频且能按时长/日期过滤，仍不足以声称“共同满足”深入学习（还需实际观看、内容质量与理解），且 G007 并非为该父目标专设；故不建 and 组，保留 partial 判断。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC033-goal-model",
+      "message": "精化组检查（已评估未成立）：{G010} → G009 只有单一子目标，不构成 AND 组；{G001, G004} 属不同情境的替代使用，原文没有“共同放松”这一上层目标，若补建即为造根，故均未建组。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC033-goal-model",
+      "message": "精化组检查（已评估未成立）：{G003} → “工作时保持专注”。专注是使用 YouTube 的受益结果而非已提取目标，单子目标也不构成组；若要把专注立为目标需回提取新增并核验，本轮不造根。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G005",
+      "message": "听音乐在原转写中句尾为“probably to be sick”，语义识别不清。目标只保留“在 YouTube 听音乐”，不含目的；是否应保留为独立目标，还是并入总体“听多于看”的背景？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G011",
+      "message": "G011 的建议强度很低（“not something I felt like in a long time”“would not help me in my day to day routine”）。保留为低频软目标是否合适，还是应降为待确认的候选功能？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G012",
+      "message": "G012 由“两小时广告很烦”推断而来，且受访者说不是 deal breaker。它是应作为避免型目标保留，还是仅记为 G004 的障碍线索更合适？"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G008",
+      "target_id": "G002",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "when searching for long-form content on a technical concept"
+      ],
+      "assumptions": [],
+      "rationale": "按时长与上传日期过滤是寻找“深度且最新”长视频的具体做法，服务于 G002 深入学习某一主题的目的；原文明确把过滤与“解释得深入”“找最新”连在一起。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC033:T135",
+          "quote": "I would also want a video that explains it in depth. So I would try to look for over 20Â min.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G010",
+      "target_id": "G009",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "when a Short is shared later rather than immediately"
+      ],
+      "assumptions": [],
+      "rationale": "能找回看过的 Short 会让“之后分享”更容易，直接帮助 G009 的分享目的；原文明确说搜索 Shorts 会 help me share videos more easily。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC033:T173",
+          "quote": "searching Youtube shorts would help me share videos more easily, because sometimes I don't share videos as soon as I see them. But I want to share them later on.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G006",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "when he wants to relax with the feed"
+      ],
+      "assumptions": [],
+      "rationale": "相关推荐让信息流符合当下想看的内容；原文说无关推荐在只想放松时令人烦，反向说明匹配的推荐有助于 G001 的放松目的。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC033:T053",
+          "quote": "seeing recommendations that were not related to what I wanted to watch all over my feed was pretty annoying when all I wanted to do was relax.",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

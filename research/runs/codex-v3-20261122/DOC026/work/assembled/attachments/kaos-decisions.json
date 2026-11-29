@@ -1,0 +1,268 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "abe749289fa24a8d36f21a73be3e7341a9a5b69fde0a5dc781198fc5d6f5f979",
+    "judgments_sha256": "b309bd3e260b0de7eb72f6ed307e47a0183e4960172ff6e20798ae0922dce735"
+  },
+  "groups": [
+    {
+      "group_id": "A001",
+      "parent_id": "G015",
+      "child_ids": [
+        "G014"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "真人交流是所述解决问题的一种必要帮助，原文未证明充分；保留候选以显示缺口。",
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC026:T031",
+          "quote": "For that instance, I found it very difficult because I wanted to talk to a person And I think that their customer service is useful if you have very specific questions that don't need to interact with somebody but if you actually want to actually resolve an issue, you're probably going to need more than what they're like,  I'm not even completely sure if I was talking to a person. I think I was probably talking to a chat bot Which was part of the reason why it was so bad.",
+          "role": "basis",
+          "start_char": 8135,
+          "end_char": 8611
+        }
+      ],
+      "relation_ids": [
+        "R003"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "真人能理解并有权处理所述问题。",
+          "outcome": "supports",
+          "rationale": "该场景下真人交流有助解决，但该能力为分析假设。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "已经联系真人，但真人无权限处理或仍无法解决。",
+          "outcome": "counterexample",
+          "rationale": "仅取得真人交流并不保证实际问题解决，组保持partial。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "group",
+      "target_id": "A001",
+      "message": "真人交流之外，需要哪些处理权限、补救与反馈才能实际解决问题？原文未提供充分条件。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R001",
+      "source_id": "G017",
+      "target_id": "G001",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "偶尔需要多站；一般更偏好单目的地。"
+      ],
+      "assumptions": [],
+      "rationale": "多站出行是从一处到另一处交通结果的多目的地情境特例。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC026:T037",
+          "quote": "I have, excuse me, I have not shared my location with somebody But I have occasionally used the multi stop Most of the time, if I'm going to use Uber, I would prefer to just go to one location versus going to multiple ones. But when I have used multi-stop, I haven't had any issue with it. I always feel weird if I'm going to do that where one of the in-between stops takes too much time So I try to to do anything like that. I try to make it as quick as possible But yeah, I haven't had any issues with that.",
+          "role": "basis",
+          "start_char": 9648,
+          "end_char": 10157
+        }
+      ]
+    },
+    {
+      "relation_id": "R002",
+      "source_id": "G004",
+      "target_id": "G001",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "通常选择现在出发；未来预约较少使用，不排除未来预约。"
+      ],
+      "assumptions": [],
+      "rationale": "即时预订车辆是受访者用网约车完成交通目的的具体方式；订车本身不保证到达。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC026:T011",
+          "quote": "Sure. So I can pull it up right now. So when I click on it, it takes me to this opening screen where it asks me where I want to go to shows me some of the places I've gone before. a couple of different option or suggestions. I can also book it uh for now or later, I usually just do now. I rarely book something in the future. But when I do want to go someplace, I click on where to And it takes me to some place where I can input an address I'll just input my work address. And then a couple of different options pop up as I'm typing it, which is kind of helpful. So I can just click on whatever comes up before I necessarily finish typing it. telling me that there's a flash promo deal. that I guess it automatically applied. It gives me a couple of different options. I usually just go for The cheapest one, to be honest, unless if i'm going with more people So for this one there's a comfort that can sit four people that's only seven minutes away And it says that can get me there In about 24 minutes. Which isn't too bad. It's about $13.86. I can also see a map with a couple different Ubers around. So I can know if there are other drivers near me. So for example, if I wanted to go someplace. I didn't necessarily want to leave now like if the price was too high, then I can choose to wait.",
+          "role": "basis",
+          "start_char": 1720,
+          "end_char": 3018
+        }
+      ]
+    },
+    {
+      "relation_id": "R003",
+      "source_id": "G014",
+      "target_id": "G015",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "问题需要交互处理时希望接触真人；并不确定先前接触对象是否机器人。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者希望通过真人交流来解决需交互的问题；这是其提出的处理方式，并非成功保证。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC026:T031",
+          "quote": "For that instance, I found it very difficult because I wanted to talk to a person And I think that their customer service is useful if you have very specific questions that don't need to interact with somebody but if you actually want to actually resolve an issue, you're probably going to need more than what they're like,  I'm not even completely sure if I was talking to a person. I think I was probably talking to a chat bot Which was part of the reason why it was so bad.",
+          "role": "basis",
+          "start_char": 8135,
+          "end_char": 8611
+        }
+      ]
+    },
+    {
+      "relation_id": "R004",
+      "source_id": "G006",
+      "target_id": "G002",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "查看地图上附近车辆；价格过高且无需立即出发时可以等待。"
+      ],
+      "assumptions": [],
+      "rationale": "地图了解附近车辆可帮助判断是否因价格而等待，改善时间成本取舍的信息条件。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC026:T011",
+          "quote": "Sure. So I can pull it up right now. So when I click on it, it takes me to this opening screen where it asks me where I want to go to shows me some of the places I've gone before. a couple of different option or suggestions. I can also book it uh for now or later, I usually just do now. I rarely book something in the future. But when I do want to go someplace, I click on where to And it takes me to some place where I can input an address I'll just input my work address. And then a couple of different options pop up as I'm typing it, which is kind of helpful. So I can just click on whatever comes up before I necessarily finish typing it. telling me that there's a flash promo deal. that I guess it automatically applied. It gives me a couple of different options. I usually just go for The cheapest one, to be honest, unless if i'm going with more people So for this one there's a comfort that can sit four people that's only seven minutes away And it says that can get me there In about 24 minutes. Which isn't too bad. It's about $13.86. I can also see a map with a couple different Ubers around. So I can know if there are other drivers near me. So for example, if I wanted to go someplace. I didn't necessarily want to leave now like if the price was too high, then I can choose to wait.",
+          "role": "basis",
+          "start_char": 1720,
+          "end_char": 3018
+        }
+      ]
+    },
+    {
+      "relation_id": "R005",
+      "source_id": "G019",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "司机接人途中；门牌难找、GPS不准、拥挤或难停车时有帮助。"
+      ],
+      "assumptions": [],
+      "rationale": "接驾地点难找或繁忙时通话有助于司机找到乘客，从而帮助出行。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC026:T039",
+          "quote": "Yeah, I have used that before. I actually find that very helpful. Especially if I'm someplace that's like either a little weird. So maybe the house numbers are hard to see or or GPS just isn't great in that location. Or if I'm in a place that's really busy, so maybe there's not a good place for the driver to pull over or there are a lot of people, so they just want to make sure it's me. So calling or calling usually calling on their way to pick me up is usually really helpful and in the in the circumstance where I don't believe I've done this, but in the circumstance where I'm doing a multi-stop letting the driver know if maybe I'm taking a little bit longer or just to give them a heads up about what's going on is also helpful.",
+          "role": "basis",
+          "start_char": 10467,
+          "end_char": 11204
+        }
+      ]
+    },
+    {
+      "relation_id": "R006",
+      "source_id": "G003",
+      "target_id": "G004",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "日常订车输入地址时，建议项让受访者不必输完整地址。"
+      ],
+      "assumptions": [],
+      "rationale": "演示先输入地址并选择建议目的地，之后才按车型预订即时出发车辆。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC026:T011",
+          "quote": "Sure. So I can pull it up right now. So when I click on it, it takes me to this opening screen where it asks me where I want to go to shows me some of the places I've gone before. a couple of different option or suggestions. I can also book it uh for now or later, I usually just do now. I rarely book something in the future. But when I do want to go someplace, I click on where to And it takes me to some place where I can input an address I'll just input my work address. And then a couple of different options pop up as I'm typing it, which is kind of helpful. So I can just click on whatever comes up before I necessarily finish typing it. telling me that there's a flash promo deal. that I guess it automatically applied. It gives me a couple of different options. I usually just go for The cheapest one, to be honest, unless if i'm going with more people So for this one there's a comfort that can sit four people that's only seven minutes away And it says that can get me there In about 24 minutes. Which isn't too bad. It's about $13.86. I can also see a map with a couple different Ubers around. So I can know if there are other drivers near me. So for example, if I wanted to go someplace. I didn't necessarily want to leave now like if the price was too high, then I can choose to wait.",
+          "role": "basis",
+          "start_char": 1720,
+          "end_char": 3018
+        }
+      ]
+    },
+    {
+      "relation_id": "R007",
+      "source_id": "G001",
+      "target_id": "G023",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "这是行程结束后最常回看的用途之一。"
+      ],
+      "assumptions": [],
+      "rationale": "访谈明确评价入口在行程结束后使用，故交通行程先于行后评价。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC026:T045",
+          "quote": "So the thing that I go back to the most would be after the ride's over, they give you the option to rate the driver And you have the the option to tip the driver too At least I think that you can in Uber now. And... So that's why I look at the most there are sometimes when Afterwards, if I shared a ride with some friends or something, I will go back And look at how much the ride was so that I could split split up the charge. Or if I'm doing it for work, then I can use that as a receipt to get reimbursed. But I don't really... look back at it for the location or the duration usually.",
+          "role": "basis",
+          "start_char": 12589,
+          "end_char": 13178
+        }
+      ]
+    },
+    {
+      "relation_id": "R008",
+      "source_id": "G001",
+      "target_id": "G025",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "仅与朋友合乘需要分摊时回看。"
+      ],
+      "assumptions": [],
+      "rationale": "与朋友合乘完成后才回看费用来分摊。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC026:T045",
+          "quote": "So the thing that I go back to the most would be after the ride's over, they give you the option to rate the driver And you have the the option to tip the driver too At least I think that you can in Uber now. And... So that's why I look at the most there are sometimes when Afterwards, if I shared a ride with some friends or something, I will go back And look at how much the ride was so that I could split split up the charge. Or if I'm doing it for work, then I can use that as a receipt to get reimbursed. But I don't really... look back at it for the location or the duration usually.",
+          "role": "basis",
+          "start_char": 12589,
+          "end_char": 13178
+        }
+      ]
+    },
+    {
+      "relation_id": "R009",
+      "source_id": "G001",
+      "target_id": "G026",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "仅因公乘车需要报销时。"
+      ],
+      "assumptions": [],
+      "rationale": "因公乘车后回看并用作报销收据。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC026:T045",
+          "quote": "So the thing that I go back to the most would be after the ride's over, they give you the option to rate the driver And you have the the option to tip the driver too At least I think that you can in Uber now. And... So that's why I look at the most there are sometimes when Afterwards, if I shared a ride with some friends or something, I will go back And look at how much the ride was so that I could split split up the charge. Or if I'm doing it for work, then I can use that as a receipt to get reimbursed. But I don't really... look back at it for the location or the duration usually.",
+          "role": "basis",
+          "start_char": 12589,
+          "end_char": 13178
+        }
+      ]
+    }
+  ],
+  "reassessments": [],
+  "relation_review": {
+    "status": "checked_relations_found",
+    "checked_scope": [
+      "specialization：一般交通与多站情境",
+      "operationalization：订车服务交通、真人交流服务问题解决",
+      "contribution：地图信息与价格时间取舍、通话与接驾",
+      "precedes：目的地输入与订车、交通与行后操作"
+    ],
+    "reason": "按问答和具体情境审查四类联系；替代交通方式、单站与多站偏好不强造实现联系，改址两种途径不互作手段。"
+  }
+}

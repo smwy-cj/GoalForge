@@ -1,0 +1,563 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "cdb33334754c8e5c94ff4809aacc1ad509539a4e263b42d7c15a4f4a2bca6906",
+    "judgments_sha256": "b791cf1ea765f8ca10015bed31013d8bdf3b0f6e9f12e04a30129fa5f4cecffa"
+  },
+  "groups": [
+    {
+      "group_id": "GR1",
+      "parent_id": "G014",
+      "child_ids": [
+        "G018",
+        "G019",
+        "G021"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "原文以‘process pipeline’串起自动筛查违禁内容、音频/制作标准评估与用户反馈评分，可作为‘确保高质量标准’的候选 AND 组合；但三项合起来仍不能声称充分（内容质量主观维度、评分可被操纵、创作者采纳度均未覆盖），故仅保留为待确认组。",
+      "assumptions": [
+        "三项检查在同一质量流程中执行",
+        "质量标准的范围以原文所述技术与合规维度为主"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T025",
+          "quote": "So we have a very strict sort of process pipeline that we follow",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC015:T025",
+          "quote": "And we also take user feedback reviews.",
+          "role": "basis"
+        }
+      ],
+      "relation_ids": [
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "一集新节目依次通过后端违禁内容扫描、音频与制作标准评估，并获得足量用户评分。",
+          "outcome": "supports",
+          "rationale": "在该流程下三项检查均已执行，原文未列出其他必查的技术项，流程内可视为覆盖其主要检查环节。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "节目音频达标、无违禁内容且评分被刷高，但内容空洞或误导；或评分样本极少。",
+          "outcome": "counterexample",
+          "rationale": "用户评分可被操纵且样本可能不足，技术评估不覆盖内容质量与编辑判断，三项无法共同保证‘高质量标准’，构成未解决反例。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "group",
+      "target_id": "GR1",
+      "message": "GR1 的正常场景可行，但评分可被操纵、技术评估不覆盖内容质量，反例未解决；请确认是否补入字幕/优化建议目标，或把父目标收窄为‘技术与合规质量’。",
+      "reason": "反例未解决时不能声称共同充分。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC015-goal-model",
+      "message": "已检查 G008（社区参与）下 G032/G033/G034/G035 的 AND 组合：原文只说分享/歌单/论坛‘helps try and bring communities together’，未声称整组合起来足以实现社区参与，直播活动也缺少目的句；故不建组，仅保留 R15–R17 单条联系。",
+      "reason": "已检查但无充分性依据，按规则不建成立组。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC015-goal-model",
+      "message": "已检查 G006（登录即获正确体验）下 G010/G030/G031/G045/G047 的组合：这些是并列改进手段，原文未声称其共同充分，且缺少内容供给与性能等要素；故不建组，仅保留各自贡献联系。",
+      "reason": "手段并列不等于整组充分。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC015-goal-model",
+      "message": "已检查 G024（广告负载）下 G023/G037/G038 的组合：原文只对广告位置说‘this just ensures a positive user experience’，未覆盖广告频次与相关性，存在反例；故不建组，仅保留 R14。",
+      "reason": "仅一维有显式保证，整组不充分。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC015-goal-model",
+      "message": "已检查以 G001（用户与创作者体验）为根目标的可能：原文未把两类主体的体验统合为单一根目标，G004、G009 与之并列，缺少显式统合依据；故不造根，保留多根结构。",
+      "reason": "不为凑层级造根。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC015-goal-model",
+      "message": "已检查 G036（创作者招募）与 G031（内容多样化）的组合：原文把招募用于避免少数创作者垄断，未说其共同保证内容新鲜度，二者只有同主题关系；故不建组也不连贡献边。",
+      "reason": "同主题不构成联系或精化依据。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G010",
+      "target_id": "G006",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "AI 推荐引擎是原文为‘登录即获正确体验’这一主要目标所提出的具体实现方式；方向为方式→目的。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T019",
+          "quote": "one of them is, you know, developing an AI recommendation engine",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC015:T017",
+          "quote": "giving the users the right experience as soon as they log on to spotify is our main goal",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G027",
+      "target_id": "G006",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "面向长期听众的历史定制推荐是‘登录即获正确体验’在特定人群上的具体化，范围更窄，方向为具体→一般。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T029",
+          "quote": "for a long time listeners. We offer customized recommendation based on their listening history.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC015:T017",
+          "quote": "our primary goals are, you know, focusing on the recommendation system",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G030",
+      "target_id": "G010",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "利用社交分享按用户分享内容增强推荐，直接为推荐引擎提供信号，属有帮助但非充分。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T031",
+          "quote": "we try and leverage our social sharing. So we try and integrate a social media of to basically enhance recommendations based on the contents that people are sharing with their friends or family.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R4",
+      "source_id": "G047",
+      "target_id": "G006",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "每日混编推送用户没听过但预测喜欢的节目，改善登录后的发现体验，服务于‘登录即获正确体验’。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T047",
+          "quote": "we give users, these sort of daily mixes which are kind of podcast that are new to them and that we think that they like listening to",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC015:T047",
+          "quote": "these small small user experiences at the end of the day. Just make them happy and be on our platform.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R5",
+      "source_id": "G031",
+      "target_id": "G006",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "以新鲜内容做多样化推荐，直接针对登录后体验单调的问题，属有帮助但不保证充分。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T033",
+          "quote": "we try and diversify this way by offering them fresh and new content every time they log on",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R6",
+      "source_id": "G029",
+      "target_id": "G010",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "让用户自行设置兴趣，为推荐引擎补充显式偏好信号，有助于推荐质量。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T031",
+          "quote": "Implementing user preference settings is another thing that we adopt. So we allow users to set their interests as well.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R7",
+      "source_id": "G011",
+      "target_id": "G010",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "定期反馈与开放式提问收集兴趣，用于度身定制体验，直接喂给推荐与内容编排。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T019",
+          "quote": "frequently giving them feedback forms to fill to tailor their experience",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R8",
+      "source_id": "G015",
+      "target_id": "G007",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "转写与隐藏字幕让有特殊需要的用户也能获取内容，直接有助于无障碍目标。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T023",
+          "quote": "this in turn, helps people with special needs also to get a hold of our content and enjoy it to the utmost point",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R9",
+      "source_id": "G020",
+      "target_id": "G010",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "按内容分类让建议更贴合用户实际需要，属对推荐效果有帮助的一环。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T025",
+          "quote": "which in turn helps the you know, giving the users what they actually need. In terms of suggestions.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R10",
+      "source_id": "G018",
+      "target_id": "G014",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "后端算法扫描违禁内容是质量标准的合规检查环节，有助于质量结果但非全部。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T025",
+          "quote": "we have algorithms in our back end to scan for such prohibited content",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R11",
+      "source_id": "G019",
+      "target_id": "G014",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "评估音频质量与制作标准是‘确保高质量标准’在技术质量维度上的具体实现方式。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T025",
+          "quote": "we also assess the quality of the podcasts. Basically ensuring the audio quality and the production standards are up to mark",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R12",
+      "source_id": "G021",
+      "target_id": "G014",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "纳入用户反馈与评分，为质量标准提供外部评判信号。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T025",
+          "quote": "And we also take user feedback reviews. So considering what the people, what they listen to the ratings that they give.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R13",
+      "source_id": "G017",
+      "target_id": "G014",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "给创作者的优化建议意在改进节目，有助于整体质量标准。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T023",
+          "quote": "and that in turn helps improve their podcasts",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R14",
+      "source_id": "G037",
+      "target_id": "G024",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "只在开头/结尾投放广告是广告负载平衡中‘位置’一维的具体实现方式；原文称此举‘just ensures a positive user experience’。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T041",
+          "quote": "So we place ads usually just at the start or just at the end of podcasts.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC015:T041",
+          "quote": "this just ensures a positive user experience",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R15",
+      "source_id": "G032",
+      "target_id": "G008",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "分享/评分按钮让用户看到他人感受，段落主题是社区参与，但句子本身只说明信息可见，是否促进社区参与需确认。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T037",
+          "quote": "this kind of tells users who are currently looking at that podcast about how others feel about it",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R16",
+      "source_id": "G033",
+      "target_id": "G008",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "原文明确歌单机制‘helps try and bring communities together’。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T037",
+          "quote": "this also really helps try and bring communities together, communities of users",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R17",
+      "source_id": "G034",
+      "target_id": "G008",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "主题群组与论坛是段落中把用户社区带到一起的举措之一，方向为帮助社区参与。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T037",
+          "quote": "we also try and create a theme based groups and forums",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R18",
+      "source_id": "G003",
+      "target_id": "G004",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "原文把与创作者/涉众共同梳理需求直接连到‘想成为市场上最好的平台’，属帮助关系。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T011",
+          "quote": "So working with stakeholders creators and getting their input as well. Since you know, want to be the best platform in the market for both the users as well as the creators.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R19",
+      "source_id": "G002",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "定义最低限度满足用户需求的功能，是落地提升体验功能的前置输入，有助于但不等于体验结果。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T011",
+          "quote": "outlining what features and functionalities our platform should have. At the bare minimum to meet the user needs.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R20",
+      "source_id": "G005",
+      "target_id": "G010",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "原文明确后端有效高效‘in turn helps … personalize recommendations’。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T011",
+          "quote": "ensuring our back end systems are effective and efficient. And which in turn helps and personalize recommendations and stuff.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R21",
+      "source_id": "G040",
+      "target_id": "G006",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "控制数据处理量以避免高延迟破坏体验，直接保护‘登录即获正确体验’。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T043",
+          "quote": "We really don't wanna process such huge amounts of data that it kind of ruins the user experience",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R22",
+      "source_id": "G042",
+      "target_id": "G040",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "算法逐日更高效在分析上会有助于控制延迟，但原文未把两者直接相连，属待确认联系。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T045",
+          "quote": "our objective is to optimize our algorithms, such that you know, basically, we don't want to sacrifice our functionality and get more efficient day by day",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R23",
+      "source_id": "G045",
+      "target_id": "G006",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "更少点击、更顺滑的界面被明确说成让用户‘happy and be on our platform’，服务于登录后的整体体验。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T047",
+          "quote": "in short, just making the Ui whole lot smoother with lesser clicks",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC015:T047",
+          "quote": "these small small user experiences at the end of the day. Just make them happy and be on our platform.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R24",
+      "source_id": "G048",
+      "target_id": "G006",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "播客推荐需微妙、不能突然给出偏离过大的内容，否则‘wouldn't work’，据此帮助维持正确体验。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T049",
+          "quote": "We can't just all of a sudden just throw in a regular day, in a life of a Youtube vlogger podcast that just wouldn't work.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC015:T049",
+          "quote": "we have to be a whole lot subtler with it, I think.",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

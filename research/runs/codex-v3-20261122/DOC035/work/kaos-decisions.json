@@ -1,0 +1,440 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "6c4c857500143654a952afe5ad47f3ecc23cf5b95a04bc092a25e30456616041",
+    "judgments_sha256": "622886641cd9a814d27c1b4f7de1d11a10da4e1eca9a52528f73c31c104f4684"
+  },
+  "groups": [
+    {
+      "group_id": "A001",
+      "parent_id": "G026",
+      "child_ids": [
+        "G024",
+        "G025"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "Creating and populating a topic bucket provides the saved collection. Those actions leave open whether later access reliably presents its full contents.",
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC035:T027",
+          "start_char": 10319,
+          "end_char": 10969,
+          "quote": "So currently, there are some. There are some features like archive or bookmark. In some of the applications that I use. That is a great way to save some of the news articles for later reading. But I would love to have. I would love to have one feature, that is, topic buckets like defined topic buckets like they have in Pinterest or Google images that you can define your own topic buckets. And then you can add multiple news articles to that topic bucket. So whenever you want to do some later reading, you can just go to the you can just go to the topic that you want to read and get all the articles that are there that are related to that topic.",
+          "role": "basis"
+        }
+      ],
+      "relation_ids": [
+        "R012",
+        "R013",
+        "R014"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "A reader creates a bucket, saves articles and later opens a functioning bucket view.",
+          "outcome": "supports",
+          "rationale": "The saved articles can be accessed from the selected topic when the view and saved state work."
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "A bucket was defined and populated but the later view cannot recover all of its saved items.",
+          "outcome": "counterexample",
+          "rationale": "Both proposed children can hold even when the reader cannot retrieve all the saved articles by topic."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "relation",
+      "target_id": "R003",
+      "message": "Does the end-of-day timing requirement also govern the disabled-topic breaking-news exception?"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R007",
+      "message": "Should topic suppression apply to notifications as well as browsing surfaces?"
+    },
+    {
+      "target_type": "group",
+      "target_id": "A001",
+      "message": "How should the later bucket view guarantee access to the articles previously placed in it?"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G039",
+      "message": "Which reading data can be stored for recommendations and for how long? The interview states a limit on storing all viewed data but gives no retention rule."
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R001",
+      "source_id": "G015",
+      "target_id": "G036",
+      "type": "specialization",
+      "status": "supported",
+      "rationale": "The existing Search-page recommendation channel is one specific instance of habit- and interest-based recommendations.",
+      "conditions": [],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC035:T021",
+          "start_char": 8084,
+          "end_char": 9036,
+          "quote": "Yeah. So for so for websites, I would like to. I like to receive like I use them. I use the recommendations that are present in the Google Search Page. Whenever you go to the Google Search Page, you find the recommendations for different kinds of news. They are curated to what you search and what you do on the Google App, and that has been a great experience for me until now. Because it gives perfect news articles that I am really interested to read in. And if I'm using mobile applications for these for these news for the news portals, I have notifications also also provide to be a great what do we say? Great channel to receive news updates because they track my, they kind of track my behavior. What articles I read, and what articles I I am interested in, and they give notifications according to that. But again, notification should not be should not be spammed, because again, as I said, it leads to it leads to missing some important news.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC035:T043",
+          "start_char": 16894,
+          "end_char": 17995,
+          "quote": "Oh. Whoa! So again, as I said. and this the there are. There are multiple features that would make me choose one news platform over the another one is recommendations. Like. what do we say? Recommendations based on my habits, based on my interests that I've found that I've been that I've been going through another. Yeah, Major, important thing is another important thing is navigations, navigations through various news and navigations, through the homepage to the article to the related articles the articles which are similar to the article that you have just read, and articles that you have. That articles that you have been reading, so navigation is an important part. You should not like the as as an user should not get very confused while navigating, and another part would be how user friendly the application of the portal is if I have to. If I have to like, think about doing certain actions, and it is not very intuitive in the in the ui of the application. It would make me choose another news platform over it. So to like, make my news to make my news reading experience more smoother.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R002",
+      "source_id": "G030",
+      "target_id": "G007",
+      "type": "specialization",
+      "status": "supported",
+      "rationale": "Same-day delivery of breaking stories is a narrower case of receiving current-event coverage while it is still timely.",
+      "conditions": [],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC035:T037",
+          "start_char": 13993,
+          "end_char": 14553,
+          "quote": "Yeah. So for breaking news alerts an application or web application should give it like on a scale of 0 to sorry for on a scale of 0 to 10 I would I would say that 9 is my level for importance to see breaking news alerts and like, if a web, application or application that I'm using to read news, it should at least give me all the breaking news from the from the day by the end of the day, instead of giving it to me 4 days later, when I have already read it, or I have already heard it from someone else, so I would give it a 9 importance on a 0 to 10 scale.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC035:T009",
+          "start_char": 3473,
+          "end_char": 4186,
+          "quote": "A relevant news. How would I define a revenue so the timing of the news or the timing of the article the recommendation that it comes matters a lot. So, for example, f 1 has all the Grand Prix on weekends, and if I get an f. 1 news 2 weeks away from the weekend. There's no point of reading that. There's no point of reading that article, because I might. I might have already been. I might have already read it somewhere else. So the timing is a very important part for my own personal interests, and even in the fast moving technology and political world timing is very important. If an event has happened today, then I would like to get the news. I like to get the news of the event in a couple of days itself.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R003",
+      "source_id": "G035",
+      "target_id": "G030",
+      "type": "specialization",
+      "status": "proposed",
+      "rationale": "Keeping breaking news visible for disabled topics narrows the topic scope. The exception does not itself state the end-of-day deadline.",
+      "conditions": [],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC035:T041",
+          "start_char": 15998,
+          "end_char": 16777,
+          "quote": "Okay, so for this. I think there should be. There should be a feature to disable the topic like we have an Instagram where we don't like some reels or some post we are, we are able to. We are able to see less of those. There should be a feature that will that will also do this for news. So for some news you don't want to see some news related to some related to some topic related to some event, there should be a feature to disable that topic. But another, there is a caveat with this, with this feature that if there is a breaking news with that in that event that you're not interested in, it should still show you the breaking news, but not the not the in depth articles or not. Like not the in depth, analysis of those events or topics, but they should show breaking news.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC035:T037",
+          "start_char": 13993,
+          "end_char": 14553,
+          "quote": "Yeah. So for breaking news alerts an application or web application should give it like on a scale of 0 to sorry for on a scale of 0 to 10 I would I would say that 9 is my level for importance to see breaking news alerts and like, if a web, application or application that I'm using to read news, it should at least give me all the breaking news from the from the day by the end of the day, instead of giving it to me 4 days later, when I have already read it, or I have already heard it from someone else, so I would give it a 9 importance on a 0 to 10 scale.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R004",
+      "source_id": "G041",
+      "target_id": "G040",
+      "type": "specialization",
+      "status": "supported",
+      "rationale": "Prohibiting a stated non-recommendation use by publishers is a narrower constraint on the permissible uses of reading data.",
+      "conditions": [],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC035:T047",
+          "start_char": 18193,
+          "end_char": 18813,
+          "quote": "Yeah, about about data privacy. Yeah. So as I said, no, I am. I am a big fan of recommendations. But the company should not be able to like store all of the data that I have been looking at, and the companies that are that are like that are publishing this news. They should not be. They should not be able to use this data to push some agenda of their own, or to push some push, some propaganda of their own using my data. So data privacy is, I am. I'm concerned about data privacy using it for recommendation systems is the only limit that I am able to, that that I am convinced to go to. Considering my data, privacy.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R005",
+      "source_id": "G003",
+      "target_id": "G006",
+      "type": "operationalization",
+      "status": "supported",
+      "rationale": "The reader directly uses home-page scrolling to locate stories fitting personal interests.",
+      "conditions": [],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC035:T003",
+          "start_char": 717,
+          "end_char": 1662,
+          "quote": "Yeah, so my preferred platform for reading news would be Google news. So what I do is whenever I whenever I need to check some some news. I go to Google News. And the 1st thing that catches my eye is the headlines that they have headline articles of the top stories that they have on their homepage. I look through the headlines, and then I just scroll down through the whole page to look if I if I find any interesting articles that are that are like related to what I'm interested in interested in, like the topics that I'm interested in. and if I find such articles, then I then I tend to read those. Then I tend to read those articles, or I just stick to headlines whenever I don't have time. And another process would be finding finding some information on any social media. And then I I would search the event on Google. And then Google would Google would direct me to Google News or any news article. And then I tend to read that article.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC035:T007",
+          "start_char": 2384,
+          "end_char": 3351,
+          "quote": "Yeah. So some of the some of the content that I'm interested is in technology. So different companies are releasing news different companies releasing new devices or recently different companies releasing their new AI models. if there is any. If there is any news about a company or about their employees, layoffs or anything anything related to technology. Then, what another another category of content that I'm interested in is in sports. If there is any relevant news regarding f 1 during like of the Grand Prix or of the off season off season off track politics that happens in f 1 or anything related to it, or even sports news related to cricket. I find those interesting. And this is another major aspect of reading news is getting to know getting to know about politics, both Indian and American politics as it as it affects us. So anything related to politics. If I find it in recommendations or the headlines, I look for it. I will go through the articles.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R006",
+      "source_id": "G009",
+      "target_id": "G028",
+      "type": "operationalization",
+      "status": "supported",
+      "rationale": "Searching the same story for differing opinions is a direct way to compare the stance dimension of cross-publication coverage.",
+      "conditions": [],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC035:T011",
+          "start_char": 4312,
+          "end_char": 4946,
+          "quote": "Yeah. So for the credibility of the news source the application that I use Google news is one of the best, because all of the sources are cited. Like all of the sources are cited in Google News. And there are like on Google News itself, you find different publications and articles from different publications. So you tend to get what? From where the news is coming from. and to to dig more like to dig more into some sources of some articles. I get the same news and like paste it on Google to see if I can get like explore more on the same news, and see similar, or if similar opinions, or there are differentiating opinions, there.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC035:T031",
+          "start_char": 11901,
+          "end_char": 13161,
+          "quote": "Yeah. So from different sources. Like. One thing that matters is the length of the article. As I said, the content should not be long different different publications. Different news websites they have. They have a different what do we say? Different normal length, that all of the articles have. So that is one that is one aspect that I that I would compare different sources. On. Another thing is timing. Major news corporations have a pretty good have a pretty good timing where they just. but they just like publish the news within the within a short amount of time of the event happening. That is a that is a great source. But again, it also depends on it also depends on the size of the publication. If it is a greater publication, the times are shorter, it is a larger publication, it is smaller publications. The times are longer. And again, another thing that I I think that I compare different sources are the stances that they take on several issues. So if I read an article about about someone speaking about a certain issue, we can just, we can differentiate the different sources from the stance that they take on some source. So you have length, time, the timing and the stances are the are the criteria that I compare so different sources from.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R007",
+      "source_id": "G034",
+      "target_id": "G010",
+      "type": "contribution",
+      "status": "proposed",
+      "rationale": "Topic filtering could reduce irrelevant alerts if the setting also applies to mobile and web pushes. No cross-channel behavior is specified.",
+      "conditions": [
+        "Applies only if the topic control affects push delivery."
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC035:T041",
+          "start_char": 15998,
+          "end_char": 16777,
+          "quote": "Okay, so for this. I think there should be. There should be a feature to disable the topic like we have an Instagram where we don't like some reels or some post we are, we are able to. We are able to see less of those. There should be a feature that will that will also do this for news. So for some news you don't want to see some news related to some related to some topic related to some event, there should be a feature to disable that topic. But another, there is a caveat with this, with this feature that if there is a breaking news with that in that event that you're not interested in, it should still show you the breaking news, but not the not the in depth articles or not. Like not the in depth, analysis of those events or topics, but they should show breaking news.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC035:T013",
+          "start_char": 5101,
+          "end_char": 6297,
+          "quote": "Yeah. So I've been. I've been using a. I've not been using a lot of different platforms. But yeah, there are multiple platforms that I read a lot of read. A lot of news from one challenge that I have faced is, if you turn the notifications on for for these websites, or for these applications, they tend to spam a lot. They tend to spam a lot in in a day, and this might lead to missing a few important news that would really affect me. so one, the spam thing spamming a lot of notifications about various news is one thing that that is a challenge that I'm like I have to. I have to curate the notifications according to different applications, to work with it. And another challenge is with this, with these greater publications or larger publications, the articles have a huge amount of content in them. So reading an article like reading an article of, say a thousand words in a limited in a limited amount of time is not, is not very possible, is not very efficient. So a huge, like the huge content in these articles, is also a challenge that I am that I have been facing with, and would I would love to have smaller content for some of for for some of the articles to get up to speed with.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R008",
+      "source_id": "G010",
+      "target_id": "G012",
+      "type": "contribution",
+      "status": "supported",
+      "rationale": "Excessive notifications have obscured a time-sensitive update; lowering that volume helps preserve visibility.",
+      "conditions": [],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC035:T013",
+          "start_char": 5101,
+          "end_char": 6297,
+          "quote": "Yeah. So I've been. I've been using a. I've not been using a lot of different platforms. But yeah, there are multiple platforms that I read a lot of read. A lot of news from one challenge that I have faced is, if you turn the notifications on for for these websites, or for these applications, they tend to spam a lot. They tend to spam a lot in in a day, and this might lead to missing a few important news that would really affect me. so one, the spam thing spamming a lot of notifications about various news is one thing that that is a challenge that I'm like I have to. I have to curate the notifications according to different applications, to work with it. And another challenge is with this, with these greater publications or larger publications, the articles have a huge amount of content in them. So reading an article like reading an article of, say a thousand words in a limited in a limited amount of time is not, is not very possible, is not very efficient. So a huge, like the huge content in these articles, is also a challenge that I am that I have been facing with, and would I would love to have smaller content for some of for for some of the articles to get up to speed with.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC035:T015",
+          "start_char": 6471,
+          "end_char": 7103,
+          "quote": "Yeah, as I mentioned in the previous question. Like there are, there is a lot of spam notifications that you get from these from these news or news websites. So during my time, in my bachelor's degree, I had to. I had to go to a concert, and the day the concert tickets were launched. As usual. I received a lot of notifications from these news article websites, and I missed the the opening ticketing date for the for this concert, which is why I was not able to buy a ticket for the concert like wasn't able to buy a ticket for this concert. I missed the concert because of the spam thing that I mentioned in my previous question.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R009",
+      "source_id": "G032",
+      "target_id": "G028",
+      "type": "contribution",
+      "status": "supported",
+      "rationale": "Having multiple sources gives the reader material to compare across publication viewpoints.",
+      "conditions": [],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC035:T039",
+          "start_char": 14676,
+          "end_char": 15859,
+          "quote": "Yeah. The. So for the applications that I've been using to read news, Google news has been the the most used application. So one feature that I have that I found out to be the best is the recommendation. Oh. it tracks my behavior, I guess it tracks, and it tracks my behavior. It tracks my habits and it like, it shows the news that I am interested in on the Google search on the Google search page that that has been a great thing. And one thing that Google news does is it gives multiple sources for the same for this, for a similar news. So you don't get what do we say you don't get You don't get news from only one source, and you don't only see one side of that news you get to see multiple sites. And another feature is the notifications that I get from the Google Google news app or the Google News website. The notifications are pretty much, very they are. they are not they? They don't spam a lot. And the notifications that I get are pretty much are very useful. When I when I click on them. I like most probably I'll read the I'll read the article that they have given in the notification. So, yeah, that is like that are the 2 features that I love about Google when you.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC035:T031",
+          "start_char": 11901,
+          "end_char": 13161,
+          "quote": "Yeah. So from different sources. Like. One thing that matters is the length of the article. As I said, the content should not be long different different publications. Different news websites they have. They have a different what do we say? Different normal length, that all of the articles have. So that is one that is one aspect that I that I would compare different sources. On. Another thing is timing. Major news corporations have a pretty good have a pretty good timing where they just. but they just like publish the news within the within a short amount of time of the event happening. That is a that is a great source. But again, it also depends on it also depends on the size of the publication. If it is a greater publication, the times are shorter, it is a larger publication, it is smaller publications. The times are longer. And again, another thing that I I think that I compare different sources are the stances that they take on several issues. So if I read an article about about someone speaking about a certain issue, we can just, we can differentiate the different sources from the stance that they take on some source. So you have length, time, the timing and the stances are the are the criteria that I compare so different sources from.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R010",
+      "source_id": "G014",
+      "target_id": "G029",
+      "type": "contribution",
+      "status": "supported",
+      "rationale": "Compact, comprehensive reporting can improve the speed of consuming relevant information. Aggregation has additional coverage demands.",
+      "conditions": [],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC035:T017",
+          "start_char": 7212,
+          "end_char": 7861,
+          "quote": "My ideal news reading experience is is an experience that is not hammered by unnecessary ads. There are in some of the news articles. There are a lot of ads that even cover the content, and it is difficult to read the news article or the content that the article is about because of these ads. So my ideal news reading experience would be not having ads on the news page. And another thing would be if the article is smaller but comprehensive, it would be a great experience if the article is, if the article or the news content is small, but it is, it covers every aspect of the it covers every aspect of the event, or whatever it is talking about.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC035:T035",
+          "start_char": 13418,
+          "end_char": 13828,
+          "quote": "Yeah. if a news aggregation feature is there, it should provide a law. It should provide not a lot, but it should provide all the relevant information that again, relevant information compared with my interest in a short amount of time, if that is. if that is a if that is 1 1 thing that the feature can give. Then I would I would like I don't know. Make a deem. It's successful if it is giving it any sort of.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R011",
+      "source_id": "G041",
+      "target_id": "G027",
+      "type": "contribution",
+      "status": "supported",
+      "rationale": "Limiting publishers’ ability to use reader data for agenda pushing reduces one route for unwanted personalized curation. Other actors or inputs could remain.",
+      "conditions": [],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC035:T029",
+          "start_char": 11133,
+          "end_char": 11767,
+          "quote": "Yeah. So one thing one thing that I worry about while even while reading news is is the partiality that they have that some news articles or some news companies may have. They may have some interest, and they may push some agenda through propaganda, through propaganda or through to their articles. They would like to push them agenda. And that is why that is one concern that I have with automated news curation systems that if they are able to. If they're able to get my interests, they they might be they might be able to push some agenda on me. And this is a this is a very serious concern that I have with automated use curation.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC035:T047",
+          "start_char": 18193,
+          "end_char": 18813,
+          "quote": "Yeah, about about data privacy. Yeah. So as I said, no, I am. I am a big fan of recommendations. But the company should not be able to like store all of the data that I have been looking at, and the companies that are that are like that are publishing this news. They should not be. They should not be able to use this data to push some agenda of their own, or to push some push, some propaganda of their own using my data. So data privacy is, I am. I'm concerned about data privacy using it for recommendation systems is the only limit that I am able to, that that I am convinced to go to. Considering my data, privacy.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R012",
+      "source_id": "G024",
+      "target_id": "G025",
+      "type": "precedes",
+      "status": "supported",
+      "rationale": "A user-defined bucket must be available before articles can be added to it.",
+      "conditions": [],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC035:T027",
+          "start_char": 10319,
+          "end_char": 10969,
+          "quote": "So currently, there are some. There are some features like archive or bookmark. In some of the applications that I use. That is a great way to save some of the news articles for later reading. But I would love to have. I would love to have one feature, that is, topic buckets like defined topic buckets like they have in Pinterest or Google images that you can define your own topic buckets. And then you can add multiple news articles to that topic bucket. So whenever you want to do some later reading, you can just go to the you can just go to the topic that you want to read and get all the articles that are there that are related to that topic.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R013",
+      "source_id": "G025",
+      "target_id": "G026",
+      "type": "precedes",
+      "status": "supported",
+      "rationale": "Articles must have been added to the bucket before they can be retrieved from it.",
+      "conditions": [],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC035:T027",
+          "start_char": 10319,
+          "end_char": 10969,
+          "quote": "So currently, there are some. There are some features like archive or bookmark. In some of the applications that I use. That is a great way to save some of the news articles for later reading. But I would love to have. I would love to have one feature, that is, topic buckets like defined topic buckets like they have in Pinterest or Google images that you can define your own topic buckets. And then you can add multiple news articles to that topic bucket. So whenever you want to do some later reading, you can just go to the you can just go to the topic that you want to read and get all the articles that are there that are related to that topic.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R014",
+      "source_id": "G025",
+      "target_id": "G026",
+      "type": "contribution",
+      "status": "supported",
+      "rationale": "Populating a personal bucket gives the reader articles to retrieve there later.",
+      "conditions": [],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC035:T027",
+          "start_char": 10319,
+          "end_char": 10969,
+          "quote": "So currently, there are some. There are some features like archive or bookmark. In some of the applications that I use. That is a great way to save some of the news articles for later reading. But I would love to have. I would love to have one feature, that is, topic buckets like defined topic buckets like they have in Pinterest or Google images that you can define your own topic buckets. And then you can add multiple news articles to that topic bucket. So whenever you want to do some later reading, you can just go to the you can just go to the topic that you want to read and get all the articles that are there that are related to that topic.",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": [],
+  "relation_review": {
+    "status": "checked_relations_found",
+    "checked_scope": [
+      "specialization: recommendations, timing, breaking alerts, and data use",
+      "operationalization: discovery, notification filtering, and later reading",
+      "contribution: relevance, visibility, comparison, privacy, and navigation",
+      "precedes: bucket creation, adding articles, and later retrieval"
+    ],
+    "reason": "Compared goals within related usage scenarios, including disabled topics, alternative sharing routes and the difference between limiting notifications and guaranteeing delivery."
+  }
+}

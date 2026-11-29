@@ -1,0 +1,172 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "c8f3e06c54ee9214a38d7841cfa3a23d460efd43f7a1eb03dea10ba7a4cc794a",
+    "judgments_sha256": "782a7fb8fbc670d28f87edef79beffa22017e1f11ed2b797717296e671302a7d"
+  },
+  "groups": [],
+  "questions": [
+    {
+      "target_type": "model",
+      "target_id": "DOC005-goal-model",
+      "message": "精化组为空：已按 T105（三项必备：playlist / Made for You / ambient noise）检查过 AND 候选，但受访者只声明'缺一不可'，未声明三项齐备即足以使 Spotify 完备；且 T031 的 YouTube Music 5%、T065-T067 的 sleep timer、T067 的 shared playlists 显示三项之外仍有被看重的需求，异常场景存在缺口，因此未建 supported 组。若您认为应按'缺一不可'建必要性组，请指示。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC005-goal-model",
+      "message": "已检查 T079 的电影/Netflix/电视/收音机降级链：四者是同一父目标（持续背景声）的替代手段，任一时段只适用其一，属 OR 而非 AND；且材料未给出各分支的完整满足依据，故未建组。是否需要以'方案 N'形式单独呈现这些替代？"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC005-goal-model",
+      "message": "已检查其余 AND 精化候选并逐条判为无依据：(1) G015/G016 与 G007（发现新歌）只有'另一种视角/可能有用'的帮助表述，材料未声称二者共同足以找到新歌；(2) G003 与 G014 是 G001 在不同情境下的两种手段，属替代而非共同满足；(3) G013（sleep timer）与 G010（ambient noise）虽都涉及播放，但对象与目的不同，共同父目标只能由分析者补写，故不建组；(4) G008/G009/G010 的必要性见上条 model 问题。上述判断均保留为待确认，不视为已排除。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G017",
+      "message": "G017 由 T047 的换用理由与 T067 的'共享歌单很容易'推断而来（inferred）。原文没有'必须保留可分享能力'的表述，是否应降为偏好背景而不作目标？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G014",
+      "message": "G014 来自访谈者假设情境（app 全不可用）的回答，已按假设保留。是否应将'电影/Netflix/电视/收音机'的先后顺序视为优先级，而非并列手段？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G004",
+      "message": "G004 依据 5% 的 YouTube Music 使用事实（Spotify 缺少特定 mix 时）。这是行为事实还是应作为'获取缺失 mix'的目标保留？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G016",
+      "message": "G016 是带'not sure how much it would work'的提议，是否应保留为目标，或仅作为改进建议记录？"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G003",
+      "target_id": "G001",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "when choosing music for routine listening (about 70% of usage)"
+      ],
+      "assumptions": [],
+      "rationale": "T027 描述的'打开歌单→shuffle→整张 repeat'是受访者维持'背景一直有音乐'的主要做法（自述约 70% 使用），属实现方式→目的；方式不保证在所有情境下唯一。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC005:T027",
+          "quote": "I have the playlist that I listen to the most which are usually my repeat playlist, which is the list of all the songs I usually listen to on the repeat.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G014",
+      "target_id": "G001",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "streaming apps (including YouTube) unavailable"
+      ],
+      "assumptions": [
+        "假设情境下的回答反映真实偏好"
+      ],
+      "rationale": "G014 是 G001 在'app 不可用'这一更具体情境下的目标（改用电影/Netflix/电视/收音机），情境更窄、结果同为'一直有背景声'，符合具体情境→一般目标。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC005:T079",
+          "quote": "I would still need something. So I'm someone who doesn't really do well with silence in the background.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G011",
+      "target_id": "G012",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "when judging how many songs in a playlist are liked"
+      ],
+      "assumptions": [],
+      "rationale": "T085 直接比较：手动搜到的歌单约 3/20 喜欢，而 Made for You 把比例提到 10-12/20。用 Made for You 取歌是达成'高命中率歌单'的方式，故为实现方式→目的。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC005:T085",
+          "quote": "with this made for you, but by spotify, I would say the chances go up to around 10 to 12 songs out of 20.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R4",
+      "source_id": "G001",
+      "target_id": "G002",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T013 是回答'为什么需要以这个频率听'：让背景一直有音乐（G001）是他获得'从现实压力中分散、生活仍在继续'（G002）的方式，属方式→目的，方向不能反写。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC005:T013",
+          "quote": "I think it kind of distracts me from the stress of the real world.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R5",
+      "source_id": "G005",
+      "target_id": "G002",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [
+        "when feeling a particular way"
+      ],
+      "assumptions": [
+        "按当下情绪选歌有助于情绪调节，而情绪调节属缓解现实压力的一部分"
+      ],
+      "rationale": "T033 说情绪上来时要用'正好对上感受'的歌单，这有助于情绪处理；但受访者没把该行为直接连到'缓解现实压力'，帮助关系属推断，标 proposed。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC005:T033",
+          "quote": "And then I need some songs to find exactly what I'm feeling.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R6",
+      "source_id": "G016",
+      "target_id": "G007",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [
+        "if such a similar-listener algorithm existed"
+      ],
+      "assumptions": [
+        "他人歌单可提供自己未听过的新歌"
+      ],
+      "rationale": "T099 想让系统按'听同样歌曲的人'推荐歌单，可能帮助发现新歌；但受访者把动机说成'另一种视角'，且自陈不确定可行性，故只记 proposed，不主张充分。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC005:T099",
+          "quote": "if they can suggest a playlist that they will listen to.",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

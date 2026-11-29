@@ -1,0 +1,2470 @@
+{
+  "schema_version": "goalforge-tracing-draft-1",
+  "input_artifact": {
+    "path": "research\\runs\\stage3-v3-20261121\\DOC004\\work\\v2\\extraction.json",
+    "sha256": "5ec438e57398e2ed9df52f95f2cd1dff35340a7bce5baf99700523fee4610f7a",
+    "model_version": "goalforge-extraction-3"
+  },
+  "target_model": null,
+  "semantic_binding": {
+    "schema_version": "goalforge-semantic-judgments-1",
+    "input_binding": {
+      "data_sha256": "4a0123f1b2612133ee411c700ebbb391fc7b3598357e71bcbb12f28e7f76ad62",
+      "input_sha256": "5ec438e57398e2ed9df52f95f2cd1dff35340a7bce5baf99700523fee4610f7a"
+    },
+    "bundle_sha256": "bd5182bba403be26f78dece6edb2dbe4213c581738250449f69161855402055f"
+  },
+  "sources": [
+    {
+      "document_id": "DOC004",
+      "expected_hash": "f9eff81d740b80bd31df2ab1e70ffbb9e8b1b9ce1c57e537a2a21377166bb510",
+      "actual_hash": "f9eff81d740b80bd31df2ab1e70ffbb9e8b1b9ce1c57e537a2a21377166bb510",
+      "availability": "available"
+    }
+  ],
+  "status": "completed",
+  "traces": [
+    {
+      "target_id": "G001",
+      "target_kind": "candidate",
+      "statement": "通过移动银行应用使用 Zelle（基于手机号即时向亲友转出小额资金）以分摊费用或快速付款",
+      "document_id": "DOC004",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0001",
+          "source_id": "DOC004:T005",
+          "material_id": "M001",
+          "quote": "the main reason I use the app is to do sell payments to like a few of my friends. Basically split split costs and all of that.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 939,
+          "end_char": 1065,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T005",
+              "segment_start": 44,
+              "segment_end": 170,
+              "start_char": 939,
+              "end_char": 1065
+            }
+          ],
+          "original_locator": {
+            "turn": "5",
+            "start_char": 895,
+            "end_char": 1844
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0002",
+          "source_id": "DOC004:T007",
+          "material_id": "M001",
+          "quote": "Zelle is basically like a way to instantaneously transfer small amounts of money between, let's say, 2 different accounts just based on their phone number. So it's super easy to use. And to, let's say, do quick payments to, let's say friends or family.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 2072,
+          "end_char": 2324,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T007",
+              "segment_start": 14,
+              "segment_end": 266,
+              "start_char": 2072,
+              "end_char": 2324
+            }
+          ],
+          "original_locator": {
+            "turn": "7",
+            "start_char": 2058,
+            "end_char": 2324
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0003",
+          "source_id": "DOC004:T006",
+          "material_id": "M001",
+          "quote": "since this was mentioned in the assignment. I I believe it would be helpful if you further explain, like, what is a Zelle payment.",
+          "evidence_role": "context",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 1907,
+          "end_char": 2037,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T006",
+              "segment_start": 42,
+              "segment_end": 172,
+              "start_char": 1907,
+              "end_char": 2037
+            }
+          ],
+          "original_locator": {
+            "turn": "6",
+            "start_char": 1865,
+            "end_char": 2037
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC004:T005",
+          "DOC004:T007",
+          "DOC004:T006"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "通过移动应用使用 Zelle 付款",
+          "基于手机号在两账户间即时转移小额资金",
+          "用于向朋友分摊费用或向亲友快速付款"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [
+          "DOC004:T005 转录文本 \"sell payments\" 系 Zelle payments 之语音识别误写，已由 DOC004:T006 与 DOC004:T007 确认。"
+        ],
+        "reasoning_steps": [
+          "由 DOC004:T005 确定日常核心用途为通过移动应用与朋友分摊费用；",
+          "结合 DOC004:T006 追问与 DOC004:T007 说明，确认该机制为基于手机号的 Zelle 即时小额付款。"
+        ],
+        "label": "direct",
+        "rationale": "DOC004:T005 明确指出受访者使用银行应用的主要用途是向朋友分摊费用（\"sell payments\" 结合 DOC004:T006 与 DOC004:T007 确认指代 Zelle），且 DOC004:T007 明确解释 Zelle 基于手机号在两账户间即时转出小额资金以向亲友快速付款。"
+      },
+      "submitted_semantic_judgment": {
+        "target_statement": "通过移动银行应用使用 Zelle（基于手机号即时向亲友转出小额资金）以分摊费用或快速付款",
+        "label": "direct",
+        "rationale": "DOC004:T005 明确指出受访者使用银行应用的主要用途是向朋友分摊费用（\"sell payments\" 结合 DOC004:T006 与 DOC004:T007 确认指代 Zelle），且 DOC004:T007 明确解释 Zelle 基于手机号在两账户间即时转出小额资金以向亲友快速付款。",
+        "supported_parts": [
+          "通过移动应用使用 Zelle 付款",
+          "基于手机号在两账户间即时转移小额资金",
+          "用于向朋友分摊费用或向亲友快速付款"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [
+          "DOC004:T005 转录文本 \"sell payments\" 系 Zelle payments 之语音识别误写，已由 DOC004:T006 与 DOC004:T007 确认。"
+        ],
+        "reasoning_steps": [
+          "由 DOC004:T005 确定日常核心用途为通过移动应用与朋友分摊费用；",
+          "结合 DOC004:T006 追问与 DOC004:T007 说明，确认该机制为基于手机号的 Zelle 即时小额付款。"
+        ]
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G002",
+      "target_kind": "candidate",
+      "statement": "在支票账户资金较多时通过银行应用将多余资金转入储蓄账户以获取利息",
+      "document_id": "DOC004",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0004",
+          "source_id": "DOC004:T005",
+          "material_id": "M001",
+          "quote": "When let's say, I want to transfer between accounts. So I have a separate savings account, and I have a checking account. So normally, when I have. Let's say a lot of funds in my checking account, so I normally transfer it over to my savings, so I can get even that little bit of interest I normally get.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 1133,
+          "end_char": 1437,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T005",
+              "segment_start": 238,
+              "segment_end": 542,
+              "start_char": 1133,
+              "end_char": 1437
+            }
+          ],
+          "original_locator": {
+            "turn": "5",
+            "start_char": 895,
+            "end_char": 1844
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0005",
+          "source_id": "DOC004:T037",
+          "material_id": "M001",
+          "quote": "most of my funds are in my savings account, which is not tied to my debit card anyway.",
+          "evidence_role": "context",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 14085,
+          "end_char": 14171,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T037",
+              "segment_start": 195,
+              "segment_end": 281,
+              "start_char": 14085,
+              "end_char": 14171
+            }
+          ],
+          "original_locator": {
+            "turn": "37",
+            "start_char": 13890,
+            "end_char": 14601
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC004:T005",
+          "DOC004:T037"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "在支票账户资金较多时发起账户间转账",
+          "将多余资金转入储蓄账户",
+          "以获取利息收益为目的"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "DOC004:T005 完整陈述了支票账户资金充裕时转至储蓄账户生息的常规行为与明确目的；",
+          "DOC004:T037 补充印证受访者资金主要配置于储蓄账户的日常习惯。"
+        ],
+        "label": "direct",
+        "rationale": "DOC004:T005 明确说明受访者持有单独的支票账户与储蓄账户，且在支票账户资金较多时通常转入储蓄账户以获取利息；DOC004:T037 进一步佐证受访者大部分资金存于储蓄账户。"
+      },
+      "submitted_semantic_judgment": {
+        "target_statement": "在支票账户资金较多时通过银行应用将多余资金转入储蓄账户以获取利息",
+        "label": "direct",
+        "rationale": "DOC004:T005 明确说明受访者持有单独的支票账户与储蓄账户，且在支票账户资金较多时通常转入储蓄账户以获取利息；DOC004:T037 进一步佐证受访者大部分资金存于储蓄账户。",
+        "supported_parts": [
+          "在支票账户资金较多时发起账户间转账",
+          "将多余资金转入储蓄账户",
+          "以获取利息收益为目的"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "DOC004:T005 完整陈述了支票账户资金充裕时转至储蓄账户生息的常规行为与明确目的；",
+          "DOC004:T037 补充印证受访者资金主要配置于储蓄账户的日常习惯。"
+        ]
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G003",
+      "target_kind": "candidate",
+      "statement": "在门店消费时使用直接绑定 Chase 账户的 Apple Pay 完成付款",
+      "document_id": "DOC004",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0006",
+          "source_id": "DOC004:T005",
+          "material_id": "M001",
+          "quote": "So I use apple pay, and then using that any like target or something. So any grocery stores, or like any outlets. So I use apple pay there. So which directly connects to chase itself. And then, does the payment from there.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 1570,
+          "end_char": 1792,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T005",
+              "segment_start": 675,
+              "segment_end": 897,
+              "start_char": 1570,
+              "end_char": 1792
+            }
+          ],
+          "original_locator": {
+            "turn": "5",
+            "start_char": 895,
+            "end_char": 1844
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC004:T005"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "在杂货店、奥特莱斯及 Target 等门店消费",
+          "使用直接绑定 Chase 账户的 Apple Pay 付款"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "依据 DOC004:T005 原句核验支付工具（Apple Pay）、绑定关系（直接连接 Chase）及门店使用场景，语义完全吻合。"
+        ],
+        "label": "direct",
+        "rationale": "DOC004:T005 直接说明受访者在 Target、杂货店或奥特莱斯等门店使用直接连接 Chase 账户的 Apple Pay 完成付款。"
+      },
+      "submitted_semantic_judgment": {
+        "target_statement": "在门店消费时使用直接绑定 Chase 账户的 Apple Pay 完成付款",
+        "label": "direct",
+        "rationale": "DOC004:T005 直接说明受访者在 Target、杂货店或奥特莱斯等门店使用直接连接 Chase 账户的 Apple Pay 完成付款。",
+        "supported_parts": [
+          "在杂货店、奥特莱斯及 Target 等门店消费",
+          "使用直接绑定 Chase 账户的 Apple Pay 付款"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "依据 DOC004:T005 原句核验支付工具（Apple Pay）、绑定关系（直接连接 Chase）及门店使用场景，语义完全吻合。"
+        ]
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G004",
+      "target_kind": "candidate",
+      "statement": "保持网页端与移动端一致、布局清晰且对日常高频核心功能（如账户、支付与转账、计划与跟踪、投资及安全）高可达的用户界面",
+      "document_id": "DOC004",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0007",
+          "source_id": "DOC004:T015",
+          "material_id": "M001",
+          "quote": "the overall ui of the website is very similar to the mobile app itself. And honestly, if you compare it to like a lot of other banks, I would say the ui is really good on. Honestly. Obviously, I don't mean that it's like amazing or anything, but it's like very functional and very useful, and the ui looks good compared to other bank applications. and everything is like properly laid out here. So I have access to accounts, pay and transfer plan and track investments, security and all of the other stuff.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 3375,
+          "end_char": 3881,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T015",
+              "segment_start": 27,
+              "segment_end": 533,
+              "start_char": 3375,
+              "end_char": 3881
+            }
+          ],
+          "original_locator": {
+            "turn": "15",
+            "start_char": 3348,
+            "end_char": 4685
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0008",
+          "source_id": "DOC004:T059",
+          "material_id": "M001",
+          "quote": "most of the actions that I was doing I would be doing on a daily basis, which includes like transferring money and checking my transactions and all of that. So that way for doing like all these main functions, it's really good. So it's really accessible.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 23401,
+          "end_char": 23655,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T059",
+              "segment_start": 140,
+              "segment_end": 394,
+              "start_char": 23401,
+              "end_char": 23655
+            }
+          ],
+          "original_locator": {
+            "turn": "59",
+            "start_char": 23261,
+            "end_char": 24241
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0009",
+          "source_id": "DOC004:T041",
+          "material_id": "M001",
+          "quote": "there are columns that says, transfer money on each of the accounts, so I could click on either of them. And there are. There's also another column that is, pay and transfer, so I could click on either of those. So it's super accessible.",
+          "evidence_role": "context",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 15336,
+          "end_char": 15573,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T041",
+              "segment_start": 108,
+              "segment_end": 345,
+              "start_char": 15336,
+              "end_char": 15573
+            }
+          ],
+          "original_locator": {
+            "turn": "41",
+            "start_char": 15228,
+            "end_char": 16468
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC004:T015",
+          "DOC004:T059",
+          "DOC004:T041"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "网页端与移动端界面一致且布局清晰",
+          "集中提供账户、支付与转账、计划与跟踪、投资及安全入口",
+          "日常高频核心功能具备高可达性"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "由 DOC004:T015 确认界面跨端一致性、实用性与核心模块布局；",
+          "由 DOC004:T041 与 DOC004:T059 确认日常高频转账及查交易操作入口可达性高。"
+        ],
+        "label": "direct",
+        "rationale": "DOC004:T015 明确赞赏网页端 UI 与移动端一致、实用且模块（accounts、pay and transfer、plan and track、investments、security）布局清晰；DOC004:T041 与 DOC004:T059 在操作验证后进一步确认转账、查交易等日常高频核心功能高度可达。"
+      },
+      "submitted_semantic_judgment": {
+        "target_statement": "保持网页端与移动端一致、布局清晰且对日常高频核心功能（如账户、支付与转账、计划与跟踪、投资及安全）高可达的用户界面",
+        "label": "direct",
+        "rationale": "DOC004:T015 明确赞赏网页端 UI 与移动端一致、实用且模块（accounts、pay and transfer、plan and track、investments、security）布局清晰；DOC004:T041 与 DOC004:T059 在操作验证后进一步确认转账、查交易等日常高频核心功能高度可达。",
+        "supported_parts": [
+          "网页端与移动端界面一致且布局清晰",
+          "集中提供账户、支付与转账、计划与跟踪、投资及安全入口",
+          "日常高频核心功能具备高可达性"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "由 DOC004:T015 确认界面跨端一致性、实用性与核心模块布局；",
+          "由 DOC004:T041 与 DOC004:T059 确认日常高频转账及查交易操作入口可达性高。"
+        ]
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G005",
+      "target_kind": "candidate",
+      "statement": "在登录后单一仪表盘页面快速浏览所有银行账户的余额、存款及取款支出概览，无需跨多个页面跳转",
+      "document_id": "DOC004",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0010",
+          "source_id": "DOC004:T015",
+          "material_id": "M001",
+          "quote": "everything is presented to me in in sort of like this dashboard when I sign in. So it shows me all my bank accounts. So right now I have a checking and a savings account shows me how much it shows me the balance in each of the accounts, and it also shows me my deposits and withdrawals. So it's a good thing that I can like. Just look at all of my spends on like in like a quick glance, and don't really have to go to like multiple screens to check all of that",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 3892,
+          "end_char": 4352,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T015",
+              "segment_start": 544,
+              "segment_end": 1004,
+              "start_char": 3892,
+              "end_char": 4352
+            }
+          ],
+          "original_locator": {
+            "turn": "15",
+            "start_char": 3348,
+            "end_char": 4685
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC004:T015"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "登录后单一仪表盘集中呈现账户与余额",
+          "显示存款与取款支出概览",
+          "无需跳转多个页面即可快速浏览"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "直接核对 DOC004:T015 对登录后 dashboard 信息整合及免跨屏查看优点的肯定评价，全部语义元素均获直接支持。"
+        ],
+        "label": "direct",
+        "rationale": "DOC004:T015 明确表示登录后即在单一仪表盘展示所有账户（支票和储蓄）、余额、存款和取款，无需跳转多个屏幕即可快速浏览全部支出。"
+      },
+      "submitted_semantic_judgment": {
+        "target_statement": "在登录后单一仪表盘页面快速浏览所有银行账户的余额、存款及取款支出概览，无需跨多个页面跳转",
+        "label": "direct",
+        "rationale": "DOC004:T015 明确表示登录后即在单一仪表盘展示所有账户（支票和储蓄）、余额、存款和取款，无需跳转多个屏幕即可快速浏览全部支出。",
+        "supported_parts": [
+          "登录后单一仪表盘集中呈现账户与余额",
+          "显示存款与取款支出概览",
+          "无需跳转多个页面即可快速浏览"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "直接核对 DOC004:T015 对登录后 dashboard 信息整合及免跨屏查看优点的肯定评价，全部语义元素均获直接支持。"
+        ]
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G006",
+      "target_kind": "candidate",
+      "statement": "在主仪表盘页面向下滚动即可直接查看近期交易简表，无需额外点击链接或按钮",
+      "document_id": "DOC004",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0011",
+          "source_id": "DOC004:T015",
+          "material_id": "M001",
+          "quote": "apart from that, they also have a as you scroll down. They also have a very small list of all the transactions, like all the recent transactions. So again, that's also good. Also because I don't have to like, you know, click on another link, or like another button, and then I'll check out this. So it's pretty convenient.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 4357,
+          "end_char": 4679,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T015",
+              "segment_start": 1009,
+              "segment_end": 1331,
+              "start_char": 4357,
+              "end_char": 4679
+            }
+          ],
+          "original_locator": {
+            "turn": "15",
+            "start_char": 3348,
+            "end_char": 4685
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0012",
+          "source_id": "DOC004:T023",
+          "material_id": "M001",
+          "quote": "It shows me the previous 5 transactions, and then it gives me the option to see.",
+          "evidence_role": "context",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 9459,
+          "end_char": 9539,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T023",
+              "segment_start": 358,
+              "segment_end": 438,
+              "start_char": 9459,
+              "end_char": 9539
+            }
+          ],
+          "original_locator": {
+            "turn": "23",
+            "start_char": 9101,
+            "end_char": 10413
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC004:T015",
+          "DOC004:T023"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "主仪表盘向下滚动直接查看近期交易简表",
+          "无需额外点击链接或按钮"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "DOC004:T015 直接支撑免额外点击查看近期交易的便捷性意图；",
+          "DOC004:T023 补充说明该简表在当前界面显示前 5 笔交易。"
+        ],
+        "label": "direct",
+        "rationale": "DOC004:T015 直接说明主仪表盘向下滚动即可看到近期交易小列表，且因无需点击其他链接或按钮而十分便捷；DOC004:T023 补充具体显示最近 5 笔交易。"
+      },
+      "submitted_semantic_judgment": {
+        "target_statement": "在主仪表盘页面向下滚动即可直接查看近期交易简表，无需额外点击链接或按钮",
+        "label": "direct",
+        "rationale": "DOC004:T015 直接说明主仪表盘向下滚动即可看到近期交易小列表，且因无需点击其他链接或按钮而十分便捷；DOC004:T023 补充具体显示最近 5 笔交易。",
+        "supported_parts": [
+          "主仪表盘向下滚动直接查看近期交易简表",
+          "无需额外点击链接或按钮"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "DOC004:T015 直接支撑免额外点击查看近期交易的便捷性意图；",
+          "DOC004:T023 补充说明该简表在当前界面显示前 5 笔交易。"
+        ]
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G007",
+      "target_kind": "candidate",
+      "statement": "使用 Plan and Track 功能设定含期限的理财目标并按月跟踪收支进度，帮助用户在规定期限内达成目标且避免过度消费",
+      "document_id": "DOC004",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0013",
+          "source_id": "DOC004:T021",
+          "material_id": "M001",
+          "quote": "they have this plan and track feature where it basically keeps track of how much money I'm spending every month and how much money I'm actually getting, let's say, through income or some other means. So it lets me set a goal and then tells me how much exactly I'm supposed to be earning, and are spending every month to make sure I hit that goal by a specified timeframe which is good, because, like obviously helps me keep on track and not really spend a lot",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 7964,
+          "end_char": 8423,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T021",
+              "segment_start": 206,
+              "segment_end": 665,
+              "start_char": 7964,
+              "end_char": 8423
+            }
+          ],
+          "original_locator": {
+            "turn": "21",
+            "start_char": 7758,
+            "end_char": 8752
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0014",
+          "source_id": "DOC004:T017",
+          "material_id": "M001",
+          "quote": "the pays up is much better because they also have like this plan and track feature where you can like track like, you can basically set monetary goals. And then track how you're doing that.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 5573,
+          "end_char": 5762,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T017",
+              "segment_start": 533,
+              "segment_end": 722,
+              "start_char": 5573,
+              "end_char": 5762
+            }
+          ],
+          "original_locator": {
+            "turn": "17",
+            "start_char": 5040,
+            "end_char": 5768
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0015",
+          "source_id": "DOC004:T015",
+          "material_id": "M001",
+          "quote": "So I have access to accounts, pay and transfer plan and track investments, security and all of the other stuff.",
+          "evidence_role": "context",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 3770,
+          "end_char": 3881,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T015",
+              "segment_start": 422,
+              "segment_end": 533,
+              "start_char": 3770,
+              "end_char": 3881
+            }
+          ],
+          "original_locator": {
+            "turn": "15",
+            "start_char": 3348,
+            "end_char": 4685
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC004:T021",
+          "DOC004:T017",
+          "DOC004:T015"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "使用 Plan and Track 设定含期限的理财目标",
+          "按月跟踪支出与收入及所需月度收支额",
+          "帮助按期达标并避免过度消费"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [
+          "DOC004:T017 中转录词 \"the pays up\" 结合 DOC004:T015 与 DOC004:T021 语境指代 Chase 应用。"
+        ],
+        "reasoning_steps": [
+          "DOC004:T015 确认 Chase 界面具备 plan and track 入口；",
+          "DOC004:T017 与 DOC004:T021 明确陈述设定理财目标、按月跟踪收支、提示月度要求及防超支效果。"
+        ],
+        "label": "direct",
+        "rationale": "DOC004:T021 明确阐述 Chase 的 Plan and Track 功能支持设定目标、按月跟踪支出与收入并提示达标所需月度收支额，帮助在规定期限内保持进度并避免过度消费；DOC004:T017 亦提及设定货币目标并跟踪进度。"
+      },
+      "submitted_semantic_judgment": {
+        "target_statement": "使用 Plan and Track 功能设定含期限的理财目标并按月跟踪收支进度，帮助用户在规定期限内达成目标且避免过度消费",
+        "label": "direct",
+        "rationale": "DOC004:T021 明确阐述 Chase 的 Plan and Track 功能支持设定目标、按月跟踪支出与收入并提示达标所需月度收支额，帮助在规定期限内保持进度并避免过度消费；DOC004:T017 亦提及设定货币目标并跟踪进度。",
+        "supported_parts": [
+          "使用 Plan and Track 设定含期限的理财目标",
+          "按月跟踪支出与收入及所需月度收支额",
+          "帮助按期达标并避免过度消费"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [
+          "DOC004:T017 中转录词 \"the pays up\" 结合 DOC004:T015 与 DOC004:T021 语境指代 Chase 应用。"
+        ],
+        "reasoning_steps": [
+          "DOC004:T015 确认 Chase 界面具备 plan and track 入口；",
+          "DOC004:T017 与 DOC004:T021 明确陈述设定理财目标、按月跟踪收支、提示月度要求及防超支效果。"
+        ]
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G008",
+      "target_kind": "candidate",
+      "statement": "在笔记本电脑等新设备首次登录网页应用时要求完成双因素认证以提供额外安全保障",
+      "document_id": "DOC004",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0016",
+          "source_id": "DOC004:T019",
+          "material_id": "M001",
+          "quote": "while I was signing in. or the on the web app, like I put in my username and password. But it was the 1st time I was signing in on my laptop. So it. They had this whole 2 factor thing authentication thing set up like from the get go. So that was good. So that way. That's like an additional layer of security.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 6337,
+          "end_char": 6646,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T019",
+              "segment_start": 259,
+              "segment_end": 568,
+              "start_char": 6337,
+              "end_char": 6646
+            }
+          ],
+          "original_locator": {
+            "turn": "19",
+            "start_char": 6078,
+            "end_char": 7024
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC004:T019"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "首次在笔记本电脑等新设备登录网页应用时触发 2FA",
+          "在账号密码外提供额外安全保障"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "依据 DOC004:T019 直接确认新设备首次登录启用 2FA 的事实及其安全价值评价。"
+        ],
+        "label": "direct",
+        "rationale": "DOC004:T019 直接说明首次使用笔记本电脑登录网页应用输入用户名和密码时，系统立即要求双因素认证（2FA）并被受访者赞赏为额外的安全保障层。"
+      },
+      "submitted_semantic_judgment": {
+        "target_statement": "在笔记本电脑等新设备首次登录网页应用时要求完成双因素认证以提供额外安全保障",
+        "label": "direct",
+        "rationale": "DOC004:T019 直接说明首次使用笔记本电脑登录网页应用输入用户名和密码时，系统立即要求双因素认证（2FA）并被受访者赞赏为额外的安全保障层。",
+        "supported_parts": [
+          "首次在笔记本电脑等新设备登录网页应用时触发 2FA",
+          "在账号密码外提供额外安全保障"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "依据 DOC004:T019 直接确认新设备首次登录启用 2FA 的事实及其安全价值评价。"
+        ]
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G009",
+      "target_kind": "candidate",
+      "statement": "在每笔交易发生时向用户手机发送包含消费金额的提醒通知",
+      "document_id": "DOC004",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0017",
+          "source_id": "DOC004:T019",
+          "material_id": "M001",
+          "quote": "I believe, like my funds are pretty safe with the bank. because, like every time I do a transaction. I get a notification on my phone saying that this much amount of money has been spent, and then I can also contest it, which is great.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 6651,
+          "end_char": 6886,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T019",
+              "segment_start": 573,
+              "segment_end": 808,
+              "start_char": 6651,
+              "end_char": 6886
+            }
+          ],
+          "original_locator": {
+            "turn": "19",
+            "start_char": 6078,
+            "end_char": 7024
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC004:T019"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "每笔交易发生时向手机发送通知",
+          "通知内容包含交易消费金额"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "DOC004:T019 原句直接支持交易触发手机消费金额通知及其正面安全评价。"
+        ],
+        "label": "direct",
+        "rationale": "DOC004:T019 明确表示每当发生一笔交易时，受访者手机都会收到告知已花费金额的提醒通知，并评价该机制很好且使资金安全得到保障。"
+      },
+      "submitted_semantic_judgment": {
+        "target_statement": "在每笔交易发生时向用户手机发送包含消费金额的提醒通知",
+        "label": "direct",
+        "rationale": "DOC004:T019 明确表示每当发生一笔交易时，受访者手机都会收到告知已花费金额的提醒通知，并评价该机制很好且使资金安全得到保障。",
+        "supported_parts": [
+          "每笔交易发生时向手机发送通知",
+          "通知内容包含交易消费金额"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "DOC004:T019 原句直接支持交易触发手机消费金额通知及其正面安全评价。"
+        ]
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G010",
+      "target_kind": "candidate",
+      "statement": "支持用户对交易提出异议以保障账户资金安全",
+      "document_id": "DOC004",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0018",
+          "source_id": "DOC004:T019",
+          "material_id": "M001",
+          "quote": "I believe, like my funds are pretty safe with the bank. because, like every time I do a transaction. I get a notification on my phone saying that this much amount of money has been spent, and then I can also contest it, which is great.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 6651,
+          "end_char": 6886,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T019",
+              "segment_start": 573,
+              "segment_end": 808,
+              "start_char": 6651,
+              "end_char": 6886
+            }
+          ],
+          "original_locator": {
+            "turn": "19",
+            "start_char": 6078,
+            "end_char": 7024
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0019",
+          "source_id": "DOC004:T053",
+          "material_id": "M001",
+          "quote": "then it also has claims and disputes like fraud and according profile and more sources.",
+          "evidence_role": "context",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 21104,
+          "end_char": 21191,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T053",
+              "segment_start": 500,
+              "segment_end": 587,
+              "start_char": 21104,
+              "end_char": 21191
+            }
+          ],
+          "original_locator": {
+            "turn": "53",
+            "start_char": 20604,
+            "end_char": 21559
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC004:T019",
+          "DOC004:T053"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "支持用户对交易提出异议",
+          "旨在保障账户资金安全"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "由 DOC004:T019 直接确认用户对交易提出异议（contest）的能力及安全意图；",
+          "由 DOC004:T053 佐证网页端存在 claims and disputes 相关服务入口。"
+        ],
+        "label": "direct",
+        "rationale": "DOC004:T019 明确说明受访者认为资金安全的重要原因是收到交易提醒后还能够对交易提出异议（contest）；DOC004:T053 亦印证帮助中心设有欺诈及争议处理入口。"
+      },
+      "submitted_semantic_judgment": {
+        "target_statement": "支持用户对交易提出异议以保障账户资金安全",
+        "label": "direct",
+        "rationale": "DOC004:T019 明确说明受访者认为资金安全的重要原因是收到交易提醒后还能够对交易提出异议（contest）；DOC004:T053 亦印证帮助中心设有欺诈及争议处理入口。",
+        "supported_parts": [
+          "支持用户对交易提出异议",
+          "旨在保障账户资金安全"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "由 DOC004:T019 直接确认用户对交易提出异议（contest）的能力及安全意图；",
+          "由 DOC004:T053 佐证网页端存在 claims and disputes 相关服务入口。"
+        ]
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G011",
+      "target_kind": "candidate",
+      "statement": "对用户交易进行消费类别分类统计，展示各类别（如杂货、燃油、食品等）及消费去向的金额明细分析",
+      "document_id": "DOC004",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0020",
+          "source_id": "DOC004:T021",
+          "material_id": "M001",
+          "quote": "apart from that, I don't really think it gives me like a breakdown of how much I'm spending and where. So I I think that it would be great to see something like that. So I believe it's pretty easy to like categorize what we are spending on. And then I think it would be like a very valuable insight. For the users.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 8432,
+          "end_char": 8746,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T021",
+              "segment_start": 674,
+              "segment_end": 988,
+              "start_char": 8432,
+              "end_char": 8746
+            }
+          ],
+          "original_locator": {
+            "turn": "21",
+            "start_char": 7758,
+            "end_char": 8752
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0021",
+          "source_id": "DOC004:T023",
+          "material_id": "M001",
+          "quote": "I don't really see it categorizing the thing except that it just categorizes how I spend it. Like it says, if it's card Zelle or yeah, if it's like another fee or something like that, or if it's like an account transfer. But apart from that, it doesn't have any other sort of indicator to show that I've let's say, spend it on groceries or on fuel, or something like that.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 10035,
+          "end_char": 10407,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T023",
+              "segment_start": 934,
+              "segment_end": 1306,
+              "start_char": 10035,
+              "end_char": 10407
+            }
+          ],
+          "original_locator": {
+            "turn": "23",
+            "start_char": 9101,
+            "end_char": 10413
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0022",
+          "source_id": "DOC004:T020",
+          "material_id": "M001",
+          "quote": "would you say, like, you would also want the website to sort of give you any data analysis into where you are spending the money like, be it food like all these different expense categories, does Chase provide that? And if not, would that be a feature? You would like to have.",
+          "evidence_role": "context",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 7461,
+          "end_char": 7737,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T020",
+              "segment_start": 416,
+              "segment_end": 692,
+              "start_char": 7461,
+              "end_char": 7737
+            }
+          ],
+          "original_locator": {
+            "turn": "20",
+            "start_char": 7045,
+            "end_char": 7737
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC004:T021",
+          "DOC004:T023",
+          "DOC004:T020"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "对消费进行用途类别分类统计",
+          "展示杂货、燃油、食品等各类别及消费去向明细",
+          "弥补现有仅按支付渠道分类的不足"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "DOC004:T020 提出食品等消费类别分析话题；",
+          "DOC004:T021 受访者明确表达对该细分及分类洞察的积极期望；",
+          "DOC004:T023 进一步具体指出缺乏杂货、燃油等指示标签。"
+        ],
+        "label": "direct",
+        "rationale": "面对 DOC004:T020 关于消费类别数据分析的询问，受访者在 DOC004:T021 明确期望看到消费金额与去向细分且认为对消费分类极具价值，并在 DOC004:T023 指出现有仅按支付渠道分类而缺杂货、燃油等具体类别标识。"
+      },
+      "submitted_semantic_judgment": {
+        "target_statement": "对用户交易进行消费类别分类统计，展示各类别（如杂货、燃油、食品等）及消费去向的金额明细分析",
+        "label": "direct",
+        "rationale": "面对 DOC004:T020 关于消费类别数据分析的询问，受访者在 DOC004:T021 明确期望看到消费金额与去向细分且认为对消费分类极具价值，并在 DOC004:T023 指出现有仅按支付渠道分类而缺杂货、燃油等具体类别标识。",
+        "supported_parts": [
+          "对消费进行用途类别分类统计",
+          "展示杂货、燃油、食品等各类别及消费去向明细",
+          "弥补现有仅按支付渠道分类的不足"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "DOC004:T020 提出食品等消费类别分析话题；",
+          "DOC004:T021 受访者明确表达对该细分及分类洞察的积极期望；",
+          "DOC004:T023 进一步具体指出缺乏杂货、燃油等指示标签。"
+        ]
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G012",
+      "target_kind": "candidate",
+      "statement": "在网页端查看完整交易明细（包含当前余额、本月存款与取款、单笔消费金额、消费地点、时间及当时余额）",
+      "document_id": "DOC004",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0023",
+          "source_id": "DOC004:T023",
+          "material_id": "M001",
+          "quote": "So it shows me my current balance. It shows me my account and routing number if I click on another button. Right? And then yeah. So it, as I, as I mentioned before it shows me my balance. It shows me the deposits have done this month, and then all the withdrawals right? So as I scroll down I just see what how much is spent, and where. and at what time? And what is the balance at that point in time?",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 9605,
+          "end_char": 10006,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T023",
+              "segment_start": 504,
+              "segment_end": 905,
+              "start_char": 9605,
+              "end_char": 10006
+            }
+          ],
+          "original_locator": {
+            "turn": "23",
+            "start_char": 9101,
+            "end_char": 10413
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0024",
+          "source_id": "DOC004:T021",
+          "material_id": "M001",
+          "quote": "Right. So they do give me a good way of checking all the transactions I made.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 7758,
+          "end_char": 7835,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T021",
+              "segment_start": 0,
+              "segment_end": 77,
+              "start_char": 7758,
+              "end_char": 7835
+            }
+          ],
+          "original_locator": {
+            "turn": "21",
+            "start_char": 7758,
+            "end_char": 8752
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0025",
+          "source_id": "DOC004:T059",
+          "material_id": "M001",
+          "quote": "most of the actions that I was doing I would be doing on a daily basis, which includes like transferring money and checking my transactions and all of that.",
+          "evidence_role": "context",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 23401,
+          "end_char": 23557,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T059",
+              "segment_start": 140,
+              "segment_end": 296,
+              "start_char": 23401,
+              "end_char": 23557
+            }
+          ],
+          "original_locator": {
+            "turn": "59",
+            "start_char": 23261,
+            "end_char": 24241
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC004:T023",
+          "DOC004:T021",
+          "DOC004:T059"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "在网页端查看完整交易明细",
+          "展示当前余额、本月存款与取款、单笔金额、消费地点、时间及当时余额"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "DOC004:T021 表达对既有交易查询方式的肯定；",
+          "DOC004:T023 列明交易明细页具体展示项；",
+          "DOC004:T059 确认查看交易是每日高频使用功能。"
+        ],
+        "label": "direct",
+        "rationale": "DOC004:T021 肯定网站提供了良好的已做交易查询方式，DOC004:T023 详述点击 see all transactions 后可查看当前余额、当月存款、全部取款及每笔交易金额、地点、时间与当时余额，DOC004:T059 确认查交易为日常高频动作。"
+      },
+      "submitted_semantic_judgment": {
+        "target_statement": "在网页端查看完整交易明细（包含当前余额、本月存款与取款、单笔消费金额、消费地点、时间及当时余额）",
+        "label": "direct",
+        "rationale": "DOC004:T021 肯定网站提供了良好的已做交易查询方式，DOC004:T023 详述点击 see all transactions 后可查看当前余额、当月存款、全部取款及每笔交易金额、地点、时间与当时余额，DOC004:T059 确认查交易为日常高频动作。",
+        "supported_parts": [
+          "在网页端查看完整交易明细",
+          "展示当前余额、本月存款与取款、单笔金额、消费地点、时间及当时余额"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "DOC004:T021 表达对既有交易查询方式的肯定；",
+          "DOC004:T023 列明交易明细页具体展示项；",
+          "DOC004:T059 确认查看交易是每日高频使用功能。"
+        ]
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G013",
+      "target_kind": "candidate",
+      "statement": "在移动应用中通过关联支票账户直观设置借记卡参数并更改每日最高消费限额",
+      "document_id": "DOC004",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0026",
+          "source_id": "DOC004:T025",
+          "material_id": "M001",
+          "quote": "I can go back to the dashboard, and then it shows me a bank account, right? So I can click on my chase checking account which is connected to my debit. Right? So it provides me like this debit card coverage so if I click on that so let me set it. Lets me set up my debit card right as in like it sets me. Lets me basically set different kind of parameters that I want in the card, or like change, how much like, what's the Max limit per day, and all of that? So that is pretty straightforward. And then like very easy to access.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 10791,
+          "end_char": 11319,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T025",
+              "segment_start": 101,
+              "segment_end": 629,
+              "start_char": 10791,
+              "end_char": 11319
+            }
+          ],
+          "original_locator": {
+            "turn": "25",
+            "start_char": 10690,
+            "end_char": 11322
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0027",
+          "source_id": "DOC004:T033",
+          "material_id": "M001",
+          "quote": "I don't see like a separate column to like set limits my transaction, because the last time I used this was on the mobile app.",
+          "evidence_role": "context",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 12218,
+          "end_char": 12344,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T033",
+              "segment_start": 338,
+              "segment_end": 464,
+              "start_char": 12218,
+              "end_char": 12344
+            }
+          ],
+          "original_locator": {
+            "turn": "33",
+            "start_char": 11880,
+            "end_char": 12678
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC004:T025",
+          "DOC004:T033"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "在移动应用中从支票账户进入借记卡设置",
+          "直观配置卡参数与每日最高消费限额"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "由 DOC004:T025 直接确认移动端通过 debit card coverage 修改每日最高限额的操作路径与易用性评价；",
+          "由 DOC004:T033 佐证限额设置系移动端既有功能。"
+        ],
+        "label": "direct",
+        "rationale": "DOC004:T025 明确描述在移动应用中点击连接借记卡的支票账户进入 debit card coverage，可直观设置借记卡参数及每日最高消费限额；DOC004:T033 补充确认该能力此前是在移动端使用。"
+      },
+      "submitted_semantic_judgment": {
+        "target_statement": "在移动应用中通过关联支票账户直观设置借记卡参数并更改每日最高消费限额",
+        "label": "direct",
+        "rationale": "DOC004:T025 明确描述在移动应用中点击连接借记卡的支票账户进入 debit card coverage，可直观设置借记卡参数及每日最高消费限额；DOC004:T033 补充确认该能力此前是在移动端使用。",
+        "supported_parts": [
+          "在移动应用中从支票账户进入借记卡设置",
+          "直观配置卡参数与每日最高消费限额"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "由 DOC004:T025 直接确认移动端通过 debit card coverage 修改每日最高限额的操作路径与易用性评价；",
+          "由 DOC004:T033 佐证限额设置系移动端既有功能。"
+        ]
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G014",
+      "target_kind": "candidate",
+      "statement": "在网页应用中提供直观的借记卡与信用卡交易消费限额设置功能",
+      "document_id": "DOC004",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0028",
+          "source_id": "DOC004:T035",
+          "material_id": "M001",
+          "quote": "I don't think it's letting me set my What do you say? My limit right. It's just letting me lock and unlock my card and letting me replace a card if I've lost it or get a new PIN. But I don't see, like any other options. But I can go down and see setup overdraft services. So I believe there's a debit card coverage I don't think that's what that's what we're looking for. Let me just go back and check again. Yeah, so obviously, it's not very intuitive. I would really like it to be a bit more better.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 12767,
+          "end_char": 13268,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T035",
+              "segment_start": 30,
+              "segment_end": 531,
+              "start_char": 12767,
+              "end_char": 13268
+            }
+          ],
+          "original_locator": {
+            "turn": "35",
+            "start_char": 12737,
+            "end_char": 13583
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0029",
+          "source_id": "DOC004:T037",
+          "material_id": "M001",
+          "quote": "That's obviously something I'd really like to have. But then the only reason I'm I haven't used it yet is because most of my funds are in my savings account, which is not tied to my debit card anyway. So even if let's say that limit really matters to me, I can't really go above it, because most of my funds are in savings, anyway. Right? But obviously like at 1 point in time, I would like to use it at some point, because I remember using it for my previous credit and debit cards. So yeah. So I would like to see that feature, and it's honestly upset that they haven't added it to this, considering it's such a huge bank.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 13971,
+          "end_char": 14595,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T037",
+              "segment_start": 81,
+              "segment_end": 705,
+              "start_char": 13971,
+              "end_char": 14595
+            }
+          ],
+          "original_locator": {
+            "turn": "37",
+            "start_char": 13890,
+            "end_char": 14601
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0030",
+          "source_id": "DOC004:T033",
+          "material_id": "M001",
+          "quote": "there is a call option called more. If I click on more, then it it has a bunch of other stuff it has like drop down columns. That's a drop down list. and then there. There is a there's a a list called account services, and under that there is lock and unlock your card, replace a card and many other options.",
+          "evidence_role": "context",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 12370,
+          "end_char": 12678,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T033",
+              "segment_start": 490,
+              "segment_end": 798,
+              "start_char": 12370,
+              "end_char": 12678
+            }
+          ],
+          "original_locator": {
+            "turn": "33",
+            "start_char": 11880,
+            "end_char": 12678
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0031",
+          "source_id": "DOC004:T028",
+          "material_id": "M001",
+          "quote": "Let's try and restrict your online spend limit to. let's say, a hundred dollars per transaction.",
+          "evidence_role": "context",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 11483,
+          "end_char": 11579,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T028",
+              "segment_start": 37,
+              "segment_end": 133,
+              "start_char": 11483,
+              "end_char": 11579
+            }
+          ],
+          "original_locator": {
+            "turn": "28",
+            "start_char": 11446,
+            "end_char": 11631
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC004:T035",
+          "DOC004:T037",
+          "DOC004:T033",
+          "DOC004:T028"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "在网页端提供直观的交易限额设置功能",
+          "覆盖借记卡与信用卡未来使用场景"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [
+          "DOC004:T028 中 100 美元单笔线上限额仅为访谈测试任务设定，不作为用户目标中的固定阈值。"
+        ],
+        "reasoning_steps": [
+          "DOC004:T033 与 DOC004:T035 揭示网页端账户服务缺失卡片限额设置且不直观；",
+          "DOC004:T037 明确表达希望拥有并指出覆盖既往借记卡与信用卡使用需求，同时说明因当前资金多在储蓄账户而暂未受限。"
+        ],
+        "label": "direct",
+        "rationale": "DOC004:T035 与 DOC004:T037 明确指出网页端当前无法设置交易限额（仅提供锁卡、换卡、PIN 与透支保护），受访者明确表达希望网页端提供直观的借记卡与信用卡消费限额功能。"
+      },
+      "submitted_semantic_judgment": {
+        "target_statement": "在网页应用中提供直观的借记卡与信用卡交易消费限额设置功能",
+        "label": "direct",
+        "rationale": "DOC004:T035 与 DOC004:T037 明确指出网页端当前无法设置交易限额（仅提供锁卡、换卡、PIN 与透支保护），受访者明确表达希望网页端提供直观的借记卡与信用卡消费限额功能。",
+        "supported_parts": [
+          "在网页端提供直观的交易限额设置功能",
+          "覆盖借记卡与信用卡未来使用场景"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [
+          "DOC004:T028 中 100 美元单笔线上限额仅为访谈测试任务设定，不作为用户目标中的固定阈值。"
+        ],
+        "reasoning_steps": [
+          "DOC004:T033 与 DOC004:T035 揭示网页端账户服务缺失卡片限额设置且不直观；",
+          "DOC004:T037 明确表达希望拥有并指出覆盖既往借记卡与信用卡使用需求，同时说明因当前资金多在储蓄账户而暂未受限。"
+        ]
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G015",
+      "target_kind": "candidate",
+      "statement": "在网页端配置并排程一次性定时或定期重复账户转账（可设频率、日期、起止或次数及备注），避免反复手动操作",
+      "document_id": "DOC004",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0032",
+          "source_id": "DOC004:T043",
+          "material_id": "M001",
+          "quote": "there's also notice self. So just to keep note of what this transfer exactly is, for there's also an option for setup, repeated transfers. That's that I'm assuming is for like stuff like rent or utilities. I'll just see what that does. So if I turn it on. it lets me select the frequency tells, lets me select. When do I have to send it in that one? So if I select monthly, then it lets me select what date I want to send it on. But if I if I select, let's say weekly, then it lets me select what day I want to send it on what like? What day of the week I want to send it. If that makes sense right, and it also lets me select the 1st transfer date, and it tells me if I want to ending date, or if I want, like a number of transfers that I want to send",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 17489,
+          "end_char": 18241,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T043",
+              "segment_start": 710,
+              "segment_end": 1462,
+              "start_char": 17489,
+              "end_char": 18241
+            }
+          ],
+          "original_locator": {
+            "turn": "43",
+            "start_char": 16779,
+            "end_char": 19050
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0033",
+          "source_id": "DOC004:T045",
+          "material_id": "M001",
+          "quote": "it lets you schedule properly. It also lets you repeat the transactions is a great, so you don't have to come and keep on doing it again and again.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 19703,
+          "end_char": 19850,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T045",
+              "segment_start": 456,
+              "segment_end": 603,
+              "start_char": 19703,
+              "end_char": 19850
+            }
+          ],
+          "original_locator": {
+            "turn": "45",
+            "start_char": 19247,
+            "end_char": 20011
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0034",
+          "source_id": "DOC004:T043",
+          "material_id": "M001",
+          "quote": "but it has been scheduled. And then once I go to transfer activity. it'll basically show me that it has been scheduled.",
+          "evidence_role": "context",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 18931,
+          "end_char": 19050,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T043",
+              "segment_start": 2152,
+              "segment_end": 2271,
+              "start_char": 18931,
+              "end_char": 19050
+            }
+          ],
+          "original_locator": {
+            "turn": "43",
+            "start_char": 16779,
+            "end_char": 19050
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC004:T043",
+          "DOC004:T045",
+          "DOC004:T043"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "配置一次性定时与定期重复账户转账（频率、日期、次数与备注）",
+          "在转账记录查看已排程状态",
+          "避免每次重复手动发起"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [
+          "DOC004:T043 中 \"notice self\" 与 \"settings account\" 分别指代 note to self 与 savings account。"
+        ],
+        "reasoning_steps": [
+          "DOC004:T043 验证了排程、周期规则、备注及 transfer activity 追踪；",
+          "DOC004:T045 明确肯定定时与重复转账对避免重复劳动的价值。"
+        ],
+        "label": "direct",
+        "rationale": "DOC004:T043 详尽操作并说明网页端可配置转账备注与定期重复转账（频率、日期/星期几、首日、结束日期或次数）并在转账记录查看排程状态；DOC004:T045 明确称赞定时与重复转账省去反复操作。"
+      },
+      "submitted_semantic_judgment": {
+        "target_statement": "在网页端配置并排程一次性定时或定期重复账户转账（可设频率、日期、起止或次数及备注），避免反复手动操作",
+        "label": "direct",
+        "rationale": "DOC004:T043 详尽操作并说明网页端可配置转账备注与定期重复转账（频率、日期/星期几、首日、结束日期或次数）并在转账记录查看排程状态；DOC004:T045 明确称赞定时与重复转账省去反复操作。",
+        "supported_parts": [
+          "配置一次性定时与定期重复账户转账（频率、日期、次数与备注）",
+          "在转账记录查看已排程状态",
+          "避免每次重复手动发起"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [
+          "DOC004:T043 中 \"notice self\" 与 \"settings account\" 分别指代 note to self 与 savings account。"
+        ],
+        "reasoning_steps": [
+          "DOC004:T043 验证了排程、周期规则、备注及 transfer activity 追踪；",
+          "DOC004:T045 明确肯定定时与重复转账对避免重复劳动的价值。"
+        ]
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G016",
+      "target_kind": "candidate",
+      "statement": "在最终提交账户转账前展示核对确认界面，防止输错金额或转给错误收款人",
+      "document_id": "DOC004",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0035",
+          "source_id": "DOC004:T043",
+          "material_id": "M001",
+          "quote": "So then it tells me it asks me if everything looks okay. So just to confirm which is a great detail.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 18423,
+          "end_char": 18523,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T043",
+              "segment_start": 1644,
+              "segment_end": 1744,
+              "start_char": 18423,
+              "end_char": 18523
+            }
+          ],
+          "original_locator": {
+            "turn": "43",
+            "start_char": 16779,
+            "end_char": 19050
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0036",
+          "source_id": "DOC004:T045",
+          "material_id": "M001",
+          "quote": "if you just wanna do an account transfer. Then it's great, because, like, it's super intuitive, and then it makes sure that you don't send the wrong amount, or like to the wrong person.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 19490,
+          "end_char": 19675,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T045",
+              "segment_start": 243,
+              "segment_end": 428,
+              "start_char": 19490,
+              "end_char": 19675
+            }
+          ],
+          "original_locator": {
+            "turn": "45",
+            "start_char": 19247,
+            "end_char": 20011
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC004:T043",
+          "DOC004:T045"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "提交转账前展示确认核对界面",
+          "防止转错金额或转给错误收款人"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "DOC004:T043 直接表达对确认细节的赞赏；",
+          "DOC004:T045 明确阐明该确认机制防止金额与收款对象出错的效果。"
+        ],
+        "label": "direct",
+        "rationale": "DOC004:T043 称赞提交前询问一切是否无误的确认步骤是很好的细节，DOC004:T045 进一步明确指出该流程确保不会转错金额或转给错误收款人。"
+      },
+      "submitted_semantic_judgment": {
+        "target_statement": "在最终提交账户转账前展示核对确认界面，防止输错金额或转给错误收款人",
+        "label": "direct",
+        "rationale": "DOC004:T043 称赞提交前询问一切是否无误的确认步骤是很好的细节，DOC004:T045 进一步明确指出该流程确保不会转错金额或转给错误收款人。",
+        "supported_parts": [
+          "提交转账前展示确认核对界面",
+          "防止转错金额或转给错误收款人"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "DOC004:T043 直接表达对确认细节的赞赏；",
+          "DOC004:T045 明确阐明该确认机制防止金额与收款对象出错的效果。"
+        ]
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G017",
+      "target_kind": "candidate",
+      "statement": "在网页应用中集成 Zelle 个人间转账功能，使用户不必每次都拿起手机操作",
+      "document_id": "DOC004",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0037",
+          "source_id": "DOC004:T045",
+          "material_id": "M001",
+          "quote": "obviously, I would like to see them implement Zelle on on the web app because I think it. It'll just be more convenient, so that I don't have to like reach. Reach my phone every time.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 19253,
+          "end_char": 19436,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T045",
+              "segment_start": 6,
+              "segment_end": 189,
+              "start_char": 19253,
+              "end_char": 19436
+            }
+          ],
+          "original_locator": {
+            "turn": "45",
+            "start_char": 19247,
+            "end_char": 20011
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0038",
+          "source_id": "DOC004:T041",
+          "material_id": "M001",
+          "quote": "I don't think Zelle is I don't think we can sell on of the web app. so I will. Yeah. So I'll have to know the I have to know the what do you say? The account number to basically transfer this to someone.",
+          "evidence_role": "context",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 16265,
+          "end_char": 16468,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T041",
+              "segment_start": 1037,
+              "segment_end": 1240,
+              "start_char": 16265,
+              "end_char": 16468
+            }
+          ],
+          "original_locator": {
+            "turn": "41",
+            "start_char": 15228,
+            "end_char": 16468
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0039",
+          "source_id": "DOC004:T045",
+          "material_id": "M001",
+          "quote": "My only my only concern is that it does not have cell.",
+          "evidence_role": "context",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 19857,
+          "end_char": 19911,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T045",
+              "segment_start": 610,
+              "segment_end": 664,
+              "start_char": 19857,
+              "end_char": 19911
+            }
+          ],
+          "original_locator": {
+            "turn": "45",
+            "start_char": 19247,
+            "end_char": 20011
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC004:T045",
+          "DOC004:T041",
+          "DOC004:T045"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "在网页应用中集成 Zelle 功能",
+          "避免每次使用对外转账都需要拿手机操作"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [
+          "DOC004:T041 中 \"sell\" 与 DOC004:T045 中 \"cell\" 结合上下文均指 Zelle。"
+        ],
+        "reasoning_steps": [
+          "DOC004:T041 确认网页端当前不支持 Zelle；",
+          "DOC004:T045 明确表达希望在网页端加入 Zelle 以免每次掏手机的诉求。"
+        ],
+        "label": "direct",
+        "rationale": "DOC004:T045 明确表示希望在网页应用中实现 Zelle，从而不必每次拿起手机操作，并与 DOC004:T041 中当前网页端无法使用 Zelle 而需知对方账号的限制相呼应。"
+      },
+      "submitted_semantic_judgment": {
+        "target_statement": "在网页应用中集成 Zelle 个人间转账功能，使用户不必每次都拿起手机操作",
+        "label": "direct",
+        "rationale": "DOC004:T045 明确表示希望在网页应用中实现 Zelle，从而不必每次拿起手机操作，并与 DOC004:T041 中当前网页端无法使用 Zelle 而需知对方账号的限制相呼应。",
+        "supported_parts": [
+          "在网页应用中集成 Zelle 功能",
+          "避免每次使用对外转账都需要拿手机操作"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [
+          "DOC004:T041 中 \"sell\" 与 DOC004:T045 中 \"cell\" 结合上下文均指 Zelle。"
+        ],
+        "reasoning_steps": [
+          "DOC004:T041 确认网页端当前不支持 Zelle；",
+          "DOC004:T045 明确表达希望在网页端加入 Zelle 以免每次掏手机的诉求。"
+        ]
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G018",
+      "target_kind": "candidate",
+      "statement": "在网页端提供与银行客服代表在线文字聊天的支持界面，减少电话沟通焦虑并允许并行处理事务",
+      "document_id": "DOC004",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0040",
+          "source_id": "DOC004:T055",
+          "material_id": "M001",
+          "quote": "Normally. I am very used to having a chat based interface when it comes to support, because it lets I don't know. It's just more relaxing. It's not really it doesn't. It's not really anxiety inducing as much as the call. So and I can like multitask while texting like, let's say, the bank representative. So that would be a great option.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 21652,
+          "end_char": 21989,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T055",
+              "segment_start": 0,
+              "segment_end": 337,
+              "start_char": 21652,
+              "end_char": 21989
+            }
+          ],
+          "original_locator": {
+            "turn": "55",
+            "start_char": 21652,
+            "end_char": 22500
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0041",
+          "source_id": "DOC004:T053",
+          "material_id": "M001",
+          "quote": "I don't see like a way to like text or like chat with a with a bank manager like someone in the bank, like on through text through the website. But obviously we can call them, or like set up a meeting.",
+          "evidence_role": "context",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 21358,
+          "end_char": 21559,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T053",
+              "segment_start": 754,
+              "segment_end": 955,
+              "start_char": 21358,
+              "end_char": 21559
+            }
+          ],
+          "original_locator": {
+            "turn": "53",
+            "start_char": 20604,
+            "end_char": 21559
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0042",
+          "source_id": "DOC004:T055",
+          "material_id": "M001",
+          "quote": "But obviously, I believe there are like a few limitations as to why they can't add it.",
+          "evidence_role": "context",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 21990,
+          "end_char": 22076,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T055",
+              "segment_start": 338,
+              "segment_end": 424,
+              "start_char": 21990,
+              "end_char": 22076
+            }
+          ],
+          "original_locator": {
+            "turn": "55",
+            "start_char": 21652,
+            "end_char": 22500
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC004:T055",
+          "DOC004:T053",
+          "DOC004:T055"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "在网页端提供与银行客服代表在线文字聊天界面",
+          "减少电话焦虑并支持多任务并行"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "DOC004:T053 核实当前网页仅支持电话、预约等渠道而无文字聊天；",
+          "DOC004:T055 明确陈述对在线文字聊天客服的偏好、减压效果及多任务优势。"
+        ],
+        "label": "direct",
+        "rationale": "DOC004:T053 确认网页端缺乏文字聊天客服入口，DOC004:T055 明确表示希望拥有与银行代表文字聊天的支持界面，认为比电话更放松不焦虑且可并行处理其他事务。"
+      },
+      "submitted_semantic_judgment": {
+        "target_statement": "在网页端提供与银行客服代表在线文字聊天的支持界面，减少电话沟通焦虑并允许并行处理事务",
+        "label": "direct",
+        "rationale": "DOC004:T053 确认网页端缺乏文字聊天客服入口，DOC004:T055 明确表示希望拥有与银行代表文字聊天的支持界面，认为比电话更放松不焦虑且可并行处理其他事务。",
+        "supported_parts": [
+          "在网页端提供与银行客服代表在线文字聊天界面",
+          "减少电话焦虑并支持多任务并行"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "DOC004:T053 核实当前网页仅支持电话、预约等渠道而无文字聊天；",
+          "DOC004:T055 明确陈述对在线文字聊天客服的偏好、减压效果及多任务优势。"
+        ]
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G019",
+      "target_kind": "candidate",
+      "statement": "在网页端提供 AI 客服对话机器人，协助不熟悉网站导航的用户通过文字提问获得解答",
+      "document_id": "DOC004",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0043",
+          "source_id": "DOC004:T055",
+          "material_id": "M001",
+          "quote": "that obviously, that'd be a great feature like either. Let's say, through an AI bot. Obviously, people are more well versed with technology will will just be able to click on links and then get it done. But for, let's say, people who who don't exactly know how to get around the website. It'd be great to just like text the AI bot. And then, like, get responses and all of that. So that would be great, too.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 22081,
+          "end_char": 22488,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T055",
+              "segment_start": 429,
+              "segment_end": 836,
+              "start_char": 22081,
+              "end_char": 22488
+            }
+          ],
+          "original_locator": {
+            "turn": "55",
+            "start_char": 21652,
+            "end_char": 22500
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC004:T055"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "在网页端提供 AI 客服对话机器人",
+          "协助不熟悉网站操作的用户通过文字获取解答"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "依据 DOC004:T055 原话直接核验 AI 机器人适用人群（不熟悉网站导航者）及文字问答价值。"
+        ],
+        "label": "direct",
+        "rationale": "DOC004:T055 明确提出在网页端提供 AI 客服机器人是一项很好的功能，能够让不熟悉网站链接导航的用户通过文字提问直接获得响应。"
+      },
+      "submitted_semantic_judgment": {
+        "target_statement": "在网页端提供 AI 客服对话机器人，协助不熟悉网站导航的用户通过文字提问获得解答",
+        "label": "direct",
+        "rationale": "DOC004:T055 明确提出在网页端提供 AI 客服机器人是一项很好的功能，能够让不熟悉网站链接导航的用户通过文字提问直接获得响应。",
+        "supported_parts": [
+          "在网页端提供 AI 客服对话机器人",
+          "协助不熟悉网站操作的用户通过文字获取解答"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "依据 DOC004:T055 原话直接核验 AI 机器人适用人群（不熟悉网站导航者）及文字问答价值。"
+        ]
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G020",
+      "target_kind": "candidate",
+      "statement": "提升锁定或解锁借记卡等重要低频安全功能的网页端入口可达性，避免需要点击 7 到 8 次才能到达",
+      "document_id": "DOC004",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0044",
+          "source_id": "DOC004:T059",
+          "material_id": "M001",
+          "quote": "some of the most niche features like. Let's say, adding a lock like I I'd had to like score to like multiple. I had to click. I I think I had to click like 7 or 8 times to even get to locking or unlocking my debit card, which is. which is honestly kind of bad design. But honestly, I understand that because I don't think people use that as often. So yeah. So I believe, like, at least for the main functions. It's a really really good fever. But although I think, like some of the more important features should be more accessible.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 23677,
+          "end_char": 24209,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T059",
+              "segment_start": 416,
+              "segment_end": 948,
+              "start_char": 23677,
+              "end_char": 24209
+            }
+          ],
+          "original_locator": {
+            "turn": "59",
+            "start_char": 23261,
+            "end_char": 24241
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0045",
+          "source_id": "DOC004:T033",
+          "material_id": "M001",
+          "quote": "If I click on more, then it it has a bunch of other stuff it has like drop down columns. That's a drop down list. and then there. There is a there's a a list called account services, and under that there is lock and unlock your card, replace a card and many other options.",
+          "evidence_role": "context",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 12406,
+          "end_char": 12678,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T033",
+              "segment_start": 526,
+              "segment_end": 798,
+              "start_char": 12406,
+              "end_char": 12678
+            }
+          ],
+          "original_locator": {
+            "turn": "33",
+            "start_char": 11880,
+            "end_char": 12678
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC004:T059",
+          "DOC004:T033"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "提升锁定或解锁借记卡等重要低频安全功能的网页可达性",
+          "减少约 7-8 次多层点击的操作负担"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "DOC004:T033 展示进入账户后仍需点击 more -> account services 才可见锁卡选项；",
+          "DOC004:T059 明确批评需点击 7-8 次的设计并要求提升重要功能可达性。"
+        ],
+        "label": "direct",
+        "rationale": "DOC004:T059 明确指出锁定或解锁借记卡等功能需点击约 7 到 8 次才到达属于不良设计，并直接表达一些更重要的功能应当提高可达性；DOC004:T033 印证该功能位于多层菜单之下。"
+      },
+      "submitted_semantic_judgment": {
+        "target_statement": "提升锁定或解锁借记卡等重要低频安全功能的网页端入口可达性，避免需要点击 7 到 8 次才能到达",
+        "label": "direct",
+        "rationale": "DOC004:T059 明确指出锁定或解锁借记卡等功能需点击约 7 到 8 次才到达属于不良设计，并直接表达一些更重要的功能应当提高可达性；DOC004:T033 印证该功能位于多层菜单之下。",
+        "supported_parts": [
+          "提升锁定或解锁借记卡等重要低频安全功能的网页可达性",
+          "减少约 7-8 次多层点击的操作负担"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "DOC004:T033 展示进入账户后仍需点击 more -> account services 才可见锁卡选项；",
+          "DOC004:T059 明确批评需点击 7-8 次的设计并要求提升重要功能可达性。"
+        ]
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G021",
+      "target_kind": "candidate",
+      "statement": "通过银行平台（与 J.P. Morgan 合作）开设投资交易账户后直接开展投资交易",
+      "document_id": "DOC004",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0046",
+          "source_id": "DOC004:T061",
+          "material_id": "M001",
+          "quote": "They also have, like this other option for investment. So I believe they've they had. They're partnered with Jp. Morgan. So they let you open and like open a trading account, and then trade directly",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 24515,
+          "end_char": 24713,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T061",
+              "segment_start": 32,
+              "segment_end": 230,
+              "start_char": 24515,
+              "end_char": 24713
+            }
+          ],
+          "original_locator": {
+            "turn": "61",
+            "start_char": 24483,
+            "end_char": 25274
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0047",
+          "source_id": "DOC004:T061",
+          "material_id": "M001",
+          "quote": "So investment wise, I think, the whatever the investment feature that they've implemented is really good.",
+          "evidence_role": "context",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 25160,
+          "end_char": 25265,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T061",
+              "segment_start": 677,
+              "segment_end": 782,
+              "start_char": 25160,
+              "end_char": 25265
+            }
+          ],
+          "original_locator": {
+            "turn": "61",
+            "start_char": 24483,
+            "end_char": 25274
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC004:T061",
+          "DOC004:T061"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "支持通过与 J.P. Morgan 合作的平台开设投资交易账户",
+          "支持在平台上直接开展投资交易"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "依据 DOC004:T061 直接确认合作开户、直接交易能力及受访者肯定评价。"
+        ],
+        "label": "direct",
+        "rationale": "DOC004:T061 直接说明平台与 J.P. Morgan 合作提供投资选项，支持开设交易账户并直接开展投资交易，且受访者明确评价其投资功能实施得很好。"
+      },
+      "submitted_semantic_judgment": {
+        "target_statement": "通过银行平台（与 J.P. Morgan 合作）开设投资交易账户后直接开展投资交易",
+        "label": "direct",
+        "rationale": "DOC004:T061 直接说明平台与 J.P. Morgan 合作提供投资选项，支持开设交易账户并直接开展投资交易，且受访者明确评价其投资功能实施得很好。",
+        "supported_parts": [
+          "支持通过与 J.P. Morgan 合作的平台开设投资交易账户",
+          "支持在平台上直接开展投资交易"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "依据 DOC004:T061 直接确认合作开户、直接交易能力及受访者肯定评价。"
+        ]
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G022",
+      "target_kind": "candidate",
+      "statement": "面向不知如何起步的投资用户提供投资顾问团队及一对一顾问咨询服务，在专业指导下起步交易以避免盲目大额亏损",
+      "document_id": "DOC004",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0048",
+          "source_id": "DOC004:T061",
+          "material_id": "M001",
+          "quote": "they also have, like a team of advisors, or like you can have a 1 to one with an advisor which is a really good features. Be really good feature, because if you're not, if you don't know where to start investing, you can like talk to someone. And instead of like losing a lot of money, you know, you could talk to someone who actually knows what they're doing, and then, get started with the training, which I think is a really good option.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 24719,
+          "end_char": 25159,
+          "candidate_locations": [
+            {
+              "source_id": "DOC004:T061",
+              "segment_start": 236,
+              "segment_end": 676,
+              "start_char": 24719,
+              "end_char": 25159
+            }
+          ],
+          "original_locator": {
+            "turn": "61",
+            "start_char": 24483,
+            "end_char": 25274
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC004:T061"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "提供投资顾问团队及一对一顾问咨询",
+          "帮助不知如何起步的用户在专业指导下开始交易以避免大额亏损"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [
+          "DOC004:T061 末尾 \"training\" 结合前文 \"open a trading account, and then trade directly\" 语义系 trading 的语音误写。"
+        ],
+        "reasoning_steps": [
+          "直接依据 DOC004:T061 验证顾问团队、一对一咨询方式及避免新手盲目亏损的目的。"
+        ],
+        "label": "direct",
+        "rationale": "DOC004:T061 明确说明平台提供投资顾问团队及一对一顾问交流服务，使不知从何开始投资的用户能向专业人士咨询后再开始交易，避免盲目大额亏损。"
+      },
+      "submitted_semantic_judgment": {
+        "target_statement": "面向不知如何起步的投资用户提供投资顾问团队及一对一顾问咨询服务，在专业指导下起步交易以避免盲目大额亏损",
+        "label": "direct",
+        "rationale": "DOC004:T061 明确说明平台提供投资顾问团队及一对一顾问交流服务，使不知从何开始投资的用户能向专业人士咨询后再开始交易，避免盲目大额亏损。",
+        "supported_parts": [
+          "提供投资顾问团队及一对一顾问咨询",
+          "帮助不知如何起步的用户在专业指导下开始交易以避免大额亏损"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [
+          "DOC004:T061 末尾 \"training\" 结合前文 \"open a trading account, and then trade directly\" 语义系 trading 的语音误写。"
+        ],
+        "reasoning_steps": [
+          "直接依据 DOC004:T061 验证顾问团队、一对一咨询方式及避免新手盲目亏损的目的。"
+        ]
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    }
+  ],
+  "warnings": [],
+  "review_questions": [],
+  "limitations": [
+    "定位工具不判断语义；语义结论来自另外保存的当前助手或人工判断，非独立审核。",
+    "处理目标清单中已有目标；不会自动新增或改写目标。"
+  ],
+  "judgment_artifact": {
+    "path": "research\\runs\\stage3-v3-20261121\\DOC004\\work\\v2\\judgments.json",
+    "sha256": "d72fc7b432bacb003693cd6925463e4ffdca829020b9844044d7efeec4e361de"
+  }
+}

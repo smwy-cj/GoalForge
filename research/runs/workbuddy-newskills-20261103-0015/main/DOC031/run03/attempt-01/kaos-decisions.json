@@ -1,0 +1,153 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "fe67a2beca43a8c9afea329670c0c18a4225b6b9f5d65efabeb862bb34a792db",
+    "judgments_sha256": "c0299fbfe520b8375738f722d9abb36160ed9b83faa89f4d1100179c4b49f6e6"
+  },
+  "groups": [],
+  "questions": [
+    {
+      "target_type": "model",
+      "target_id": "DOC031-goal-model",
+      "message": "精化组检查（已检查但未建组）：G001+G002+G006 作为“即时沟通”的分解。原文把文档共享与“凭姓名直接找到人”都表述为帮助即时沟通的具体方式（T013、T007），并未说明二者共同即足以覆盖与校内任何人即时沟通，且二者并非必要条件；共同充分性不成立，故只保留 R1、R2 两条贡献联系。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC031-goal-model",
+      "message": "精化组检查（已检查但未建组）：G003+G004+G005。频道广播（G003）服务主动发布，频道历史（G004）服务回溯与了解动态（G005），三者方向不同；原文以“besides”把广播与即时沟通并列，未提出“发布+回溯即可掌握动态”的充分性依据，故不建组。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC031-goal-model",
+      "message": "精化组检查（已检查但未建组）：G008/G009/G001 构成的替代方案。通话可达性改善（G008）与改用电话（G009）是两种并行手段，分别服务于通话情境与个别联系人情境；G009 仅适用于认识且有号码的人，原文没有把它们表述为对 G001 的完整充分分解，故不建 OR 方案组。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G007",
+      "message": "检索目标是否需要“把结果收窄到目标消息”这一独立要求？原文只描述结果过多、难以找到，未提出过滤、排序或范围限制的方式，本轮保留为障碍线索，未单列目标。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G012",
+      "message": "窄窗口导航改善只以“could be considered”提出，属弱建议；采纳与否未知，未升级为必须满足的要求。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G006",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "与队友协作、需要在私信中传送文件时"
+      ],
+      "assumptions": [
+        "受访者把文档共享视为即时沟通的一个具体场景，而不是即时沟通的必要条件"
+      ],
+      "rationale": "原文明确“回到先前那个即时沟通的目标”，并说 Slack 提供了把文档即时共享给队友的便捷方式，说明共享文档有助于实现即时的沟通结果；但共享并非即时沟通的必需构成，故只记为贡献，不作为精化。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC031:T013",
+          "quote": "circling back to the first goal that I mentioned is that of instant communication. I think slack provides a pretty neat way to share a document instantly with a teammate.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G002",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "对方是校内成员且姓名或姓可知"
+      ],
+      "assumptions": [
+        "无需预存联系方式即可查到人，是即时沟通得以发生的前提条件之一"
+      ],
+      "rationale": "原文把“不必保存号码或邮箱、凭姓名即可查到并几乎立即联系”作为偏好 Slack 的理由，紧接在“即时沟通”之后，说明减少前置准备有助于即时联系到人；帮助关系不等于充分保证。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC031:T007",
+          "quote": "I if I know their name, or sometimes even their last name, I can look them up, and I can reach out to them almost immediately.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G004",
+      "target_id": "G005",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "关注某个已有历史消息的频道"
+      ],
+      "assumptions": [
+        "了解频道过往内容有助于掌握当前讨论与动态"
+      ],
+      "rationale": "原文先说加入频道即可拿到其历史、可看入群前信息，紧接着说随时了解大家在讨论什么很重要，两句构成“可回溯历史→了解动态”的帮助关系；原文未声称仅凭历史即可掌握全部动态。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC031:T009",
+          "quote": "I have the history of that channel at my fingertips, like so I have access to information that was there before I even joined the channel",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC031:T009",
+          "quote": "at any given point, it's good to know what people are talking about, what everyone's sharing",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R4",
+      "source_id": "G008",
+      "target_id": "G010",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "在需要语音/视频通话的情境下"
+      ],
+      "assumptions": [
+        "降低通话功能的使用门槛会加强继续使用 Slack 的理由"
+      ],
+      "rationale": "原文说正因为应用提供了协作与通话选项，所以不会放弃它；把通话做得更易达会加强这一保留理由，故通话可达性改善有助于维持使用。原文同时说明该不便已存在，贡献不等同于充分条件。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC031:T025",
+          "quote": "Since it does provide the, you know, the option to collaborate and in, you know, make a call, I wouldn't, you know, abandon the app.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R5",
+      "source_id": "G009",
+      "target_id": "G001",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "认识对方且有其电话号码"
+      ],
+      "assumptions": [
+        "此方式只覆盖部分联系人，不构成对全体校内对象的即时沟通方案"
+      ],
+      "rationale": "原文把“直接打电话”作为 Slack 通话耗时更多时的替代做法，理由是更快，即为达到快速联系这一目的而选用的实现方式；方向为方式目标→所服务的目的，不声称该方式普遍充分。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC031:T023",
+          "quote": "or if their phone number with me, I would just call them. I find that more you know, quicker for me,",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

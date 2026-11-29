@@ -1,0 +1,51 @@
+{
+  "schema_version": "goalforge-coverage-check-1",
+  "input_binding": {
+    "source_input_sha256": "fafedcdf5c8dcee8968c8892dcfed8795f0245bbe3d31eb218f68e83cba0845d",
+    "source_sha256": "3505a4e39af82d3d6a2a9a4fe67296abbc45b80efd0629d24291eb740e7035ef",
+    "windows_sha256": "7b0c2c149ddd6afc6de3655435aef77076ad734ecee3b3870f0ea57089c7266d",
+    "candidates_sha256": "e419f4f08ab4befb1f64ca467d952800bbfa69c0903935c7720b0bc55fe22443",
+    "extraction_sha256": "a830f1397a199ab979f604c7c2771737bb2ef1aa93eff34ad7d118d5db56950b"
+  },
+  "structure": "passed",
+  "workflow": "recorded",
+  "semantic_completeness": "not_assessed",
+  "errors": [],
+  "warnings": [
+    {
+      "code": "uninherited_context",
+      "candidate_id": "C012",
+      "final_goal_ids": [
+        "G016"
+      ],
+      "raw_context": [
+        "是现职员工的评价。"
+      ],
+      "message": "C012 带有原始条件/情境，但所有承接目标的 context 均为空；请核实条件是否已实际写入目标陈述或 context。"
+    }
+  ],
+  "pending": [],
+  "uncertain_candidate_ids": [],
+  "uncertain_source_check_ids": [],
+  "counts": {
+    "source_segments": 114,
+    "windows": 56,
+    "raw_candidates": 54,
+    "final_goals": 45,
+    "source_checks": 30,
+    "actual_passes": 2,
+    "warnings": 1,
+    "dispositions": {
+      "keep": 33,
+      "split": 9,
+      "merge": 11,
+      "exclude": 1
+    }
+  },
+  "limitations": [
+    "仅验证所提交记录的绑定、位置、处置与声明范围；不证明候选语义正确或原文意图穷尽。",
+    "不会验证模型名称、采样独立性或运行次数的真实性；这些是作者运行记录。",
+    "覆盖记录不被当前 KAOS 模型自动消费；目标支持仍需独立执行现有核验流程。"
+  ],
+  "ledger_sha256": "86cbd6d4a4d00a09855e8119becba24a9b972af43cff43ee2b8e1d6b1ef99540"
+}

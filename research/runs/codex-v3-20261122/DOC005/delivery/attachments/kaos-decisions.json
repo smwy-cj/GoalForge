@@ -1,0 +1,736 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "dc97304b34987ce09bd2669c5607a255de4c4b18af935f4a6a461e79b8e531cb",
+    "judgments_sha256": "17b5f673c074908a7bb407310ba3353767caf872e09c2bb3992f31caa90ca4ff"
+  },
+  "groups": [
+    {
+      "group_id": "FG001",
+      "parent_id": "G032",
+      "child_ids": [
+        "G031",
+        "G033"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "两项建议都能为受访者提供其他人的歌单选择。即使两项均可用，其选曲也可能高度重合，受访者仍得不到不同视角。实际是否需要把两种方式组成同一方案仍待确认。",
+      "assumptions": [],
+      "relation_ids": [
+        "R010",
+        "R011"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "普通用户的首页歌单和相近听众的推荐都可打开。受访者在其中看到由熟悉曲风搭配日常较少考虑的主题编成的歌单。",
+          "outcome": "supports",
+          "rationale": "这些歌单能展示其他听众的新编排角度，说明组合在该情形下可为受访者提供不同选曲视角。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "首页有普通用户入选，匹配和推荐也实际发生，但展示内容与受访者平时听的曲目组合、主题和编排方式重复。",
+          "outcome": "counterexample",
+          "rationale": "两个子目标都可以实现，原样重复的选曲仍让不同视角的父目标无法满足。"
+        }
+      ],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC005:T093",
+          "quote": "I think it would be nice to maybe have something on the home screen, like featured playlists. which are public playlists created by random people, not just by any curators that get the most traction.",
+          "role": "basis",
+          "start_char": 12914,
+          "end_char": 13113
+        },
+        {
+          "source_id": "DOC005:T099",
+          "quote": "More of, you know, a different perspective.",
+          "role": "basis",
+          "start_char": 13503,
+          "end_char": 13546
+        },
+        {
+          "source_id": "DOC005:T097",
+          "quote": "I don't think that's the primary motivation behind what I said, but it does kind of encompass that.",
+          "role": "context",
+          "start_char": 13357,
+          "end_char": 13456
+        },
+        {
+          "source_id": "DOC005:T099",
+          "quote": "maybe if there is an algorithm on Spotify where. based on the playlist, I save, and I listen to if they find someone else listening to kind of the same songs. if they can suggest a playlist that they will listen to.",
+          "role": "basis",
+          "start_char": 13560,
+          "end_char": 13775
+        },
+        {
+          "source_id": "DOC005:T101",
+          "quote": "an algorithm cannot really replicate human emotions.",
+          "role": "context",
+          "start_char": 13879,
+          "end_char": 13931
+        },
+        {
+          "source_id": "DOC005:T103",
+          "quote": "I'm not sure how much it would work, though.",
+          "role": "context",
+          "start_char": 14021,
+          "end_char": 14065
+        }
+      ],
+      "evidence_ids": []
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "relation",
+      "target_id": "R021",
+      "message": "受访者通常听完整首才按下一首，还是也会中途跳转？"
+    },
+    {
+      "target_type": "group",
+      "target_id": "FG001",
+      "message": "两项歌单建议是否需要组合使用？两路内容高度重合时，如何体现受访者想要的不同选曲视角？"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R001",
+      "source_id": "G003",
+      "target_id": "G001",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "常用串流应用和 YouTube 都无法访问。"
+      ],
+      "assumptions": [],
+      "rationale": "两端都指向背景持续有声。受访者在此较窄情境中列出影片、电视和广播作为保持同一结果的选择。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC005:T079",
+          "quote": "So maybe I would find a movie to play or let's just like Netflix. And nothing was available. Then I would put TV, or if TV wasn't existent in this world, I'd put radio.",
+          "role": "basis",
+          "start_char": 10331,
+          "end_char": 10499
+        },
+        {
+          "source_id": "DOC005:T078",
+          "quote": "Let's say, Youtube is also out of the picture. Then what you would do.",
+          "role": "context",
+          "start_char": 10136,
+          "end_char": 10206
+        },
+        {
+          "source_id": "DOC005:T079",
+          "quote": "I'm someone who doesn't really do well with silence in the background.",
+          "role": "basis",
+          "start_char": 10260,
+          "end_char": 10330
+        },
+        {
+          "source_id": "DOC005:T079",
+          "quote": "But I always need something playing in the background.",
+          "role": "basis",
+          "start_char": 10500,
+          "end_char": 10554
+        }
+      ]
+    },
+    {
+      "relation_id": "R002",
+      "source_id": "G022",
+      "target_id": "G021",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "用 Daylist 听按以往氛围选出的歌曲。"
+      ],
+      "assumptions": [],
+      "rationale": "Daylist 所述依据个人过去听歌氛围策划的内容是 Made for You 中更具体的个性化收听情境。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC005:T081",
+          "quote": "it has a day list. So this is. it picks one of the vibes. Maybe you pick during the day on another day. Yeah. And then it curates songs from that.",
+          "role": "basis",
+          "start_char": 11010,
+          "end_char": 11156
+        },
+        {
+          "source_id": "DOC005:T081",
+          "quote": "I really like. It's made for you. So there is this one part of spotify called, made for you.",
+          "role": "context",
+          "start_char": 10728,
+          "end_char": 10820
+        }
+      ]
+    },
+    {
+      "relation_id": "R003",
+      "source_id": "G024",
+      "target_id": "G021",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "使用个性化部分的 On Repeat 听当下喜爱的歌。"
+      ],
+      "assumptions": [],
+      "rationale": "同为听个人策划内容，这一例的对象限定在当下爱听且常重复的歌曲。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC005:T081",
+          "quote": "There are songs here. You love right now, which is on. Repeat one of the playlists I use the most.",
+          "role": "basis",
+          "start_char": 11226,
+          "end_char": 11324
+        },
+        {
+          "source_id": "DOC005:T081",
+          "quote": "I really like. It's made for you. So there is this one part of spotify called, made for you.",
+          "role": "context",
+          "start_char": 10728,
+          "end_char": 10820
+        }
+      ]
+    },
+    {
+      "relation_id": "R004",
+      "source_id": "G025",
+      "target_id": "G021",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "通过 Repeat Rewind 回听过去最喜欢的歌曲。"
+      ],
+      "assumptions": [],
+      "rationale": "这类个性化收听限定在受访者过去喜欢的音乐，体现同一结果的较窄选曲对象。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC005:T081",
+          "quote": "this part of it called repeat rewind. where you can play past favorite songs.",
+          "role": "basis",
+          "start_char": 11347,
+          "end_char": 11424
+        },
+        {
+          "source_id": "DOC005:T081",
+          "quote": "I really like. It's made for you. So there is this one part of spotify called, made for you.",
+          "role": "context",
+          "start_char": 10728,
+          "end_char": 10820
+        }
+      ]
+    },
+    {
+      "relation_id": "R005",
+      "source_id": "G026",
+      "target_id": "G021",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "受访者选择 Spotify 每天策划的 Daily Mix 内容。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者在说明 Made for You 的喜爱内容时列举该系列。起点限定了个性化收听的歌单类型及日常更新形式。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC005:T081",
+          "quote": "Apart from that, it creates like unique mixes every day like daily. Mix one to 6",
+          "role": "basis",
+          "start_char": 11425,
+          "end_char": 11505
+        },
+        {
+          "source_id": "DOC005:T081",
+          "quote": "I really like. It's made for you. So there is this one part of spotify called, made for you.",
+          "role": "context",
+          "start_char": 10728,
+          "end_char": 10820
+        }
+      ]
+    },
+    {
+      "relation_id": "R006",
+      "source_id": "G027",
+      "target_id": "G021",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "按常听艺人及其歌曲氛围找混合歌单。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者把依个人常听艺人和歌曲氛围策划的混合歌单放在同一段个性化内容介绍中，对应更具体的策划对象。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC005:T081",
+          "quote": "based on artists, you listen to a lot it creates mixes based on their songs with similar vibes.",
+          "role": "basis",
+          "start_char": 11517,
+          "end_char": 11612
+        },
+        {
+          "source_id": "DOC005:T081",
+          "quote": "I really like. It's made for you. So there is this one part of spotify called, made for you.",
+          "role": "context",
+          "start_char": 10728,
+          "end_char": 10820
+        }
+      ]
+    },
+    {
+      "relation_id": "R007",
+      "source_id": "G014",
+      "target_id": "G018",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "受访者在线上遇到一段不熟悉的歌。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者用听到片段后在 Spotify 找到具体歌曲来说明常见发现方式。找回片段的来源是从这个线索认识那首新歌的手段。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC005:T055",
+          "quote": "Discover new songs is, I hear, maybe a small part of it online. So so here, a small part part of it. On. then I go to spotify. I search for that particular song.",
+          "role": "basis",
+          "start_char": 7325,
+          "end_char": 7486
+        }
+      ]
+    },
+    {
+      "relation_id": "R008",
+      "source_id": "G016",
+      "target_id": "G018",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "由已找到的具体歌曲出发继续探索相似歌曲。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者说明发现歌曲时会直接按下一首取得相似曲，这是一条具体的发现路径。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC005:T055",
+          "quote": "I hear, maybe a small part of it online. So so here, a small part part of it. On. then I go to spotify. I search for that particular song. I try to listen to it fully, and what spotify does is if I hit on next. it plays songs similar to that. So then I'm like, Okay, Vibe, what are the other songs that are there? Do I like anyone better, or do I like anything worse. But is this the best I can find?",
+          "role": "basis",
+          "start_char": 7348,
+          "end_char": 7748
+        }
+      ]
+    },
+    {
+      "relation_id": "R009",
+      "source_id": "G021",
+      "target_id": "G018",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "通过 Made for You 里可以探索的个人策划内容找新歌。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者介绍 Made for You 后直接提到发现新歌，个性化内容中可探索的部分提供了这一路径。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC005:T081",
+          "quote": "I really like. It's made for you. So there is this one part of spotify called, made for you.",
+          "role": "basis",
+          "start_char": 10728,
+          "end_char": 10820
+        },
+        {
+          "source_id": "DOC005:T083",
+          "quote": "Discover new. I really like that part about spot, spotify.",
+          "role": "basis",
+          "start_char": 11661,
+          "end_char": 11719
+        }
+      ]
+    },
+    {
+      "relation_id": "R010",
+      "source_id": "G031",
+      "target_id": "G032",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "作为受访者提出的功能设想，首页精选给普通用户作品展示机会。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者随后把不同视角作为新增功能的动机。从普通用户编成的歌单摄取不同选曲是所提首页方式的目的。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC005:T093",
+          "quote": "I think it would be nice to maybe have something on the home screen, like featured playlists. which are public playlists created by random people, not just by any curators that get the most traction.",
+          "role": "basis",
+          "start_char": 12914,
+          "end_char": 13113
+        },
+        {
+          "source_id": "DOC005:T099",
+          "quote": "More of, you know, a different perspective.",
+          "role": "basis",
+          "start_char": 13503,
+          "end_char": 13546
+        },
+        {
+          "source_id": "DOC005:T097",
+          "quote": "I don't think that's the primary motivation behind what I said, but it does kind of encompass that.",
+          "role": "context",
+          "start_char": 13357,
+          "end_char": 13456
+        }
+      ]
+    },
+    {
+      "relation_id": "R011",
+      "source_id": "G033",
+      "target_id": "G032",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "作为受访者提出的功能设想，可依据其保存和收听记录找到听相近歌曲的人。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者说明想接触不同视角后，紧接着建议通过相近听众所听歌单实现。联系记录的是已表达的方式与目的，效果仍待确认。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC005:T099",
+          "quote": "More of, you know, a different perspective.",
+          "role": "basis",
+          "start_char": 13503,
+          "end_char": 13546
+        },
+        {
+          "source_id": "DOC005:T097",
+          "quote": "I don't think that's the primary motivation behind what I said, but it does kind of encompass that.",
+          "role": "context",
+          "start_char": 13357,
+          "end_char": 13456
+        },
+        {
+          "source_id": "DOC005:T099",
+          "quote": "maybe if there is an algorithm on Spotify where. based on the playlist, I save, and I listen to if they find someone else listening to kind of the same songs. if they can suggest a playlist that they will listen to.",
+          "role": "basis",
+          "start_char": 13560,
+          "end_char": 13775
+        },
+        {
+          "source_id": "DOC005:T101",
+          "quote": "an algorithm cannot really replicate human emotions.",
+          "role": "context",
+          "start_char": 13879,
+          "end_char": 13931
+        },
+        {
+          "source_id": "DOC005:T103",
+          "quote": "I'm not sure how much it would work, though.",
+          "role": "context",
+          "start_char": 14021,
+          "end_char": 14065
+        }
+      ]
+    },
+    {
+      "relation_id": "R012",
+      "source_id": "G001",
+      "target_id": "G002",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "背景所播放的内容选为音乐。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者认为让背景有音乐有助于分散面对现实压力的注意。帮助取决于原话所说的音乐情形。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC005:T013",
+          "quote": "I think it kind of distracts me from the stress of the real world. So replace in the background. I feel more of, you know that's happening. My life is happening. It's not the end of the world.",
+          "role": "basis",
+          "start_char": 1466,
+          "end_char": 1658
+        },
+        {
+          "source_id": "DOC005:T079",
+          "quote": "I'm someone who doesn't really do well with silence in the background.",
+          "role": "basis",
+          "start_char": 10260,
+          "end_char": 10330
+        },
+        {
+          "source_id": "DOC005:T079",
+          "quote": "But I always need something playing in the background.",
+          "role": "basis",
+          "start_char": 10500,
+          "end_char": 10554
+        }
+      ]
+    },
+    {
+      "relation_id": "R013",
+      "source_id": "G028",
+      "target_id": "G009",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "受访者用可能已有公开歌单使用的情绪关键词搜索。"
+      ],
+      "assumptions": [],
+      "rationale": "便捷搜到歌单降低这条路径找歌的操作成本，是否贴合当下感受还取决于歌单的选曲。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC005:T085",
+          "quote": "it is quite easy to find playlists on spotify just by searching.",
+          "role": "basis",
+          "start_char": 11859,
+          "end_char": 11923
+        },
+        {
+          "source_id": "DOC005:T033",
+          "quote": "when I'm feeling a particular way. And then I need some songs to find exactly what I'm feeling. I search for either the emotion that I'm feeling or keywords that I feel like someone might have already created a public playlist, too. and I just go emo with the playlist",
+          "role": "basis",
+          "start_char": 4216,
+          "end_char": 4484
+        }
+      ]
+    },
+    {
+      "relation_id": "R014",
+      "source_id": "G028",
+      "target_id": "G010",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "已有构想且用热门关键词经歌单找候选曲。"
+      ],
+      "assumptions": [],
+      "rationale": "搜索便利让受访者更容易浏览相关歌单。这有助于按构想找歌，选曲相关性仍取决于检索词和歌单内容。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC005:T085",
+          "quote": "it is quite easy to find playlists on spotify just by searching.",
+          "role": "basis",
+          "start_char": 11859,
+          "end_char": 11923
+        },
+        {
+          "source_id": "DOC005:T033",
+          "quote": "I'm a dancer. and I love going shopping as well. So if I have something in mind. and I want to find songs to match the vision I have in my mind. I try to go through different playlists and songs via search with popular keywords, and then I find them, and just listen through and see if inspiration strikes with any one of them.",
+          "role": "basis",
+          "start_char": 4510,
+          "end_char": 4837
+        }
+      ]
+    },
+    {
+      "relation_id": "R015",
+      "source_id": "G021",
+      "target_id": "G029",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "受访者以单份歌单的体验与普通搜索找到的歌单比较。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者举例说明使用个性化策划后，一份歌单中自己喜欢的歌可能更多。比较体现主观概率的改善。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC005:T085",
+          "quote": "But let's say in a playlist, I would like maybe 3 out of 20 songs that I really like with this made for you, but by spotify, I would say the chances go up to around 10 to 12 songs out of 20.",
+          "role": "basis",
+          "start_char": 11924,
+          "end_char": 12114
+        }
+      ]
+    },
+    {
+      "relation_id": "R016",
+      "source_id": "G005",
+      "target_id": "G006",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "选择既有歌单并使用随机播放的典型流程。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者先决定当前需要哪份歌单并选中，再把该歌单设为随机播放。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC005:T027",
+          "quote": "Think of what do I really read? Need right now? Click on the playlist. I put it on shuffle.",
+          "role": "basis",
+          "start_char": 3232,
+          "end_char": 3323
+        }
+      ]
+    },
+    {
+      "relation_id": "R017",
+      "source_id": "G006",
+      "target_id": "G007",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "对该歌单先采用随机播放的典型收听流程。"
+      ],
+      "assumptions": [],
+      "rationale": "原话先叙述随机播放，然后明说在整份歌单结束后开启循环。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC005:T027",
+          "quote": "I put it on shuffle. and then I put it on a repeat once the entire playlist is over.",
+          "role": "basis",
+          "start_char": 3303,
+          "end_char": 3387
+        }
+      ]
+    },
+    {
+      "relation_id": "R018",
+      "source_id": "G010",
+      "target_id": "G011",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "已有构想，通过热门关键词找歌并试听候选以求灵感。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者先用搜索找到候选，再听这些候选判断是否有启发。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC005:T033",
+          "quote": "I try to go through different playlists and songs via search with popular keywords, and then I find them, and just listen through and see if inspiration strikes with any one of them.",
+          "role": "basis",
+          "start_char": 4655,
+          "end_char": 4837
+        }
+      ]
+    },
+    {
+      "relation_id": "R019",
+      "source_id": "G012",
+      "target_id": "G013",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "受访者发给别人的是自己制作的那份歌单。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者叙述制作供他人查看的歌单后才请别人去看、添加或点赞。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC005:T035",
+          "quote": "when it creates a playlist, this happens like maybe once a year like, please go check my playlist, please go add it like it, or all of that, and then.",
+          "role": "basis",
+          "start_char": 5148,
+          "end_char": 5298
+        },
+        {
+          "source_id": "DOC005:T067",
+          "quote": "the shared playlists over here. People use spotify much more than they do apple music. So creating a playlist for people to view is quite easy.",
+          "role": "basis",
+          "start_char": 9155,
+          "end_char": 9298
+        }
+      ]
+    },
+    {
+      "relation_id": "R020",
+      "source_id": "G014",
+      "target_id": "G015",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "由在线片段寻找同一首歌曲全曲。"
+      ],
+      "assumptions": [],
+      "rationale": "在这条 Spotify 路径中，受访者先搜到那首具体歌，再尝试听完整。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC005:T055",
+          "quote": "then I go to spotify. I search for that particular song. I try to listen to it fully",
+          "role": "basis",
+          "start_char": 7430,
+          "end_char": 7514
+        }
+      ]
+    },
+    {
+      "relation_id": "R021",
+      "source_id": "G015",
+      "target_id": "G016",
+      "type": "precedes",
+      "status": "proposed",
+      "conditions": [
+        "使用 Spotify 下一首探索类似歌曲的流程。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者先提到尝试听全曲，接着说明按下一首会放相似歌曲。两动作是否通常以前者已完成为先仍待确认。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC005:T055",
+          "quote": "I try to listen to it fully, and what spotify does is if I hit on next. it plays songs similar to that.",
+          "role": "basis",
+          "start_char": 7487,
+          "end_char": 7590
+        }
+      ]
+    },
+    {
+      "relation_id": "R022",
+      "source_id": "G016",
+      "target_id": "G017",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "已找到具体曲目并按下一首听到相似歌曲。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者在相似歌开始播放之后，继续听并判断后续选择有没有更合自己喜好。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC005:T055",
+          "quote": "if I hit on next. it plays songs similar to that. So then I'm like, Okay, Vibe, what are the other songs that are there? Do I like anyone better, or do I like anything worse. But is this the best I can find?",
+          "role": "basis",
+          "start_char": 7541,
+          "end_char": 7748
+        }
+      ]
+    }
+  ],
+  "reassessments": [],
+  "relation_review": {
+    "status": "checked_relations_found",
+    "checked_scope": [
+      "specialization：回查背景声替代情形、个性化内容的具体选曲对象及情境；单独核对心境和契合度的结果维度。",
+      "operationalization：回查线上片段、相似播放、个性化找新歌以及公开歌单和相近听众推荐各自服务的目的。",
+      "contribution：回查背景音乐对缓压、歌单搜索便利对两类找歌、个性化与主观契合度的帮助及条件。",
+      "precedes：回查选歌单、播放、找歌试听、分享及由片段找歌的原句顺序，区分保存记录作为未来算法输入的情境。"
+    ],
+    "reason": "按同一问答、前后指代及使用情境核对方向与适用范围。启动 Jam、环境音、付费价值等目标在现有资料中可独立审阅。听全曲和点下一首的时序仍待确认。"
+  }
+}

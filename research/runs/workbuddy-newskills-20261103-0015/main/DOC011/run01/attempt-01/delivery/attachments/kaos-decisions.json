@@ -1,0 +1,235 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "75063a38bb9e13b1a1b0e54d195e325c8e566d888867443b577b22e1d7eaf06a",
+    "judgments_sha256": "b329e46ec1f8d1d5d9e4107bbbd876d987239a5d235038074be09f82142d77ca"
+  },
+  "groups": [
+    {
+      "group_id": "GR1",
+      "parent_id": "G001",
+      "child_ids": [
+        "G002",
+        "G003",
+        "G016"
+      ],
+      "kind": "and",
+      "status": "supported",
+      "completeness": "complete",
+      "rationale": "三个子目标构成异步代码协作的完整环路：改动以 PR 形式提出并带上下文（G002）→ 协作者按团队标准评审并可拒绝（G003）→ 评审通过后合并进主分支（G016）。原文自述团队开发时“always use our pull request to merge changes”并逐份互审以保证进入官方仓库的代码质量（T101），且明确“merging is blocked”直到评审完成（T037），评审未过时改动被拒绝（T033），因此三者对该父目标是流程语义上的缺一不可，共同满足即可完成异步的代码集成协作。",
+      "assumptions": [
+        "队友都通过 PR 提交改动，而非直接向主分支推送（原文以团队流程自述，未逐人核实）",
+        "评审者有权限批准或拒绝该改动（原文以协作者身份描述）"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC011:T101",
+          "quote": "We said in terms of the code, we always use our pull request to merge and changes. We would look at each other's code, for, like a collaborator, reviews and help ensure, we had top quality code going into the main repository",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC011:T037",
+          "quote": "if you're not allowed to merge it in, you'll get a red like a box with a red circle or red with a cross in it that says merging is blocked.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC011:T033",
+          "quote": "Either approved, or they can also be denied if they don't meet the standards.",
+          "role": "basis"
+        }
+      ],
+      "relation_ids": [
+        "R1",
+        "R2"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "source",
+          "evidence_ids": [
+            "K0001"
+          ],
+          "scenario": "小组按 PR 流程开发：改动在分支上提交 PR 并写明上下文，同伴评审通过后合并进主分支（T101 的 iOS 项目实例）。",
+          "outcome": "supports",
+          "rationale": "原文自述该组合是团队异步开发的实际做法，并称其帮助保住了进入官方仓库的代码质量。"
+        },
+        {
+          "kind": "exception",
+          "origin": "source",
+          "evidence_ids": [
+            "K0003"
+          ],
+          "scenario": "评审者认定改动不符合团队标准而拒绝合并（T033）。",
+          "outcome": "supports",
+          "rationale": "拒绝分支已被 G003 的结论覆盖，改动留在分支、主分支不受影响，环路仍成立，不需要额外子目标。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "评审者不直接批准而是留下评论要求修改后再次评审（分析假设，依据 T037 的评论框流程）。",
+          "outcome": "supports",
+          "rationale": "同一 PR 通道可迭代，合并（G016）仍在评审通过后发生，三个子目标无需增减即可覆盖该情形。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "model",
+      "target_id": "DOC011-goal-model",
+      "message": "G012/G013/G014 是受访者对 GitHub 未来功能的期望（would be great / really nice / maybe），缺少采纳与优先级证据；是否作为需求保留待确认。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G004",
+      "message": "增量提交是个人偏好并附单人例外，若作为团队规范需另行确认。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC011-goal-model",
+      "message": "关系发现已逐对检查、确认无依据建立联系的组合：G008 与 G009（都涉及查看代码，但一为助教查看学生作业、一为检索公开仓库，无帮助/先后/实现方式依据）；G017 与 G003（原文只说分支副本不影响主仓库，未说该隔离是为避免未评审改动进入主分支，不能把 T077 读成评审门的依据）；G007/G012/G015 与其余目标（属平台使用背景或独立期望，未见支持、被支持或实现方式关系）；G004 与 G002（增量偏好作用于提交粒度，原文只把“减少评审量”归于评审目标 G003，未说影响 PR 的撰写方式）。这些组合仅同主题或方向不明，故不建边。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC011-goal-model",
+      "message": "精化组判断已在全篇范围内执行：仅 GR1 满足 AND 共同充分性。另检查但未建组的候选——G005 的子步骤（建 issue / 会议决定指派 / 移到 to do）只是操作先后，原文没有“三者共同即足以完成看板管理”的自述；G010 与 G011 是单向帮助（R7），不足以构成完整替代方案；GR1 的替代方案（例如不走 PR 直接推送）原文未出现，故不设第二组。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G002",
+      "target_id": "G003",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "先有带上下文的 PR 提交，评审才发生；原文按此顺序描述同一流程，不主张先后即因果。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC011:T025",
+          "quote": "And this allows me to provide context for my code changes for my collaborators, like my teammates, to review.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G003",
+      "target_id": "G016",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "评审通过（或未阻止合并）发生在合并动作之前，原文明确合并按钮位于评审状态之后。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC011:T037",
+          "quote": "scroll to the bottom. once it has been reviewed by a collaborator.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G004",
+      "target_id": "G003",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "增量提交减少了协作者一次需要评审的内容量，对评审目标的负担有帮助，但不保证评审质量或充分性。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC011:T045",
+          "quote": "It provides less content for my collaborators to have to review.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R4",
+      "source_id": "G005",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "看板用于把开发工作拆成 issue 并商定指派，为异步协作提供任务分配基础；帮助不等于保证协作达成。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC011:T101",
+          "quote": "We set up our project boards to make issues to plan out the development process.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R5",
+      "source_id": "G006",
+      "target_id": "G005",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "PR 与 issue 的关联使看板在合并后自动反映完成状态，帮助看板保持准确，但不决定指派与规划。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC011:T069",
+          "quote": "when that port request is merged, the Kanban board would automatically reflect that.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R6",
+      "source_id": "G014",
+      "target_id": "G013",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "独立开发者缺少人类评审者"
+      ],
+      "assumptions": [],
+      "rationale": "AI 代码评审是对通用 AI 助手目标在“独立开发者自我评审”情境下的具体化，原文自称其为 AI assistant。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC011:T097",
+          "quote": "if I was to have maybe an AI assistant or something that would review help me with code reviews, provide suggestions.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC011:T093",
+          "quote": "I think if a Github was to integrate such an assistant to allow users to consult with it",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R7",
+      "source_id": "G011",
+      "target_id": "G010",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "可视化历史映射让分支与合并位置可见，弥补线性提交列表不足以呈现完整历史的问题，帮助历史追踪但不替代 PR 记录。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC011:T087",
+          "quote": "Doesn't give like a an exact history of the repository because of visual mapping. For this to visually see there was new branches made where they were merged in",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

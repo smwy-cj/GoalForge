@@ -1,0 +1,280 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "200be587f6c4effc8af9fd8f1a99d2b98f2741a815014ca399d8a7fe68680bd1",
+    "judgments_sha256": "bf56847bb42f3f37faa4fe614ce008819870a7122639709fb6e595c2d5b6c69a"
+  },
+  "groups": [
+    {
+      "group_id": "GR1",
+      "parent_id": "G008",
+      "child_ids": [
+        "G001",
+        "G003",
+        "G005",
+        "G007"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "流程语义上，要在 Instagram 从卖家处买到礼物，至少要找到卖家、判断是否可信、联系上并完成付款与收货地址确认，四者缺一不可；但原文同时显示付款后仍可能收不到货（恶意账号），组内没有交付保障，因此只作为待确认的 AND 候选，不宣称共同充分。",
+      "assumptions": [
+        "卖家真实存在且愿意按描述发货",
+        "买家能在搜索与图集中找到目标卖家"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC036:T014",
+          "quote": "they will tell you to send the money. and when you send that money you will not get the product delivered to you right, and you've lost the money",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC036:T016",
+          "quote": "Yes, so I would search in the box, and then the account would come up.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC036:T058",
+          "quote": "And I once I conduct that payment. I would confirm my address where the whatever I'm buying, you know, should be delivered to.",
+          "role": "basis"
+        }
+      ],
+      "relation_ids": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "买家搜到合适卖家，图集互动正常，电话联系上并谈好价格，付款后给出地址，卖家按约发货并电话通知取货。",
+          "outcome": "supports",
+          "rationale": "该情形下四个子目标依次满足即可完成一次购买，流程上没有缺项；仅为分析假设，不是原文叙述的成功案例。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "账号伪装出正常互动（点赞评论看似合理）仍可能是恶意账号，收款后不发货且无法追踪（依据 T014 的亲身经历构造）。",
+          "outcome": "counterexample",
+          "rationale": "T014 明确出现过此类账号：筛选（G003）只是启发式，付款（G007）在交付前完成，组内没有交付保障或申诉手段，故不满足共同充分。",
+          "evidence_ids": []
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "卖家长期不回复或拒绝电话联系，只在应用内聊天回复。",
+          "outcome": "unknown",
+          "rationale": "原文只说活跃账号回复快、自己不指望对方总在线，未说明联系不上时如何继续，无法判断该情形是否仍能完成购买。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "group",
+      "target_id": "GR1",
+      "message": "GR1 目前只是 partial：异常场景（伪装互动的账号收款不发货）无法由子目标覆盖，是否应把交付保障/申诉手段作为独立目标补入后再评估成立？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G004",
+      "message": "先交付后付款只适用于可疑账号，还是对所有卖家都适用？T058 描述的是先付款再确认地址。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G006",
+      "message": "页面标价是否应附带“可能减少询价、卖家少获价格反馈”的顾虑？原句紧接着给出这一反向猜测，含义不确定。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G009",
+      "message": "免登录浏览与 G012（把使用限制在有需要的场合）方向相反，是否需要明确优先顺序或限制条件？"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC036-goal-model",
+      "message": "已检查但未成立的组候选：(1) 以 G008 为父、{G001,G002} 为子——搜索与浏览是不同情形下的替代选品方式，属 OR 而非共同必要；(2) 以 G014 为父、{G001,G013} 为子——搜索与保存历史是可互换的召回手段，非缺一不可；(3) 以隐私为父、{G010,G011} 为子——父目标为分析者构造，且未覆盖资料页、关注列表等其他泄露渠道，异常场景有缺口。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC036-goal-model",
+      "message": "已检查但未建立的联系：G006→G007（标价是否促成付款，原文未述）；G011→G010（私密账号与在线状态是两套独立控制，互不覆盖）；G015→G008（实体市场购买与线上下单是并列渠道，非手段—目的）；G012→G009（方向相反，不构成支持）。"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R5",
+      "message": "R5 的帮助关系以“只对可疑账号先交付后付款”为条件；若该条件不成立（他对所有卖家都先付款），R5 应改判为 proposed 或移除。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G001",
+      "target_id": "G008",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "他在已知道要买什么时先搜索卖家，再从该卖家下单"
+      ],
+      "assumptions": [],
+      "rationale": "搜索返回卖家账号是他在 Instagram 完成购买的第一步；T016 也描述搜索后进入账号 bio 再联系。方向为方式→目的，不声称搜索保证买到。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC036:T016",
+          "quote": "Yes, so I would search in the box, and then the account would come up.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC036:T010",
+          "quote": "And and I and I order from there.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G005",
+      "target_id": "G008",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "卖家可电话或 WhatsApp 联系"
+      ],
+      "assumptions": [],
+      "rationale": "原句明确必须联系卖家才能让对方把货发出，联系方式目标是完成购买的手段。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC036:T014",
+          "quote": "you need to still get in touch with the vendor right? to get the the product sent to you.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G007",
+      "target_id": "G008",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "卖家接受先付款后发货"
+      ],
+      "assumptions": [],
+      "rationale": "付款并确认地址是完成下单的实际方式，原句给出该步骤与“发货到我给的地址”的目的。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC036:T058",
+          "quote": "And I once I conduct that payment. I would confirm my address where the whatever I'm buying, you know, should be delivered to.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R4",
+      "source_id": "G003",
+      "target_id": "G008",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "他的判据只是启发式"
+      ],
+      "assumptions": [],
+      "rationale": "按互动一致性筛选账号帮助他决定从谁那里买，能降低买到假货的风险，但不保证购买成功。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC036:T062",
+          "quote": "It just helps me to know which accounts are probably good and which ones are not good I should buy from, and I should not buy from.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R5",
+      "source_id": "G004",
+      "target_id": "G008",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "仅对可疑账号采用"
+      ],
+      "assumptions": [],
+      "rationale": "先交付后付款是他避免在购买中损失钱的防护做法，帮助而非保证购买完成。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC036:T014",
+          "quote": "I didn't lose my money, because maybe I was very wise to understand that. You know you have to deliver before I pay you.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R6",
+      "source_id": "G002",
+      "target_id": "G008",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "他一开始没有明确商品"
+      ],
+      "assumptions": [],
+      "rationale": "无既定目标时浏览图集并当场挑选，帮助他决定买什么，属对购买的帮助而非充分实现。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC036:T022",
+          "quote": "So I think in that way it's a good way, you know, to see, like what is available, and see what you might, you might, you know, choose in the moment of things",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R7",
+      "source_id": "G009",
+      "target_id": "G010",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "他希望搜完即走、不留下在线痕迹"
+      ],
+      "assumptions": [],
+      "rationale": "免登录使用直接减少暴露在线状态的机会，因此帮助实现只让好友看到在线状态；但不等于完全隐身（IP、设备等未讨论）。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC036:T024",
+          "quote": "Sometimes I don't want someone to know online. I just want to go and search for what I'm searching for. I get it. And I'm and I'm out of it right?",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R8",
+      "source_id": "G001",
+      "target_id": "G014",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "他在新地方、停留时间短"
+      ],
+      "assumptions": [],
+      "rationale": "按产品词搜索并返回本地区卖家，是新到一地时快速找到本地卖家的具体方式。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC036:T012",
+          "quote": "it will search for like cake vendors in the area you are in right.",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

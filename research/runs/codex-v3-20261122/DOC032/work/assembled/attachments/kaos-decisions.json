@@ -1,0 +1,210 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "c41af385ae4be3bedfcb8d716f44c0dc81929b914caa38621898a9aa30fc1dd9",
+    "judgments_sha256": "19fd30cb1d92426533f99ec689aac5254d710b827eba7122a7eae631f350739e"
+  },
+  "groups": [
+    {
+      "group_id": "A001",
+      "parent_id": "G025",
+      "child_ids": [
+        "G024"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "Cloud storage helps availability but does not guarantee all-time access under network loss or service outages.",
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC032:T071",
+          "quote": "Oh, I I would say the most important one would be the cloud storage for all the messages. Yeah, I wanna keep all my messages available all the time, but it just occupies much of my iphone storage, and so if we just supports this feature, I could save my space, and I don't need to worry anymore when I change my phone. Yeah.",
+          "role": "basis",
+          "start_char": 14446,
+          "end_char": 14770
+        }
+      ],
+      "relation_ids": [
+        "R004"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "Messages uploaded and cloud service reachable.",
+          "outcome": "supports",
+          "rationale": "Cloud access can retain availability beyond the current phone."
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "Network unavailable or cloud service down.",
+          "outcome": "counterexample",
+          "rationale": "Cloud storage alone cannot guarantee all-time availability."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "group",
+      "target_id": "A001",
+      "message": "All-time availability requires an outage/offline policy not supplied by the interview; candidate refinement remains incomplete."
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R001",
+      "source_id": "G011",
+      "target_id": "G010",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "Pinning is a concrete, limited method of organizing cared-about chats, not a complete replacement for chat management.",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC032:T021",
+          "quote": "Okay, yeah, I see, I get your point. Yeah, there's a feature called Ping. And I could ping my some chat. For example, I could ping the chat box with my girlfriends, or some groups that I care about at the top of the list of the chats, so whenever I open. We chat. The 1st the 1st chat box I could see is my girlfriend, or some groups.",
+          "role": "basis",
+          "start_char": 5001,
+          "end_char": 5335
+        }
+      ]
+    },
+    {
+      "relation_id": "R002",
+      "source_id": "G018",
+      "target_id": "G016",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "QR scanning or presenting a payer code are reported direct methods of merchant payment.",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC032:T041",
+          "quote": "Payment. Well, actually, it's very complicated. You could scan others. QR code to make a payment. And actually, on the other hand, you could show your QR. Code, and for the merchant to scan you, and it will have the same. It will have some interface between this system, and you could transfer money to him as well.",
+          "role": "basis",
+          "start_char": 9589,
+          "end_char": 9904
+        }
+      ]
+    },
+    {
+      "relation_id": "R003",
+      "source_id": "G021",
+      "target_id": "G020",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "Cloud-drive links allow friends to download files blocked by the messaging size limit.",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC032:T055",
+          "quote": "Oh, yeah, yeah. And oh, sometimes I need to transfer some files to my friends, yeah, it's another common scenarios. Yeah. And but wechat will limits the size of the file to be transferred like, I couldn't remember. Well, but it's gonna be 25, a million bytes. Yeah. 25 MB, so I have to save my file on some cloud drive and send a link to my friends for them to download the file.",
+          "role": "basis",
+          "start_char": 11956,
+          "end_char": 12335
+        }
+      ]
+    },
+    {
+      "relation_id": "R004",
+      "source_id": "G024",
+      "target_id": "G025",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "Cloud message storage is expressly selected to keep all messages available.",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC032:T071",
+          "quote": "Oh, I I would say the most important one would be the cloud storage for all the messages. Yeah, I wanna keep all my messages available all the time, but it just occupies much of my iphone storage, and so if we just supports this feature, I could save my space, and I don't need to worry anymore when I change my phone. Yeah.",
+          "role": "basis",
+          "start_char": 14446,
+          "end_char": 14770
+        }
+      ]
+    },
+    {
+      "relation_id": "R005",
+      "source_id": "G024",
+      "target_id": "G026",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "Cloud storage is explicitly expected to save local phone space.",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC032:T071",
+          "quote": "Oh, I I would say the most important one would be the cloud storage for all the messages. Yeah, I wanna keep all my messages available all the time, but it just occupies much of my iphone storage, and so if we just supports this feature, I could save my space, and I don't need to worry anymore when I change my phone. Yeah.",
+          "role": "basis",
+          "start_char": 14446,
+          "end_char": 14770
+        }
+      ]
+    },
+    {
+      "relation_id": "R006",
+      "source_id": "G024",
+      "target_id": "G022",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "Cloud storage is expected to remove the worry of changing phones, but migration details remain unspecified.",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC032:T071",
+          "quote": "Oh, I I would say the most important one would be the cloud storage for all the messages. Yeah, I wanna keep all my messages available all the time, but it just occupies much of my iphone storage, and so if we just supports this feature, I could save my space, and I don't need to worry anymore when I change my phone. Yeah.",
+          "role": "basis",
+          "start_char": 14446,
+          "end_char": 14770
+        }
+      ]
+    },
+    {
+      "relation_id": "R007",
+      "source_id": "G013",
+      "target_id": "G012",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "Searching a selected conversation is a narrower search scope of message retrieval.",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC032:T025",
+          "quote": "Yeah, it's a very common scenario, and it's almost the same as finding a contacts. So I will simply type the messages at the top of the screen. Where is the search bar and all the relevant messages, no matter with whom. No matter, it's a group chat or a private chat will just simply pop up. And what's more, if I just want to search some messages with a certain someone, I can go to the chat interface and touch a additional settings button where I could search for messages that just between me and the one that I'm chatting with.",
+          "role": "basis",
+          "start_char": 5968,
+          "end_char": 6500
+        }
+      ]
+    }
+  ],
+  "reassessments": [],
+  "relation_review": {
+    "status": "checked_relations_found",
+    "checked_scope": [
+      "specialization: search scopes",
+      "operationalization: pinning, payment, file workaround, cloud storage",
+      "contribution: local space and phone migration",
+      "precedes: no independent goal pair has source-supported strict order"
+    ],
+    "reason": "Checked four types across functional clusters and purpose/method pairs; payment alternatives are not linked as methods of each other."
+  }
+}

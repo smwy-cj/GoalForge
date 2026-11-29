@@ -1,0 +1,155 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "d97da7dede4bc3bb166d0dc27e93ae999578156047c7b34899fc0bdd2e3526bf",
+    "judgments_sha256": "8f289a256dcc92f8a0e958faa6e2143641e55d538a62b8c8fac1cfd10e1ce894"
+  },
+  "groups": [
+    {
+      "group_id": "GR1",
+      "parent_id": "G010",
+      "child_ids": [
+        "G004",
+        "G005"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "考虑“静音较大频道 + 常开勿扰”是否共同足以让通知负担可控。两者只覆盖大频道与提示音，原文同时指出较小频道也会烦人，故存在未覆盖缺口，仅作为待确认候选保留，不进入成立精化。",
+      "assumptions": [
+        "以 G010 作为上层目的",
+        "通知负担主要来自推送频率与提示音"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC008:T049",
+          "quote": "A lot of the channels that I'm in especially the bigger ones I have muted because they would just constantly be going off",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC008:T051",
+          "quote": "But even like the smaller ones they can get quite annoying.",
+          "role": "basis"
+        }
+      ],
+      "relation_ids": [
+        "R2",
+        "R3"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "受访者加入若干大型公开频道并保持勿扰：大频道不再持续弹出通知，提示音也不再响起，通知打扰明显下降。",
+          "outcome": "supports",
+          "rationale": "该场景下两项目标各自覆盖频率与提示音两个来源，对父目标形成正向支持。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "受访者加入的小型频道仍有活跃讨论：静音只覆盖较大频道，勿扰虽抑制提示音，但通知计数与返回后的回查仍需处理。",
+          "outcome": "counterexample",
+          "rationale": "原文提到较小频道也会烦人（T051），说明两项目标不能共同保证通知负担可控，充分性存在缺口。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "model",
+      "target_id": "DOC008-goal-model",
+      "message": "已逐对检查 10 个目标后未建立的联系及理由：G003 与 G001/G002 仅同属 Discord 使用场景，原文没有说明阅读频道内容会帮助通话或交谈；G006 与 G005 是同一提示音困扰的两种应对（换音效 vs 开勿扰），互为替代而非实现方式或充分精化；G007 与 G004/G005 仅同属通知处理流程，原文未说明清理积压会帮助静音或勿扰；G008 与 G001 是障碍应对与受阻目的的关系，原文未把等待恢复当作实现交谈的手段，故不建边。"
+    },
+    {
+      "target_type": "group",
+      "target_id": "GR1",
+      "message": "GR1 是否应补入覆盖小型频道的子目标，或改为“换音效/静音/勿扰”之间的 OR 方案后再评估成立性？当前异常场景存在反例，故保持 proposed/partial。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G009",
+      "message": "“把私信与添加联系人分开”是否应视为受访者明确方案？原文只作对比陈述（其他应用有 separation），未直接要求改版。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G010",
+      "message": "G010 是推断的上层目的（依据 overwhelming 的评价与静音/勿扰两项做法）；请确认保留为独立目标，还是仅作为评价性背景。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G002",
+      "target_id": "G001",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "当既有平台本身不支持与对方通话时"
+      ],
+      "assumptions": [
+        "视频通话是在线交谈目标在跨平台情境下的具体实现方式"
+      ],
+      "rationale": "G002 是具体情境下的实现方式：所在平台不支持通话时，用 Discord 承载视频通话，从而继续与朋友在线交谈。方向为方式→目的，不声称该方式在所有情况下都足够。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC008:T013",
+          "quote": "So we use discord as like a secondary platform to host like the video call or whatnot.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G004",
+      "target_id": "G010",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "仅针对已静音的较大公开频道"
+      ],
+      "assumptions": [
+        "通知数量是通知负担的主要来源之一"
+      ],
+      "rationale": "静音大频道直接减少持续弹出的通知，有助于降低通知负担；原文给出“会持续触发”的理由，可支撑有帮助关系，但不声称足以消除全部打扰。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC008:T049",
+          "quote": "A lot of the channels that I'm in especially the bigger ones I have muted because they would just constantly be going off",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G005",
+      "target_id": "G010",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "仅在保持勿扰期间",
+        "针对提示音造成的打扰"
+      ],
+      "assumptions": [
+        "勿扰会抑制提示音与通知提醒，因此减轻整体打扰"
+      ],
+      "rationale": "常开勿扰抑制提示音与提醒，减轻通知造成的打扰；原文以其应对不好听的提示音，因此只声称对负担有部分帮助，不声称减少通知数量。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC008:T053",
+          "quote": "I'm always on. Do not disturb",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC008:T051",
+          "quote": "the discord notification sound is bomb is is not pleasant to listen to",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

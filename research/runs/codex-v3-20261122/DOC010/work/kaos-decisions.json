@@ -1,0 +1,1150 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "033dff0a438df201e71b1cee9bff9c5ac75f80856d0119141695dd00da61858c",
+    "judgments_sha256": "91dac3e0576cdedb8636339917e197067d2baef869c9f151b3bce59d87433621"
+  },
+  "groups": [
+    {
+      "group_id": "RG001",
+      "parent_id": "G001",
+      "child_ids": [
+        "G002",
+        "G003",
+        "G004",
+        "G005",
+        "G025"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "这些子目标涵盖受访者举出的若干日常及出行安排。资料中还有开放举例，子目标共同充分覆盖规划总目的的范围未得到支持。",
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T007",
+          "quote": "it's either to plan what I have to wear on a particular day or plan my outdoor activities. or just plan my trip or something.",
+          "role": "basis",
+          "start_char": 999,
+          "end_char": 1124
+        },
+        {
+          "source_id": "DOC010:T037",
+          "quote": "No, no, I use it daily. To decide what I wear, what I carry out.",
+          "role": "basis",
+          "start_char": 6817,
+          "end_char": 6881
+        },
+        {
+          "source_id": "DOC010:T017",
+          "quote": "what kind of outdoor activities I can plan with my friends before, you know. Take like buying tickets for some stuff, I guess.",
+          "role": "basis",
+          "start_char": 2810,
+          "end_char": 2936
+        },
+        {
+          "source_id": "DOC010:T019",
+          "quote": "if I have to plan a trip. I would check whether for entire week. Yes, because I have, as I said, like, I have to plan activities, and I have to buy ticket for tickets for those activities.",
+          "role": "basis",
+          "start_char": 3569,
+          "end_char": 3757
+        },
+        {
+          "source_id": "DOC010:T051",
+          "quote": "I had to make this make this decision to whether walk to the grocery store or take a bus.",
+          "role": "basis",
+          "start_char": 9460,
+          "end_char": 9549
+        },
+        {
+          "source_id": "DOC010:T051",
+          "quote": "I thought I should just walk because the weather app said like, it's not gonna rain in like next 10Â min. But then it started raining and I got wet.",
+          "role": "basis",
+          "start_char": 9597,
+          "end_char": 9745
+        }
+      ],
+      "relation_ids": [
+        "R001",
+        "R002",
+        "R003",
+        "R004",
+        "R005"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "某日受访者依据天气决定穿着、随身物品与交通方式，并为周末旅行和户外活动作安排。",
+          "outcome": "supports",
+          "rationale": "在这几项具体安排构成当天全部天气相关决定的场景中，这组目标覆盖了当天的安排。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "这些具体目标均达到。受访者还需要依据天气临时调整一个没有纳入这五项目标的日常服务预约。",
+          "outcome": "counterexample",
+          "rationale": "一般规划用途仍包含其他独立天气相关决定。五项目标同时满足时，这次预约仍可没有据天气作安排。"
+        }
+      ]
+    },
+    {
+      "group_id": "RG002",
+      "parent_id": "G004",
+      "child_ids": [
+        "G008",
+        "G003",
+        "G009"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "整周查询、户外计划和活动票判断都服务于旅行准备。即使三个子目标均满足，行程还可能有受天气影响的其他决定。",
+      "assumptions": [
+        "就同一次旅行评价整周查询和所安排的活动。"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T017",
+          "quote": "which where I have not been before. So I have to look up the information like, what's the weather there is like",
+          "role": "basis",
+          "start_char": 2693,
+          "end_char": 2804
+        },
+        {
+          "source_id": "DOC010:T019",
+          "quote": "if I have to plan a trip. I would check whether for entire week. Yes, because I have, as I said, like, I have to plan activities, and I have to buy ticket for tickets for those activities.",
+          "role": "basis",
+          "start_char": 3569,
+          "end_char": 3757
+        },
+        {
+          "source_id": "DOC010:T017",
+          "quote": "what kind of outdoor activities I can plan with my friends before, you know. Take like buying tickets for some stuff, I guess.",
+          "role": "basis",
+          "start_char": 2810,
+          "end_char": 2936
+        },
+        {
+          "source_id": "DOC010:T021",
+          "quote": "it's very annoying when it's rain or when it's very cold. So there's no point in buying tickets at that point.",
+          "role": "basis",
+          "start_char": 3984,
+          "end_char": 4094
+        },
+        {
+          "source_id": "DOC010:T007",
+          "quote": "it's either to plan what I have to wear on a particular day or plan my outdoor activities. or just plan my trip or something.",
+          "role": "basis",
+          "start_char": 999,
+          "end_char": 1124
+        }
+      ],
+      "relation_ids": [
+        "R008",
+        "R009",
+        "R010",
+        "R014",
+        "R023"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "某次旅行的重要天气影响是户外活动能否进行。受访者查整周天气、依天气选活动并判断是否买票。",
+          "outcome": "supports",
+          "rationale": "此条件下三项一起服务于该次旅行中主要的天气相关决定。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "受访者查整周天气、依据天气完成户外计划和购票判断，但尚未依预报调整受天气影响的返程时段。",
+          "outcome": "counterexample",
+          "rationale": "同一次旅行中仍可能有活动与购票之外的安排，父目标未得到共同充分支持。"
+        }
+      ]
+    },
+    {
+      "group_id": "RG003",
+      "parent_id": "G013",
+      "child_ids": [
+        "G016"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "天气应用发送相关通知可形成信息到达路径。发送完成无法保证受访者实际看到并获知极端情况。",
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T035",
+          "quote": "extreme weather conditions are really important, like thunderstorm or flood flooding conditions that are really important. Because if I see those kind of things. On my web app. I just like postpone the entire event and don't. Don't go out at all.",
+          "role": "basis",
+          "start_char": 6336,
+          "end_char": 6582
+        },
+        {
+          "source_id": "DOC010:T039",
+          "quote": "for extreme conditions, I'm just expecting, you know, the weather app to give me notifications or alert, because usually I do get those notifications through email or or through a text message from county itself, or sometimes whether apps, I guess.",
+          "role": "basis",
+          "start_char": 7335,
+          "end_char": 7583
+        }
+      ],
+      "relation_ids": [
+        "R011"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "应用发出极端天气告警，受访者看到并理解了对应时间、地点及天气类型。",
+          "outcome": "supports",
+          "rationale": "在告警被看到且具有所需信息的情形，发送路径确实让受访者获知极端天气。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "应用完成极端天气告警发送，受访者暂时未查看通知。",
+          "outcome": "counterexample",
+          "rationale": "发送目标已经满足，受访者仍可能没获知该情况。"
+        }
+      ]
+    },
+    {
+      "group_id": "RG004",
+      "parent_id": "G022",
+      "child_ids": [
+        "G020",
+        "G021",
+        "G024"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "实时更新、准确性和平台一致可减少部分额外核对，但资料没有证明满足三者时获取准确天气一定容易。",
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T057",
+          "quote": "with the apps is they don't show you they don't get updates often.",
+          "role": "basis",
+          "start_char": 10674,
+          "end_char": 10740
+        },
+        {
+          "source_id": "DOC010:T057",
+          "quote": "when I like, watch outside from my window, it's not raining at all. But then I go on the website and see. Oh, the weather like it's not raining, but in the app itself is showing it's raining.",
+          "role": "basis",
+          "start_char": 10805,
+          "end_char": 10996
+        },
+        {
+          "source_id": "DOC010:T060",
+          "quote": "it shouldn't be hard for you to get the accurate information. It should be consistent. All platforms.",
+          "role": "basis",
+          "start_char": 11202,
+          "end_char": 11303
+        },
+        {
+          "source_id": "DOC010:T061",
+          "quote": "Yes, yes.",
+          "role": "basis",
+          "start_char": 11324,
+          "end_char": 11333
+        },
+        {
+          "source_id": "DOC010:T071",
+          "quote": "So no ads, real time updates and should be consistent across all the platforms.",
+          "role": "basis",
+          "start_char": 13103,
+          "end_char": 13182
+        }
+      ],
+      "relation_ids": [
+        "R019",
+        "R020"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "受访者打开平时使用的天气应用，可立刻看到实时、准确且与网站相符的本地天气。",
+          "outcome": "supports",
+          "rationale": "在查询入口也便于使用的情况下，受访者能容易取得所需的准确天气。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "实时且准确的本地天气在网站和应用显示一致，但都藏在多个难以找到的页面之后。",
+          "outcome": "counterexample",
+          "rationale": "三个子目标均能兑现，受访者仍要费力找到信息。状态准确与一致未消除访问上的困难。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "relation",
+      "target_id": "R018",
+      "message": "小时级与即时更新是否需要并用，以及哪些情境需要到即时？"
+    },
+    {
+      "target_type": "group",
+      "target_id": "RG001",
+      "message": "日常和出行的天气辅助规划还有哪些用途需单独覆盖？"
+    },
+    {
+      "target_type": "group",
+      "target_id": "RG002",
+      "message": "整周预报、活动安排和购票之外，哪些受天气影响的行程决定也要满足？"
+    },
+    {
+      "target_type": "group",
+      "target_id": "RG003",
+      "message": "在警报已发送时，如何知道受访者确实获知了相应天气？"
+    },
+    {
+      "target_type": "group",
+      "target_id": "RG004",
+      "message": "除准确和一致之外，怎样判断取得准确天气信息足够方便？"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R001",
+      "source_id": "G002",
+      "target_id": "G001",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "日常决定当天的穿着"
+      ],
+      "assumptions": [],
+      "rationale": "选择日常穿着是受访者直接列明的、用天气信息作计划的具体对象。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T007",
+          "quote": "it's either to plan what I have to wear on a particular day or plan my outdoor activities. or just plan my trip or something.",
+          "role": "basis",
+          "start_char": 999,
+          "end_char": 1124
+        },
+        {
+          "source_id": "DOC010:T037",
+          "quote": "No, no, I use it daily. To decide what I wear, what I carry out.",
+          "role": "basis",
+          "start_char": 6817,
+          "end_char": 6881
+        }
+      ]
+    },
+    {
+      "relation_id": "R002",
+      "source_id": "G003",
+      "target_id": "G001",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "天气会影响户外活动安排"
+      ],
+      "assumptions": [],
+      "rationale": "受访者在说明天气应用为何有用时，把户外活动规划列为这一用途的具体场景。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T007",
+          "quote": "it's either to plan what I have to wear on a particular day or plan my outdoor activities. or just plan my trip or something.",
+          "role": "basis",
+          "start_char": 999,
+          "end_char": 1124
+        },
+        {
+          "source_id": "DOC010:T017",
+          "quote": "what kind of outdoor activities I can plan with my friends before, you know. Take like buying tickets for some stuff, I guess.",
+          "role": "basis",
+          "start_char": 2810,
+          "end_char": 2936
+        }
+      ]
+    },
+    {
+      "relation_id": "R003",
+      "source_id": "G004",
+      "target_id": "G001",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "规划一次旅行"
+      ],
+      "assumptions": [],
+      "rationale": "旅行规划属于受访者明确给出的天气辅助规划对象。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T007",
+          "quote": "it's either to plan what I have to wear on a particular day or plan my outdoor activities. or just plan my trip or something.",
+          "role": "basis",
+          "start_char": 999,
+          "end_char": 1124
+        },
+        {
+          "source_id": "DOC010:T019",
+          "quote": "if I have to plan a trip. I would check whether for entire week. Yes, because I have, as I said, like, I have to plan activities, and I have to buy ticket for tickets for those activities.",
+          "role": "basis",
+          "start_char": 3569,
+          "end_char": 3757
+        }
+      ]
+    },
+    {
+      "relation_id": "R004",
+      "source_id": "G005",
+      "target_id": "G001",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "日常外出准备中决定应携带的东西"
+      ],
+      "assumptions": [],
+      "rationale": "以天气决定随身物品是日常规划的具体决定。原文把它放在每天使用天气信息的语境。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T007",
+          "quote": "it's either to plan what I have to wear on a particular day or plan my outdoor activities. or just plan my trip or something.",
+          "role": "basis",
+          "start_char": 999,
+          "end_char": 1124
+        },
+        {
+          "source_id": "DOC010:T037",
+          "quote": "No, no, I use it daily. To decide what I wear, what I carry out.",
+          "role": "basis",
+          "start_char": 6817,
+          "end_char": 6881
+        }
+      ]
+    },
+    {
+      "relation_id": "R005",
+      "source_id": "G025",
+      "target_id": "G001",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "临时外出且天气影响出行方式选择"
+      ],
+      "assumptions": [],
+      "rationale": "购物出门前从步行和公交中作天气相关选择，是一般日常和出行规划的具体实例。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T007",
+          "quote": "it's either to plan what I have to wear on a particular day or plan my outdoor activities. or just plan my trip or something.",
+          "role": "basis",
+          "start_char": 999,
+          "end_char": 1124
+        },
+        {
+          "source_id": "DOC010:T051",
+          "quote": "I had to make this make this decision to whether walk to the grocery store or take a bus.",
+          "role": "basis",
+          "start_char": 9460,
+          "end_char": 9549
+        },
+        {
+          "source_id": "DOC010:T051",
+          "quote": "I thought I should just walk because the weather app said like, it's not gonna rain in like next 10Â min. But then it started raining and I got wet.",
+          "role": "basis",
+          "start_char": 9597,
+          "end_char": 9745
+        }
+      ]
+    },
+    {
+      "relation_id": "R006",
+      "source_id": "G010",
+      "target_id": "G002",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "日常决定当天穿着"
+      ],
+      "assumptions": [],
+      "rationale": "受访者直接说查日常预报以决定穿着，查天气是该情境所采用的方式。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T037",
+          "quote": "No, no, I use it daily. To decide what I wear, what I carry out.",
+          "role": "basis",
+          "start_char": 6817,
+          "end_char": 6881
+        }
+      ]
+    },
+    {
+      "relation_id": "R007",
+      "source_id": "G010",
+      "target_id": "G005",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "日常决定外出随身物品"
+      ],
+      "assumptions": [],
+      "rationale": "受访者将每天查询天气作为决定带什么的直接途径。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T037",
+          "quote": "No, no, I use it daily. To decide what I wear, what I carry out.",
+          "role": "basis",
+          "start_char": 6817,
+          "end_char": 6881
+        }
+      ]
+    },
+    {
+      "relation_id": "R008",
+      "source_id": "G008",
+      "target_id": "G004",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "有一次旅行待规划"
+      ],
+      "assumptions": [],
+      "rationale": "受访者明确用旅行前查看整周天气作为规划旅行的方式之一。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T017",
+          "quote": "which where I have not been before. So I have to look up the information like, what's the weather there is like",
+          "role": "basis",
+          "start_char": 2693,
+          "end_char": 2804
+        },
+        {
+          "source_id": "DOC010:T019",
+          "quote": "if I have to plan a trip. I would check whether for entire week. Yes, because I have, as I said, like, I have to plan activities, and I have to buy ticket for tickets for those activities.",
+          "role": "basis",
+          "start_char": 3569,
+          "end_char": 3757
+        }
+      ]
+    },
+    {
+      "relation_id": "R009",
+      "source_id": "G008",
+      "target_id": "G003",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "为同一次旅行事先安排受天气影响的户外活动"
+      ],
+      "assumptions": [],
+      "rationale": "整周查询服务于旅行活动规划，目的地场景中具体包括与朋友参加的户外活动。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T017",
+          "quote": "which where I have not been before. So I have to look up the information like, what's the weather there is like",
+          "role": "basis",
+          "start_char": 2693,
+          "end_char": 2804
+        },
+        {
+          "source_id": "DOC010:T017",
+          "quote": "what kind of outdoor activities I can plan with my friends before, you know. Take like buying tickets for some stuff, I guess.",
+          "role": "basis",
+          "start_char": 2810,
+          "end_char": 2936
+        },
+        {
+          "source_id": "DOC010:T019",
+          "quote": "if I have to plan a trip. I would check whether for entire week. Yes, because I have, as I said, like, I have to plan activities, and I have to buy ticket for tickets for those activities.",
+          "role": "basis",
+          "start_char": 3569,
+          "end_char": 3757
+        }
+      ]
+    },
+    {
+      "relation_id": "R010",
+      "source_id": "G008",
+      "target_id": "G009",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "旅行中有待判断是否买票的活动"
+      ],
+      "assumptions": [],
+      "rationale": "受访者把整周查询说明为判断是否购买活动票时的天气信息取得方式，雨冷会影响具体购票决定。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T019",
+          "quote": "if I have to plan a trip. I would check whether for entire week. Yes, because I have, as I said, like, I have to plan activities, and I have to buy ticket for tickets for those activities.",
+          "role": "basis",
+          "start_char": 3569,
+          "end_char": 3757
+        },
+        {
+          "source_id": "DOC010:T021",
+          "quote": "it's very annoying when it's rain or when it's very cold. So there's no point in buying tickets at that point.",
+          "role": "basis",
+          "start_char": 3984,
+          "end_char": 4094
+        }
+      ]
+    },
+    {
+      "relation_id": "R011",
+      "source_id": "G016",
+      "target_id": "G013",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "应用发出对受访者所在地和有关时段适用的极端天气警报"
+      ],
+      "assumptions": [],
+      "rationale": "受访者先说气象应用中的极端天气信息重要，继而期望应用发通知或警报。通知是应用告知极端天气的途径。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T035",
+          "quote": "extreme weather conditions are really important, like thunderstorm or flood flooding conditions that are really important. Because if I see those kind of things. On my web app. I just like postpone the entire event and don't. Don't go out at all.",
+          "role": "basis",
+          "start_char": 6336,
+          "end_char": 6582
+        },
+        {
+          "source_id": "DOC010:T039",
+          "quote": "for extreme conditions, I'm just expecting, you know, the weather app to give me notifications or alert, because usually I do get those notifications through email or or through a text message from county itself, or sometimes whether apps, I guess.",
+          "role": "basis",
+          "start_char": 7335,
+          "end_char": 7583
+        }
+      ]
+    },
+    {
+      "relation_id": "R012",
+      "source_id": "G026",
+      "target_id": "G021",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "应用所显示的当前雨况与实际观察不符"
+      ],
+      "assumptions": [],
+      "rationale": "受访者实际利用窗外状况和网站核对当时是否下雨，以确认可疑天气信息。适用范围为该核对情境。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T057",
+          "quote": "when I like, watch outside from my window, it's not raining at all. But then I go on the website and see. Oh, the weather like it's not raining, but in the app itself is showing it's raining.",
+          "role": "basis",
+          "start_char": 10805,
+          "end_char": 10996
+        },
+        {
+          "source_id": "DOC010:T060",
+          "quote": "it shouldn't be hard for you to get the accurate information. It should be consistent. All platforms.",
+          "role": "basis",
+          "start_char": 11202,
+          "end_char": 11303
+        },
+        {
+          "source_id": "DOC010:T061",
+          "quote": "Yes, yes.",
+          "role": "basis",
+          "start_char": 11324,
+          "end_char": 11333
+        }
+      ]
+    },
+    {
+      "relation_id": "R013",
+      "source_id": "G006",
+      "target_id": "G007",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "在起床后的首轮语音查询没有取得所需天气或细节时"
+      ],
+      "assumptions": [],
+      "rationale": "实际流程先询问 Siri 或 AI 助手，再打开应用查所需信息。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T013",
+          "quote": "when I wake up, I usually ask Siri or AI assistant for the weather information. And usually it's helpful, but sometimes I guess it. The the thing doesn't work. So I have to open the app itself and look information there.",
+          "role": "basis",
+          "start_char": 1676,
+          "end_char": 1896
+        },
+        {
+          "source_id": "DOC010:T014",
+          "quote": "But if you don't get the answer that you want or detailed information, you go to the app.",
+          "role": "basis",
+          "start_char": 2226,
+          "end_char": 2315
+        },
+        {
+          "source_id": "DOC010:T015",
+          "quote": "Yes.",
+          "role": "basis",
+          "start_char": 2353,
+          "end_char": 2357
+        }
+      ]
+    },
+    {
+      "relation_id": "R014",
+      "source_id": "G008",
+      "target_id": "G009",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "提前规划一次旅行且有待决定是否购票的活动"
+      ],
+      "assumptions": [],
+      "rationale": "参加活动购票前先查天气。整周查询是旅行问答中说明的先行信息准备。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T017",
+          "quote": "what kind of outdoor activities I can plan with my friends before, you know. Take like buying tickets for some stuff, I guess.",
+          "role": "basis",
+          "start_char": 2810,
+          "end_char": 2936
+        },
+        {
+          "source_id": "DOC010:T019",
+          "quote": "if I have to plan a trip. I would check whether for entire week. Yes, because I have, as I said, like, I have to plan activities, and I have to buy ticket for tickets for those activities.",
+          "role": "basis",
+          "start_char": 3569,
+          "end_char": 3757
+        }
+      ]
+    },
+    {
+      "relation_id": "R015",
+      "source_id": "G013",
+      "target_id": "G014",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "查到极端天气且已有拟举行的活动"
+      ],
+      "assumptions": [],
+      "rationale": "看到应用中的极端状况在先，推迟活动的决定随之发生。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T035",
+          "quote": "extreme weather conditions are really important, like thunderstorm or flood flooding conditions that are really important. Because if I see those kind of things. On my web app. I just like postpone the entire event and don't. Don't go out at all.",
+          "role": "basis",
+          "start_char": 6336,
+          "end_char": 6582
+        }
+      ]
+    },
+    {
+      "relation_id": "R016",
+      "source_id": "G013",
+      "target_id": "G015",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "应用显示受访者所关注的极端天气"
+      ],
+      "assumptions": [],
+      "rationale": "受访者描述先看到极端天气，再决定避免外出。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T035",
+          "quote": "extreme weather conditions are really important, like thunderstorm or flood flooding conditions that are really important. Because if I see those kind of things. On my web app. I just like postpone the entire event and don't. Don't go out at all.",
+          "role": "basis",
+          "start_char": 6336,
+          "end_char": 6582
+        }
+      ]
+    },
+    {
+      "relation_id": "R017",
+      "source_id": "G018",
+      "target_id": "G020",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "持续降雨期间，频繁通知包含雨况变化"
+      ],
+      "assumptions": [],
+      "rationale": "降雨停止或仍在进行等进展更常送达，有助于接近受访者在不利天气时要及时获知变化的意图。原文未给出送达延迟。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T049",
+          "quote": "when there's like a rain like ongoing rain, for that I have like a frequent notifications like when it's stopping, when it's adding like when it's going",
+          "role": "basis",
+          "start_char": 8822,
+          "end_char": 8974
+        },
+        {
+          "source_id": "DOC010:T051",
+          "quote": "I would like emphasize that real time updates are very important.",
+          "role": "basis",
+          "start_char": 9751,
+          "end_char": 9816
+        },
+        {
+          "source_id": "DOC010:T066",
+          "quote": "for unfavorable weather conditions, you want instant updates, but otherwise just regular weekly or daily updates are good enough.",
+          "role": "basis",
+          "start_char": 12071,
+          "end_char": 12200
+        },
+        {
+          "source_id": "DOC010:T067",
+          "quote": "Yes.",
+          "role": "basis",
+          "start_char": 12221,
+          "end_char": 12225
+        }
+      ]
+    },
+    {
+      "relation_id": "R018",
+      "source_id": "G019",
+      "target_id": "G020",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [
+        "极端天气或关注是否下雨时"
+      ],
+      "assumptions": [
+        "小时级为即时状态信息的补充时，可能减少两次查询间的信息空档。"
+      ],
+      "rationale": "受访者同时提到小时级和即时更新，材料未交代两者怎样组合或替代，补充作用待确认。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T063",
+          "quote": "hourly, updates are important for extreme conditions when it's raining and not raining.",
+          "role": "basis",
+          "start_char": 11654,
+          "end_char": 11741
+        },
+        {
+          "source_id": "DOC010:T066",
+          "quote": "for unfavorable weather conditions, you want instant updates, but otherwise just regular weekly or daily updates are good enough.",
+          "role": "basis",
+          "start_char": 12071,
+          "end_char": 12200
+        },
+        {
+          "source_id": "DOC010:T067",
+          "quote": "Yes.",
+          "role": "basis",
+          "start_char": 12221,
+          "end_char": 12225
+        }
+      ]
+    },
+    {
+      "relation_id": "R019",
+      "source_id": "G020",
+      "target_id": "G021",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "当前降雨状态因应用更新滞后而显示错误时"
+      ],
+      "assumptions": [],
+      "rationale": "更新及时能够减少旧状态继续显示，从而帮助获得符合当前情况的天气。短时预测本身的精度还有其他影响因素。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T057",
+          "quote": "with the apps is they don't show you they don't get updates often.",
+          "role": "basis",
+          "start_char": 10674,
+          "end_char": 10740
+        },
+        {
+          "source_id": "DOC010:T057",
+          "quote": "when I like, watch outside from my window, it's not raining at all. But then I go on the website and see. Oh, the weather like it's not raining, but in the app itself is showing it's raining.",
+          "role": "basis",
+          "start_char": 10805,
+          "end_char": 10996
+        },
+        {
+          "source_id": "DOC010:T060",
+          "quote": "it shouldn't be hard for you to get the accurate information. It should be consistent. All platforms.",
+          "role": "basis",
+          "start_char": 11202,
+          "end_char": 11303
+        },
+        {
+          "source_id": "DOC010:T061",
+          "quote": "Yes, yes.",
+          "role": "basis",
+          "start_char": 11324,
+          "end_char": 11333
+        }
+      ]
+    },
+    {
+      "relation_id": "R020",
+      "source_id": "G024",
+      "target_id": "G022",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "受访者需要可用的准确天气信息，跨端不一致是一次额外核对的原因"
+      ],
+      "assumptions": [
+        "两端一致的信息仍须足够可信才可用于决策。"
+      ],
+      "rationale": "应用和网站内容一致可减少受访者因两端显示不符而需核对的一个负担。其他访问条件仍可能影响获取难度。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T057",
+          "quote": "when I like, watch outside from my window, it's not raining at all. But then I go on the website and see. Oh, the weather like it's not raining, but in the app itself is showing it's raining.",
+          "role": "basis",
+          "start_char": 10805,
+          "end_char": 10996
+        },
+        {
+          "source_id": "DOC010:T060",
+          "quote": "it shouldn't be hard for you to get the accurate information. It should be consistent. All platforms.",
+          "role": "basis",
+          "start_char": 11202,
+          "end_char": 11303
+        },
+        {
+          "source_id": "DOC010:T061",
+          "quote": "Yes, yes.",
+          "role": "basis",
+          "start_char": 11324,
+          "end_char": 11333
+        },
+        {
+          "source_id": "DOC010:T071",
+          "quote": "So no ads, real time updates and should be consistent across all the platforms.",
+          "role": "basis",
+          "start_char": 13103,
+          "end_char": 13182
+        }
+      ]
+    },
+    {
+      "relation_id": "R021",
+      "source_id": "G020",
+      "target_id": "G025",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "临出门时天气会影响步行或乘车之类的选择"
+      ],
+      "assumptions": [],
+      "rationale": "受访者以临时外出因雨况判断出错为例强调实时信息，较新的更新有助于这个决定。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T051",
+          "quote": "I had to make this make this decision to whether walk to the grocery store or take a bus.",
+          "role": "basis",
+          "start_char": 9460,
+          "end_char": 9549
+        },
+        {
+          "source_id": "DOC010:T051",
+          "quote": "I thought I should just walk because the weather app said like, it's not gonna rain in like next 10Â min. But then it started raining and I got wet.",
+          "role": "basis",
+          "start_char": 9597,
+          "end_char": 9745
+        },
+        {
+          "source_id": "DOC010:T051",
+          "quote": "I would like emphasize that real time updates are very important.",
+          "role": "basis",
+          "start_char": 9751,
+          "end_char": 9816
+        }
+      ]
+    },
+    {
+      "relation_id": "R022",
+      "source_id": "G021",
+      "target_id": "G025",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "短时降雨信息用于选择外出方式"
+      ],
+      "assumptions": [],
+      "rationale": "较准确的短时雨况能降低基于误报作出方式选择的风险。出行方式仍受可用选项等条件影响。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T051",
+          "quote": "I had to make this make this decision to whether walk to the grocery store or take a bus.",
+          "role": "basis",
+          "start_char": 9460,
+          "end_char": 9549
+        },
+        {
+          "source_id": "DOC010:T051",
+          "quote": "I thought I should just walk because the weather app said like, it's not gonna rain in like next 10Â min. But then it started raining and I got wet.",
+          "role": "basis",
+          "start_char": 9597,
+          "end_char": 9745
+        },
+        {
+          "source_id": "DOC010:T054",
+          "quote": "Did it not give you the accurate information when you were going out.",
+          "role": "basis",
+          "start_char": 10016,
+          "end_char": 10085
+        },
+        {
+          "source_id": "DOC010:T055",
+          "quote": "Yes, yes",
+          "role": "basis",
+          "start_char": 10106,
+          "end_char": 10114
+        }
+      ]
+    },
+    {
+      "relation_id": "R023",
+      "source_id": "G003",
+      "target_id": "G004",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "目的地的户外活动是这次旅行行程的一部分"
+      ],
+      "assumptions": [],
+      "rationale": "安排与朋友参加的户外活动有助于旅行计划。活动安排本身无法涵盖整个行程。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T007",
+          "quote": "it's either to plan what I have to wear on a particular day or plan my outdoor activities. or just plan my trip or something.",
+          "role": "basis",
+          "start_char": 999,
+          "end_char": 1124
+        },
+        {
+          "source_id": "DOC010:T017",
+          "quote": "which where I have not been before. So I have to look up the information like, what's the weather there is like",
+          "role": "basis",
+          "start_char": 2693,
+          "end_char": 2804
+        },
+        {
+          "source_id": "DOC010:T017",
+          "quote": "what kind of outdoor activities I can plan with my friends before, you know. Take like buying tickets for some stuff, I guess.",
+          "role": "basis",
+          "start_char": 2810,
+          "end_char": 2936
+        },
+        {
+          "source_id": "DOC010:T019",
+          "quote": "if I have to plan a trip. I would check whether for entire week. Yes, because I have, as I said, like, I have to plan activities, and I have to buy ticket for tickets for those activities.",
+          "role": "basis",
+          "start_char": 3569,
+          "end_char": 3757
+        }
+      ]
+    },
+    {
+      "relation_id": "R024",
+      "source_id": "G024",
+      "target_id": "G021",
+      "type": "specialization",
+      "status": "rejected",
+      "conditions": [
+        "比较同一地点、时点的天气信息在应用和网站的显示"
+      ],
+      "assumptions": [],
+      "rationale": "跨端一致判断的是多个渠道是否相符，准确判断的是内容是否与实际状况相符。多个渠道可以一致地显示错误天气。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T057",
+          "quote": "when I like, watch outside from my window, it's not raining at all. But then I go on the website and see. Oh, the weather like it's not raining, but in the app itself is showing it's raining.",
+          "role": "basis",
+          "start_char": 10805,
+          "end_char": 10996
+        },
+        {
+          "source_id": "DOC010:T060",
+          "quote": "it shouldn't be hard for you to get the accurate information. It should be consistent. All platforms.",
+          "role": "basis",
+          "start_char": 11202,
+          "end_char": 11303
+        },
+        {
+          "source_id": "DOC010:T061",
+          "quote": "Yes, yes.",
+          "role": "basis",
+          "start_char": 11324,
+          "end_char": 11333
+        }
+      ]
+    },
+    {
+      "relation_id": "R025",
+      "source_id": "G018",
+      "target_id": "G016",
+      "type": "specialization",
+      "status": "rejected",
+      "conditions": [
+        "持续降雨期间，是否同时满足极端天气条件未定"
+      ],
+      "assumptions": [],
+      "rationale": "频繁通报降雨进展与极端天气告警有不同触发和结果。普通降雨通知仍满足降雨进展目标，却未进入极端情况。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T049",
+          "quote": "when there's like a rain like ongoing rain, for that I have like a frequent notifications like when it's stopping, when it's adding like when it's going",
+          "role": "basis",
+          "start_char": 8822,
+          "end_char": 8974
+        },
+        {
+          "source_id": "DOC010:T039",
+          "quote": "for extreme conditions, I'm just expecting, you know, the weather app to give me notifications or alert, because usually I do get those notifications through email or or through a text message from county itself, or sometimes whether apps, I guess.",
+          "role": "basis",
+          "start_char": 7335,
+          "end_char": 7583
+        }
+      ]
+    }
+  ],
+  "reassessments": [],
+  "relation_review": {
+    "status": "checked_relations_found",
+    "checked_scope": [
+      "specialization：核对总规划目的和日常、出行具体用途，以及降雨进展与极端告警、跨端一致与准确性的边界。",
+      "operationalization：核对日常查询、旅行预报、极端告警和窗外与网站回查服务的实际目的及适用条件。",
+      "contribution：核对雨况更新频率、跨端一致和准确性对临出门决定及获取负担的作用。",
+      "precedes：核对语音后转查、购票前预报、获知极端天气后行动的问答顺序。"
+    ],
+    "reason": "依据明确问答、回指和共享情境检查目标的实际结果、方向及条件。留存有依据的联系、小时级与即时更新的待确认贡献，以及已评估的两项具体化否定判断。"
+  }
+}

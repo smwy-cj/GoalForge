@@ -1,0 +1,204 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "ab9d56d31e652a0db50771e4315cd05ea110da3497a5ebdb31334596866cdc9f",
+    "judgments_sha256": "d4e4f7b926f808c928cb0b5cb7f95d8276a764fe55e0c3f6ed6873b6ab429e88"
+  },
+  "groups": [
+    {
+      "group_id": "GR1",
+      "parent_id": "G001",
+      "child_ids": [
+        "G007",
+        "G005"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "原文把异步协作描述为“看板建 issue 规划分工 + PR 经同伴评审后合并”。正常情形下两者共同覆盖“计划分工—评审合入”的闭环，但异常情形（截止前无人可评审、单人开发）暴露缺口，故不主张充分成立，保留为候选组。",
+      "assumptions": [
+        "团队规模大于一人且成员按约定参与评审",
+        "代码改动经 PR 合入主仓库"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC011:T101",
+          "quote": "So we decided that we were going to develop asynchronously, and we did so through githubs. We set up our project boards to make issues to plan out the development process.",
+          "role": "basis"
+        }
+      ],
+      "relation_ids": [
+        "R2",
+        "R6"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "三人课程小组：backlog 会议确定指派，各自在分支开发，PR 由同伴评审通过后合并。",
+          "outcome": "supports",
+          "rationale": "该场景下计划分工（G007）与评审把关（G005）共同覆盖了原文描述的协作闭环，协作可持续推进。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "截止前所有同伴离线，no one available to review；PR 停留在待评审状态无法合并。",
+          "outcome": "counterexample",
+          "rationale": "此时 G005 无法满足，仅靠 G007 的规划分工也不能让改动合入，说明两子目标并非在所有情形下共同充分，需替代机制（自审后补评审、紧急合入流程等）而原文未说明。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "group",
+      "target_id": "GR1",
+      "message": "当协作者无法及时评审时，异步协作是否需要替代的合入机制（自审后补评审、临时放宽评审等）？原文未说明，故该组仅作候选。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G013",
+      "message": "AI 辅助评审是应在无协作者的单独开发场景替代人工互评，还是仅作为额外反馈来源？原文只说明“另一来源的反馈”。"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R1",
+      "message": "除评审外，主仓库安全是否还依赖分支隔离与权限设置？原文未展开，贡献关系不宜视为充分。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC011-goal-model",
+      "message": "访谈以描述既有使用习惯为主，多个目标（G007、G008、G009）是实践或偏好而非明确需求，采纳状态需人工确认。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G005",
+      "target_id": "G004",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "合入主仓库需经过协作者评审"
+      ],
+      "assumptions": [],
+      "rationale": "互相评审是原文所说的让主仓库免受未审代码影响的“great way”；评审帮助把关但不等于保证（分支权限、绕过流程等情形另计）。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC011:T083",
+          "quote": "it's a great way to make sure that the main repository stays safe from unknown code changes before they are reviewed by others.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G007",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "团队采用共享项目看板与 backlog"
+      ],
+      "assumptions": [],
+      "rationale": "用看板建 issue 规划并分配任务，为异步协作提供分工与可领取的工作单元，帮助协作推进，但不单独构成全部协作方式。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC011:T101",
+          "quote": "We set up our project boards to make issues to plan out the development process.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G008",
+      "target_id": "G007",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "项目看板已关联到对应仓库",
+        "PR 描述中使用 resolves #issue 关键字"
+      ],
+      "assumptions": [],
+      "rationale": "PR 与 issue 关联让合并后看板状态自动更新，减少人工维护看板的工作量，帮助规划与跟踪。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC011:T069",
+          "quote": "So then, when that port request is merged, the Kanban board would automatically reflect that.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R4",
+      "source_id": "G009",
+      "target_id": "G005",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "与协作者一起工作时"
+      ],
+      "assumptions": [],
+      "rationale": "增量推送的明确理由就是给协作者更少的评审内容并保持流程顺畅，直接帮助互相评审这件事可执行。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC011:T043",
+          "quote": "I personally prefer to do it incrementally, because it.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC011:T045",
+          "quote": "It provides less content for my collaborators to have to review. and it keeps a more flowing process.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R5",
+      "source_id": "G011",
+      "target_id": "G006",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "仓库存在分支创建与合并的历史"
+      ],
+      "assumptions": [],
+      "rationale": "原文认为现有提交历史只是线性堆叠、不能给出精确的仓库历史，可视化映射因此帮助历史追踪，属于帮助而非充分保证。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC011:T087",
+          "quote": "Doesn't give like a an exact history of the repository because of visual mapping.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R6",
+      "source_id": "G005",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "协作双方都参与代码评审"
+      ],
+      "assumptions": [],
+      "rationale": "原文把互相评审放在“people collaborate on my code”的语境里，说明评审是协作的一环并帮助协作进行，但不构成协作的全部内容。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC011:T107",
+          "quote": "In terms of like having people collaborate on my code. I want to ensure that I review their code.",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

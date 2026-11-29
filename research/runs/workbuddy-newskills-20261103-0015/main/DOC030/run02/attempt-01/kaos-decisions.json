@@ -1,0 +1,297 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "8b2942c9ded1d8980ffcd2a4dea37bb59b719830361d34074fdf4ac942c393f6",
+    "judgments_sha256": "54ff11ef5176d90798450c7f3948a7f8e9a3019441640cbddd949206b3236399"
+  },
+  "groups": [
+    {
+      "group_id": "GR1",
+      "parent_id": "G005",
+      "child_ids": [
+        "G009",
+        "G022"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "候选组：以“按分类设里程碑练完该分类”与“只挑该分类中未做过的题”共同满足“练完 NeetCode 面试高频清单”。流程语义上二者缺一不可（不做未做题就到不了清单末尾，不按分类就无法对应清单结构），但 G009 只承诺“选中的分类”，未承诺覆盖清单全部分类，且清单会随平台更新，原文未声称这组子目标足以覆盖 G005，故不判 supported/complete。",
+      "assumptions": [
+        "NeetCode 清单按分类组织，每类约 10 题（受访者自述）",
+        "清单内容相对稳定"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC030:T011",
+          "quote": "I basically just set a milestone that I want to finish all the array questions in this category in the neetcode",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC030:T025",
+          "quote": "I will try to find one that I haven't complete to to practice it",
+          "role": "basis"
+        }
+      ],
+      "relation_ids": [
+        "R9"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "他选定某一分类，只挑其中未打勾的题逐题做完，直到该分类全部完成。",
+          "outcome": "supports",
+          "rationale": "在这条路径上，两个子目标确实共同推进父目标：分类完成即清单中该部分被练完。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "他只练自己感兴趣的少数分类（如数组、树），或 NeetCode 清单新增了分类而他未跟进。",
+          "outcome": "unknown",
+          "rationale": "此时子目标仍可分别满足，但父目标（练完面试高频清单）未被覆盖，说明组不保证充分；原文未说明是否要求覆盖所有分类。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "group",
+      "target_id": "GR1",
+      "message": "GR1 判为 proposed/partial：G009 只覆盖“选中的分类”，异常场景（只练少数分类、清单新增分类）下无法覆盖 G005 的全部面试高频题。是否应把“覆盖清单所有分类”明确为要求，或承认该组只覆盖部分清单？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G017",
+      "message": "时间目标原文两处不一致：T019 说 medium/hard 20–40 分钟，T029 说 medium 20–30、hard 20–40。G017 保留 20–40，G026 保留 20–30；请确认这是“练习预算”与“测量目标”的有意差别，还是同一目标的不同回忆。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G024",
+      "message": "“小修后可立即重交”由 T027 的抱怨推断；原文未说明他要求取消冷却，还是只要求等待更短。平台侧是否真应取消该限制未知。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G025",
+      "message": "“performance 应反映代码质量”中 performance 的具体口径（运行时长分位？内存？）与验收方式原文未定义，仅能确认他反对同码掉分与“只说明算法最优”。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G007",
+      "message": "是否把“拿到工作”作为模型根目标？原文只把它称为练题的主要目的，未涵盖简历、面试表现等求职全过程，作为根目标会暗示其覆盖全部求职需求。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G032",
+      "message": "“不参加正式比赛”被并入 G032 作为方式/条件；若它其实是独立偏好（避免限时压力），需拆为单独目标并另判联系。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC030-goal-model",
+      "message": "已检查但无充分依据的精化候选（逐条记录，未省略该阶段）：(1) 以 G007 为父、以 G001/G005/G004/G033 等练习目标为子——求职还取决于简历、面试表现等外部条件，原文未声称这些练习共同充分，判不成立；(2) 以 G005 为父、以 G019/G020/G021 为子——这三者是练习方式/难度择配，不是覆盖清单的必要组成，原文无“缺一不可”依据，判不成立；(3) 以 G008 为父、以 G011/G016 为子——保持手感与回看不遗忘只是可能有帮助，原文未声称共同充分，判不成立；(4) G032 与 G033 曾考虑父子或精化——实为同一练习动作与其评价指标，属指标用途而非层级展开，不建组；(5) G024/G025 与 G023——属对平台行为的改进诉求，不是 G023 的组成，不建组。以上均因缺乏显式自述或流程语义上的缺一不可而保留为普通联系或独立目标。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G001",
+      "target_id": "G007",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "该联系只表明有帮助，不表明充分。"
+      ],
+      "rationale": "公司面试题取自 LeetCode，练该平台的题直接服务于拿到工作这一目的；原文未说仅此即可拿到工作。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC030:T003",
+          "quote": "all the companies take questions or variations of the questions from the leetcode",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G005",
+      "target_id": "G007",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "“面试更常考”是受访者判断，未独立验证。"
+      ],
+      "rationale": "NeetCode 清单题目在面试中更常出现，练清单有助于面试表现，从而服务于求职。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC030:T007",
+          "quote": "these questions are more popular in in the job interviews. So I use needcode for this purpose",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G004",
+      "target_id": "G007",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "朋友被问到的题不必然再次出现。"
+      ],
+      "rationale": "练朋友刚被问到的原题，直接提高面试准备度；对拿到工作的帮助是部分贡献。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC030:T005",
+          "quote": "so I can be more prepared for my interviews",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R4",
+      "source_id": "G003",
+      "target_id": "G015",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "假设他能读到对应题目的讲解。"
+      ],
+      "rationale": "找 GeeksForGeeks 上逐步讲算法的题解，是实现“理解题解并重试”这一目的的具体方式；方式不保证理解必然发生。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC030:T003",
+          "quote": "I mainly use it to find find a like more explained solution because on the leetcode platform, like the solutions are told, and the descriptions are not really helpful",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R5",
+      "source_id": "G018",
+      "target_id": "G017",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "超时后多练同类题，有助于下次落在难度对应的时间目标内；原文明确说“so I can do better next time”。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC030:T019",
+          "quote": "I will just try to practice more on this category of questions, so I can do better next time",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R6",
+      "source_id": "G029",
+      "target_id": "G017",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "平台推荐用时的口径（如是否按官方难度平均）未知。"
+      ],
+      "rationale": "平台给出每题推荐用时，可校准他自设的难度时间目标（原文说他自己的 20-30 分钟只是个人标准，想看平台方的看法）。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC030:T031",
+          "quote": "I want to see, like what the legal people think, that how much time it should be on solving",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R7",
+      "source_id": "G030",
+      "target_id": "G031",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "信心来源不止题量，原文未称其为唯一来源。"
+      ],
+      "rationale": "看到累计完成题量带来信心，直接支持面试中更自信、不紧张；原文用“it really gives me confidence”连接。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC030:T033",
+          "quote": "I have, like 200 questions done like it really gives me confidence",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R8",
+      "source_id": "G027",
+      "target_id": "G023",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "未声称更多用例即可保证通过。"
+      ],
+      "rationale": "初始测试用例更多更全，能在提交前就朝正确方向写并推断遗漏，从而支持“提交并检查通过”这一动作；原文说现在必须提交才能发现失败用例。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC030:T031",
+          "quote": "we need to submit to to get like a test case that we don't pass",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R9",
+      "source_id": "G009",
+      "target_id": "G005",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "若只完成部分分类，则不覆盖整份清单。"
+      ],
+      "rationale": "按分类设里程碑并逐类练完，正是把 NeetCode 精简清单实际练完的方式；原文说该清单每类约 10 题、他逐类练。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC030:T011",
+          "quote": "the neetcode just gives me like 10 questions. It summarizes all the array questions. So I just practice those questions",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R10",
+      "source_id": "G013",
+      "target_id": "G012",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "当天有可支配的大块时间"
+      ],
+      "assumptions": [
+        "时间块是必要条件而非充分条件。"
+      ],
+      "rationale": "面试前每日练需要当天留出大块无干扰时间，原文以“you need to”表述该必要条件，故时间块对每日练习有支撑作用。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC030:T015",
+          "quote": "you need to like allocate a good chunk of the time for you to sit down and go through the practice go through the problems like more patiently",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

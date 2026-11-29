@@ -1,0 +1,320 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "c24dcd86b57d0efe6b782495887bbd667813e452945ff2bba87e6a4e4158b511",
+    "judgments_sha256": "14b847ba218cf0d123c16d72599ae699295b3fe7414bde696f9b1cb8266d0817"
+  },
+  "groups": [
+    {
+      "group_id": "GR1",
+      "parent_id": "G002",
+      "child_ids": [
+        "G004",
+        "G009",
+        "G011"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "三条连接渠道（打开 app 结识新人、向已知对象发带备注请求、组内建立联系）都服务于扩大职业网络，但原文未声称三者合计足以维持或扩大网络规模，且 T021 已出现请求被忽略的反例，故仅作候选组。",
+      "assumptions": [
+        "连接请求被接受后才计入职业网络",
+        "网络规模还受内容曝光与档案可见度影响，未在原文中说明"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC025:T003",
+          "quote": "Linkedin helped me expand my professional network and stay updated with the industry.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC025:T011",
+          "quote": "And also I can like connect with people within the same group.",
+          "role": "basis"
+        }
+      ],
+      "relation_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "分析假设：求职者每天打开 app 结识新联系人、向熟人发送带备注请求、并在已加入小组内与人建立联系。",
+          "outcome": "supports",
+          "rationale": "三种渠道都会增加已建立的连接数，方向上支持网络扩展；但这只是分析构造的正常场景，不代表充分性已被证明。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "分析假设：对方启用了严格隐私设置，或连接请求被忽略（原文 T021 已描述此类情形）。",
+          "outcome": "counterexample",
+          "rationale": "此情形下三条渠道都可能落空，组无法保证父目标，故保留 proposed/partial 并记录缺口。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "model",
+      "target_id": "DOC025-goal-model",
+      "message": "精化组判断已逐项执行：候选组 G001←{G006,G007} 被否定，因为两条子目标是逐项替代的探索方式（且原文提到多个招聘板），不构成 AND 共同充分；候选组 G012←{G013} 只有单个子目标，无法构成共同充分组；其余目标对（G005/G006、G009/G011、G014/G015）经查无“缺一不可”的原文依据。因此仅保留一个 proposed 组 GR1。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G007",
+      "message": "原文抱怨筛选只能按职位名称或地点（T021），是否应把“可按技能筛选”视为本目标的改进要求，而非仅让 G015 独立存在？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G009",
+      "message": "对隐私设置严格、或不在同一网络的人发送请求可能被忽略（T021），该障碍是否意味着需要补救目标（如改用组内或二度人脉路径）？原文未提出补救方式。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G013",
+      "message": "受访者只说可以按日或按周设置，未说明自己实际选择哪种频率与通知类型，是否需要确认？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G012",
+      "message": "“推荐基于已保存筛选”属受访者信念（I believe），未经验证，是否需要与真实推荐机制核对？"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R3",
+      "message": "组内连接对扩展网络只是贡献而非充分途径，原文未说明组内连接的实际效果，是否需保留待确认？"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G004",
+      "target_id": "G002",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "对象是此前不认识的人"
+      ],
+      "assumptions": [
+        "接受连接的人会进入其职业网络"
+      ],
+      "rationale": "“打开 app 时结识新联系人”是扩大职业网络的一种实现方式，二者在同一段由 because 与 usually want 连接。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC025:T003",
+          "quote": "I usually want to either connect with someone new",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC025:T003",
+          "quote": "Linkedin helped me expand my professional network and stay updated with the industry.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G009",
+      "target_id": "G002",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "对象是已经知道身份的人"
+      ],
+      "assumptions": [
+        "带备注的连接请求被接受后进入其网络"
+      ],
+      "rationale": "向已知对象发送个性化连接请求同样服务于扩大职业网络；原文把网络扩展列为使用原因，发送请求是其具体做法。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC025:T011",
+          "quote": "when I want to connect with someone that I already know who they are, then I'll just tap on the search bar which is located at the top center of the screen.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC025:T003",
+          "quote": "Linkedin helped me expand my professional network and stay updated with the industry.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G011",
+      "target_id": "G002",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "已加入某个小组"
+      ],
+      "assumptions": [
+        "组内成员更可能接受连接"
+      ],
+      "rationale": "在小组内建立联系有助于扩大职业网络，但原文未称其为唯一或充分途径，故记为贡献而非实现方式。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC025:T011",
+          "quote": "And also I can like connect with people within the same group.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC025:T003",
+          "quote": "Linkedin helped me expand my professional network and stay updated with the industry.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R4",
+      "source_id": "G005",
+      "target_id": "G003",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "新闻流中包含行业相关文章"
+      ],
+      "rationale": "阅读新闻流中关于最新技术的文章有助于保持行业更新；原文同时把“保持行业更新”列为使用原因。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC025:T007",
+          "quote": "if something interests me like a shared article on the latest technology",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC025:T003",
+          "quote": "Linkedin helped me expand my professional network and stay updated with the industry.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R5",
+      "source_id": "G006",
+      "target_id": "G001",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "在 LinkedIn app 内浏览"
+      ],
+      "assumptions": [
+        "LinkedIn 属于原文所说的 job boards 之一"
+      ],
+      "rationale": "浏览 app 推送的职位与推荐是“在多个招聘板探索机会”在 LinkedIn 这一具体情境下的实例，范围更窄。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC025:T003",
+          "quote": "or browse the job postings and the job recommendations that I received from the app",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC025:T003",
+          "quote": "But I still like explored the opportunities on various job boards.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R6",
+      "source_id": "G007",
+      "target_id": "G001",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "在 LinkedIn Jobs tab 内按关键词、地点与筛选查找"
+      ],
+      "assumptions": [
+        "LinkedIn 是原文提到的招聘板之一"
+      ],
+      "rationale": "按条件检索特定职位是在某一招聘板上探索机会的具体化，未覆盖全部招聘板。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC025:T005",
+          "quote": "when I want to look for specific jobs on Linkedin, I'll just go to the jobs tab at the bottom of the screen.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC025:T003",
+          "quote": "But I still like explored the opportunities on various job boards.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R7",
+      "source_id": "G012",
+      "target_id": "G006",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "已开启对应搜索的 job alerts"
+      ],
+      "assumptions": [
+        "通知中的列表即其所浏览的推荐来源"
+      ],
+      "rationale": "告警把推荐职位清单推送给用户，直接支持“打开 app 时浏览职位与推荐”，但不等于用户一定会浏览。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC025:T013",
+          "quote": "Then Linkedin will send you notification. With the list of the recommended job postings.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC025:T003",
+          "quote": "or browse the job postings and the job recommendations that I received from the app",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R8",
+      "source_id": "G007",
+      "target_id": "G008",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "原文明确先出搜索结果再点击职位并提交申请，属过程先后，不声称因果或精化。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC025:T005",
+          "quote": "I can just click on any of the job opportunities that I'm interested in",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R9",
+      "source_id": "G010",
+      "target_id": "G011",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "先成为小组成员"
+      ],
+      "assumptions": [],
+      "rationale": "原文以 once I'm a member 引出组内看帖与连接，入会先于组内建立联系。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC025:T011",
+          "quote": "once I'm a member I can see the post from the group.",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

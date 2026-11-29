@@ -1,0 +1,243 @@
+{
+  "goals": [
+    {
+      "id": "C054",
+      "before": {
+        "goal_id": "C054",
+        "statement": "缩短检索研究占用的时间",
+        "actor": "Stakeholder",
+        "conditions": [
+          "顺利时 10–15 分钟，不顺时可到数小时，并分散在数天",
+          "受访者称研究是最大的障碍"
+        ],
+        "origin": "explicit",
+        "inference": null,
+        "support": {
+          "supported_parts": [
+            "T095 说明检索耗时强度与障碍位置",
+            "T149 把更少时间列为迁移条件"
+          ],
+          "unsupported_parts": [],
+          "assumptions": [
+            "把反复陈述的时间成本视为需要改善的目标"
+          ],
+          "reasoning_steps": [
+            "由障碍陈述推出改善方向"
+          ],
+          "label": "inferred",
+          "rationale": "T095 陈述'it ends up being a very time intensive thing'与'The research aspect is the biggest obstacle'，T149 表示若能'spending less time at it'就会迁移平台；原文以抱怨与条件意愿表达，未直接写成'缩短时间'的目标句。"
+        },
+        "evidence_ids": [
+          "E0053",
+          "E0054"
+        ]
+      },
+      "after": {
+        "goal_id": "C054",
+        "statement": "缩短检索研究占用的时间",
+        "actor": "Stakeholder",
+        "conditions": [
+          "顺利时 10–15 分钟，不顺时可到数小时，并分散在数天",
+          "受访者称研究是最大的障碍",
+          "条件：省时诉求随忙碌程度与学习成本变化（T151 'If I'm not busy, I don't mind taking slightly longer'）；不忙时可接受更长检索时间"
+        ],
+        "origin": "explicit",
+        "inference": null,
+        "support": {
+          "supported_parts": [
+            "T095 说明检索耗时强度与障碍位置",
+            "T149 把更少时间列为迁移条件"
+          ],
+          "unsupported_parts": [],
+          "assumptions": [
+            "把反复陈述的时间成本视为需要改善的目标"
+          ],
+          "reasoning_steps": [
+            "由障碍陈述推出改善方向"
+          ],
+          "label": "inferred",
+          "rationale": "T095 陈述'it ends up being a very time intensive thing'与'The research aspect is the biggest obstacle'，T149 表示若能'spending less time at it'就会迁移平台；原文以抱怨与条件意愿表达，未直接写成'缩短时间'的目标句。 修订后 conditions 补入「忙碌程度与学习成本」限定（T151），支持判断不变。"
+        },
+        "evidence_ids": [
+          "E0053",
+          "E0054"
+        ]
+      }
+    },
+    {
+      "id": "C075",
+      "before": {
+        "goal_id": "C075",
+        "statement": "中转衔接时间至少达到该机场最短转机时间（MCT）的 1.5 倍",
+        "actor": "Stakeholder",
+        "conditions": [
+          "MCT 为 IATA 定义的最短转机时间",
+          "有时要求到 2 倍"
+        ],
+        "origin": "explicit",
+        "inference": null,
+        "support": {
+          "supported_parts": [
+            "T123 给出 MCT 的 1.5 倍下限",
+            "T123 补充有时取到 2 倍",
+            "T123 说明 MCT 为 IATA 定义的最短转机时间"
+          ],
+          "unsupported_parts": [],
+          "assumptions": [],
+          "reasoning_steps": [
+            "核对阈值方向为下限而非上限"
+          ],
+          "label": "direct",
+          "rationale": "T123 自述'as long as the I am at least 1.5 x the Mct ... I generally tend to at least go for 1.5 x or 2 x of that for a stopover'，阈值与对象一致。"
+        },
+        "evidence_ids": [
+          "E0016"
+        ]
+      },
+      "after": {
+        "goal_id": "C075",
+        "statement": "中转衔接时间通常取该机场最短转机时间（MCT）的 1.5 至 2 倍",
+        "actor": "Stakeholder",
+        "conditions": [
+          "MCT 为 IATA 定义的最短转机时间",
+          "强度为通常做法（T123 'I generally tend to at least go for 1.5 x or 2 x'），非硬性门槛",
+          "有时取到 2 倍；1.5 倍为常见下限"
+        ],
+        "origin": "explicit",
+        "inference": null,
+        "support": {
+          "supported_parts": [
+            "T123 给出以 MCT 倍数为衔接标准的通常做法",
+            "T123 同时给出 1.5 倍与 2 倍两个取值",
+            "T123 说明 MCT 为 IATA 定义的最短转机时间"
+          ],
+          "unsupported_parts": [],
+          "assumptions": [
+            "「通常」按倾向性做法处理，个别行程可能低于 1.5 倍"
+          ],
+          "reasoning_steps": [
+            "核对强度词 generally tend to 是否被保留",
+            "核对区间上下界是否与原文一致"
+          ],
+          "label": "direct",
+          "rationale": "T123 自述衔接时间通常取 MCT 的 1.5 至 2 倍（'I generally tend to at least go for 1.5 x or 2 x of that for a stopover'）；修订后表述保留「通常」的强度与 1.5–2 倍区间，未把上限截断或升级为硬门槛。"
+        },
+        "evidence_ids": [
+          "E0016"
+        ]
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "R04",
+      "before": {
+        "relation_id": "R04",
+        "source_id": "C075",
+        "target_id": "C069",
+        "type": "specialization",
+        "status": "supported",
+        "conditions": [
+          "仅在有经停的行程中生效"
+        ],
+        "assumptions": [
+          "经停维度属于 C069 所涉行程质量的一部分"
+        ],
+        "rationale": "访问者问行程是否含经停次数后，T123 以 MCT 倍数为答，属「好行程」在经停维度上的具体判断标准。",
+        "evidence_ids": [
+          "K0007"
+        ]
+      },
+      "after": {
+        "relation_id": "R04",
+        "source_id": "C075",
+        "target_id": "C069",
+        "type": "specialization",
+        "status": "supported",
+        "conditions": [
+          "仅在有经停的行程中生效"
+        ],
+        "assumptions": [
+          "经停维度属于 C069 所涉行程质量的一部分"
+        ],
+        "rationale": "访问者问行程是否含经停次数后，T123 以 MCT 倍数为答，属「好行程」在经停维度上的具体判断标准；修订后的 C075 保留「通常取 1.5 至 2 倍」的强度，具体化方向不变。",
+        "evidence_ids": [
+          "K0007"
+        ]
+      }
+    },
+    {
+      "id": "R30",
+      "before": {
+        "relation_id": "R30",
+        "source_id": "C086",
+        "target_id": "C087",
+        "type": "contribution",
+        "status": "supported",
+        "conditions": [],
+        "assumptions": [
+          "该帮助关系为分析性判断，原文未直接把两者并列"
+        ],
+        "rationale": "T147 把数十次检索的负担归因于心理负担与时间双重成本，减少跨站切换可降低操作与心智负担。",
+        "evidence_ids": [
+          "K0034"
+        ]
+      },
+      "after": {
+        "relation_id": "R30",
+        "source_id": "C086",
+        "target_id": "C087",
+        "type": "contribution",
+        "status": "proposed",
+        "conditions": [],
+        "assumptions": [
+          "该帮助关系为分析推断，原文无直接并列表述",
+          "C087 的「心智负担」对应 T147 的 mental load，但未与站点数量挂钩"
+        ],
+        "rationale": "C086（在一处取得全部信息）与 C087（更少操作与心智负担）在原文中分属不同轮次（T137 讲跨站访问，T145/T147 讲界面熟练度与心理负担），原文未把两者并列。减少跨站切换可能降低负担属分析性推断，故降为待确认，不作为有依据的联系。",
+        "evidence_ids": [
+          "K0034"
+        ]
+      }
+    },
+    {
+      "id": "R32",
+      "before": {
+        "relation_id": "R32",
+        "source_id": "C057",
+        "target_id": "C014",
+        "type": "precedes",
+        "status": "supported",
+        "conditions": [
+          "限于两段式检索流程"
+        ],
+        "assumptions": [
+          "C057 为期望能力、C014 为现行做法，顺序按同一叙述判断"
+        ],
+        "rationale": "T031 描述先以宽范围（国家/地区对、邻近机场、候选日期）扫，再对中意城市对或日期细化；属过程先后。",
+        "evidence_ids": [
+          "K0036"
+        ]
+      },
+      "after": {
+        "relation_id": "R32",
+        "source_id": "C057",
+        "target_id": "C014",
+        "type": "precedes",
+        "status": "proposed",
+        "conditions": [
+          "限于两段式检索流程"
+        ],
+        "assumptions": [
+          "顺序线索来自同一轮叙述",
+          "端点层面不同（期望能力 vs 现行做法），需人工确认是否应改为其它关系类型"
+        ],
+        "rationale": "T031 的叙述顺序为先宽范围扫、再对中意候选细化，可读出先后线索；但 C057 是期望能力、C014 是现行做法，端点不在同一层面，先后关系无法直接成立，故降为待确认。",
+        "evidence_ids": [
+          "K0036"
+        ]
+      }
+    }
+  ],
+  "refinement_groups": []
+}

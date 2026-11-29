@@ -1,0 +1,956 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "e1379d11c0f6874a1636631f65f4c6a84f992f37f679f14939cf882906fa2816",
+    "judgments_sha256": "498b94589737d24bef4929b4f019e964a05085fcc7e793230cf9c19a43dd8da0"
+  },
+  "groups": [
+    {
+      "group_id": "GRP1",
+      "parent_id": "G016",
+      "child_ids": [
+        "G017",
+        "G018",
+        "G019",
+        "G020",
+        "G022"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "relation_ids": [
+        "R009",
+        "R010",
+        "R011",
+        "R012",
+        "R013"
+      ],
+      "rationale": "T023与T025列举了每档播客转录字幕（G017）、自动化内容审核与违禁筛查（G018）、创作者优化建议（G019）、音频与制作标准评估（G020）和用户反馈评分（G022）以保障高标准质量，但检查/评估动作不能自动推出内容质量达标，且T024追问质量不达标后的处置方式在T025未获回答，故保留为待确认的不完整候选组。",
+      "assumptions": [
+        "假设上述审核、评估与创作者洞察举措覆盖了已表述的质量管理前段环节，但尚缺质量不达标时的强制处置与整改闭环。"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T023",
+          "quote": "we ensure our high quality standards by you know, for each and every, podcast we provide transcriptions and closed captions.",
+          "role": "basis",
+          "start_char": 5691,
+          "end_char": 5815
+        },
+        {
+          "source_id": "DOC015:T025",
+          "quote": "So we have a very strict sort of process pipeline that we follow.",
+          "role": "context",
+          "start_char": 6736,
+          "end_char": 6801
+        }
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "source",
+          "scenario": "创作者提交合规且音频制作达标的播客时，依次通过自动化违禁内容筛查、音频与制作评估、转录字幕生成与听众评分收集，并获得内容优化建议以维持高质量展现。",
+          "outcome": "supports",
+          "rationale": "在内容本身合乎标准时，T023与T025所述流程能够支撑平台维持播客内容质量展示。",
+          "evidence_ids": [
+            "E0021",
+            "E0024",
+            "E0027",
+            "E0030"
+          ]
+        },
+        {
+          "kind": "exception",
+          "origin": "source",
+          "scenario": "播客音频质量或制作标准未达标或涉不当内容时，T024追问如何处理而T025未说明下架、拒审或整改拦截动作；仅靠检测标记与评估无法保证不合格内容不进入平台。",
+          "outcome": "counterexample",
+          "rationale": "检查/评估动作本身不自动保证父目标质量达标，缺少不达标处置机制构成明确反例，阻止该组标为supported/complete。",
+          "evidence_ids": [
+            "E0027",
+            "E0028"
+          ]
+        }
+      ]
+    },
+    {
+      "group_id": "GRP2",
+      "parent_id": "G007",
+      "child_ids": [
+        "G017",
+        "G012",
+        "G044"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "relation_ids": [
+        "R014",
+        "R015",
+        "R016"
+      ],
+      "rationale": "T023与T043/T047说明了转录文本和隐藏式字幕（G017）、多语言及方言支持（G012）以及语音或键盘导航（G044）三项无障碍举措，但不能借假设将广义无障碍父目标（使有特殊需求人群能收听播客）狭义缩窄为仅包含此三项，故保留为proposed/partial。",
+      "assumptions": [
+        "假设转录字幕、多语言支持与语音/键盘导航是当前材料中明确提出的无障碍核心举措，但未必穷尽所有残障群体的无障碍需求。"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T043",
+          "quote": "not enabling the accessibility stuff which I mentioned earlier, so supporting multiple languages, allowing the users to navigate, spotify via voice or via their keyboards.",
+          "role": "basis",
+          "start_char": 16835,
+          "end_char": 17006
+        },
+        {
+          "source_id": "DOC015:T017",
+          "quote": "podcast is one thing that even people with special needs can listen to so improving accessibility features in our platform is of utmost importance to us.",
+          "role": "context",
+          "start_char": 3837,
+          "end_char": 3990
+        }
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "source",
+          "scenario": "有听力障碍、非英语母语或依赖语音/键盘交互的听众可通过每档播客的转录字幕、多语言支持及语音/键盘导航使用平台播客功能。",
+          "outcome": "supports",
+          "rationale": "T023与T043直接表明该三项能力帮助对应特殊需求及非英语群体获取并享受播客内容。",
+          "evidence_ids": [
+            "E0008",
+            "E0023",
+            "E0055"
+          ]
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "分析假设场景：对于依赖屏幕阅读器语义标签、高对比度视觉界面或播客内容音频描述的特殊需求用户，原文未涉及相关支持措施是否完备。",
+          "outcome": "unknown",
+          "rationale": "因原文未穷尽所有特殊需求类型的适配标准，不可强行将G007缩窄为仅此三项子目标而标为complete。"
+        }
+      ]
+    },
+    {
+      "group_id": "GRP3",
+      "parent_id": "G008",
+      "child_ids": [
+        "G036",
+        "G037",
+        "G038"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "relation_ids": [
+        "R017",
+        "R018",
+        "R019"
+      ],
+      "rationale": "T037列举了可创建与点赞收藏的播放列表（G036）、主题群组与论坛（G037）及线上直播与创作者问答（G038）三项核心社区功能，但仅凭功能上线不能充分保证整体听众社区互动强度必然提升，故保留为proposed/partial。",
+      "assumptions": [
+        "假设上述三项产品功能共同构成社区互动的核心载体，但互动成果亦受听众参与度与站内外分享机制影响。"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T037",
+          "quote": "anyone and everyone can create their own playlists and people can like and even save that playlist for a matter of fact.",
+          "role": "basis",
+          "start_char": 11981,
+          "end_char": 12101
+        },
+        {
+          "source_id": "DOC015:T017",
+          "quote": "strengthening the overall community engagement among listeners.",
+          "role": "context",
+          "start_char": 4027,
+          "end_char": 4090
+        }
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "source",
+          "scenario": "用户围绕共同话题（如地缘政治）创建并收藏播放列表、参与主题论坛讨论及创作者直播问答，使听众聚集形成互动社区。",
+          "outcome": "supports",
+          "rationale": "T037明确说明这些功能有助于凝聚用户社区（bring communities together）。",
+          "evidence_ids": [
+            "E0010",
+            "E0047",
+            "E0048",
+            "E0049"
+          ]
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "分析假设场景：在冷启动阶段或缺乏活跃讨论引导与外部社交分享协同（G035、G053）时，单纯提供群组和播放列表功能未必能保证整体社区互动显著加强。",
+          "outcome": "unknown",
+          "rationale": "产品特性具备与整体社区互动增强之间不存在封闭充分保证。"
+        }
+      ]
+    },
+    {
+      "group_id": "GRP4",
+      "parent_id": "G006",
+      "child_ids": [
+        "G010",
+        "G031",
+        "G034",
+        "G054"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "relation_ids": [
+        "R002",
+        "R004",
+        "R006",
+        "R007"
+      ],
+      "rationale": "G010、G031、G034与G054是实现推荐系统体验的关键机制，但T043明确指出过度数据处理导致的高延迟和加载缓慢会破坏用户体验，且新用户冷启动、类别划分与探索边界等同样影响推荐质量，故保留为proposed/partial。",
+      "assumptions": [
+        "假设AI推荐引擎、偏好设置、登录多样化与每日合辑是支撑用户登录即时推荐体验的主要子机制，但不单独构成完备保证。"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T017",
+          "quote": "focusing on the recommendation system. Since you know, the Ml. Hype train is so much right now, so giving the users the right experience as soon as they log on to spotify is our main goal.",
+          "role": "basis",
+          "start_char": 3638,
+          "end_char": 3826
+        },
+        {
+          "source_id": "DOC015:T031",
+          "quote": "main of our actions includes. You know, developing AI driven recommendation engines.",
+          "role": "context",
+          "start_char": 9773,
+          "end_char": 9857
+        }
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "source",
+          "scenario": "用户在完善偏好设置并积累历史后登录Spotify，AI推荐引擎结合语义记忆、多样化策略与每日合辑在登录瞬间呈现契合且不枯燥的播客推荐。",
+          "outcome": "supports",
+          "rationale": "T017、T031、T033与T047共同支撑常规登录后推荐体验。",
+          "evidence_ids": [
+            "E0006",
+            "E0014",
+            "E0041",
+            "E0045",
+            "E0067"
+          ]
+        },
+        {
+          "kind": "exception",
+          "origin": "source",
+          "scenario": "T043明确警示若AI推荐系统处理过量数据引发高延迟与加载缓慢，将直接破坏用户体验；因此未受延迟约束（G043）与分类/分群边界保障时该组不充分。",
+          "outcome": "counterexample",
+          "rationale": "高延迟反例及新用户冷启动缺失说明此4项子目标尚不足以单独保证“登录后即时恰当体验”。",
+          "evidence_ids": [
+            "E0054"
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "group",
+      "target_id": "GRP1",
+      "message": "T024追问当播客未通过质量或制作标准评估时的处置方式而T025未作说明；在补充不达标拦截或整改规则前，GRP1不能认定为充分精化。"
+    },
+    {
+      "target_type": "group",
+      "target_id": "GRP2",
+      "message": "需人工确认无障碍改进范围（G007）除转录字幕、多语言与语音/键盘导航外是否还需包含读屏器适配、视觉对比度等要求。"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R027",
+      "message": "T023仅直接表述向创作者提供优化建议以改进播客质量（G019），其对创作者平台留存工具目标（G009）的直接促成关系待人工确认。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R001",
+      "source_id": "G005",
+      "target_id": "G010",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T011明确指出确保后端系统有效且高效反过来有助于个性化推荐，支撑G010个性化推荐引擎交付。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T011",
+          "quote": "ensuring our back end systems are effective and efficient. And which in turn helps and personalize recommendations and stuff.",
+          "role": "basis",
+          "start_char": 2906,
+          "end_char": 3031
+        }
+      ]
+    },
+    {
+      "relation_id": "R002",
+      "source_id": "G010",
+      "target_id": "G006",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T019与T031说明开发AI推荐引擎以交付个性化内容，用于落实T017聚焦推荐系统并在用户登录时提供恰当体验的主目标（G006）。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T019",
+          "quote": "developing an AI recommendation engine. So we basically understand the themes and the memories of the users. To you know, get a hold of their histories and what they like listening to. So this helps us in delivering personalized content.",
+          "role": "basis",
+          "start_char": 4637,
+          "end_char": 4874
+        },
+        {
+          "source_id": "DOC015:T017",
+          "quote": "focusing on the recommendation system. Since you know, the Ml. Hype train is so much right now, so giving the users the right experience as soon as they log on to spotify is our main goal.",
+          "role": "context",
+          "start_char": 3638,
+          "end_char": 3826
+        }
+      ]
+    },
+    {
+      "relation_id": "R003",
+      "source_id": "G021",
+      "target_id": "G006",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T025明确指出按播客主要内容划分类别有助于向用户提供真正需要的推荐建议，直接助益G006。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T025",
+          "quote": "segregate this podcast based on most of its content. In terms of which category it belongs to which in turn helps the you know, giving the users what they actually need. In terms of suggestions.",
+          "role": "basis",
+          "start_char": 7106,
+          "end_char": 7300
+        }
+      ]
+    },
+    {
+      "relation_id": "R004",
+      "source_id": "G031",
+      "target_id": "G006",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T030-T031将实现用户自主兴趣偏好设置列为策展与推荐播客的主要举措之一，直接服务于推荐系统主目标G006。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T031",
+          "quote": "Implementing user preference settings is another thing that we adopt. So we allow users to set their interests as well. Throughout their journey.",
+          "role": "basis",
+          "start_char": 10002,
+          "end_char": 10147
+        },
+        {
+          "source_id": "DOC015:T030",
+          "quote": "describe, like the main actions you take to curate and recommend podcast for the like spotify listeners",
+          "role": "context",
+          "start_char": 9426,
+          "end_char": 9529
+        }
+      ]
+    },
+    {
+      "relation_id": "R005",
+      "source_id": "G032",
+      "target_id": "G006",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T031明确表示利用社交分享并整合社交媒体能够依据亲友分享内容增强推荐效果，助益G006。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T031",
+          "quote": "leverage our social sharing. So we try and integrate a social media of to basically enhance recommendations based on the contents that people are sharing with their friends or family.",
+          "role": "basis",
+          "start_char": 10163,
+          "end_char": 10346
+        }
+      ]
+    },
+    {
+      "relation_id": "R006",
+      "source_id": "G034",
+      "target_id": "G006",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T033说明通过后端AI/ML算法在用户每次登录时提供新鲜多样内容以防单一主题倦怠，直接落实G006登录即获得恰当体验的推荐机制。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T033",
+          "quote": "we try and diversify this way by offering them fresh and new content every time they log on. And yeah, this is done. Using our aiml algorithms in the back end",
+          "role": "basis",
+          "start_char": 11027,
+          "end_char": 11185
+        }
+      ]
+    },
+    {
+      "relation_id": "R007",
+      "source_id": "G054",
+      "target_id": "G006",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T047说明向用户提供包含未听过但可能喜欢的新播客的每日合辑，作为AI/ML推荐系统落地的具体体验功能（G006）。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T047",
+          "quote": "we give users, these sort of daily mixes which are kind of podcast that are new to them and that we think that they like listening to.",
+          "role": "basis",
+          "start_char": 20515,
+          "end_char": 20649
+        }
+      ]
+    },
+    {
+      "relation_id": "R008",
+      "source_id": "G033",
+      "target_id": "G034",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T033明确指出通过不定期向用户提问满意度与感兴趣的其他内容（this way），打破算法局限并实现每次登录的多样化推荐（G034）。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T033",
+          "quote": "we give the users every once in a while. And a question about whether did you enjoy this podcast? Or what other stuff are you interested to listen in? So that you know, a user at the end of the day? Watches only what he's fed by the algorithm. And we really don't wanna restrict this since you know, at the end of the day certain fields can get boring after you listen to that particular topic for a long time in a podcast so we try and diversify this way",
+          "role": "basis",
+          "start_char": 10601,
+          "end_char": 11056
+        }
+      ]
+    },
+    {
+      "relation_id": "R009",
+      "source_id": "G017",
+      "target_id": "G016",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T023明确陈述通过为每一档播客提供转录文本和隐藏式字幕来确保高标准质量（G016）。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T023",
+          "quote": "we ensure our high quality standards by you know, for each and every, podcast we provide transcriptions and closed captions.",
+          "role": "basis",
+          "start_char": 5691,
+          "end_char": 5815
+        }
+      ]
+    },
+    {
+      "relation_id": "R010",
+      "source_id": "G018",
+      "target_id": "G016",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T023与T025将实施内容审核工具及后端自动化违禁内容筛查作为保障内容高标准质量（G016）的直接举措之一。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T023",
+          "quote": "implement our content moderation tools. So basically using machine requirements to detect and flag inappropriate content.",
+          "role": "basis",
+          "start_char": 6059,
+          "end_char": 6180
+        },
+        {
+          "source_id": "DOC015:T025",
+          "quote": "So 1st we go through any sort of podcast goes through our automated screening. So in short, we have algorithms in our back end to scan for such prohibited content",
+          "role": "context",
+          "start_char": 6802,
+          "end_char": 6964
+        }
+      ]
+    },
+    {
+      "relation_id": "R011",
+      "source_id": "G019",
+      "target_id": "G016",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T023明确将向创作者提供内容优化建议与洞察作为帮助提升播客质量、保障高标准质量（G016）的手段之一。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T023",
+          "quote": "and we also offer content optimization suggestions. So we give creators some sort of insights, and that in turn helps improve their podcasts.",
+          "role": "basis",
+          "start_char": 6303,
+          "end_char": 6444
+        }
+      ]
+    },
+    {
+      "relation_id": "R012",
+      "source_id": "G020",
+      "target_id": "G016",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T025说明在严格质量评估流水线中核查播客音频质量与制作标准是否达标，用于落实质量把控（G016）；评估本身不替代不达标拦截动作。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T025",
+          "quote": "assess the quality of the podcasts. Basically ensuring the audio quality and the production standards are up to mark",
+          "role": "basis",
+          "start_char": 6977,
+          "end_char": 7093
+        }
+      ]
+    },
+    {
+      "relation_id": "R013",
+      "source_id": "G022",
+      "target_id": "G016",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T025将结合听众反馈评价、收听行为与评分作为质量评估流水线的组成部分以支持质量把控（G016）。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T025",
+          "quote": "And we also take user feedback reviews. So considering what the people, what they listen to the ratings that they give.",
+          "role": "basis",
+          "start_char": 7301,
+          "end_char": 7420
+        }
+      ]
+    },
+    {
+      "relation_id": "R014",
+      "source_id": "G017",
+      "target_id": "G007",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T023明确指出为每档播客提供转录文本与隐藏式字幕有助于特殊需求用户获取并充分体验内容，促进无障碍目标G007。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T023",
+          "quote": "this in turn, helps people with special needs also to get a hold of our content and enjoy it to the utmost point.",
+          "role": "basis",
+          "start_char": 5933,
+          "end_char": 6046
+        }
+      ]
+    },
+    {
+      "relation_id": "R015",
+      "source_id": "G012",
+      "target_id": "G007",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T043明确将多语言支持归入此前提及的无障碍功能（G007）的具体落地能力之一。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T043",
+          "quote": "not enabling the accessibility stuff which I mentioned earlier, so supporting multiple languages",
+          "role": "basis",
+          "start_char": 16835,
+          "end_char": 16931
+        }
+      ]
+    },
+    {
+      "relation_id": "R016",
+      "source_id": "G044",
+      "target_id": "G007",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T043与T047均明确将允许用户通过语音或键盘导航Spotify作为平台无障碍功能（G007）的直接实现方式。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T043",
+          "quote": "allowing the users to navigate, spotify via voice or via their keyboards.",
+          "role": "basis",
+          "start_char": 16933,
+          "end_char": 17006
+        },
+        {
+          "source_id": "DOC015:T047",
+          "quote": "improving the accessibility aspect of it as well like voice commands are a big thing now and navigating around with the keyboard and stuff like that.",
+          "role": "context",
+          "start_char": 20737,
+          "end_char": 20886
+        }
+      ]
+    },
+    {
+      "relation_id": "R017",
+      "source_id": "G036",
+      "target_id": "G008",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T037明确说明允许所有用户创建播放列表并支持点赞收藏能够有效凝聚用户社区，直接落实G008社区互动目标。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T037",
+          "quote": "anyone and everyone can create their own playlists and people can like and even save that playlist for a matter of fact. So a particular playlist can have, you know, let's say, a, podcast that talks about geopolitics. Let's say so this also really helps try and bring communities together, communities of users.",
+          "role": "basis",
+          "start_char": 11981,
+          "end_char": 12292
+        }
+      ]
+    },
+    {
+      "relation_id": "R018",
+      "source_id": "G037",
+      "target_id": "G008",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T037将建设基于主题的群组和论坛作为凝聚用户社区、加强听众社区互动（G008）的功能举措。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T037",
+          "quote": "And we also try and create a theme based groups and forums.",
+          "role": "basis",
+          "start_char": 12293,
+          "end_char": 12352
+        }
+      ]
+    },
+    {
+      "relation_id": "R019",
+      "source_id": "G038",
+      "target_id": "G008",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T037将举办线上直播播客及创作者问答活动作为加强社区互动（G008）的近期功能举措。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T037",
+          "quote": "And we also started recently hosting live events. So offering live podcast sessions and QA, with creators.",
+          "role": "basis",
+          "start_char": 12382,
+          "end_char": 12488
+        }
+      ]
+    },
+    {
+      "relation_id": "R020",
+      "source_id": "G018",
+      "target_id": "G020",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "仅反映T025所述质量评估流水线中自动化筛查先于音频与制作质量评估的流程先后关系"
+      ],
+      "assumptions": [],
+      "rationale": "T025明确说明任何播客首先（1st）经过后端自动化违禁内容筛查（G018），随后进行音频与制作标准评估（G020）。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T025",
+          "quote": "So 1st we go through any sort of podcast goes through our automated screening. So in short, we have algorithms in our back end to scan for such prohibited content and we also assess the quality of the podcasts.",
+          "role": "basis",
+          "start_char": 6802,
+          "end_char": 7012
+        }
+      ]
+    },
+    {
+      "relation_id": "R021",
+      "source_id": "G026",
+      "target_id": "G025",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T041明确以通常仅在播客开头或结尾投放广告而不插播在节目中段的策略，落实控制广告位置以不破坏收听体验的目标（G025）。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T041",
+          "quote": "not pushing, you know, too many ads and essentially disrupting the users listening experience. So we place ads usually just at the start or just at the end of podcasts.",
+          "role": "basis",
+          "start_char": 14769,
+          "end_char": 14937
+        }
+      ]
+    },
+    {
+      "relation_id": "R022",
+      "source_id": "G012",
+      "target_id": "G014",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T018-T021表明支持多语言和方言旨在面向占全球大多数的非英语人群扩大覆盖面，从而直接有助于活跃用户增长（G014）。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T019",
+          "quote": "started supporting multiple languages and dialects as well. And because at the end of the day there are way more non English speakers in the world, and we just want to broaden our reach.",
+          "role": "basis",
+          "start_char": 5066,
+          "end_char": 5252
+        },
+        {
+          "source_id": "DOC015:T021",
+          "quote": "The major metrics like we focus on our user engagement, our growth in active users and our retention.",
+          "role": "context",
+          "start_char": 5302,
+          "end_char": 5403
+        }
+      ]
+    },
+    {
+      "relation_id": "R023",
+      "source_id": "G046",
+      "target_id": "G047",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T045指出因手机内存和RAM有限而将移动端与Web UI代码库分开维护，为在不牺牲功能前提下持续优化算法效率（G047）奠定基础。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T045",
+          "quote": "branch out and keep the 2 entities separate the mobile sort of code base and our web Ui code base. So at the end of the day, our objective is to optimize our algorithms, such that you know, basically, we don't want to sacrifice our functionality and get more efficient day by day.",
+          "role": "basis",
+          "start_char": 18094,
+          "end_char": 18374
+        }
+      ]
+    },
+    {
+      "relation_id": "R024",
+      "source_id": "G057",
+      "target_id": "G015",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T053明确阐述优先提升推荐系统旨在让用户留在Spotify而非流向YouTube Music等竞品，直接助益用户留存目标（G015）。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T053",
+          "quote": "probably our user recommendation system, since at the end of the day we want users to be on our platform and not move to something like Youtube music, just because they did not like the content that we offered to them.",
+          "role": "basis",
+          "start_char": 23454,
+          "end_char": 23672
+        }
+      ]
+    },
+    {
+      "relation_id": "R025",
+      "source_id": "G053",
+      "target_id": "G015",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T047说明改进向Instagram/WhatsApp群组分享的微体验能让用户感到满意并留在平台（be on our platform），有助于用户留存（G015）。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T047",
+          "quote": "the sharing options is something that I've discussed. That we've really improved upon. So you know, users can directly just send Instagram or Whatsapp messages onto their respective groups about whatever they like.",
+          "role": "basis",
+          "start_char": 19894,
+          "end_char": 20108
+        },
+        {
+          "source_id": "DOC015:T047",
+          "quote": "these small small user experiences at the end of the day. Just make them happy and be on our platform.",
+          "role": "context",
+          "start_char": 20330,
+          "end_char": 20432
+        }
+      ]
+    },
+    {
+      "relation_id": "R026",
+      "source_id": "G035",
+      "target_id": "G013",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T036-T037指出在播客内设置分享与评分按钮以展示他人评价，是鼓励用户提升播客参与度（G013）的举措之一。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T037",
+          "quote": "within the podcast itself, like, we'll have a share button or a rate button, for example. And so this kind of tells users who are currently looking at that podcast about how others feel about it",
+          "role": "basis",
+          "start_char": 11722,
+          "end_char": 11916
+        },
+        {
+          "source_id": "DOC015:T036",
+          "quote": "how do you ensure that people engage more in podcast.",
+          "role": "context",
+          "start_char": 11611,
+          "end_char": 11664
+        }
+      ]
+    },
+    {
+      "relation_id": "R027",
+      "source_id": "G019",
+      "target_id": "G009",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [],
+      "assumptions": [
+        "假设向创作者提供内容优化洞察与建议能提升其平台粘性并促进创作者留存（G009），需人工复核确认。"
+      ],
+      "rationale": "T023说明提供优化建议有助于创作者改进播客，与T017为创作者提供工具使其留存存在潜在助益，但原文未直接建立因果关联。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T023",
+          "quote": "offer content optimization suggestions. So we give creators some sort of insights, and that in turn helps improve their podcasts.",
+          "role": "basis",
+          "start_char": 6315,
+          "end_char": 6444
+        },
+        {
+          "source_id": "DOC015:T017",
+          "quote": "the tools that we can offer to the creators to stay on our platform.",
+          "role": "context",
+          "start_char": 4261,
+          "end_char": 4329
+        }
+      ]
+    },
+    {
+      "relation_id": "R028",
+      "source_id": "G029",
+      "target_id": "G006",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "仅适用于长期听众（long-term listeners）群体"
+      ],
+      "assumptions": [],
+      "rationale": "T029说明针对长期听众基于其收听历史提供定制化推荐，落实推荐系统在成熟用户分群上的体验目标（G006）。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T029",
+          "quote": "for a long time listeners. We offer customized recommendation based on their listening history.",
+          "role": "basis",
+          "start_char": 8964,
+          "end_char": 9059
+        }
+      ]
+    },
+    {
+      "relation_id": "R029",
+      "source_id": "G040",
+      "target_id": "G006",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T039说明增强推荐系统使之不仅返回明确请求的内容还能推荐更独特的新内容以缓解内容饱和，有助于提升推荐体验（G006）。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T039",
+          "quote": "enhancing a recommendation in such a way recommendation system in such a way that people don't just get what they ask for. They also get something more unique.",
+          "role": "basis",
+          "start_char": 13514,
+          "end_char": 13673
+        }
+      ]
+    },
+    {
+      "relation_id": "R030",
+      "source_id": "G055",
+      "target_id": "G006",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "适用于播客听众探索推荐场景，区别于音乐领域高风险随机试探"
+      ],
+      "assumptions": [],
+      "rationale": "T049指出播客推荐必须采取更温和渐进且不偏离用户兴趣过大的探索策略，从而保障播客推荐系统提供恰当体验（G006）。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC015:T049",
+          "quote": "we have to be a whole lot subtler with it, I think. Kind of give them more avenues like I said previously to explore, but that the ones that do not deviate too much.",
+          "role": "basis",
+          "start_char": 22116,
+          "end_char": 22281
+        }
+      ]
+    }
+  ],
+  "reassessments": [],
+  "relation_review": {
+    "status": "checked_relations_found",
+    "checked_scope": [
+      "specialization",
+      "operationalization",
+      "contribution",
+      "precedes"
+    ],
+    "reason": "已基于同一问答轮次、明确因果/手段表述及跨轮回指上下文逐类排查57个已核验目标，识别并记录30条有原文依据的有向联系（17条operationalization、12条contribution、1条precedes；其中29条supported、1条proposed）及4个proposed/partial候选精化组，未对缺少直接依据的目标对强造联系或充分精化组。"
+  }
+}

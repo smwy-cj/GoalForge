@@ -1,0 +1,306 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "b93ff7317f0b9e80c674d0c85ee002bf63fffd2e59a5fa026da8bcfbbbe8e26a",
+    "judgments_sha256": "7f5506865f9d86e01c36f001f1b49d0e90d2b640d8ba9637cbcbf52caa801ac6"
+  },
+  "groups": [
+    {
+      "group_id": "GR1",
+      "parent_id": "G006",
+      "child_ids": [
+        "G005",
+        "G011"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "候选组：每日跟踪（G005）与资讯界面（G011）是否为定期复核与调整（G006）的共同充分条件。正常情形下两者提供判断输入，但异常情形暴露出缺口，且两者都不含下单执行、仓位与止盈规则，故仅列为 proposed/partial。",
+      "assumptions": [
+        "组合持仓与净值数据在应用内可读",
+        "调整决策到实际下单之间没有额外阻碍"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T020",
+          "quote": "I used to take decisions on a monthly basis, or like a fortnightly basis to realign.",
+          "role": "basis"
+        }
+      ],
+      "relation_ids": [
+        "R3",
+        "R6"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "每两周到期时，用户已按日跟踪持仓与市场变化，并在资讯界面看到影响个股的消息，据此决定卖出或加仓。",
+          "outcome": "supports",
+          "rationale": "在信息输入层面，两个子目标覆盖了复核所需的价格与事件信息，常规情境可支撑调整判断。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "持仓触发止损或达到止盈线，需要在当日按规则卖出；或监管限制导致订单被拒，需要重新验证账户。",
+          "outcome": "counterexample",
+          "rationale": "G005 与 G011 都不含下单执行、仓位与止盈规则，也不处理拒单与再验证，异常情境下父目标无法实现，故不满足共同充分性。"
+        }
+      ]
+    },
+    {
+      "group_id": "GR2",
+      "parent_id": "G010",
+      "child_ids": [
+        "G008",
+        "G009"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "候选组：银行账户绑定（G008）与入金/出金（G009）是否为顺畅交易（G010）的共同充分条件。二者是交易前的必要条件，但价格判断、订单方式与监管处理不在组内，异常场景下不成立，故仅 proposed/partial。",
+      "assumptions": [
+        "绑定与入金完成后账户即可下单"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T028",
+          "quote": "they integrate the account with your bank account, and you are able to make exchanges",
+          "role": "basis"
+        }
+      ],
+      "relation_ids": [
+        "R4",
+        "R5"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "新用户完成银行账户绑定并成功入金，看到报价后按四字段下单成交。",
+          "outcome": "supports",
+          "rationale": "受访者的经验是绑定后即可 exchanges、入金后即可买币，常规链路可完成一次交易。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "交易所受监管限制拒绝该笔订单，或用户需要使用规则单而非即时下单。",
+          "outcome": "counterexample",
+          "rationale": "组内两个子目标都不覆盖监管限制下的成交方式与规则化下单，G010 的「最少时间与精力」无法由此组保证。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "model",
+      "target_id": "DOC019-goal-model",
+      "message": "已检查但不成立的组候选 {G001 ← G002,G003,G014}：三项只覆盖认知与产品可选项，缺储蓄执行与资产配置，异常情境（有知识、有产品但不储蓄）下父目标不成立，故未建组。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC019-goal-model",
+      "message": "已检查但不成立的组候选 {G002 ← G012,G013}：课程内容只是素养输入之一，且两项均为建议强度，无法声称共同充分，故未建组。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC019-goal-model",
+      "message": "已检查但不成立的组候选 {G003 ← G012}、{G005 ← G015}：均为单一手段，只构成 contribution，不足以列为 AND 精化，故不建组。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G005",
+      "message": "每日查看与每两周调整基于印度使用期习惯；现居美国后是否仍要求该节奏未明，组与关系判断受此条件限制。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G015",
+      "message": "语音下单与语音摘要为二选一的可选实现，原文未给优先级，需确认是否任一即可。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G002",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "具备金融素养有助于做出长期储蓄与投资安排"
+      ],
+      "rationale": "受访者把金融素养称为 primary goal（长期财务规划）的 secondary goal，方向为素养→规划，属有帮助而非充分保证。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T024",
+          "quote": "Then there are some secondary goals to this one is becoming more financially literate in the process, trying to understand how markets work trying to understand new algorithms that can be used to gardener profits",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G003",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "了解盈利算法有助于长期投资回报"
+      ],
+      "rationale": "「trying to understand new algorithms that can be used to gardener profits」与金融素养同被列为服务于 primary goal 的 secondary goal，故方向为算法理解→长期规划。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T024",
+          "quote": "Then there are some secondary goals to this one is becoming more financially literate in the process, trying to understand how markets work trying to understand new algorithms that can be used to gardener profits",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G005",
+      "target_id": "G006",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "每日跟踪的结果是后续定期调整的输入"
+      ],
+      "rationale": "原文先说每天记录持仓与市场，再说基于此按每月/每两周做调整；方向为日常跟踪结果先于定期调整结果，仅表顺序，不主张充分性。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T020",
+          "quote": "I used to take decisions on a monthly basis, or like a fortnightly basis to realign.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R4",
+      "source_id": "G008",
+      "target_id": "G010",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "交易前账户已与银行账户完成绑定"
+      ],
+      "rationale": "原文说账户与银行绑定后「you are able to make exchanges」，绑定是交易顺畅的前提，属帮助/使能，不等于充分。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T028",
+          "quote": "they integrate the account with your bank account, and you are able to make exchanges",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R5",
+      "source_id": "G009",
+      "target_id": "G010",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "下单需要账户内有可用资金或持仓"
+      ],
+      "rationale": "原文说无法把银行现金换成想买的币，因此无法在该平台完成投资；入金/出金能力帮助交易，但不含价格判断与下单方式，不能称充分。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T018",
+          "quote": "I was not able to get my cash from my bank to oh. a coin that I wanted to invest in.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R6",
+      "source_id": "G011",
+      "target_id": "G006",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "新闻是判断个股表现与调整方向的输入之一"
+      ],
+      "rationale": "受访者在回答「决定投资时还用哪些来源」时说 99% 是新闻，资讯界面因此帮助定期复核与调整，但不足以单独完成调整。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T040",
+          "quote": "it's it's generally like 99% of it is news",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R7",
+      "source_id": "G012",
+      "target_id": "G003",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "进阶算法指引能减少自行检索的成本"
+      ],
+      "rationale": "受访者说当时只能自己大量研究公司使用的算法才理解，故在应用内提供进阶算法指引有助于实现「理解可产生利润的算法」这一目标。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T044",
+          "quote": "So I had to do a lot of research at the point of time to understand different algorithms that companies use.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R8",
+      "source_id": "G014",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "更安全、可投入更大金额的产品有助于长期积累"
+      ],
+      "rationale": "原文给出共同基金比单只股票更安全、可投入更多、信任度更高，服务长期财务规划；未声称单靠该选项即可实现规划。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T046",
+          "quote": "I think that would be much more safer. You would be able to put in money in there in a lot more quantity and in with a lot more trust factor than individually putting in stocks.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R9",
+      "source_id": "G015",
+      "target_id": "G005",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "语音方式可替代一部分打开应用的查看动作"
+      ],
+      "rationale": "原文说语音功能可减少反复打开应用查看的痛苦，故有助于每日查看这一目标；未说明可替代全部查看。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T058",
+          "quote": "Because I think that would help me reduce the pain of going into the app all the time to check it whatever I want to ask.",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

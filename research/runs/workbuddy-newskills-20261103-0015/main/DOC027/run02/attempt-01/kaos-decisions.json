@@ -1,0 +1,198 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "7204f12dbc93ece7597a1714e9ab4d7b0f1f8334dda3fc8b06b6196ef49d12cf",
+    "judgments_sha256": "7a1a571a7168af607bf02e84980468cf6e438f2da448dc6cefef5971f1380d3c"
+  },
+  "groups": [],
+  "questions": [
+    {
+      "target_type": "model",
+      "target_id": "DOC027-goal-model",
+      "message": "精化组检查（已执行）：曾以 G012 为父、G001 与 G005 为子评估 AND 组，但 G005 只是地区特例、G001 单独即可覆盖全球趋势，原文无“二者缺一不可”的自述，异常场景（如重大事件只在本地媒体出现）也无依据，故不建组。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC027-goal-model",
+      "message": "精化组检查（已执行）：曾以 G013 为父评估子目标组，只有 G002 一项，且 Snapchat 是否覆盖校园/班级信息并无依据，不满足多子目标共同充分，故不建组。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC027-goal-model",
+      "message": "精化组检查（已执行）：曾以 G016 为父、G014 与 G011 为子评估，但 G016 本身是达成 G014 的手段（已记为 R3），G011 只保证内容加载而不保证多样性；无共同充分依据，故不建组。"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R8",
+      "message": "认证对对话隐私的帮助依赖“账号被盗是对话泄露途径”这一未在原文说明的假设，是否接受为 contribution 而非 proposed？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G005",
+      "message": "G005 依据抱怨推断而非明确要求，是否保留为 inferred 目标，或降为 Twitter 新闻目标的限制说明？"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G001",
+      "target_id": "G012",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "把 Twitter 当新闻应用是受访者为“知道世界发生了什么”采用的具体方式；方式目标指向其服务的目的，方向为方式→目的。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC027:T075",
+          "quote": "That's 1 of my biggest motivation to be on like different social media platforms, so that I know what's happening in the world.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G002",
+      "target_id": "G013",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "Snapchat 的实时联系是维持朋友圈子动态的具体方式，服务于 G013 的“知道身边圈子在发生什么”。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC027:T005",
+          "quote": "It's very easy for me to connect to stay connected to my friends in real time.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC027:T075",
+          "quote": "It's also about knowing what's happening in my friend Circle, or with the with my friends back in India.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G016",
+      "target_id": "G014",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "单一聚合平台被明确描述为获得多来源综合内容的方式（把 Twitter、Reddit、Instagram 的内容放到一处），方向为方式→目的。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC027:T105",
+          "quote": "it will have all of my favorite applications in one place, and give me, like an assortment of different kind of content",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R4",
+      "source_id": "G014",
+      "target_id": "G012",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "多样的内容与趋势有助于了解世界动态，但原文未称其足以保证；按贡献而非精化处理。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC027:T081",
+          "quote": "So that I get different kind of like trends that are happening in the world, things that are happening.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R5",
+      "source_id": "G005",
+      "target_id": "G012",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "he is located in the US with a location-locked feed"
+      ],
+      "assumptions": [],
+      "rationale": "在美获取印度新闻是“了解世界动态”的一个具体地域情境，范围更窄；不声称该情境覆盖 G012 的全部适用范围。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC027:T009",
+          "quote": "if I wanna get to know about the news or the things that are happening back in India",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R6",
+      "source_id": "G004",
+      "target_id": "G003",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "保持匿名使他就困境提问时不必暴露身份，从而帮助参与提问；原文把两者放在同一句描述，但不构成充分关系。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC027:T005",
+          "quote": "And I can join those interest groups and ask like, maybe a question, or maybe help other people. And all of this while be while maintaining my anonymity",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R7",
+      "source_id": "G015",
+      "target_id": "G006",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "丢失凭据是账号失控的主要途径之一"
+      ],
+      "rationale": "数字保险库集中保管凭据并避免丢失账号信息，有助于账号只由本人掌握；原文只说明丢失后果，未称其足以实现认证，故记为贡献。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC027:T065",
+          "quote": "that particular digital vault is kind of important, because if I lose that particular vault then it'll probably I'll probably end up losing most of my account details",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R8",
+      "source_id": "G006",
+      "target_id": "G009",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "他人读取对话的途径之一是取得其账号"
+      ],
+      "rationale": "账号仅本人可访问减少了他人借其账号读取对话的途径，对对话隐私有帮助；但不保证平台侧加密，故不是精化。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC027:T011",
+          "quote": "is authentication, because I don't want anyone else accessing my accounts on any social media platforms.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC027:T039",
+          "quote": "I don't want other people to other people as in the people that I don't even know like kind of like see through my text or my conversation with my friends.",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

@@ -1,0 +1,302 @@
+{
+  "schema_version": "goalforge-semantic-judgments-1",
+  "input_binding": {
+    "data_sha256": "af5add17a16334959d594df80ddffde96fc3fef0e7d54755d728d685ca1b63de",
+    "input_sha256": "63bf0005e076d841e36d185cacb3f82395050ed80618481ea821445740f27de5"
+  },
+  "judgments": {
+    "G001": {
+      "target_statement": "Achieve better development efficiency.",
+      "label": "direct",
+      "rationale": "受访者两次把效率作为目标：一次明确说所有开发者要的是效率、谁效率高就用谁；一次说保持键盘操作就是为了提高效率。主体（开发者/我）、结果（效率更高）与语气一致，无额外阈值。",
+      "supported_parts": [
+        "效率是工具选择的最终判据",
+        "键盘操作被视为提升效率的手段"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G002": {
+      "target_statement": "Be able to modify code on any machine, including servers that have no graphical interface.",
+      "label": "direct",
+      "rationale": "原句明确说必须在不同机器上工作、每台机器只有 vim，且不熟悉 vim 会难以在服务器上改代码；服务器无 UI 只能走命令行。目标保留主体、情境（服务器/多机器）与能力范围，未加阈值。",
+      "supported_parts": [
+        "跨机器改代码的处境",
+        "服务器无图形界面只能命令行"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G003": {
+      "target_statement": "Use vim in the terminal to edit files on servers.",
+      "label": "direct",
+      "rationale": "原句直接说明在服务器上打开 vim 改代码，以及纯 vim 可修改任意服务器上的文件；同时说明图形编辑器在无界面服务器上无法运行。方式（vim/终端）是受访者明确选定的，保留在目标中。",
+      "supported_parts": [
+        "在服务器上用 vim 改文件",
+        "图形编辑器无法在该环境运行"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G004": {
+      "target_statement": "Keep one vim config file that makes any server behave like my local setup.",
+      "label": "direct",
+      "rationale": "原句明确以“保留配置文件”为手段，使任何系统（含服务器）与本地一致；对象（单一 config file）、结果（与本地相同）与做法均一致。",
+      "supported_parts": [
+        "保留单一配置文件",
+        "服务器复制本地体验"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G005": {
+      "target_statement": "Be able to start work on any device.",
+      "label": "direct",
+      "rationale": "受访者明确以“我可以在任何设备开始工作”为自己的心态与做法，并说要同时使用两种方法以便在任何设备查看。目标只保留“可在任意设备开始工作”，熟悉环境放入 context，未扩张为具体设置同步要求。",
+      "supported_parts": [
+        "在任意设备开始工作",
+        "同时掌握两种工具以覆盖不同设备"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G006": {
+      "target_statement": "Store editor settings in an account so they are available on every device.",
+      "label": "direct",
+      "rationale": "原句明确以账号存储设置、并在每台设备激活，且评价为更省事。目标保留机制（账号）与结果（每台设备可用），未加具体产品名或阈值。",
+      "supported_parts": [
+        "账号存储设置",
+        "任意设备激活设置"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G007": {
+      "target_statement": "Customize my local editing environment with plugins and interface tweaks so it fits my personal experience.",
+      "label": "direct",
+      "rationale": "原句明确说会安装插件、定制界面以贴合个人体验，并说明这些定制都在配置文件中完成。对象（本地环境）、方式（插件/界面/配置）与“个人体验”目的均保留。",
+      "supported_parts": [
+        "本地安装插件",
+        "界面定制以贴合个人体验",
+        "定制经由配置文件"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G008": {
+      "target_statement": "Use a lightweight editor that opens quickly and consumes little RAM and CPU.",
+      "label": "direct",
+      "rationale": "原句把“轻”具体化为打开快、无需渲染 UI、图形编辑器占用大量 RAM/CPU。目标保留三项资源与速度含义，未加数值阈值。",
+      "supported_parts": [
+        "打开速度快",
+        "低 RAM/CPU 占用",
+        "无 UI 渲染"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G009": {
+      "target_statement": "Quickly locate the file I need in a large project by fuzzy name search and project-wide string search bound to keyboard shortcuts.",
+      "label": "direct",
+      "rationale": "原句说明插件目标是快速按名找文件、并可在项目所有文件里搜字符串，工作流中用快捷键快速定位目标文件。目标把两种检索方式作为同一“定位文件”动作的方式保留，未改变 AND 关系。",
+      "supported_parts": [
+        "按名模糊检索",
+        "跨文件字符串检索",
+        "快捷键触发"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G010": {
+      "target_statement": "Run the code in a terminal pane beside the editor and see the result immediately, then switch back to fix errors.",
+      "label": "direct",
+      "rationale": "原句描述分屏后在命令行窗格执行代码、立即看到结果，并在出错时切回编辑窗格。动作（执行并即时查看结果）、布局条件（分屏）与后续动作（切回修改）均保留。",
+      "supported_parts": [
+        "分屏命令行执行",
+        "立即查看结果",
+        "出错切回编辑"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G011": {
+      "target_statement": "Keep the terminal session alive so that after a shutdown I can resume my work immediately.",
+      "label": "direct",
+      "rationale": "原句明确说可以保存（tmux）进程，即使计算机关机也能立即恢复。目标是单一状态（会话可恢复）及其条件（关机），未虚构实现细节。",
+      "supported_parts": [
+        "保存会话进程",
+        "关机后可立即恢复"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G012": {
+      "target_statement": "Use tmux together with vim, since combining both is needed to maximise efficiency.",
+      "label": "direct",
+      "rationale": "原句用“have to … to maximize your efficiency”明确表达组合使用的要求；目标保留主体（我）、对象（tmux+vim）、强度（必须组合）与目的（最大化效率）。",
+      "supported_parts": [
+        "tmux 与 vim 组合",
+        "组合是最大化效率的必要条件"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G013": {
+      "target_statement": "Operate the editor entirely from the keyboard without moving my hands to the mouse.",
+      "label": "direct",
+      "rationale": "原句反复表述“一切都在键盘上完成、手不离开键盘、用键盘管理一切”。目标保留动作（键盘操作）与否定面（不用鼠标），未升级为绝对可用性要求。",
+      "supported_parts": [
+        "全部操作可用键盘完成",
+        "不使用鼠标"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G014": {
+      "target_statement": "Become proficient in vim through daily use until its commands become muscle memory.",
+      "label": "direct",
+      "rationale": "原句明确描述强制自己习惯、删除 VS Code、每日使用，最终形成肌肉记忆。目标保留学习方式背景（置于 context）与结果（熟练/肌肉记忆），未把过去完成时说成未来强制。",
+      "supported_parts": [
+        "强制自己练习",
+        "每日使用",
+        "形成肌肉记忆"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G015": {
+      "target_statement": "The editor must support plugins or extensions so that tools can be tailored to all of my requirements.",
+      "label": "direct",
+      "rationale": "原句用 must 明确要求编辑器支持插件/扩展，并给出目的（工具能适配我的所有要求）。目标的强度（must）、对象（插件/扩展）与目的均保留。",
+      "supported_parts": [
+        "must 级要求",
+        "支持插件/扩展",
+        "用于适配个人全部需求"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G016": {
+      "target_statement": "Install extensions with one click from a marketplace that shows documentation, ratings and community discussion.",
+      "label": "inferred",
+      "rationale": "原句陈述的是 VS Code 的安装方式事实，并明确与 vim 的手工改配置对比；没有直接的第一人称愿望句。推断依据是两处对比与“easily”的评价，假设已在 inference 中列出，故按 inferred 而非 direct。",
+      "supported_parts": [
+        "市场内搜索与文档/评分可见",
+        "点击即安装",
+        "与 vim 手工配置形成对比"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [
+        "对比描述反映偏好，而非仅客观说明"
+      ],
+      "reasoning_steps": [
+        "识别两处对比陈述",
+        "对照 G015 的插件要求与 G018 的避免配置负担",
+        "推断一键安装偏好"
+      ]
+    },
+    "G017": {
+      "target_statement": "Use an editor that has a large, active community where I can see how others solve issues and that real people keep improving the product.",
+      "label": "direct",
+      "rationale": "原句明确说社区为何重要（能看到他人如何解决问题、真实的人在持续改进产品），并强调关键在规模而非平台。目标保留强度（重要而非必须）与范围（平台不限）。",
+      "supported_parts": [
+        "社区规模重要",
+        "可查看他人解决方案",
+        "产品被持续改进"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G018": {
+      "target_statement": "Carry out the whole development pipeline — editing, pushing, reviewing, deploying and monitoring — inside one editor instead of switching to the terminal and browser.",
+      "label": "direct",
+      "rationale": "原句明确对比：用 vim 时改代码外的环节都要开浏览器，用 VS Code 则全部在编辑器内完成；并说整条流水线正在集成进 VS Code。目标保留各环节范围与“单一编辑器内完成”的结果。",
+      "supported_parts": [
+        "编辑、推送、评审、部署、监控全流程",
+        "在单一编辑器内完成",
+        "对比 vim 需切换浏览器"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G019": {
+      "target_statement": "Avoid writing and maintaining a complicated, machine-specific config file.",
+      "label": "direct",
+      "rationale": "原句明确表达不愿意花时间整理复杂配置，并把不断扩大的自定义文件与逐设备移植描述为“mess”。目标为避免型，保留对象（复杂、需移植的配置）与否定面。",
+      "supported_parts": [
+        "没时间整理复杂配置",
+        "自定义文件持续膨胀并需逐设备移植"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G020": {
+      "target_statement": "For front-end development that needs colour display, use a graphical editor instead of vim.",
+      "label": "direct",
+      "rationale": "原句给出情境（前端开发需要颜色显示）、原因（vim 不支持）与态度（目前不推荐 vim）。目标保留适用条件与“不建议 vim”的强度，未扩大为通用禁用。",
+      "supported_parts": [
+        "前端需颜色显示",
+        "vim 不支持",
+        "该情境不建议 vim"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G021": {
+      "target_statement": "Choose whichever editor gives better efficiency for the situation at hand rather than sticking to a single tool.",
+      "label": "direct",
+      "rationale": "原句明确反对绑定单一工具，要求评估具体情境再选最合适方案。目标保留“按情境选优”的动作与“不绑定单一工具”的否定面。",
+      "supported_parts": [
+        "按情境评估",
+        "不为单一工具所限"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G022": {
+      "target_statement": "Keep coding in the terminal because I still enjoy it.",
+      "label": "direct",
+      "rationale": "原句明确说仍然享受在终端写代码、并会继续使用。目标只保留“继续 + 因为享受”，未把早已淡化的“酷”当作理由。",
+      "supported_parts": [
+        "仍享受终端编码",
+        "会继续使用"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G023": {
+      "target_statement": "Get vim keybindings inside a graphical editor (VS Code) so I keep my familiar shortcuts while gaining that editor's strengths.",
+      "label": "direct",
+      "rationale": "原句两次说明可在 VS Code 中装 vim 插件、复用配置，使快捷键与 vim 一致，同时利用 VS Code 的强项。目标保留方式（vim 键位嵌入图形编辑器）与双重目的。",
+      "supported_parts": [
+        "在 VS Code 内使用 vim 键位",
+        "保留熟悉快捷键",
+        "同时获得 VS Code 强项"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    }
+  }
+}

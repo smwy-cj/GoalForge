@@ -1,0 +1,94 @@
+{
+  "method": {
+    "reference_pool": "upstream author Goals (30 docs) + paper sampled-goals (34 docs), deduplicated = 786 items. NOT validated human gold.",
+    "strict_gold": "development_reference/goals.jsonl + pairs.jsonl, 3 docs, 24 explicit human-confirmed goals and 111 human-reviewed pairs. Used for skill development, so not an unseen test set.",
+    "automatic": "TF-IDF cosine over stemmed unigram+bigram, threshold 0.2, reference->generated best match. Lower bound only.",
+    "llm_judgement": "independent subagent, 8 docs (DOC014-DOC021), coverage 2=same intent / 1=partial / 0=none; extras typed. Interrupted before all 34 docs were judged.",
+    "strict_gold_judgement": "main-session semantic judgement of 24 explicit human goals against 3 runs, plus relation-pair comparison via manual goal-id mapping.",
+    "caveat": "These are content-correspondence counts, NOT precision/recall/F1. The reference pool itself is noisy (12 of 184 items flagged reference_issue)."
+  },
+  "counts": {
+    "documents": 34,
+    "runs": 102,
+    "generated_goals": 1901,
+    "reference_items": 786,
+    "llm_judged_docs": 8,
+    "llm_judged_reference_items": 184,
+    "strict_gold_docs": 3,
+    "strict_gold_explicit_goals": 24
+  },
+  "calibration": {
+    "auto_coverage_8docs": 0.314,
+    "llm_explicit_coverage_8docs": 0.73,
+    "underestimate_factor": 2.33,
+    "auto_coverage_all34": 0.267,
+    "extrapolated_semantic_coverage_all34_ROUGH": 0.623,
+    "auto_coverage_26_unjudged": 0.253
+  },
+  "llm_8docs": {
+    "explicit_coverage_by_run": [
+      0.712,
+      0.75,
+      0.723
+    ],
+    "partial_coverage_by_run": [
+      0.168,
+      0.158,
+      0.179
+    ],
+    "reference_stable_all3": 117,
+    "reference_unstable": 38,
+    "reference_never_covered": 10,
+    "reference_total": 184,
+    "reference_issue": 12,
+    "extras_total": 260,
+    "extras_by_kind": {
+      "over_split": 94,
+      "other": 97,
+      "granularity_finer": 52,
+      "means_as_goal": 11,
+      "abstraction": 5,
+      "unsupported": 1
+    },
+    "goal_count_vs_extras_pearson": 0.972,
+    "extras_by_run": [
+      77,
+      89,
+      94
+    ]
+  },
+  "strict_gold": {
+    "explicit_goal_run_units": 72,
+    "exact": 65,
+    "partial": 4,
+    "missing": 3,
+    "exact_rate": 0.903,
+    "at_least_partial_rate": 0.958,
+    "systematic_miss": "DOC023-G04 (get resume seen by recruiters) missing as a goal in all 3 runs; run03 mentions it only inside another goal rationale.",
+    "label_mismatch": "DOC031 run02 marks the human-explicit search goal as insufficient.",
+    "umbrella_miss": "DOC010-G01 (weather-assisted planning umbrella) never produced as a single goal; only its children."
+  },
+  "relations_vs_human": {
+    "pairs": 111,
+    "runs": 3,
+    "total_pair_run_units": 333,
+    "parent_child_cases": 15,
+    "parent_child_unmapped": 6,
+    "parent_child_no_edge": 6,
+    "parent_child_any_edge": 3,
+    "parent_child_refinement_type_edge": 2,
+    "no_relation_cases": 129,
+    "no_relation_no_edge": 121,
+    "no_relation_false_edge": 2,
+    "no_relation_unmapped": 6,
+    "conclusion": "high precision (1.6% spurious edges on human 无关系 pairs) but low refinement recall (3/15 parent-child cases expressed, 2 with a refinement type)."
+  },
+  "headline": [
+    "Evidence grounding is near-perfect (0.885 turn overlap) while abstraction is unstable.",
+    "Word-match underestimates reference coverage by ~2.3x; semantic explicit coverage on 8 judged docs is 71-75%.",
+    "Extras are almost entirely finer granularity/over-splitting (Pearson 0.972 with goal count), only 1 of 260 flagged unsupported.",
+    "Relation modelling is conservative: almost no invented edges, but misses most human-confirmed refinement links.",
+    "One human-explicit intent (DOC023-G04) is missed by all three runs."
+  ],
+  "status": "PARTIAL: LLM semantic judgement covers 8/34 docs (3 judge sessions were interrupted by user). Remaining 26 docs have automatic lower-bound coverage only."
+}

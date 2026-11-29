@@ -1,0 +1,229 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "485b9d6fdcac6fcc1d069a9ba1efed07ac60a5f7bbab4d5a29e7e35c1804ea3c",
+    "judgments_sha256": "5e8423c38f080a5fefbfdf803312ea73b83f48e83fb9e3467cc084a4d280fbab"
+  },
+  "groups": [
+    {
+      "group_id": "GR1",
+      "parent_id": "G023",
+      "child_ids": [
+        "G008",
+        "G012"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "撰写与阅读两侧各有一个 AI 功能，可作为“AI 助手帮助读写邮件”的展开候选；但“read”的范围未界定，写侧也还有改已发邮件与附件检查，不能声称整组已充分。",
+      "assumptions": [
+        "AI 助手能力可按撰写与阅读两类划分",
+        "父目标中的读写指日常收发邮件的内容处理"
+      ],
+      "evidence_ids": [],
+      "relation_ids": [
+        "R1",
+        "R2"
+      ],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC020:T091",
+          "quote": "we could embed, embed some AI assistant to help us read and write emails",
+          "role": "basis"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "用户在客户端内需要起草邮件并快速读懂来信：AI 代写覆盖“写”，AI 摘要覆盖“读”。",
+          "outcome": "supports",
+          "rationale": "两个子目标分别对应“写”和“读”，方向一致，可视为父目标的展开。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "阅读侧还需要关键词高亮（G013）与重要邮件提醒（G017），写作侧还需要附件检查（G011）与已发邮件修正（G010）；若“帮助读写”包含这些，本组不充分。",
+          "outcome": "unknown",
+          "rationale": "原文未界定“read and write”的边界，无法确认这两个子目标足以覆盖父目标。"
+        }
+      ]
+    },
+    {
+      "group_id": "GR2",
+      "parent_id": "G014",
+      "child_ids": [
+        "G012",
+        "G013"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "摘要与关键词高亮都直接缓解逐封通读的负担，可作为“减少读信时间”的展开候选；但原文未声称两者合起来足以消除逐封阅读。",
+      "assumptions": [
+        "收件箱邮件以文字内容为主"
+      ],
+      "evidence_ids": [],
+      "relation_ids": [
+        "R3",
+        "R4"
+      ],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC020:T053",
+          "quote": "because I spend a lot of time just reading every email",
+          "role": "basis"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "收件箱积压大量邮件时，先读摘要、再靠关键词定位重点，可少读全文。",
+          "outcome": "supports",
+          "rationale": "两个子目标都减少逐封通读，联合作用于同一目标。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "邮件需要据以执行任务、回复或查看附件/链接时，仍必须读全文或打开邮件，摘要与高亮不足以覆盖。",
+          "outcome": "unknown",
+          "rationale": "该异常场景未在原文讨论，完整性无法确认。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "goal",
+      "target_id": "G015",
+      "message": "垃圾邮件误判与“不想漏招聘信息”是否属于同一情境？若重要邮件包含招聘邮件，R5 可升为有依据联系；原文未明示。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G023",
+      "message": "“help us read and write emails”是否包括关键词高亮、分类、提醒与附件检查？这决定 GR1 能否声称完整。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G014",
+      "message": "采访者提出的周期性汇总（三封代替三十封）是否应作为独立的减负方式？受访者只回答 could be one solution，未采纳，故未建目标。"
+    },
+    {
+      "target_type": "group",
+      "target_id": "GR2",
+      "message": "需要按邮件执行任务（回复、打开附件或链接）时，摘要加高亮是否仍能减少通读时间？该异常场景未解决。"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R5",
+      "message": "是否应把“重要邮件”限定为招聘类邮件，从而确认 G015 对 G001 的贡献？"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC020-goal-model",
+      "message": "关系检查记录（已检查但无依据，故未建边）：G002/G003/G004/G005 仅并列列举使用目的，彼此无目的-手段或先后原句；G020 与 G021 同属截止期情境下的并列功能，无相互支撑句；G016（投递可靠性）与 G001 之间，原文例子是注册验证邮件而非招聘邮件；G018（搜索）与 G001 之间，原文只说每天使用但未说搜索招聘邮件；G017（重要邮件通知）与 G001 之间同样缺原句；G010（改已发邮件）与 G008（AI 代写）分属不同环节，无先后结果依据；G022（类别寻址）无任何其他目标与之构成目的或手段关系。以上均为逐对核对后的结论，未评估的对不写成 rejected。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G008",
+      "target_id": "G023",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "内建 AI 助手按要点代写邮件，是“AI 助手帮助写邮件”的具体实现方式；T091 把嵌入助手与读写帮助直接并述。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC020:T091",
+          "quote": "we could embed, embed some AI assistant to help us read and write emails",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G012",
+      "target_id": "G023",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "AI 摘要来信要点是“AI 助手帮助读邮件”的具体方式，T041 直接以 AI 助手作为该能力的主体。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC020:T041",
+          "quote": "If AI assistant could help me. Get the main point of that email.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G012",
+      "target_id": "G014",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "邮件内容可被摘要"
+      ],
+      "assumptions": [],
+      "rationale": "摘要减少逐封通读所需时间，直接帮助“减少读信时间”的目标；T053 说明读信耗时是待简化的问题，AI 辅助被认为有帮助。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC020:T053",
+          "quote": "if we have, I assistant for that, that would be very helpful, because I spend a lot of time just reading every email",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R4",
+      "source_id": "G013",
+      "target_id": "G014",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "关键词高亮识别正确"
+      ],
+      "assumptions": [],
+      "rationale": "高亮关键词让扫读更快并减少漏看后的返工，从而帮助减少读信时间；T047 的漏看实例说明漏看会造成时间浪费。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC020:T047",
+          "quote": "So I just missed that night, and and I was like wasting some time.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R5",
+      "source_id": "G015",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [
+        "落入垃圾箱的邮件属于招聘类重要邮件"
+      ],
+      "assumptions": [
+        "招聘邮件是受访者最不愿漏掉的一类重要邮件"
+      ],
+      "rationale": "避免重要邮件被归入垃圾箱可减少漏掉招聘信息的风险，但原文没有把垃圾误判具体指向招聘邮件，仅能作为待确认联系。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC020:T027",
+          "quote": "because I would rather receive some spans instead of ignoring some important messages",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

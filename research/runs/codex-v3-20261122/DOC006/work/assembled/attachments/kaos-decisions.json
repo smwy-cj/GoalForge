@@ -1,0 +1,852 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "8710a7959d436ec79fc1fef75c6651ea57140f2a610e1063b2918742ee53201c",
+    "judgments_sha256": "4b3ed67abec7e95cd73d60d938d0cc76763c40e923118bb4a77126171335e69b"
+  },
+  "groups": [
+    {
+      "group_id": "F001",
+      "parent_id": "G001",
+      "child_ids": [
+        "G005",
+        "G006"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "受访者把主页滚动和日榜选择列为信息浏览的两个主要动作，故核对它们能否共同维持新闻和日常消息浏览。两种途径目前可用，资料未说明能覆盖日常消息的全部相关情境。",
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC006:T007",
+          "quote": "I think there are 2 actions, 2 main actions. I achieve this goal.",
+          "role": "basis",
+          "start_char": 1924,
+          "end_char": 1989
+        },
+        {
+          "source_id": "DOC006:T007",
+          "quote": "When I enter the main page of social application. They would just show a bunch of postings to me, and I can just scroll up and down to to try to locate my intended postings.",
+          "role": "basis",
+          "start_char": 2016,
+          "end_char": 2189
+        },
+        {
+          "source_id": "DOC006:T007",
+          "quote": "I can go into the ranking of the news and select the specific news I want.",
+          "role": "basis",
+          "start_char": 2333,
+          "end_char": 2407
+        }
+      ],
+      "relation_ids": [
+        "R002",
+        "R003"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "source",
+          "scenario": "受访者报告在应用主页上下滚动寻找感兴趣的帖子，也从当天新闻排行榜挑选想看的新闻。",
+          "outcome": "supports",
+          "rationale": "在受访者描述的正常做法中，各入口能供其浏览。用法记录支持这组候选的出处，覆盖范围还需回查。",
+          "evidence_ids": [
+            "E0014",
+            "E0017"
+          ]
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "主页可让受访者定位某些想看的帖子，日榜能选国际新闻。受访者所需要的一类日常消息在主页和日榜都没有出现。",
+          "outcome": "counterexample",
+          "rationale": "主页滚动和日榜筛选均能使用，日常消息这一部分仍未达到，所以两项目前不能建立共同充分。"
+        }
+      ]
+    },
+    {
+      "group_id": "F002",
+      "parent_id": "G008",
+      "child_ids": [
+        "G007",
+        "G009"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "既有搜索栏和所提议的地区限制可能共同服务指定地区查找。流程是否集成尚未知，关键词能返回列表且可设地区也无法确保列表内有该地区的有用帖子。",
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC006:T009",
+          "quote": "I can just click the search bar and type in whatever I want to search. and they will give me the results.",
+          "role": "basis",
+          "start_char": 2839,
+          "end_char": 2944
+        },
+        {
+          "source_id": "DOC006:T011",
+          "quote": "There is no way for me to get the get the information and results for that specific region.",
+          "role": "basis",
+          "start_char": 3420,
+          "end_char": 3511
+        },
+        {
+          "source_id": "DOC006:T013",
+          "quote": "there is a specific specific button, or or some feature in the application that I could search in a specific region like the city.",
+          "role": "basis",
+          "start_char": 3922,
+          "end_char": 4052
+        }
+      ],
+      "relation_ids": [
+        "R005",
+        "R006"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "受访者输入租房关键词，使用接入搜索流程的选区功能，应用索引内有准确标为所选城市并匹配主题的房源帖。",
+          "outcome": "supports",
+          "rationale": "在这一构造场景中，两项能力可一起帮助给出有用的指定地区结果。流程集成和数据可用性属于情景前提。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "可以输入关键词并选择城市，结果也按该城市筛选。与当前需求相关的房源帖却未入库，列表只有无用或过期帖子。",
+          "outcome": "counterexample",
+          "rationale": "搜索入口能返回结果且地区限定可用，受访者仍无法查到有用的地区信息，组缺少内容覆盖或相关性依据。"
+        }
+      ]
+    },
+    {
+      "group_id": "F003",
+      "parent_id": "G013",
+      "child_ids": [
+        "G012"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "受访者提出先看进入招聘流程的人数，用它判断是否大规模招聘。这项数据是一种判断线索。它是否能在求职比较中支持有关招聘规模的判断，取决于访谈未给出的指标口径。",
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC006:T019",
+          "quote": "how how many people are already entering the hiring process, so that I can see if this company is on a great number of hiring or not",
+          "role": "basis",
+          "start_char": 5559,
+          "end_char": 5691
+        }
+      ],
+      "relation_ids": [
+        "R008",
+        "R010"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "目标公司统计口径和求职者关心的招聘周期一致，进入流程的人数与本期实际招聘规模在已知参照下大致同向。",
+          "outcome": "supports",
+          "rationale": "人数有可解释的口径关联，求职者有条件用它大致判断。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "两个公司计划招聘人数差异很大，因为热门公司为少量岗位吸引许多人，求职者看到两家进入流程的人数相同。",
+          "outcome": "counterexample",
+          "rationale": "已进入流程的计数可用，单凭该数值无法判别招聘规模。"
+        }
+      ]
+    },
+    {
+      "group_id": "F004",
+      "parent_id": "G015",
+      "child_ids": [
+        "G014"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "受访者提出先取得近期应聘者的面试反馈，再据此判断通过门槛。反馈内容是否足以判断当前门槛需要核对其范围和代表性。",
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC006:T019",
+          "quote": "I'll get feedback from the interviewees who just recently has taken the interviews from the company, and I can get feedback from them to see if this company is, does it have a high benchmark to to pass the interview or not?",
+          "role": "basis",
+          "start_char": 5709,
+          "end_char": 5932
+        }
+      ],
+      "relation_ids": [
+        "R009",
+        "R011"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "近期反馈来自目标公司的相关岗位，覆盖同样的面试流程，且对通过条件的描述彼此一致。",
+          "outcome": "supports",
+          "rationale": "在这一构造场景中，反馈所提供的通过条件线索有助于判断门槛。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "收到近期面试反馈，但反馈都来自另一岗位，目标岗位使用不同标准。",
+          "outcome": "counterexample",
+          "rationale": "已取得目标公司的近期反馈，仍缺少能判断目标岗位门槛的合适样本。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "group",
+      "target_id": "F001",
+      "message": "需确认两种主要浏览入口在怎样的场景下共同覆盖新闻与日常消息，主动搜索所起的作用是否必需。"
+    },
+    {
+      "target_type": "group",
+      "target_id": "F002",
+      "message": "需确认地区限定接入哪个检索入口，以及在本地内容缺失或标注错误时怎样仍提供有用结果。"
+    },
+    {
+      "target_type": "group",
+      "target_id": "F003",
+      "message": "需明确招聘规模口径，并确认进入流程的人数在什么范围内可以作为可靠线索。"
+    },
+    {
+      "target_type": "group",
+      "target_id": "F004",
+      "message": "需明确近期面试反馈的岗位、流程、时段和代表性，确定如何用于门槛判断。"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R001",
+      "message": "招聘帖子推送是否也使用个人偏好信号，持续提供最新的内容？"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R006",
+      "message": "拟议地区限制会接入既有关键词搜索，或作为独立入口？"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R015",
+      "message": "暂时过滤娱乐时能否让指定地区的实用结果实际更易发现？"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R016",
+      "message": "若平台不出售数据，哪些导致较大隐私损害的路径会被阻止？"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R001",
+      "source_id": "G011",
+      "target_id": "G004",
+      "type": "specialization",
+      "status": "proposed",
+      "conditions": [
+        "招聘推送是否也按个人偏好持续提供最新信息尚待确认。"
+      ],
+      "assumptions": [],
+      "rationale": "两项都描述用 AI 推送适合的内容，招聘帖是更窄对象。招聘场景的推送频次、时效及个人偏好信号仍待确认。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC006:T017",
+          "quote": "it can push you the right postings with artificial intelligence, recommendations.",
+          "role": "basis",
+          "start_char": 5244,
+          "end_char": 5325
+        },
+        {
+          "source_id": "DOC006:T029",
+          "quote": "they will give you the the latest information. That fits your taste continuously.",
+          "role": "basis",
+          "start_char": 8490,
+          "end_char": 8571
+        }
+      ]
+    },
+    {
+      "relation_id": "R002",
+      "source_id": "G005",
+      "target_id": "G001",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "从主页展示的帖子入手浏览新闻或日常消息时。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者把进入主页并上下滚动找帖子描述为信息浏览的主要途径之一。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC006:T007",
+          "quote": "When I enter the main page of social application. They would just show a bunch of postings to me, and I can just scroll up and down to to try to locate my intended postings.",
+          "role": "basis",
+          "start_char": 2016,
+          "end_char": 2189
+        },
+        {
+          "source_id": "DOC006:T007",
+          "quote": "I think these are the 2 main actions. When I'm doing the information browsing.",
+          "role": "basis",
+          "start_char": 2408,
+          "end_char": 2486
+        }
+      ]
+    },
+    {
+      "relation_id": "R003",
+      "source_id": "G006",
+      "target_id": "G001",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "用户从当天的新闻排行榜选想看内容时。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者把从每日榜单挑选新闻描述为同一个信息浏览目的的另一种直接途径。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC006:T007",
+          "quote": "I can go into the ranking of the news and select the specific news I want.",
+          "role": "basis",
+          "start_char": 2333,
+          "end_char": 2407
+        },
+        {
+          "source_id": "DOC006:T007",
+          "quote": "I think these are the 2 main actions. When I'm doing the information browsing.",
+          "role": "basis",
+          "start_char": 2408,
+          "end_char": 2486
+        }
+      ]
+    },
+    {
+      "relation_id": "R004",
+      "source_id": "G007",
+      "target_id": "G001",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "受访者有想查的内容，主动输入查询时。"
+      ],
+      "assumptions": [],
+      "rationale": "在讨论信息浏览的常用功能时，受访者提出通过搜索栏主动查找并取得结果。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC006:T006",
+          "quote": "I want to focus 1st on the news browsing or the information information browsing.",
+          "role": "context",
+          "start_char": 1749,
+          "end_char": 1830
+        },
+        {
+          "source_id": "DOC006:T008",
+          "quote": "What features from this platform? Do you think you use most frequently.",
+          "role": "context",
+          "start_char": 2541,
+          "end_char": 2612
+        },
+        {
+          "source_id": "DOC006:T009",
+          "quote": "I can just click the search bar and type in whatever I want to search. and they will give me the results.",
+          "role": "basis",
+          "start_char": 2839,
+          "end_char": 2944
+        }
+      ]
+    },
+    {
+      "relation_id": "R005",
+      "source_id": "G009",
+      "target_id": "G008",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "有需要时通过应用功能选择地区。"
+      ],
+      "assumptions": [],
+      "rationale": "用按钮或其他功能限定地区是受访者提出的直接查找方式。对地区结果的实际覆盖度还需进一步核对。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC006:T011",
+          "quote": "There is no way for me to get the get the information and results for that specific region.",
+          "role": "basis",
+          "start_char": 3420,
+          "end_char": 3511
+        },
+        {
+          "source_id": "DOC006:T013",
+          "quote": "there is a specific specific button, or or some feature in the application that I could search in a specific region like the city.",
+          "role": "basis",
+          "start_char": 3922,
+          "end_char": 4052
+        },
+        {
+          "source_id": "DOC006:T015",
+          "quote": "Yeah, yeah, yeah.",
+          "role": "context",
+          "start_char": 4410,
+          "end_char": 4427
+        }
+      ]
+    },
+    {
+      "relation_id": "R006",
+      "source_id": "G007",
+      "target_id": "G008",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [
+        "地区限定如果接入已有的关键词检索流程。"
+      ],
+      "assumptions": [],
+      "rationale": "已有搜索栏提供输入主题和取得搜索结果的入口，可能支持带地区约束的查找。访谈未选定新功能是否沿用该入口和流程。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC006:T009",
+          "quote": "I can just click the search bar and type in whatever I want to search. and they will give me the results.",
+          "role": "basis",
+          "start_char": 2839,
+          "end_char": 2944
+        },
+        {
+          "source_id": "DOC006:T011",
+          "quote": "There is no way for me to get the get the information and results for that specific region.",
+          "role": "basis",
+          "start_char": 3420,
+          "end_char": 3511
+        },
+        {
+          "source_id": "DOC006:T013",
+          "quote": "there is a specific specific button, or or some feature in the application that I could search in a specific region like the city.",
+          "role": "basis",
+          "start_char": 3922,
+          "end_char": 4052
+        }
+      ]
+    },
+    {
+      "relation_id": "R007",
+      "source_id": "G011",
+      "target_id": "G002",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "受访者在使用应用寻找招聘信息并通过推荐发现帖子时。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者把合适的招聘推荐视为在应用中找到职位信息的一条直接途径，并以此说明求职查找体验较好。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC006:T001",
+          "quote": "sometimes I search for job posting information.",
+          "role": "context",
+          "start_char": 457,
+          "end_char": 504
+        },
+        {
+          "source_id": "DOC006:T017",
+          "quote": "I think Job. so searching for job posting is is more friendly to me",
+          "role": "basis",
+          "start_char": 4870,
+          "end_char": 4937
+        },
+        {
+          "source_id": "DOC006:T017",
+          "quote": "But for job listing there is kind of less problems on this, because it can push you the right postings with artificial intelligence, recommendations.",
+          "role": "basis",
+          "start_char": 5176,
+          "end_char": 5325
+        }
+      ]
+    },
+    {
+      "relation_id": "R008",
+      "source_id": "G012",
+      "target_id": "G013",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "采用受访者提出的查看目标公司招聘流程人数的方式时。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者明确提出通过查看已进入招聘流程的人数了解公司是否在大规模招聘。人数作为指标的准确性另需确认。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC006:T019",
+          "quote": "how how many people are already entering the hiring process, so that I can see if this company is on a great number of hiring or not",
+          "role": "basis",
+          "start_char": 5559,
+          "end_char": 5691
+        }
+      ]
+    },
+    {
+      "relation_id": "R009",
+      "source_id": "G014",
+      "target_id": "G015",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "使用近期参加同一公司面试的应聘者反馈时。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者明确提出用近期面试反馈判断该公司的面试通过门槛。反馈是否有代表性另需确认。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC006:T019",
+          "quote": "I'll get feedback from the interviewees who just recently has taken the interviews from the company, and I can get feedback from them to see if this company is, does it have a high benchmark to to pass the interview or not?",
+          "role": "basis",
+          "start_char": 5709,
+          "end_char": 5932
+        }
+      ]
+    },
+    {
+      "relation_id": "R010",
+      "source_id": "G012",
+      "target_id": "G013",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "仅适用于原文所述以已进入流程的人数作依据的判断流程。"
+      ],
+      "assumptions": [],
+      "rationale": "所述流程先看到人数，再用人数判断是否在大规模招聘。跨场景的先后关系无预设。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC006:T019",
+          "quote": "how how many people are already entering the hiring process, so that I can see if this company is on a great number of hiring or not",
+          "role": "basis",
+          "start_char": 5559,
+          "end_char": 5691
+        }
+      ]
+    },
+    {
+      "relation_id": "R011",
+      "source_id": "G014",
+      "target_id": "G015",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "仅适用于原文所述以近期面试经历反馈作依据的判断流程。"
+      ],
+      "assumptions": [],
+      "rationale": "在受访者描述的流程中，先获得参加面试的应聘者反馈，再据此判断通过门槛。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC006:T019",
+          "quote": "I'll get feedback from the interviewees who just recently has taken the interviews from the company, and I can get feedback from them to see if this company is, does it have a high benchmark to to pass the interview or not?",
+          "role": "basis",
+          "start_char": 5709,
+          "end_char": 5932
+        }
+      ]
+    },
+    {
+      "relation_id": "R012",
+      "source_id": "G001",
+      "target_id": "G003",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "所关心的消息已在应用可浏览的内容中。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者把不漏重要消息作为浏览信息的原因。日常浏览增加接触这些信息的机会。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC006:T001",
+          "quote": "So I daily use social network web application for like news browsing.",
+          "role": "basis",
+          "start_char": 383,
+          "end_char": 452
+        },
+        {
+          "source_id": "DOC006:T003",
+          "quote": "I do not want to miss out any important information like if there are any great events going on internationally.",
+          "role": "basis",
+          "start_char": 740,
+          "end_char": 852
+        }
+      ]
+    },
+    {
+      "relation_id": "R013",
+      "source_id": "G002",
+      "target_id": "G003",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "期待的重要消息之一是新招聘信息，且它在应用中可找到。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者会在应用上查招聘信息，也将新招聘信息举为可能错过的重要消息。找招聘信息有助于发现该类更新。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC006:T001",
+          "quote": "sometimes I search for job posting information.",
+          "role": "basis",
+          "start_char": 457,
+          "end_char": 504
+        },
+        {
+          "source_id": "DOC006:T003",
+          "quote": "I do not want to miss out any important information",
+          "role": "basis",
+          "start_char": 740,
+          "end_char": 791
+        },
+        {
+          "source_id": "DOC006:T003",
+          "quote": "some new job posting",
+          "role": "basis",
+          "start_char": 924,
+          "end_char": 944
+        }
+      ]
+    },
+    {
+      "relation_id": "R014",
+      "source_id": "G004",
+      "target_id": "G003",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "被需要的消息能被应用收录，并进入符合个人偏好的推荐。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者在避免漏讯的讨论后指出推荐是重要途径，并称它持续推送合口味的最新信息。该作用覆盖能进入推荐范围的重要消息。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC006:T003",
+          "quote": "I do not want to miss out any important information",
+          "role": "basis",
+          "start_char": 740,
+          "end_char": 791
+        },
+        {
+          "source_id": "DOC006:T004",
+          "quote": "Do you think are most essential for to you to meet your goals.",
+          "role": "context",
+          "start_char": 1172,
+          "end_char": 1234
+        },
+        {
+          "source_id": "DOC006:T005",
+          "quote": "I think this is the necessary feature for social applications.",
+          "role": "basis",
+          "start_char": 1543,
+          "end_char": 1605
+        },
+        {
+          "source_id": "DOC006:T029",
+          "quote": "they will give you the the latest information. That fits your taste continuously.",
+          "role": "basis",
+          "start_char": 8490,
+          "end_char": 8571
+        }
+      ]
+    },
+    {
+      "relation_id": "R015",
+      "source_id": "G016",
+      "target_id": "G008",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [
+        "求职、找房等实用检索也有地区需求，且受访者当下不想看娱乐内容。"
+      ],
+      "assumptions": [],
+      "rationale": "过滤娱乐可能让已经检索到的本地实用帖子更易看到。访谈未指明过滤对同场景中指定地区结果的实际可见性有何影响。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC006:T011",
+          "quote": "There is no way for me to get the get the information and results for that specific region.",
+          "role": "basis",
+          "start_char": 3420,
+          "end_char": 3511
+        },
+        {
+          "source_id": "DOC006:T023",
+          "quote": "it would be better if it it can have a feature that you can split the entertainment contents from useful contents like when you are doing the including job searching and housing rental, searching whatever.",
+          "role": "basis",
+          "start_char": 6508,
+          "end_char": 6713
+        },
+        {
+          "source_id": "DOC006:T023",
+          "quote": "when sometimes I don't wanna see those entertainment contents, and they can filter them up for me.",
+          "role": "basis",
+          "start_char": 6804,
+          "end_char": 6902
+        }
+      ]
+    },
+    {
+      "relation_id": "R016",
+      "source_id": "G020",
+      "target_id": "G018",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [
+        "仅当造成损害的途径涉及公司向第三方售卖数据时。"
+      ],
+      "assumptions": [],
+      "rationale": "避免售卖数据可能减少这一路径的个人损害。访谈未说明曾发生的泄露或较大损害是否经由公司售卖造成。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC006:T031",
+          "quote": "they have sold my data, or they just send out my data, whatever.",
+          "role": "context",
+          "start_char": 8914,
+          "end_char": 8978
+        },
+        {
+          "source_id": "DOC006:T033",
+          "quote": "I think it's unavoidable when you are using the applications and as long as they wouldn't do too much damage to me.",
+          "role": "basis",
+          "start_char": 9504,
+          "end_char": 9619
+        },
+        {
+          "source_id": "DOC006:T039",
+          "quote": "They might just improve their management to ensure that they won't sell data to other parties.",
+          "role": "basis",
+          "start_char": 10395,
+          "end_char": 10489
+        }
+      ]
+    },
+    {
+      "relation_id": "R017",
+      "source_id": "G019",
+      "target_id": "G018",
+      "type": "operationalization",
+      "status": "rejected",
+      "conditions": [
+        "受访者发现泄露已经造成较大损害时。"
+      ],
+      "assumptions": [],
+      "rationale": "诉讼是发现较大损害后的个人应对。它的启动以目标所要避免的损害已发生并被发现为条件，故否决从诉讼到避免损害的实现方式联系。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC006:T033",
+          "quote": "as long as they wouldn't do too much damage to me. Or I haven't found that but once I found that I will like. take the lawsuit actions.",
+          "role": "basis",
+          "start_char": 9569,
+          "end_char": 9704
+        }
+      ]
+    },
+    {
+      "relation_id": "R018",
+      "source_id": "G021",
+      "target_id": "G005",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "重复营销账号影响受访者主页滚动时所浏览的信息流。"
+      ],
+      "assumptions": [],
+      "rationale": "重复营销刷屏会挤占主页信息流。减少这一干扰有助于受访者在滚动时找到所需帖子。具体处置效果仍需业务验证。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC006:T007",
+          "quote": "I can just scroll up and down to to try to locate my intended postings.",
+          "role": "basis",
+          "start_char": 2118,
+          "end_char": 2189
+        },
+        {
+          "source_id": "DOC006:T043",
+          "quote": "the social application platforms should strengthen their efforts to handle with matrix accounts.",
+          "role": "basis",
+          "start_char": 11272,
+          "end_char": 11368
+        },
+        {
+          "source_id": "DOC006:T043",
+          "quote": "they just flood the feed with irrelevant contents, and it interferes with user experience.",
+          "role": "basis",
+          "start_char": 11469,
+          "end_char": 11559
+        }
+      ]
+    },
+    {
+      "relation_id": "R019",
+      "source_id": "G005",
+      "target_id": "G006",
+      "type": "precedes",
+      "status": "rejected",
+      "conditions": [
+        "受访者介绍常用的信息浏览方法时。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者的第一和第二是在列举两条途径。他说明可以进入排行榜选新闻，从主页滚动到选择榜单新闻的必要或实际顺序均未建立。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC006:T007",
+          "quote": "I think there are 2 actions, 2 main actions. I achieve this goal.",
+          "role": "basis",
+          "start_char": 1924,
+          "end_char": 1989
+        },
+        {
+          "source_id": "DOC006:T007",
+          "quote": "And the second one is that for for the social application they will have a like a daily rank of which news is like the hardest on that day. So I can go into the ranking of the news and select the specific news I want.",
+          "role": "basis",
+          "start_char": 2190,
+          "end_char": 2407
+        }
+      ]
+    }
+  ],
+  "reassessments": [],
+  "relation_review": {
+    "status": "checked_relations_found",
+    "checked_scope": [
+      "specialization",
+      "operationalization",
+      "contribution",
+      "precedes"
+    ],
+    "reason": "逐类排查日常浏览入口、招聘查找及推荐、地区搜索、求职数据与面试反馈、娱乐过滤、隐私取舍和信息流刷屏。具体化检查同一结果维度和条件，方法联系检查明确所述用途，贡献限定帮助发生的情境，先后仅核对原文所述流程。并列方式、假设未证及近期资料代表性保留相应边界。"
+  }
+}

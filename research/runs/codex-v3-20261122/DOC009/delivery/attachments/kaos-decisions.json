@@ -1,0 +1,578 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "45511dfbee5a647d8e1807ae745e6abc4290561210d2aeb7e58a16b041959fe0",
+    "judgments_sha256": "a7fdb9f81f807cff31ce0cad22ed62b60988e6ce041276da1a779ebc25d73643"
+  },
+  "groups": [
+    {
+      "group_id": "A001",
+      "parent_id": "G007",
+      "child_ids": [
+        "G009",
+        "G010"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "访谈将头脑风暴和表达思路用于写文档或作业，两项可协助长文形成。需要的事实材料、写作各环节和最终文档是否获得并未覆盖，当前组仍有反例。",
+      "assumptions": [
+        "分析案例分别检验工作长文或允许 AI 的作业，保留对成文结果及其他写作条件的检查。"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC009:T015",
+          "quote": "writing documents like writing long form documents for work or for assignments. Assistance there as well.",
+          "role": "basis",
+          "start_char": 3932,
+          "end_char": 4037
+        },
+        {
+          "source_id": "DOC009:T017",
+          "quote": "Primarily, it helps me like brainstorm, different ideas and articulate some of the ideas that I have of my own better.",
+          "role": "basis",
+          "start_char": 4527,
+          "end_char": 4645
+        }
+      ],
+      "relation_ids": [
+        "R002",
+        "R003"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "某份允许使用 AI 的长文已有必要材料，受访者的缺口是拓展点子和表述已有观点。完成两项后，受访者据此写成文稿。",
+          "outcome": "supports",
+          "rationale": "该分析情境包含必要材料和受访者写作能力，两项协助对该文稿发挥作用。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "助手给出许多新点子，并改善了已有观点的表达，但受访者仍缺少必须由可靠材料支持的部分，文稿无法完成。",
+          "outcome": "counterexample",
+          "rationale": "子目标产出均可达到，仍可能缺写作所需材料及最后成稿，不满足父目标的长文结果。"
+        }
+      ]
+    },
+    {
+      "group_id": "A002",
+      "parent_id": "G027",
+      "child_ids": [
+        "G026",
+        "G030"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "准确性改善有助于减少某些流程的复核负担，代理行动可能提供任务执行途径。组仍缺真实流程和权限范围，且部分人工要求即使内容准确也可能继续存在。",
+      "assumptions": [
+        "分析案例用来检验可靠性和代理执行能否共同覆盖流程。访谈未列出真实业务流程或授权规则。"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC009:T043",
+          "quote": "I have not been able to completely automate certain pipelines, because that needs to be a human eye looking over the content that they generate because the content that they generate could be factually inaccurate at times.",
+          "role": "basis",
+          "start_char": 12055,
+          "end_char": 12277
+        },
+        {
+          "source_id": "DOC009:T055",
+          "quote": "Then maybe I could describe tasks for it to go and perform, and then it could go and perform those tasks.",
+          "role": "basis",
+          "start_char": 15746,
+          "end_char": 15851
+        }
+      ],
+      "relation_ids": [
+        "R010",
+        "R011"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "假设某一低风险流程只需按描述生成准确的草稿并保存在指定位置，代理支持这一步且已获授权。",
+          "outcome": "supports",
+          "rationale": "在已满足权限且可靠性足以免人工复核的分析情境，代理可以完成该例的全流程。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "生成内容已足够准确，代理也可以代为执行写入动作，但某个拟自动流程还要求人工批准。",
+          "outcome": "counterexample",
+          "rationale": "准确产出和可代办动作并未消除人工审批。受访者尚未说明实际流程对审批和外部权限的要求。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "group",
+      "target_id": "A001",
+      "message": "需要哪些现有材料或其他写作环节才能形成可用的长文？候选组仅覆盖构思和表达。"
+    },
+    {
+      "target_type": "group",
+      "target_id": "A002",
+      "message": "请确认拟自动化的具体流程及必要权限、审批和异常处置，才能评定完整方案。"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R011",
+      "message": "邮件举例是否对应受访者所说的实际待自动化流程，以及代理能力是否覆盖其必要操作，仍待确认。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R001",
+      "source_id": "G005",
+      "target_id": "G009",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "用于构思博客、社交媒体内容等多媒体场景。"
+      ],
+      "assumptions": [],
+      "rationale": "两端结果均为形成想法。受访者单独举出多媒体创意场景，又确认对不同主题的头脑风暴为通用用途，可按创作对象具体化。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC009:T009",
+          "quote": "multimedia creation such as ideation for blog posts or social media posts, or even in my work.",
+          "role": "basis",
+          "start_char": 1820,
+          "end_char": 1914
+        },
+        {
+          "source_id": "DOC009:T021",
+          "quote": "Brainstorming is one of the primary tasks for which I use an a assistant as well.",
+          "role": "context",
+          "start_char": 5333,
+          "end_char": 5414
+        }
+      ]
+    },
+    {
+      "relation_id": "R002",
+      "source_id": "G010",
+      "target_id": "G007",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "受访者在写工作长文或许可作业时，需要把已有想法转成更清楚的文字。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者描述写文档和作业时主动借助助手表述自己的思路。这是助手参与形成文稿内容的具体途径。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC009:T017",
+          "quote": "for writing documents and for assignments, maybe 3 to 4 times a a week. Primarily, it helps me like brainstorm, different ideas and articulate some of the ideas that I have of my own better.",
+          "role": "basis",
+          "start_char": 4455,
+          "end_char": 4645
+        },
+        {
+          "source_id": "DOC009:T015",
+          "quote": "writing documents like writing long form documents for work or for assignments. Assistance there as well.",
+          "role": "context",
+          "start_char": 3932,
+          "end_char": 4037
+        }
+      ]
+    },
+    {
+      "relation_id": "R003",
+      "source_id": "G009",
+      "target_id": "G007",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "讨论的是工作长文或获准使用 AI 的作业，而且当前需要构思新内容。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者把头脑风暴用于文档和作业。它可为长篇写作补充候选材料，写作还涉及形成并组织正文。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC009:T017",
+          "quote": "for writing documents and for assignments, maybe 3 to 4 times a a week. Primarily, it helps me like brainstorm, different ideas",
+          "role": "basis",
+          "start_char": 4455,
+          "end_char": 4582
+        },
+        {
+          "source_id": "DOC009:T015",
+          "quote": "writing documents like writing long form documents for work or for assignments. Assistance there as well.",
+          "role": "context",
+          "start_char": 3932,
+          "end_char": 4037
+        }
+      ]
+    },
+    {
+      "relation_id": "R004",
+      "source_id": "G015",
+      "target_id": "G014",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "工作编程任务已要求特定标准格式的输入。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者用编程中的输入格式来说明助手处理标准格式的具体使用方式。该方式使助手可直接使用任务输入。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC009:T027",
+          "quote": "And when I say work, I mean doing coding or programming. And when I use a assistance for programming tasks, I often need the input or the output to be in certain formats. Json or Xml is an example, for instance.",
+          "role": "basis",
+          "start_char": 7051,
+          "end_char": 7262
+        }
+      ]
+    },
+    {
+      "relation_id": "R005",
+      "source_id": "G016",
+      "target_id": "G014",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "工作编程任务已要求特定标准格式的输出。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者明确认可按编码任务要求输出标准格式。生成该任务需要的格式是助手提供编程协助的具体方式。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC009:T027",
+          "quote": "And when I use a assistance for programming tasks, I often need the input or the output to be in certain formats.",
+          "role": "basis",
+          "start_char": 7108,
+          "end_char": 7221
+        },
+        {
+          "source_id": "DOC009:T027",
+          "quote": "I think it would make sense if it is able to format these into other standardized formats that we use in, for instance, like different coding tasks.",
+          "role": "basis",
+          "start_char": 7334,
+          "end_char": 7482
+        }
+      ]
+    },
+    {
+      "relation_id": "R006",
+      "source_id": "G006",
+      "target_id": "G018",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "AI 助手参与受访者的数字艺术创作流程。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者明确报告数字艺术创作明显提速，给个人任务效率带来该创作环节的改善。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC009:T013",
+          "quote": "these Ea assistance have greatly sped up. You know. The process of creating art in general.",
+          "role": "basis",
+          "start_char": 3548,
+          "end_char": 3639
+        },
+        {
+          "source_id": "DOC009:T031",
+          "quote": "I I use a assistance to improve my productivity.",
+          "role": "context",
+          "start_char": 8439,
+          "end_char": 8487
+        }
+      ]
+    },
+    {
+      "relation_id": "R007",
+      "source_id": "G019",
+      "target_id": "G018",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "受访者希望高效获取问题答复，简短回答保有任务所需信息。"
+      ],
+      "assumptions": [
+        "在同等信息充足的条件下，较短的答复减少阅读或对话时间。"
+      ],
+      "rationale": "同一回答以时间和个人效率解释了简明偏好，确立了其对效率的帮助方向。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC009:T031",
+          "quote": "I I use a assistance to improve my productivity. And given the time is a crucial element in this whole thing. I would definitely appreciate brevity over a a verbose response.",
+          "role": "basis",
+          "start_char": 8439,
+          "end_char": 8613
+        }
+      ]
+    },
+    {
+      "relation_id": "R008",
+      "source_id": "G020",
+      "target_id": "G018",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "新查询或新对话确实需要相同的上下文或用户要求。"
+      ],
+      "assumptions": [
+        "沿用仍适用的旧上下文，可以节省重复输入的时间。"
+      ],
+      "rationale": "受访者期望历史承接减少重述，并将时间列为效率上的重要因素。在可复用的情境下，减少重述可辅助提高效率。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC009:T033",
+          "quote": "I think it's super important that I don't have to repeat myself in every query or every conversation that I start with any assistant. So if it is able to, you know, hold some sort of memory or history of previous interactions, I think they'll be super helpful in giving it context, or like what my requirements are.",
+          "role": "basis",
+          "start_char": 8898,
+          "end_char": 9213
+        },
+        {
+          "source_id": "DOC009:T031",
+          "quote": "I I use a assistance to improve my productivity. And given the time is a crucial element in this whole thing.",
+          "role": "context",
+          "start_char": 8439,
+          "end_char": 8548
+        }
+      ]
+    },
+    {
+      "relation_id": "R009",
+      "source_id": "G027",
+      "target_id": "G018",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "针对受访者所指的部分流程，具备可接受的可靠性并适当满足人工复核要求。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者明确以完整自动化这些流程作为改进其任务处理效率的途径，表达的是条件允许后的实现方式。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC009:T043",
+          "quote": "I have not been able to automate certain pipelines. So that is, in my opinion, a negative experience, because I could have used that to productivize my tasks much better if I were able to do that automated automation.",
+          "role": "basis",
+          "start_char": 12367,
+          "end_char": 12584
+        }
+      ]
+    },
+    {
+      "relation_id": "R010",
+      "source_id": "G026",
+      "target_id": "G027",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "适用于事实错误触发复核并阻碍全自动的流程。"
+      ],
+      "assumptions": [],
+      "rationale": "事实错误促使受访者保留人工复核并导致部分流程无法全自动。改善事实准确性有助于减轻该障碍，仍须确认复核要求和其他自动化条件。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC009:T043",
+          "quote": "I have not been able to completely automate certain pipelines, because that needs to be a human eye looking over the content that they generate because the content that they generate could be factually inaccurate at times.",
+          "role": "basis",
+          "start_char": 12055,
+          "end_char": 12277
+        }
+      ]
+    },
+    {
+      "relation_id": "R011",
+      "source_id": "G030",
+      "target_id": "G027",
+      "type": "operationalization",
+      "status": "proposed",
+      "conditions": [
+        "只有待自动流程的关键操作可由代理完成且已满足必要授权时，才可能适用。"
+      ],
+      "assumptions": [
+        "代理示例和此前未能自动化的流程之间的覆盖情况未知。"
+      ],
+      "rationale": "未来由代理执行真实操作可能是流程自动化的方式。受访者列举邮件，未说明该例属于此前所指的哪些流程，也未说明代理可涵盖完整流程。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC009:T055",
+          "quote": "Then maybe I could describe tasks for it to go and perform, and then it could go and perform those tasks. It could be something like I, I could ask you to write an email.",
+          "role": "basis",
+          "start_char": 15746,
+          "end_char": 15916
+        },
+        {
+          "source_id": "DOC009:T043",
+          "quote": "I have not been able to completely automate certain pipelines",
+          "role": "context",
+          "start_char": 12055,
+          "end_char": 12116
+        }
+      ]
+    },
+    {
+      "relation_id": "R012",
+      "source_id": "G022",
+      "target_id": "G023",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "受访者在数学任务中选择交叉核对。"
+      ],
+      "assumptions": [],
+      "rationale": "交叉核对的对象是给定助手已生成的答案，因此取得初始数学求解结果在该次核对之前。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC009:T035",
+          "quote": "when it comes to solving mathematical problems, I often find the need to cross check the answers generated by any given a assistant with multiple others because they seem to be prone to making mistakes when it comes to math.",
+          "role": "basis",
+          "start_char": 9987,
+          "end_char": 10211
+        }
+      ]
+    },
+    {
+      "relation_id": "R013",
+      "source_id": "G011",
+      "target_id": "G017",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "同一次现有问答使用文本框输入，并以自然语言收到答复。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者以先提出问题再获得答复描述当前问答，并说明通常通过文本框提问。此处记录该次问答的先后。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC009:T055",
+          "quote": "in the sense you ask questions and you get responses",
+          "role": "basis",
+          "start_char": 15595,
+          "end_char": 15647
+        },
+        {
+          "source_id": "DOC009:T023",
+          "quote": "But primarily, it's text that I type in a text box",
+          "role": "context",
+          "start_char": 6220,
+          "end_char": 6270
+        },
+        {
+          "source_id": "DOC009:T027",
+          "quote": "in addition to be able to process and output natural language",
+          "role": "context",
+          "start_char": 7271,
+          "end_char": 7332
+        }
+      ]
+    },
+    {
+      "relation_id": "R014",
+      "source_id": "G008",
+      "target_id": "G007",
+      "type": "operationalization",
+      "status": "rejected",
+      "conditions": [
+        "比较助手校对已经写出的文档与助手帮助写出长篇文稿。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者说明校对的输入是自己已经写好的文档，所述操作是检测拼写、语法和语气。该输入和检查结果只支持独立校对用途，无法充当生成长篇文稿的直接办法。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC009:T021",
+          "quote": "proofreading like documents that I've written myself, for which, like, I want spelling checks, grammar checks, tone checks and stuff like that.",
+          "role": "basis",
+          "start_char": 5476,
+          "end_char": 5619
+        },
+        {
+          "source_id": "DOC009:T015",
+          "quote": "writing documents like writing long form documents for work or for assignments. Assistance there as well.",
+          "role": "context",
+          "start_char": 3932,
+          "end_char": 4037
+        }
+      ]
+    },
+    {
+      "relation_id": "R015",
+      "source_id": "G025",
+      "target_id": "G027",
+      "type": "operationalization",
+      "status": "rejected",
+      "conditions": [
+        "当前因生成内容可能出错而由人复核的流程。"
+      ],
+      "assumptions": [],
+      "rationale": "人工复核处理当前的内容核验需求。受访者明确指出，仍需人工参与使这一流程当下无法完全自动化。因此拒绝把当前人工复核当作全自动化的实现方式。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC009:T043",
+          "quote": "that needs to be a human in the loop, and because that needs to be human in the loop. I have not been able to automate certain pipelines.",
+          "role": "basis",
+          "start_char": 12281,
+          "end_char": 12418
+        }
+      ]
+    },
+    {
+      "relation_id": "R016",
+      "source_id": "G023",
+      "target_id": "G026",
+      "type": "contribution",
+      "status": "rejected",
+      "conditions": [
+        "核验已经由给定助手生成的数学答案。"
+      ],
+      "assumptions": [],
+      "rationale": "多个助手交叉核对可以发现答案分歧。源文仅陈述受访者核对已生成答案，缺少改变助手所生成内容并提高其事实准确性的过程。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC009:T035",
+          "quote": "I often find the need to cross check the answers generated by any given a assistant with multiple others because they seem to be prone to making mistakes when it comes to math.",
+          "role": "basis",
+          "start_char": 10035,
+          "end_char": 10211
+        },
+        {
+          "source_id": "DOC009:T041",
+          "quote": "that affects the factual accuracy of a lot of statements that they generate.",
+          "role": "context",
+          "start_char": 11403,
+          "end_char": 11479
+        }
+      ]
+    }
+  ],
+  "reassessments": [],
+  "relation_review": {
+    "status": "checked_relations_found",
+    "checked_scope": [
+      "specialization：同一结果在普通主题与多媒体内容情境的具体化，以及普通语言任务和职业邮件的适用边界。",
+      "operationalization：文档撰写中构思、表达、校对的作用，标准格式对编程协助的用途，流程自动化与代理行动之间的覆盖。",
+      "contribution：数字创作提速、简明答复、历史记忆与个人效率，生成内容准确性、数学交叉核对与自动化限制。",
+      "precedes：当前问答与数学交叉核对的顺序，以及文字、附件、语音和人工复核的触发条件。"
+    ],
+    "reason": "排查同轮问答、各目标的条件落点及上下文明确连接的结果。按正文和情形对具备实际依据的端点登记四类联系，缺具体流程时保留待确认项。界面偏好与品牌选择、不同输入方式并列、视频和图像的不同产出以及邮件举例不作充分精化。"
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "9511d3d10adb130837ccc6533fb27a3dcae19c33e691b65c4a983b742c8358d2",
+    "judgments_sha256": "2b39193833611343c99bb860e723232046c97d36a6135a346745c9b5a988242c"
+  },
+  "groups": [],
+  "questions": [
+    {
+      "target_type": "model",
+      "target_id": "DOC032-goal-model",
+      "message": "精化组判断：已逐一检查可能的父目标——G001（与朋友家人沟通）：原文未给出任何子目标组合，G002 的同事范围与 G007 的支付目的都不在其内；G004（消息检索）：G005/G006 只是范围与对象的具体化，缺少它们仍可用顶部搜索检索全部消息，不构成共同满足；G008（文件传输）：云盘上传与发链接是同一目标的步骤而非独立目标，拆出即为机械拆分；G009–G012（消息留存）：G009 对 G010–G012 只是帮助关系（R3–R5），且云端留存不覆盖账号恢复、迁移附件等，整组不足以声称实现；故未建立任何 AND 组。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC032-goal-model",
+      "message": "联系判断：其余目标对已检查但未建立联系——G004→G001、G008→G001、G007→G001 在原文中只有并列描述，没有手段-目的或帮助关系的原句；G002→G003 同属会话操作但顺序不等于精化；G013 支持不足，不能作为任何 supported 联系的端点。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G013",
+      "message": "整理聊天列表是否应作为需求？若要，期望达到什么状态（分类、归档、批量处理）？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G006",
+      "message": "图片文本检索应归入全局搜索还是单聊内搜索？这决定 R2 的方向是否成立。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G008",
+      "message": "文件传输上限的准确值是多少？原文为受访者回忆的约 25 MB。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G005",
+      "target_id": "G004",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "检索范围限于与某一个人的会话内"
+      ],
+      "assumptions": [
+        "单聊内检索与顶部全局检索面向同一检索需要，后者范围更宽"
+      ],
+      "rationale": "T025 先讲顶部搜索会弹出与任何人、群聊或私聊相关的消息，再讲'只想搜与某人的消息'时可进入聊天界面用 additional settings 检索。后者是同一检索动作在更窄范围上的具体化，方向为具体→一般；不是说单聊检索覆盖了全局检索的全部范围。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC032:T025",
+          "quote": "if I just want to search some messages with a certain someone, I can go to the chat interface and touch a additional settings button where I could search for messages that just between me and the one that I'm chatting with",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G006",
+      "target_id": "G005",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "检索对象限于图片，且在该会话的搜索入口内"
+      ],
+      "assumptions": [
+        "T027 所述的'even search for image'发生在刚描述的单聊搜索界面"
+      ],
+      "rationale": "T027 在描述单聊内搜索后紧接'even search for image that just with apple in it'，图片文本检索是该界面支持的一类具体检索对象，故为 G005 的具体化。T045 的'chat box'表述使范围存在歧义，已记入问题。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC032:T027",
+          "quote": "I could even search for image that just with apple in it",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G009",
+      "target_id": "G010",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "消息已存于云端并可在新手机上取回"
+      ],
+      "assumptions": [
+        "云端留存后无需逐条手工迁移"
+      ],
+      "rationale": "T071 把'换机时不再担心'直接放在云端存消息这一期望之后，说明云端留存对避免手动迁移有帮助；但原文没有说明迁移是否还包括本地设置、附件等，故只记帮助关系，不声称足以实现 G010。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC032:T071",
+          "quote": "I don't need to worry anymore when I change my phone",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC032:T059",
+          "quote": "I have to manually and transfer all the messages to a new phone. Yeah, that's the point. Here. It it's very time consuming",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R4",
+      "source_id": "G009",
+      "target_id": "G011",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "手机丢失且消息已在云端留存"
+      ],
+      "assumptions": [
+        "账号可重新登录并取回云端消息"
+      ],
+      "rationale": "T065 说明消息只在本机导致丢失即永久丢失，T071 要求消息始终可用；云端留存是避免这一后果的手段，但账号恢复流程原文未提，故只记帮助关系。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC032:T065",
+          "quote": "as long as you lose your phone all the messages are gone and you could never back",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC032:T071",
+          "quote": "I wanna keep all my messages available all the time",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R5",
+      "source_id": "G009",
+      "target_id": "G012",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "消息从本机移出后不再占用本机存储"
+      ],
+      "assumptions": [
+        "云端保留不要求在本机留完整副本"
+      ],
+      "rationale": "T071 明确把'消息占了我 iPhone 大量存储'与'支持该功能我就能省出空间'连在一起，云端留存对释放空间有帮助；原文没有给出容量或释放比例，不声称充分。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC032:T071",
+          "quote": "it just occupies much of my iphone storage, and so if we just supports this feature, I could save my space",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R6",
+      "source_id": "G003",
+      "target_id": "G001",
+      "type": "operationalization",
+      "status": "rejected",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "已检查：置顶只改变会话在列表中的顺序，原文把'在意这些人'作为置顶理由，没有把它表述为服务于'与朋友家人沟通'这一目的的实现方式；把显示整理当作沟通目的的实现方式缺乏依据，故不成立。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC032:T023",
+          "quote": "they are friends or families that I cares most about. So I'll just ping them at top of the screen",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R7",
+      "source_id": "G002",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "rejected",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "已检查：G001 的对象是朋友与家人，G002 的对象是同事；原文没有说明给同事发消息有助于该目标，仅因'都是发消息'不能建立贡献关系，范围不一致故不成立。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC032:T013",
+          "quote": "the main goal for me to use Wechat is just communicating with my friends and family",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC032:T015",
+          "quote": "when I'm going to send a message to my colleague",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

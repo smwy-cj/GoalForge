@@ -1,0 +1,244 @@
+{
+  "task_attempt": "main\\DOC019\\run03\\attempt-01",
+  "document_id": "DOC019",
+  "started_at": "2026-11-07T21:49:10+08:00",
+  "finished_at": "2026-11-07T21:49:19+08:00",
+  "skill_snapshot": "a5952d426b1624a3fcb2ce2829e1ae1ceb15e19dc3309d9571f3bc6b465deb6f",
+  "input_json_sha256": "cf86386cde6cb55c257101d5d2e10cdbb8da166b25a9f0f2d9087a7aefb25a0c",
+  "source_txt_sha256": "96f893ee31575c6d6ef8d31f0babeea6730b1ec89a77f5dff3cb5e2ea7c032cc",
+  "windows": {
+    "count": 32,
+    "size": 4,
+    "stride": 2
+  },
+  "coverage_check": {
+    "exit_code": 0,
+    "structure": "passed",
+    "workflow": "recorded",
+    "pending": [],
+    "counts": {
+      "source_segments": 65,
+      "windows": 32,
+      "raw_candidates": 26,
+      "final_goals": 15,
+      "source_checks": 16,
+      "actual_passes": 1,
+      "dispositions": {
+        "exclude": 6,
+        "merge": 12,
+        "split": 6,
+        "keep": 2
+      }
+    }
+  },
+  "tracing_status": "completed",
+  "declared_vs_effective_downgraded": [],
+  "inspection": {
+    "structure": "passed",
+    "readiness": "reviewable",
+    "independent_semantic": "not_run",
+    "formal_proof": "not_run",
+    "human": "pending"
+  },
+  "counts": {
+    "goals": 15,
+    "relations": 9,
+    "groups": 2,
+    "established_groups": 0,
+    "raw_candidates": 26,
+    "support_labels": {
+      "inferred": 0,
+      "direct": 15,
+      "insufficient": 0,
+      "contradicted": 0
+    },
+    "issues": 11,
+    "blocking_issues": 0
+  },
+  "delivery_files": {
+    "delivery\\attachments\\extraction.json": "b93ff7317f0b9e80c674d0c85ee002bf63fffd2e59a5fa026da8bcfbbbe8e26a",
+    "delivery\\attachments\\inspection.json": "94b3e78cba01c3f8eafaecf92b446f3c90947dc1d3b3312f69cbfef19ff56788",
+    "delivery\\attachments\\judgments.json": "7f5506865f9d86e01c36f001f1b49d0e90d2b640d8ba9637cbcbf52caa801ac6",
+    "delivery\\attachments\\kaos-decisions.json": "2adbf3e5793e7bb0fa222838c9eba4c930db36f515677119749b02611926e268",
+    "delivery\\attachments\\source.txt": "96f893ee31575c6d6ef8d31f0babeea6730b1ec89a77f5dff3cb5e2ea7c032cc",
+    "delivery\\goal-model.html": "6c14e56d489d14104c01ab80b4587b103971fc9be62716c1f06e10c195ef8d6e",
+    "delivery\\goal-model.json": "f3f067ed5e8f080264d6b99c191afa743abeab070b4b44ed83127ec1a0e78214",
+    "delivery\\goal-model.md": "20a7703a7a9e3682f506b604b61be47d89b4b5330bda0b740bdbfb075ba40f8e",
+    "delivery\\goal-model.svg": "99f82a67ce5a9e66ea813e8dc77c5354424c03667e845fb189bcea5bfda3a7d3",
+    "delivery\\goal-relations.svg": "8550d24828483aaae0b2d71fd732508650b00e6a89a988080b4843e0efdd8e8a",
+    "delivery\\manifest.json": "930b4544b9d13fbbb6617b607aa1fadbd13497d89563f080a02d3d1faedad096"
+  },
+  "warnings": [],
+  "commands": [
+    {
+      "label": "prepare_source",
+      "argv": [
+        "prepare_source.py",
+        "DOC019.json",
+        "work",
+        "--window-size",
+        "4",
+        "--window-stride",
+        "2"
+      ],
+      "exit_code": 0,
+      "seconds": 0.73,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "capture_template",
+      "argv": [
+        "check_coverage.py",
+        "capture-template",
+        "--source-input",
+        "source-input.json",
+        "--source",
+        "source.txt",
+        "--windows",
+        "source-windows.json",
+        "--output",
+        "_tpl-candidates.json"
+      ],
+      "exit_code": 0,
+      "seconds": 0.76,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "judgment_template",
+      "argv": [
+        "trace_candidates.py",
+        "extraction.json",
+        "--judgment-template",
+        "judgments.json"
+      ],
+      "exit_code": 0,
+      "seconds": 0.79,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "trace_candidates",
+      "argv": [
+        "trace_candidates.py",
+        "extraction.json",
+        "tracing",
+        "--source",
+        "source.txt",
+        "--judgments",
+        "judgments.json"
+      ],
+      "exit_code": 0,
+      "seconds": 0.79,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "ledger_template",
+      "argv": [
+        "check_coverage.py",
+        "template",
+        "--source-input",
+        "source-input.json",
+        "--source",
+        "source.txt",
+        "--windows",
+        "source-windows.json",
+        "--candidates",
+        "raw-candidates.json",
+        "--extraction",
+        "extraction.json",
+        "--output",
+        "extraction-ledger.json"
+      ],
+      "exit_code": 0,
+      "seconds": 0.88,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "coverage_check",
+      "argv": [
+        "check_coverage.py",
+        "check",
+        "--source-input",
+        "source-input.json",
+        "--source",
+        "source.txt",
+        "--windows",
+        "source-windows.json",
+        "--candidates",
+        "raw-candidates.json",
+        "--extraction",
+        "extraction.json",
+        "--ledger",
+        "extraction-ledger.json",
+        "--output",
+        "coverage-check.json"
+      ],
+      "exit_code": 0,
+      "seconds": 0.78,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "kaos_template",
+      "argv": [
+        "kaos_model.py",
+        "template",
+        "extraction.json",
+        "judgments.json",
+        "kaos-decisions.json"
+      ],
+      "exit_code": 0,
+      "seconds": 0.83,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "assemble",
+      "argv": [
+        "kaos_model.py",
+        "assemble",
+        "extraction.json",
+        "judgments.json",
+        "source.txt",
+        "kaos-decisions.json",
+        "assembled"
+      ],
+      "exit_code": 0,
+      "seconds": 0.84,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "inspect",
+      "argv": [
+        "kaos_model.py",
+        "inspect",
+        "model-input.json",
+        "inspection.json"
+      ],
+      "exit_code": 0,
+      "seconds": 0.93,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "finalize",
+      "argv": [
+        "kaos_model.py",
+        "finalize",
+        "model-input.json",
+        "inspection.json",
+        "delivery",
+        "--svg"
+      ],
+      "exit_code": 0,
+      "seconds": 0.9,
+      "stdout": "{\"readiness\": \"reviewable\", \"human\": \"pending\"}\n",
+      "stderr": ""
+    }
+  ]
+}

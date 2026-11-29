@@ -1,0 +1,589 @@
+{
+  "schema_version": "extraction-ledger-1",
+  "document_id": "DOC023",
+  "input_binding": {
+    "source_input_sha256": "74562fc114c2b412a6e15d3bd59634d795a092135b8001437d2181158808d6d8",
+    "source_sha256": "2966cdb21f4ac14cb0797faf9c1297e343e83f8b4dd509cd3d473d3048d7bffb",
+    "windows_sha256": "057ba6e2ced0331302cca6690aa8fbc62f327e816f64d015288b311ca7a06eea",
+    "candidates_sha256": "495fb26fc363bd670c54067577ff5074067cb6be2577096ebf755417d918147b",
+    "extraction_sha256": "463ac24152498a2f7797d3a7e4f0c0544c95f944d1c772e30c6f542fb99b405c"
+  },
+  "run": {
+    "strategy": "windowed",
+    "model": "unknown",
+    "temperature": "unknown",
+    "budget": "1 initial pass + <=2 repair rounds",
+    "usage": "unknown",
+    "skill_revision": "a5952d426b1624a3fcb2ce2829e1ae1ceb15e19dc3309d9571f3bc6b465deb6f",
+    "prompt_revision": "task-prompt-v1",
+    "planned_passes": 1,
+    "stop_reason": "完成1轮逐窗捕获（9个窗口全覆盖）与全篇校正，全部19轮已读；未再追加补查，无新证据可解决剩余指代与强度问题。",
+    "passes": [
+      {
+        "pass_id": "P1",
+        "kind": "initial",
+        "context": "isolated",
+        "status": "completed",
+        "window_results": [
+          {
+            "window_id": "DOC023:W0001",
+            "status": "processed",
+            "reason": "T000-T003：捕获两个首要目标及活跃展示目的"
+          },
+          {
+            "window_id": "DOC023:W0002",
+            "status": "processed",
+            "reason": "T002-T005：与W0001重叠，均为追问与流程请求，无新增意图"
+          },
+          {
+            "window_id": "DOC023:W0003",
+            "status": "processed",
+            "reason": "T004-T007：捕获搜索、查看经历、发邀请附言、接受后继续对话"
+          },
+          {
+            "window_id": "DOC023:W0004",
+            "status": "processed",
+            "reason": "T006-T009：捕获筛选条件、排除项与同校背景提及"
+          },
+          {
+            "window_id": "DOC023:W0005",
+            "status": "processed",
+            "reason": "T008-T011：捕获加入公司名与学校名的理由"
+          },
+          {
+            "window_id": "DOC023:W0006",
+            "status": "processed",
+            "reason": "T010-T013：捕获结果不匹配与会员可见范围两类障碍/事实"
+          },
+          {
+            "window_id": "DOC023:W0007",
+            "status": "processed",
+            "reason": "T012-T015：捕获购买Premium与调整关键词两种应对"
+          },
+          {
+            "window_id": "DOC023:W0008",
+            "status": "processed",
+            "reason": "T014-T017：捕获备注200字符限制与耗时抱怨"
+          },
+          {
+            "window_id": "DOC023:W0009",
+            "status": "processed",
+            "reason": "T016-T018：结尾致谢，无新增意图"
+          }
+        ]
+      }
+    ]
+  },
+  "full_context_review": {
+    "status": "completed",
+    "reason": "回查全部19轮：核对T003两个首要目标的指代与目的关系、T007流程中的条件式（If/Then）与\"maybe\"语气、T009的否定筛选（\"not choose\"）与AND条件、T011关键词理由中的信念表述、T013与T017的障碍与平台限制、T015两种应对方式的替代关系；未发现与已提取目标相反的证据，访谈者提问未被误当作受访者目标。",
+    "source_ids": [
+      "DOC023:T000",
+      "DOC023:T001",
+      "DOC023:T002",
+      "DOC023:T003",
+      "DOC023:T004",
+      "DOC023:T005",
+      "DOC023:T006",
+      "DOC023:T007",
+      "DOC023:T008",
+      "DOC023:T009",
+      "DOC023:T010",
+      "DOC023:T011",
+      "DOC023:T012",
+      "DOC023:T013",
+      "DOC023:T014",
+      "DOC023:T015",
+      "DOC023:T016",
+      "DOC023:T017",
+      "DOC023:T018"
+    ]
+  },
+  "entries": [
+    {
+      "candidate_id": "C001",
+      "disposition": "exclude",
+      "final_goal_ids": [],
+      "reason": "访谈开场的话题说明，无达到/维持/避免某状态的意图。"
+    },
+    {
+      "candidate_id": "C002",
+      "disposition": "split",
+      "final_goal_ids": [
+        "G001",
+        "G002",
+        "G003"
+      ],
+      "reason": "原句并列两个首要目标及一个目的：扩大连接数（G001）、让人看到活跃（G002，目的，有独立表述）、获得现职员工推荐（G003）；三者可独立满足，共同条件（LinkedIn场景）分别保留。"
+    },
+    {
+      "candidate_id": "C003",
+      "disposition": "merge",
+      "final_goal_ids": [
+        "G003"
+      ],
+      "reason": "说明推荐的作用（简历被招聘方看到），是G003的目的与背景，合并入其context，不另立目标。"
+    },
+    {
+      "candidate_id": "C004",
+      "disposition": "keep",
+      "final_goal_ids": [
+        "G004"
+      ],
+      "reason": "以公司名与学校名搜索并得到同背景列表，独立查找动作。"
+    },
+    {
+      "candidate_id": "C005",
+      "disposition": "merge",
+      "final_goal_ids": [
+        "G005"
+      ],
+      "reason": "查看资料经历是筛选动作的执行方式，与C008的筛选标准同属一个筛选目标。"
+    },
+    {
+      "candidate_id": "C006",
+      "disposition": "keep",
+      "final_goal_ids": [
+        "G006"
+      ],
+      "reason": "随邀请发送自我介绍并询问推荐的备注，独立动作。"
+    },
+    {
+      "candidate_id": "C007",
+      "disposition": "keep",
+      "final_goal_ids": [
+        "G007"
+      ],
+      "reason": "接受邀请后继续对话获取细节，独立动作；等待与pending状态属平台状态，不建目标。"
+    },
+    {
+      "candidate_id": "C008",
+      "disposition": "merge",
+      "final_goal_ids": [
+        "G005"
+      ],
+      "reason": "与C005同属筛选：仅选现职且本校校友，作为G005的AND条件保留。"
+    },
+    {
+      "candidate_id": "C009",
+      "disposition": "merge",
+      "final_goal_ids": [
+        "G005"
+      ],
+      "reason": "排除前员工与只满足其一者，是同一筛选目标的否定面，合并后仍保留排除项。"
+    },
+    {
+      "candidate_id": "C010",
+      "disposition": "merge",
+      "final_goal_ids": [
+        "G006"
+      ],
+      "reason": "在备注中说明同校背景，属备注内容的一部分，合并入G006并保留其可选语气。"
+    },
+    {
+      "candidate_id": "C011",
+      "disposition": "merge",
+      "final_goal_ids": [
+        "G004"
+      ],
+      "reason": "在公司名关键词的理由，属G004搜索关键词选择的依据，合并入其context。"
+    },
+    {
+      "candidate_id": "C012",
+      "disposition": "merge",
+      "final_goal_ids": [
+        "G004"
+      ],
+      "reason": "加入学校名关键词的理由（同校互助信念），合并入G004，信念不当作事实证据使用。"
+    },
+    {
+      "candidate_id": "C013",
+      "disposition": "exclude",
+      "final_goal_ids": [],
+      "reason": "属障碍描述（结果常不匹配），无独立的避免意图表述；作为G004/G005的障碍背景，不建目标。"
+    },
+    {
+      "candidate_id": "C014",
+      "disposition": "exclude",
+      "final_goal_ids": [],
+      "reason": "平台会员可见范围的事实陈述，非本人意图；其意图形态在T015的C015中承接。"
+    },
+    {
+      "candidate_id": "C015",
+      "disposition": "keep",
+      "final_goal_ids": [
+        "G008"
+      ],
+      "reason": "购买Premium以获取尽量多潜在连接，独立方式目标，保留费用限制。"
+    },
+    {
+      "candidate_id": "C016",
+      "disposition": "merge",
+      "final_goal_ids": [
+        "G008"
+      ],
+      "reason": "费用高的顾虑作为G008的条件保留，不单独成为目标。"
+    },
+    {
+      "candidate_id": "C017",
+      "disposition": "keep",
+      "final_goal_ids": [
+        "G009"
+      ],
+      "reason": "调整关键词（删减或细化）以获得更精确结果，独立动作，保留两种方式的任选关系。"
+    },
+    {
+      "candidate_id": "C018",
+      "disposition": "merge",
+      "final_goal_ids": [
+        "G006"
+      ],
+      "reason": "非会员备注200字符的平台限制，作为G006的约束条件保留。"
+    },
+    {
+      "candidate_id": "C019",
+      "disposition": "exclude",
+      "final_goal_ids": [],
+      "reason": "对压缩字数耗时的抱怨，无明确改善意图；作为G006的障碍背景，不建目标。"
+    },
+    {
+      "candidate_id": "C020",
+      "disposition": "exclude",
+      "final_goal_ids": [],
+      "reason": "访谈话题安排（想再谈一些障碍），非业务目标。"
+    }
+  ],
+  "source_checks": [
+    {
+      "check_id": "S1",
+      "evidence_candidates": [
+        {
+          "source_id": "DOC023:T003",
+          "quote": "So the 1st one is to enlarge my the number of my connections on my profile.",
+          "role": "basis",
+          "start_char": 494,
+          "end_char": 569
+        }
+      ],
+      "candidate_ids": [
+        "C002"
+      ],
+      "final_goal_ids": [
+        "G001"
+      ],
+      "outcome": "represented",
+      "reason": "第一首要目标完整进入G001。"
+    },
+    {
+      "check_id": "S2",
+      "evidence_candidates": [
+        {
+          "source_id": "DOC023:T003",
+          "quote": "I think it's pretty important to to increase the numbers, to make sure that I to to show people that I'm active on Linkedin.",
+          "role": "basis",
+          "start_char": 779,
+          "end_char": 903
+        }
+      ],
+      "candidate_ids": [
+        "C002"
+      ],
+      "final_goal_ids": [
+        "G002"
+      ],
+      "outcome": "represented",
+      "reason": "目的表述进入G002，并作为G001的上层目的。"
+    },
+    {
+      "check_id": "S3",
+      "evidence_candidates": [
+        {
+          "source_id": "DOC023:T003",
+          "quote": "my sec second goal is to to get referrals from current employees for my 3rd company.",
+          "role": "basis",
+          "start_char": 1018,
+          "end_char": 1102
+        }
+      ],
+      "candidate_ids": [
+        "C002",
+        "C003"
+      ],
+      "final_goal_ids": [
+        "G003"
+      ],
+      "outcome": "represented",
+      "reason": "第二首要目标与推荐作用进入G003，指代歧义已记问题。"
+    },
+    {
+      "check_id": "S4",
+      "evidence_candidates": [
+        {
+          "source_id": "DOC023:T007",
+          "quote": "I will like type my company and my university in the search bar to and then Kim will give me the list of people who has the same background is me",
+          "role": "basis",
+          "start_char": 2059,
+          "end_char": 2204
+        }
+      ],
+      "candidate_ids": [
+        "C004"
+      ],
+      "final_goal_ids": [
+        "G004"
+      ],
+      "outcome": "represented",
+      "reason": "双关键词搜索及预期列表进入G004。"
+    },
+    {
+      "check_id": "S5",
+      "evidence_candidates": [
+        {
+          "source_id": "DOC023:T007",
+          "quote": "and then I am going to click on, click into their profile and to see about their experience. If their experience are the exactly what I'm looking for.",
+          "role": "basis",
+          "start_char": 2322,
+          "end_char": 2472
+        }
+      ],
+      "candidate_ids": [
+        "C005"
+      ],
+      "final_goal_ids": [
+        "G005"
+      ],
+      "outcome": "represented",
+      "reason": "查看经历作为筛选方式并入G005。"
+    },
+    {
+      "check_id": "S6",
+      "evidence_candidates": [
+        {
+          "source_id": "DOC023:T007",
+          "quote": "I will usually like add a message to introduce myself and I maybe will also tell them like I want to. If they will like to refer me for the position.",
+          "role": "basis",
+          "start_char": 2625,
+          "end_char": 2774
+        }
+      ],
+      "candidate_ids": [
+        "C006"
+      ],
+      "final_goal_ids": [
+        "G006"
+      ],
+      "outcome": "represented",
+      "reason": "备注内容与可选语气进入G006。"
+    },
+    {
+      "check_id": "S7",
+      "evidence_candidates": [
+        {
+          "source_id": "DOC023:T007",
+          "quote": "and if they do, I can then start to chat with them for the further details.",
+          "role": "basis",
+          "start_char": 2872,
+          "end_char": 2947
+        }
+      ],
+      "candidate_ids": [
+        "C007"
+      ],
+      "final_goal_ids": [
+        "G007"
+      ],
+      "outcome": "represented",
+      "reason": "接受后继续对话进入G007，条件保留。"
+    },
+    {
+      "check_id": "S8",
+      "evidence_candidates": [
+        {
+          "source_id": "DOC023:T009",
+          "quote": "I will only choose people who is currently a company employee and who was my university's student.",
+          "role": "basis",
+          "start_char": 3998,
+          "end_char": 4096
+        }
+      ],
+      "candidate_ids": [
+        "C008",
+        "C009"
+      ],
+      "final_goal_ids": [
+        "G005"
+      ],
+      "outcome": "represented",
+      "reason": "筛选的AND条件与排除项均进入G005。"
+    },
+    {
+      "check_id": "S9",
+      "evidence_candidates": [
+        {
+          "source_id": "DOC023:T009",
+          "quote": "So when I send them messages I can tell them that I was also like a student in my university, and to increase the possibility that they want to refer me for the position.",
+          "role": "basis",
+          "start_char": 4107,
+          "end_char": 4277
+        }
+      ],
+      "candidate_ids": [
+        "C010"
+      ],
+      "final_goal_ids": [
+        "G006"
+      ],
+      "outcome": "represented",
+      "reason": "同校背景提及并入G006的备注内容。"
+    },
+    {
+      "check_id": "S10",
+      "evidence_candidates": [
+        {
+          "source_id": "DOC023:T011",
+          "quote": "then only company employee is able to refer me",
+          "role": "basis",
+          "start_char": 4537,
+          "end_char": 4583
+        },
+        {
+          "source_id": "DOC023:T011",
+          "quote": "Students who attend the same university tends to like want to help the alumni",
+          "role": "basis",
+          "start_char": 4767,
+          "end_char": 4844
+        }
+      ],
+      "candidate_ids": [
+        "C011",
+        "C012"
+      ],
+      "final_goal_ids": [
+        "G004"
+      ],
+      "outcome": "represented",
+      "reason": "两个关键词的理由进入G004的context，信念未被当作事实。"
+    },
+    {
+      "check_id": "S11",
+      "evidence_candidates": [
+        {
+          "source_id": "DOC023:T013",
+          "quote": "sometimes I may go through like a lot of people in the search result.",
+          "role": "basis",
+          "start_char": 5383,
+          "end_char": 5452
+        }
+      ],
+      "candidate_ids": [
+        "C013"
+      ],
+      "final_goal_ids": [],
+      "outcome": "excluded",
+      "reason": "障碍描述，无独立避免意图；不建目标，影响范围记入G004/G005的障碍背景。"
+    },
+    {
+      "check_id": "S12",
+      "evidence_candidates": [
+        {
+          "source_id": "DOC023:T015",
+          "quote": "So usually I would just like as a most ease, like simplest way, I think, is just to purchase the linking premium, because, like this, allow me to access like as much as possible potential connections as I want to.",
+          "role": "basis",
+          "start_char": 6133,
+          "end_char": 6346
+        }
+      ],
+      "candidate_ids": [
+        "C015",
+        "C016"
+      ],
+      "final_goal_ids": [
+        "G008"
+      ],
+      "outcome": "represented",
+      "reason": "Premium方式与费用限制进入G008。"
+    },
+    {
+      "check_id": "S13",
+      "evidence_candidates": [
+        {
+          "source_id": "DOC023:T015",
+          "quote": "so I may kind of like delete one or 2 of the keyword. or like to be more specific, so to see like, if Lincoln is giving me so like a more precise people with like a more precise background that I'm looking for.",
+          "role": "basis",
+          "start_char": 6507,
+          "end_char": 6717
+        }
+      ],
+      "candidate_ids": [
+        "C017"
+      ],
+      "final_goal_ids": [
+        "G009"
+      ],
+      "outcome": "represented",
+      "reason": "关键词调整的两种方式与结果进入G009。"
+    },
+    {
+      "check_id": "S14",
+      "evidence_candidates": [
+        {
+          "source_id": "DOC023:T017",
+          "quote": "so usually for a non-member is 200 characters.",
+          "role": "basis",
+          "start_char": 7289,
+          "end_char": 7335
+        }
+      ],
+      "candidate_ids": [
+        "C018"
+      ],
+      "final_goal_ids": [
+        "G006"
+      ],
+      "outcome": "represented",
+      "reason": "200字符限制作为G006的条件保留。"
+    },
+    {
+      "check_id": "S15",
+      "evidence_candidates": [
+        {
+          "source_id": "DOC023:T017",
+          "quote": "because it really takes some time for me to like, shrink them words in my message. I want to send to people.",
+          "role": "basis",
+          "start_char": 7476,
+          "end_char": 7584
+        }
+      ],
+      "candidate_ids": [
+        "C019"
+      ],
+      "final_goal_ids": [],
+      "outcome": "excluded",
+      "reason": "耗时抱怨无明确改善意图，不升级为目标。"
+    },
+    {
+      "check_id": "S16",
+      "evidence_candidates": [
+        {
+          "source_id": "DOC023:T001",
+          "quote": "today I'm going to talk about how how I build connection on Linkedin.",
+          "role": "basis",
+          "start_char": 143,
+          "end_char": 212
+        }
+      ],
+      "candidate_ids": [
+        "C001"
+      ],
+      "final_goal_ids": [],
+      "outcome": "excluded",
+      "reason": "话题声明，无语义意图。"
+    }
+  ],
+  "limitations": [
+    "原文为口语转写，存在重复词、拼写错误（如\"linking\"指LinkedIn、\"Kim\"疑为平台名）与未完成句，按上下文理解，未改动原句。",
+    "\"for my 3rd company\"指代不明，已按\"正在申请的公司\"处理并保留为问题。",
+    "未获得受访者年龄、地区、专业等背景信息，未据此推断。",
+    "仅一份访谈材料，未与其他来源交叉核验其做法是否普遍有效。"
+  ]
+}

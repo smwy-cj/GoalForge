@@ -1,0 +1,395 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "20bd1b3b47121d509c06b2d714e46ba9d609a40641354f476277c54a1833e572",
+    "judgments_sha256": "3c8268d189f26cb7cde2d9ff9f303da2f96c0c8e0dcc2c52f665e0e77f176be5"
+  },
+  "groups": [
+    {
+      "group_id": "GR1",
+      "parent_id": "G001",
+      "child_ids": [
+        "G002",
+        "G003"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "文档类作业上，取得作业细节再上传文件共同构成一次提交；但该组只覆盖文档路线，代码作业走 G004，且未覆盖截止时间与外部网站发布路线，因此只能作为候选分解。",
+      "assumptions": [
+        "作业由课程在 Canvas 中发布",
+        "取得细节后内容符合要求"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T031",
+          "quote": "before I submit an assignment I will open the description for that assignment and fetch the information that I need to do the assignment",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC012:T031",
+          "quote": "if it's a Pdf report, then I will just upload the file using the file uploaded in the, for example, canvas",
+          "role": "basis"
+        }
+      ],
+      "relation_ids": [
+        "R1",
+        "R2"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "一门课在 Canvas 发布 PDF 作业，学生先读说明再上传文件，作业在截止前提交。",
+          "outcome": "supports",
+          "rationale": "取得细节与上传两步共同完成这类作业的提交。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "作业是代码仓库，需要在 Gradescope 抓取提交，而非上传 PDF。",
+          "outcome": "counterexample",
+          "rationale": "该情境下 G003 不适用，须由 G004 承担，说明本组不足以覆盖全部作业类型。"
+        }
+      ]
+    },
+    {
+      "group_id": "GR2",
+      "parent_id": "G013",
+      "child_ids": [
+        "G018",
+        "G015"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "在健身场景中，从推荐页取得候选并按剩余时间选长度，共同支撑整段运动都有内容可看；但未覆盖无合适推荐（G020）与视频质量差（G024）两类异常，故保留为候选。",
+      "assumptions": [
+        "推荐页存在候选视频",
+        "剩余骑行时间可知"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T092",
+          "quote": "So usually, what I do is I I go on that screen, for maybe, like 5 or 10 videos, see if I see one that like calls out to me",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC012:T098",
+          "quote": "I have a certain amount of time left on the bike. Then I would aim for like filling exactly that time",
+          "role": "basis"
+        }
+      ],
+      "relation_ids": [
+        "R8",
+        "R10"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "上单车时首页推荐中有感兴趣的候选，按剩余时间选一条 10 到 30 分钟的视频。",
+          "outcome": "supports",
+          "rationale": "两个子目标同时成立时，运动全程有内容可看。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "推荐页没有任何想看的视频，或选中的视频几分钟后觉得不好。",
+          "outcome": "unknown",
+          "rationale": "前者需要 G020 的回落，后者需要 G024 的退出判断；两者不在本组内，无法判定本组仍充分。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "model",
+      "target_id": "DOC012-goal-model",
+      "message": "同一文件包含两段互为采访的对话（作业提交 T000-T071、流媒体 T072-T141），是否应作为一个模型，还是应拆分并分别建模？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G011",
+      "message": "把“错误或不适用扣分被重审”作为推断上层目标是否成立，还是应把 G009 与 G010 视为同一父目标下的两个 OR 替代方案？"
+    },
+    {
+      "target_type": "group",
+      "target_id": "GR1",
+      "message": "文档路线与代码路线是否应拆成同一父目标下的两个 OR 方案（各含一个完整组），而不是目前的 AND 候选？"
+    },
+    {
+      "target_type": "group",
+      "target_id": "GR2",
+      "message": "是否把 G020（无推荐时回落）与 G024（及时退出劣质视频）纳入本组以补齐异常场景，再判断共同充分性？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G006",
+      "message": "在评论被放在全局位置的课程中，G006 目前是否属于受阻目标而非已达成能力？需人工确认其是否应作为独立目标保留。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC012-goal-model",
+      "message": "已检查但无联系依据（提交域）：G003 与 G004 是同一提交动作按文件类型的两条分支，单份作业只走其一，互不服务对方，也不构成同一父目标下的 AND 组；G001 与 G012（剩余时间提示）之间原文未说明前者服务后者；G007 与 G008 是两种并列的反馈信息，原文未说一方帮助另一方；G005 与 G008 同样只有并列描述。以上均未建联系。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC012-goal-model",
+      "message": "已检查但无联系依据（流媒体域）：G016、G017、G021、G022、G023、G024、G025、G026、G027 各自只有场景描述，彼此之间及与 G013 之间没有服务或被服务的原句，未建联系；G014 与 G027 的对照对象分别是 Shorts 与连续剧，不构成同一要求的重复；G028 是维持既有平台的选择，G018/G020 是其理由的一部分，但原文没有把前者表述为由后者实现的结果。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC012-goal-model",
+      "message": "已检查但无联系依据（跨域与组候选）：作业提交域（G001-G012）与流媒体域（G013-G029）没有共同主体或目的依据，未建跨域联系；G009 与 G010 是同一目的的两种替代手段，属 OR 而非 AND；G006+G007 不能共同满足 G005（成绩展示与文档查看不由两者提供）；G018+G020+G021 组合仍无法覆盖视频质量与退出判断，故未建成立组。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G002",
+      "target_id": "G001",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "作业说明尚未取得"
+      ],
+      "assumptions": [],
+      "rationale": "原文明确以 before I submit 说明先打开作业说明取得信息，再进入提交页，属时间先后而非因果。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T031",
+          "quote": "before I submit an assignment I will open the description for that assignment and fetch the information that I need to do the assignment",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G003",
+      "target_id": "G001",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "作业是文档类型且课程使用 Canvas"
+      ],
+      "assumptions": [],
+      "rationale": "文档上传是提交课程作业在 PDF 等文件情境下的具体化，范围窄于一般提交。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T031",
+          "quote": "if it's a Pdf report, then I will just upload the file using the file uploaded in the, for example, canvas",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G004",
+      "target_id": "G001",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "作业是代码仓库且课程使用 Gradescope"
+      ],
+      "assumptions": [],
+      "rationale": "Gradescope 抓取提交是提交课程作业在代码作业情境下的具体化。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T031",
+          "quote": "if I'm going to submit a code repository, I will. for example, go to grade scope, and I will use the feature in the grade school to fetch my latest commit from the Github and submit the my code base",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R4",
+      "source_id": "G006",
+      "target_id": "G005",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "评论被放在全局位置而非具体位置"
+      ],
+      "assumptions": [],
+      "rationale": "原句把定位评论对应部分视为阅读反馈的前提困难，定位成功有助于真正读懂详细反馈，但不保证理解。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T061",
+          "quote": "So I need to find really hard, like what the comment or feedback is related to which part of my assignment",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R5",
+      "source_id": "G007",
+      "target_id": "G005",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "课程在 Canvas 中启用了评分细则"
+      ],
+      "assumptions": [],
+      "rationale": "评分细则的子分展示是详细反馈在分数构成这一维度上的具体形态。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T059",
+          "quote": "with the rubic feature like. You are going to see like in details like, what part of your assignment received better grade like a subgrade",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R6",
+      "source_id": "G009",
+      "target_id": "G011",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "应用提供申诉功能"
+      ],
+      "assumptions": [],
+      "rationale": "应用内申诉是实现“让错误扣分被重审”的一种方式，原文明确以其作为 Gradescope 中的做法。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T061",
+          "quote": "I can submit a recreate request whenever I think. Oh, maybe that comment is wrong or not applicable to my assignment",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R7",
+      "source_id": "G010",
+      "target_id": "G011",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "应用无申诉功能且能联系到教授"
+      ],
+      "assumptions": [],
+      "rationale": "联系教授说明问题是在缺少应用内申诉时的替代方式，服务于同一目的；原文并列描述两者。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T061",
+          "quote": "so I still have to try to use email or other form of communication to contact my professor, to try to explain my problem",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R8",
+      "source_id": "G018",
+      "target_id": "G013",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "首页推荐中有可看的候选"
+      ],
+      "assumptions": [],
+      "rationale": "推荐页是他在健身时挑选视频的主要入口，有助于在运动期间获得娱乐，但不保证视频合适。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T092",
+          "quote": "they have this screen that you go where it recommends you videos. So usually, what I do is I I go on that screen",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R9",
+      "source_id": "G020",
+      "target_id": "G013",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "推荐中没有想看的视频"
+      ],
+      "assumptions": [],
+      "rationale": "无合适推荐时靠 Watch Later 与兴趣搜索仍能找到可看内容，从而维持运动期间的娱乐。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T104",
+          "quote": "There's no videos I really want to watch. So then I would I solve that by usually going to the watch later",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R10",
+      "source_id": "G015",
+      "target_id": "G013",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "已知本次骑行的剩余时间"
+      ],
+      "assumptions": [],
+      "rationale": "按剩余时间挑选长度可避免中途结束，使运动全程有内容可看，属有帮助而非充分条件。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T098",
+          "quote": "Then I would aim for like filling exactly that time",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R11",
+      "source_id": "G019",
+      "target_id": "G020",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "先把想看的视频存入 Watch Later，之后在无可看推荐时才回看该清单，属时间先后。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T092",
+          "quote": "if I see one that I want to watch, but not at the moment. I'll put it in the watch later",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC012:T104",
+          "quote": "So then I would I solve that by usually going to the watch later",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R12",
+      "source_id": "G029",
+      "target_id": "G013",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "长途出行且事前网络良好"
+      ],
+      "assumptions": [],
+      "rationale": "提前下载使驾驶途中仍有内容可听，服务于同一“边做事边消遣”的目的。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T118",
+          "quote": "and I'll just listen to it as I drive",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

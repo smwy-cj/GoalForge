@@ -1,0 +1,176 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "46e3cbb28a39973a31fcde6ddb1939bd95e58e474b857623a6feb101d110a997",
+    "judgments_sha256": "64dd631210b79fc797d654db8ab99f72a857525f20b9acccdf5cad2d205db904"
+  },
+  "groups": [
+    {
+      "group_id": "GR001",
+      "parent_id": "G006",
+      "child_ids": [
+        "G003",
+        "G004"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "受访者把观看侧的两项基本能力（按文本/筛选检索、视觉浏览大量选项）并列陈述，并把总体目的说成快速获得信息；可读作两子目标共同服务该目的。但两者只解决'找到内容'，不覆盖实际观看与内容可得性，故不足以声称共同充分，保留为 proposed/partial。",
+      "assumptions": [
+        "'获得信息'包含在平台内找到并消费内容，而非仅检索到条目",
+        "两子目标分别覆盖精确与模糊两种查找入口"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T012",
+          "quote": "I think it's essential to be able to try to get a specific type of video or content by searching via text, or perhaps by filters of some sort",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC013:T016",
+          "quote": "I want to gain information",
+          "role": "basis"
+        }
+      ],
+      "relation_ids": [
+        "R001",
+        "R002"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "观众想看科幻或体育集锦并能说出类别：先用文本或筛选检索得到候选列表，再以缩略图浏览确认。",
+          "outcome": "supports",
+          "rationale": "两个子目标在该常见情形下共同覆盖'知道要找什么'的查找过程，且各自有直接支持。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "观众只有模糊方向、说不出关键词：宽泛条件的检索给出有意义结果，配合视觉浏览收敛到可选项。",
+          "outcome": "supports",
+          "rationale": "G008 之外的模糊入口由 G005 支持，浏览提供进一步筛选，未发现两子目标互相冲突或遗漏该情形。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "平台没有该内容，或检索命中但视频无法加载/播放。",
+          "outcome": "unknown",
+          "rationale": "整组只保证'找到'，不保证'看到'；播放交付（G007/G008）与内容可得性不在组内，因此共同充分性仍有缺口。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "group",
+      "target_id": "GR001",
+      "message": "搜索与视觉浏览是否足以支撑'快速获得信息'？若把实际观看也算入父目标，是否需要把播放类目标纳入组，或把 G006 降为背景目的？"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R002",
+      "message": "视觉浏览与'快速获得信息'之间的帮助关系目前仅有跨轮依据（T012+T016），是否可作为 supported？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G015",
+      "message": "创建流程中还有标题与语言信息，是否应与描述/字幕并列为元数据要求，而非只放在 context？"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC013-goal-model",
+      "message": "已逐组检查但未建组：G001+G002（合规双端）缺少共同父目标与原文明示的共同目的；G012+G015+G016（上传流程）中元数据与编辑是可选帮助，不构成共同充分；G018+G019（内容管理）为并列能力，无共同结果；G020+G021（订阅方案）是同一付费层的两种描述，属同义而非精化。是否需要补充上层目标后再建组？"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R001",
+      "source_id": "G003",
+      "target_id": "G006",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "受访者把'快速检索'直接说成获得信息的手段（'I want to have a quick search. Give me some information'）；按文本/筛选检索有助于快速获取信息，但不声称足以满足信息目标。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T016",
+          "quote": "So I don't wanna read a book. I want to have a quick search. Give me some information as to what I'm trying to get",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R002",
+      "source_id": "G004",
+      "target_id": "G006",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [
+        "viewer cannot name exact terms"
+      ],
+      "assumptions": [
+        "按类别浏览大量选项被视为有助于确定想看什么"
+      ],
+      "rationale": "视觉浏览让不熟悉内容的观众按类别（如科幻、体育）看到大量选项，语义上服务'获得信息'；但原文只把浏览与'大量选项'相连，未直接连到信息目的，故标 proposed 待确认。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T016",
+          "quote": "I want to gain information",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC013:T012",
+          "quote": "to be able to search visually, so I would like to be able to see a large volume of different options and click through it",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R003",
+      "source_id": "G014",
+      "target_id": "G013",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "原文写明直播只能在账户建立 24 小时后开始，等待期这一结果先于可开播；仅表示时间顺序，不主张因果或精化。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T028",
+          "quote": "So there's an additional requirement here where streaming can only begin 24Â h after a streaming account is set up",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R004",
+      "source_id": "G017",
+      "target_id": "G012",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "格式兼容与无时长限制是受访者在讨论上传时提出的复杂点，满足它有助于上传本身顺利完成；仅帮助，不证明足以实现上传与发布。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T018",
+          "quote": "making sure their formats are compatible with the system, making sure there's no length requirements",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC013:T018",
+          "quote": "Let's suppose they have a video that's already made, and they want to upload it, so there might be some technical complications there",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

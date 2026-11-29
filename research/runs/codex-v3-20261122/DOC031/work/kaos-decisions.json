@@ -1,0 +1,209 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "84024630d92cb3415a67902709672bd5815af859f3d858ec639865371067b8f6",
+    "judgments_sha256": "386074667d1d8ea31fb9cdade5a650cfe46a03affd0ce7274bd785ecf810741b"
+  },
+  "groups": [
+    {
+      "group_id": "AG001",
+      "parent_id": "G001",
+      "child_ids": [
+        "G002",
+        "G003",
+        "G004"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "The routes and device access support prompt contact. Their availability leaves open whether a specific university contact can be found and reached quickly across the full parent scope.",
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC031:T007",
+          "quote": "I can look them up, and I can reach out to them almost immediately.",
+          "role": "basis",
+          "start_char": 2068,
+          "end_char": 2135
+        }
+      ],
+      "relation_ids": [
+        "R001",
+        "R003",
+        "R004"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "The student knows the identifiable name and has an available phone or laptop. A university channel is available for broad outreach.",
+          "outcome": "supports",
+          "rationale": "The direct route and channel route cover the two illustrated forms of quick outreach."
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "The intended contact has an ambiguous surname, and the message cannot be shared in a broad channel.",
+          "outcome": "counterexample",
+          "rationale": "Existing lookup and device access may leave the intended contact unidentifiable. Channel outreach does not complete that private contact."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "group",
+      "target_id": "AG001",
+      "message": "What additional routes or conditions would cover prompt private outreach when a contact cannot be found by name?"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G008",
+      "message": "What should improve findability among many keyword matches while keeping older channel history available? The interview specifies the pain point without choosing a search design."
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R001",
+      "source_id": "G002",
+      "target_id": "G001",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "The student knows the intended contact’s name or an identifiable surname."
+      ],
+      "assumptions": [],
+      "rationale": "Name lookup provides a route to immediate university contact.",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC031:T007",
+          "quote": "I can look them up, and I can reach out to them almost immediately.",
+          "role": "basis",
+          "start_char": 2068,
+          "end_char": 2135
+        }
+      ]
+    },
+    {
+      "relation_id": "R002",
+      "source_id": "G002",
+      "target_id": "G001",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "The student starts by looking up a contact."
+      ],
+      "assumptions": [],
+      "rationale": "In the described lookup route, the student identifies a contact before reaching out.",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC031:T007",
+          "quote": "I can look them up, and I can reach out to them almost immediately.",
+          "role": "basis",
+          "start_char": 2068,
+          "end_char": 2135
+        }
+      ]
+    },
+    {
+      "relation_id": "R003",
+      "source_id": "G003",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "Access on either device makes prompt university contact available wherever the student is using one of those devices.",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC031:T007",
+          "quote": "And I can do it over my phone. I can do it if my laptop's open",
+          "role": "basis",
+          "start_char": 2136,
+          "end_char": 2198
+        }
+      ]
+    },
+    {
+      "relation_id": "R004",
+      "source_id": "G004",
+      "target_id": "G001",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "A university Slack channel is available for the audience."
+      ],
+      "assumptions": [],
+      "rationale": "Immediate channel outreach is university communication in the more specific case of a broad audience.",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC031:T009",
+          "quote": "besides communicating with some anyone in the university instantly, I also like the channel feature within slack, where I can reach a wide audience immediately.",
+          "role": "basis",
+          "start_char": 2451,
+          "end_char": 2611
+        }
+      ]
+    },
+    {
+      "relation_id": "R005",
+      "source_id": "G007",
+      "target_id": "G001",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "The communication consists of giving a teammate a document during collaboration."
+      ],
+      "assumptions": [],
+      "rationale": "The student explicitly describes instant document sharing with a teammate as a way to communicate instantly.",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC031:T013",
+          "quote": "circling back to the first goal that I mentioned is that of instant communication. I think slack provides a pretty neat way to share a document instantly with a teammate.",
+          "role": "basis",
+          "start_char": 3858,
+          "end_char": 4028
+        }
+      ]
+    },
+    {
+      "relation_id": "R006",
+      "source_id": "G005",
+      "target_id": "G008",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "Older channel material creates a large volume of keyword matches."
+      ],
+      "assumptions": [],
+      "rationale": "Negative contribution. Including older channel information can increase the burden of finding a specific message amid the matches.",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC031:T019",
+          "quote": "coming back to the slack, showing me everything from a channel that you know before I even joined. So because there's so much information out there, sometimes when I search for a keyword or keywords, I get way too much information in the search results.",
+          "role": "basis",
+          "start_char": 5958,
+          "end_char": 6211
+        }
+      ]
+    }
+  ],
+  "reassessments": [],
+  "relation_review": {
+    "status": "checked_relations_found",
+    "checked_scope": [
+      "specialization",
+      "operationalization",
+      "contribution",
+      "precedes"
+    ],
+    "reason": "Checked university communication routes and scope, channel history and message retrieval, and the separate call, formal-email and narrow-window goals for evidence of each relation type."
+  }
+}

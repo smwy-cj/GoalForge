@@ -1,0 +1,1170 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "9c197bc3922486203f55cb03b4f6edf6f372accf1f11aaee3704f36ba412f16e",
+    "judgments_sha256": "de30f690d1f8299cb1c220ad8908dc4b073c083c8d5261d610f91e3fd8532a72"
+  },
+  "groups": [
+    {
+      "group_id": "A001",
+      "parent_id": "G003",
+      "child_ids": [
+        "G010",
+        "G022"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "上传和发布共同描述了已制作视频的分享流程。候选覆盖文件路径；一般分享目标还包含主播可能采用的直播用途，完整覆盖与上传完成条件均待确认。",
+      "assumptions": [
+        "正常场景假设创作者选择发布一段已有视频，并能通过适用的内容发布限制。",
+        "异常场景保留受访者所述直播选择，不把一般分享范围限制为已制作的视频。"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T004",
+          "quote": "somebody who's going to share, content with the platform.",
+          "role": "context",
+          "start_char": 379,
+          "end_char": 436
+        },
+        {
+          "source_id": "DOC013:T012",
+          "quote": "I would want to see some option where I could go and create to upload a video or start a stream.",
+          "role": "basis",
+          "start_char": 2612,
+          "end_char": 2708
+        },
+        {
+          "source_id": "DOC013:T018",
+          "quote": "Once it actually starts to get uploaded. How do they actually publish that to the web? Is that a simple process?",
+          "role": "basis",
+          "start_char": 4785,
+          "end_char": 4897
+        },
+        {
+          "source_id": "DOC013:T026",
+          "quote": "And then there's a publish.",
+          "role": "basis",
+          "start_char": 8618,
+          "end_char": 8645
+        }
+      ],
+      "relation_ids": [
+        "R011",
+        "R013",
+        "R014"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "主播已有可发布的视频，将文件上传并完成发布。",
+          "outcome": "supports",
+          "rationale": "在这一情境下，文件上传和对外发布共同实现该视频的分享。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "主播既能上传并发布录制视频，也希望分享当前正在进行的活动。",
+          "outcome": "counterexample",
+          "rationale": "完成录制视频的上传与发布无法实现正在发生的内容的直播分享。"
+        }
+      ]
+    },
+    {
+      "group_id": "A002",
+      "parent_id": "G003",
+      "child_ids": [
+        "G011"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "开始直播是分享实时内容的一种路径。其完整性限于实际直播用途；尚未证明它能独立覆盖一般分享目标内的预制视频路径。",
+      "assumptions": [
+        "正常场景假设主播具备开播许可且流媒体内容可交付给允许观看的观看者。",
+        "异常场景保留访谈中已有文件上传这一并列用途。"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T004",
+          "quote": "somebody who's going to share, content with the platform.",
+          "role": "context",
+          "start_char": 379,
+          "end_char": 436
+        },
+        {
+          "source_id": "DOC013:T012",
+          "quote": "I would want to see some option where I could go and create to upload a video or start a stream.",
+          "role": "basis",
+          "start_char": 2612,
+          "end_char": 2708
+        },
+        {
+          "source_id": "DOC013:T028",
+          "quote": "So there's back to that creation. And there's a go live option as opposed to a create video.",
+          "role": "basis",
+          "start_char": 8810,
+          "end_char": 8902
+        },
+        {
+          "source_id": "DOC013:T028",
+          "quote": "where streaming can only begin 24Â h after a streaming account is set up.",
+          "role": "context",
+          "start_char": 9131,
+          "end_char": 9204
+        }
+      ],
+      "relation_ids": [
+        "R012"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "具备开播权限的主播从创作入口成功开播，向允许观看的观看者传送实时内容。",
+          "outcome": "supports",
+          "rationale": "在该情境中，直播目标直接实现实时内容分享。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "主播已能开播并完成一场直播，还需让观看者访问一段事先剪辑好的视频文件。",
+          "outcome": "counterexample",
+          "rationale": "完成开播无法单独完成该文件的上传和发布，普通分享目标中的文件路径未覆盖。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "group",
+      "target_id": "A001",
+      "message": "已制视频的上传加发布是分享的一条路径。需要确认可见性与上传完成条件，以及这条路径是否在拟采用的分享范围中构成完整方案。"
+    },
+    {
+      "target_type": "group",
+      "target_id": "A002",
+      "message": "直播覆盖实时分享。需要确认它是否可以单独满足拟采用的分享范围，以及主播发布预制内容时的方案如何组织。"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R014",
+      "message": "上传已制作的视频时，文件必须完整到达系统后才可发起发布，还是只能在完整到达后让观看者访问？"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R033",
+      "message": "配色调整适用于哪些显示对象，以及是否会改善色盲观看者实际辨识内容的体验？"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R001",
+      "source_id": "G008",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "观看者已经知道大致希望查找的内容类型。"
+      ],
+      "assumptions": [],
+      "rationale": "按已知类型搜索会给出可供挑选的候选，支持在多种内容中做选择。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T004",
+          "quote": "people who are able to choose various things to watch videos and the like",
+          "role": "context",
+          "start_char": 271,
+          "end_char": 344
+        },
+        {
+          "source_id": "DOC013:T012",
+          "quote": "to be able to try to get a specific type of video or content by searching via text, or perhaps by filters of some sort.",
+          "role": "basis",
+          "start_char": 2009,
+          "end_char": 2128
+        },
+        {
+          "source_id": "DOC013:T024",
+          "quote": "I can keep scrolling down to see various options of what I'd like of other basketball games.",
+          "role": "basis",
+          "start_char": 7439,
+          "end_char": 7531
+        }
+      ]
+    },
+    {
+      "relation_id": "R002",
+      "source_id": "G009",
+      "target_id": "G001",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "观看者通过视觉浏览来选定要看的内容。"
+      ],
+      "assumptions": [],
+      "rationale": "通过翻看各选项的缩略图及说明并选中对应视频，为从选项中选定观看内容提供了直接途径。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T004",
+          "quote": "people who are able to choose various things to watch videos and the like",
+          "role": "context",
+          "start_char": 271,
+          "end_char": 344
+        },
+        {
+          "source_id": "DOC013:T012",
+          "quote": "I would like to be able to see a large volume of different options and click through it",
+          "role": "basis",
+          "start_char": 2177,
+          "end_char": 2264
+        },
+        {
+          "source_id": "DOC013:T024",
+          "quote": "they come with a title that I can click on to play, said video.",
+          "role": "basis",
+          "start_char": 5833,
+          "end_char": 5896
+        }
+      ]
+    },
+    {
+      "relation_id": "R003",
+      "source_id": "G024",
+      "target_id": "G009",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "受访者从通用流媒体服务的首页开始视觉浏览。"
+      ],
+      "assumptions": [],
+      "rationale": "起点是对首页这一处候选集合的视觉浏览，与终点的多选项视觉浏览在同一活动维度，范围限于首页入口。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T024",
+          "quote": "And now I'm looking at a home screen that has a number of videos that may be relevant to me.",
+          "role": "basis",
+          "start_char": 5615,
+          "end_char": 5707
+        },
+        {
+          "source_id": "DOC013:T024",
+          "quote": "They are listed as small thumbnails",
+          "role": "basis",
+          "start_char": 5708,
+          "end_char": 5743
+        },
+        {
+          "source_id": "DOC013:T024",
+          "quote": "So now I'm able to start scrolling down where I'm seeing these same thumbnails with a longer description as well",
+          "role": "basis",
+          "start_char": 6045,
+          "end_char": 6157
+        }
+      ]
+    },
+    {
+      "relation_id": "R004",
+      "source_id": "G025",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "观看者在有悬停功能的环境中用预览来判断视频内容。"
+      ],
+      "assumptions": [],
+      "rationale": "预览片段给观看者额外的选择依据；选择动作仍取决于观看者对各候选的判断。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T024",
+          "quote": "They are listed as small thumbnails where, when I hover over them. I see a little snippet of the content. I would watch.",
+          "role": "basis",
+          "start_char": 5708,
+          "end_char": 5828
+        },
+        {
+          "source_id": "DOC013:T024",
+          "quote": "they come with a title that I can click on to play, said video.",
+          "role": "context",
+          "start_char": 5833,
+          "end_char": 5896
+        }
+      ]
+    },
+    {
+      "relation_id": "R005",
+      "source_id": "G024",
+      "target_id": "G025",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "受访者从首页选取缩略图进行悬停预览。"
+      ],
+      "assumptions": [],
+      "rationale": "演示先看到首页上的候选缩略图，随后在这些缩略图上悬停看到预览片段。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T024",
+          "quote": "And now I'm looking at a home screen that has a number of videos that may be relevant to me. They are listed as small thumbnails where, when I hover over them. I see a little snippet of the content.",
+          "role": "basis",
+          "start_char": 5615,
+          "end_char": 5813
+        }
+      ]
+    },
+    {
+      "relation_id": "R006",
+      "source_id": "G015",
+      "target_id": "G008",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "观看者要找的内容有一定类型，但只能用笼统条件表达。"
+      ],
+      "assumptions": [],
+      "rationale": "笼统条件也能获得有意义的候选，有助于定位所找内容。达到有意义的程度尚不足以保证找到所需类型。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T012",
+          "quote": "to be able to try to get a specific type of video or content by searching via text, or perhaps by filters of some sort.",
+          "role": "context",
+          "start_char": 2009,
+          "end_char": 2128
+        },
+        {
+          "source_id": "DOC013:T014",
+          "quote": "some simple obstacles might be not finding what I'm looking for. even if it hypothetically should exist. I want to be able to search, using vague criteria, but that should still get me meaningful results.",
+          "role": "basis",
+          "start_char": 3341,
+          "end_char": 3545
+        }
+      ]
+    },
+    {
+      "relation_id": "R007",
+      "source_id": "G008",
+      "target_id": "G019",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "受访者通过搜索可提供所需信息的内容类型取得初步信息。"
+      ],
+      "assumptions": [],
+      "rationale": "找到与信息目的相关的内容，可以减少继续寻找信息的摩擦；访谈没有给出搜索速度或实际取得信息的保证。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T012",
+          "quote": "to be able to try to get a specific type of video or content by searching via text, or perhaps by filters of some sort.",
+          "role": "context",
+          "start_char": 2009,
+          "end_char": 2128
+        },
+        {
+          "source_id": "DOC013:T016",
+          "quote": "I want to have a quick search. Give me some information as to what I'm trying to get. and then I can go from there.",
+          "role": "basis",
+          "start_char": 4193,
+          "end_char": 4308
+        }
+      ]
+    },
+    {
+      "relation_id": "R008",
+      "source_id": "G019",
+      "target_id": "G018",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "受访者的快速搜索服务于学习，初步信息与所学主题有关。"
+      ],
+      "assumptions": [],
+      "rationale": "初步信息可以作为继续学习的起点；后续学习效果依赖获得的信息及继续了解情况。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T016",
+          "quote": "I would use these sorts of platforms as a viewer for entertainment purposes and for education purposes.",
+          "role": "basis",
+          "start_char": 3969,
+          "end_char": 4072
+        },
+        {
+          "source_id": "DOC013:T016",
+          "quote": "I want to gain information. So I don't wanna read a book. I want to have a quick search. Give me some information as to what I'm trying to get. and then I can go from there.",
+          "role": "basis",
+          "start_char": 4135,
+          "end_char": 4308
+        }
+      ]
+    },
+    {
+      "relation_id": "R009",
+      "source_id": "G002",
+      "target_id": "G017",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "受访者以观看者身份选择用于娱乐的视频。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者直接把使用这类平台观看内容描述为实现其娱乐目的的途径。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T004",
+          "quote": "people who are able to choose various things to watch videos and the like",
+          "role": "context",
+          "start_char": 271,
+          "end_char": 344
+        },
+        {
+          "source_id": "DOC013:T016",
+          "quote": "I would use these sorts of platforms as a viewer for entertainment purposes and for education purposes.",
+          "role": "basis",
+          "start_char": 3969,
+          "end_char": 4072
+        }
+      ]
+    },
+    {
+      "relation_id": "R010",
+      "source_id": "G002",
+      "target_id": "G018",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "受访者以观看者身份选择可用于学习的视频。"
+      ],
+      "assumptions": [],
+      "rationale": "观看选定的学习内容是受访者说明的教育用途所采用的方式；学习成效仍取决于内容和观看者。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T004",
+          "quote": "people who are able to choose various things to watch videos and the like",
+          "role": "context",
+          "start_char": 271,
+          "end_char": 344
+        },
+        {
+          "source_id": "DOC013:T016",
+          "quote": "I would use these sorts of platforms as a viewer for entertainment purposes and for education purposes. I, and I guess that could be summarized in a general sense of I want to gain information.",
+          "role": "basis",
+          "start_char": 3969,
+          "end_char": 4162
+        }
+      ]
+    },
+    {
+      "relation_id": "R011",
+      "source_id": "G010",
+      "target_id": "G003",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "采用上传已制作视频的分享路径。"
+      ],
+      "assumptions": [],
+      "rationale": "原文把上传作为创作者分享内容的一个选项；面向观看者的分享仍需发布。代传人可完成上传环节。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T004",
+          "quote": "somebody who's going to share, content with the platform.",
+          "role": "basis",
+          "start_char": 379,
+          "end_char": 436
+        },
+        {
+          "source_id": "DOC013:T012",
+          "quote": "and then the other half of it would be from the streamer, or somebody uploading for them. I would want to see some option where I could go and create to upload a video or start a stream.",
+          "role": "basis",
+          "start_char": 2522,
+          "end_char": 2708
+        },
+        {
+          "source_id": "DOC013:T018",
+          "quote": "Once it actually starts to get uploaded. How do they actually publish that to the web?",
+          "role": "context",
+          "start_char": 4785,
+          "end_char": 4871
+        }
+      ]
+    },
+    {
+      "relation_id": "R012",
+      "source_id": "G011",
+      "target_id": "G003",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "主播选择直播分享实时内容，并具备适用的开播许可。"
+      ],
+      "assumptions": [],
+      "rationale": "开始直播是原文为分享内容说明的一个直接途径，与上传视频入口并列。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T004",
+          "quote": "somebody who's going to share, content with the platform.",
+          "role": "basis",
+          "start_char": 379,
+          "end_char": 436
+        },
+        {
+          "source_id": "DOC013:T012",
+          "quote": "I would want to see some option where I could go and create to upload a video or start a stream.",
+          "role": "basis",
+          "start_char": 2612,
+          "end_char": 2708
+        },
+        {
+          "source_id": "DOC013:T028",
+          "quote": "So there's back to that creation. And there's a go live option as opposed to a create video.",
+          "role": "context",
+          "start_char": 8810,
+          "end_char": 8902
+        }
+      ]
+    },
+    {
+      "relation_id": "R013",
+      "source_id": "G022",
+      "target_id": "G003",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "适用于创作者发布已制作视频的路径。"
+      ],
+      "assumptions": [],
+      "rationale": "把上传的视频发布到网上，让该预制内容经平台对外分享。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T004",
+          "quote": "somebody who's going to share, content with the platform.",
+          "role": "context",
+          "start_char": 379,
+          "end_char": 436
+        },
+        {
+          "source_id": "DOC013:T018",
+          "quote": "Once it actually starts to get uploaded. How do they actually publish that to the web? Is that a simple process?",
+          "role": "basis",
+          "start_char": 4785,
+          "end_char": 4897
+        },
+        {
+          "source_id": "DOC013:T026",
+          "quote": "And then there's a publish.",
+          "role": "basis",
+          "start_char": 8618,
+          "end_char": 8645
+        }
+      ]
+    },
+    {
+      "relation_id": "R014",
+      "source_id": "G010",
+      "target_id": "G022",
+      "type": "precedes",
+      "status": "proposed",
+      "conditions": [
+        "适用于上传并发布同一已制视频。"
+      ],
+      "assumptions": [],
+      "rationale": "访谈支持先开始上传、再进入发布流程。目标端点涉及文件上传的结果，文件何时必须完整传输与发布的关系仍有疑问。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T018",
+          "quote": "Once it actually starts to get uploaded. How do they actually publish that to the web? Is that a simple process? Do they have to sit and wait for the whole video to be published or uploaded before publication.",
+          "role": "basis",
+          "start_char": 4785,
+          "end_char": 4994
+        },
+        {
+          "source_id": "DOC013:T026",
+          "quote": "I am prompted to upload a file of my choice. and then I am asked to give a title in a little box.",
+          "role": "context",
+          "start_char": 8402,
+          "end_char": 8499
+        }
+      ]
+    },
+    {
+      "relation_id": "R015",
+      "source_id": "G026",
+      "target_id": "G010",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "首次进入演示中的上传流程，尚未创建频道。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者先建立频道，然后通过创作入口选择待上传的文件。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T026",
+          "quote": "since I've never done this before. It's prompting me for what my account might be. I quickly create that create. So now I have a channel, and my options are loading.",
+          "role": "basis",
+          "start_char": 8007,
+          "end_char": 8172
+        },
+        {
+          "source_id": "DOC013:T026",
+          "quote": "So once I click on that. I am prompted to upload a file of my choice.",
+          "role": "basis",
+          "start_char": 8377,
+          "end_char": 8446
+        }
+      ]
+    },
+    {
+      "relation_id": "R016",
+      "source_id": "G027",
+      "target_id": "G022",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "按演示流程填写视频标题。"
+      ],
+      "assumptions": [],
+      "rationale": "演示先提示填写标题，再给出发布操作，所以该发布路径上标题填写在发布之前。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T026",
+          "quote": "and then I am asked to give a title in a little box. I'm asked to give a description. and I am asked for some other information, like languages and things of that nature. And then there's a publish.",
+          "role": "basis",
+          "start_char": 8447,
+          "end_char": 8645
+        }
+      ]
+    },
+    {
+      "relation_id": "R017",
+      "source_id": "G012",
+      "target_id": "G022",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "按演示流程填写视频说明。"
+      ],
+      "assumptions": [],
+      "rationale": "演示先显示说明填写步骤，再给出发布操作；该顺序只对应走说明填写路径时的流程。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T026",
+          "quote": "I'm asked to give a description. and I am asked for some other information, like languages and things of that nature. And then there's a publish.",
+          "role": "basis",
+          "start_char": 8500,
+          "end_char": 8645
+        }
+      ]
+    },
+    {
+      "relation_id": "R018",
+      "source_id": "G028",
+      "target_id": "G022",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "在演示所述的发布前信息中填写了语言项。"
+      ],
+      "assumptions": [],
+      "rationale": "语言信息属于所述发布前字段；当选择填写该项时，演示路径安排在发布之前。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T026",
+          "quote": "and I am asked for some other information, like languages and things of that nature. And then there's a publish.",
+          "role": "basis",
+          "start_char": 8533,
+          "end_char": 8645
+        }
+      ]
+    },
+    {
+      "relation_id": "R019",
+      "source_id": "G020",
+      "target_id": "G010",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "以文件方式上传已制作视频，格式兼容会影响平台能否接收文件。"
+      ],
+      "assumptions": [],
+      "rationale": "文件可被接收会消除受访者提出的格式障碍；上传仍需经过传输和其他规则。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T018",
+          "quote": "Let's suppose they have a video that's already made, and they want to upload it, so there might be some technical complications there of making sure their formats are compatible with the system",
+          "role": "basis",
+          "start_char": 4546,
+          "end_char": 4739
+        }
+      ]
+    },
+    {
+      "relation_id": "R020",
+      "source_id": "G021",
+      "target_id": "G010",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "以文件方式上传已制作视频，时长条件可能造成拦阻。"
+      ],
+      "assumptions": [],
+      "rationale": "避免时长条件构成上传障碍有助于完成文件上传；具体时长政策及其他条件尚待确定。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T018",
+          "quote": "Let's suppose they have a video that's already made, and they want to upload it",
+          "role": "context",
+          "start_char": 4546,
+          "end_char": 4625
+        },
+        {
+          "source_id": "DOC013:T018",
+          "quote": "making sure there's no length requirements.",
+          "role": "basis",
+          "start_char": 4741,
+          "end_char": 4784
+        }
+      ]
+    },
+    {
+      "relation_id": "R021",
+      "source_id": "G023",
+      "target_id": "G022",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "预制视频的上传或发布有需要创作者等候的环节。"
+      ],
+      "assumptions": [],
+      "rationale": "减少必须守候的负担有助于让发布更便捷；发布的其他操作复杂性仍须分别处理。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T018",
+          "quote": "Once it actually starts to get uploaded. How do they actually publish that to the web? Is that a simple process? Do they have to sit and wait for the whole video to be published or uploaded before publication.",
+          "role": "basis",
+          "start_char": 4785,
+          "end_char": 4994
+        }
+      ]
+    },
+    {
+      "relation_id": "R022",
+      "source_id": "G006",
+      "target_id": "G005",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "某些禁发类型通过集中托管的文件上传入口进入平台。"
+      ],
+      "assumptions": [
+        "运营方可以用已有上传控制实施适用限制。"
+      ],
+      "rationale": "可管控系统接受哪些视频为拦住禁发文件提供能力。禁发类别和直播路径处理仍需单独确定。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T010",
+          "quote": "they're going to be the ones who get to manage and control what's uploaded. Meaning a video is taken from a computer and put into their system.",
+          "role": "basis",
+          "start_char": 1485,
+          "end_char": 1628
+        },
+        {
+          "source_id": "DOC013:T006",
+          "quote": "there's some sorts of content that streamers should not be allowed to share with anybody",
+          "role": "basis",
+          "start_char": 780,
+          "end_char": 868
+        }
+      ]
+    },
+    {
+      "relation_id": "R023",
+      "source_id": "G007",
+      "target_id": "G004",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "受访者设想的集中托管服务可以控制给特定观看者交付的内容。"
+      ],
+      "assumptions": [
+        "运营方的交付控制可以执行对观看者的权限判断。"
+      ],
+      "rationale": "交付管控为按观看者设定不同的可见性限制提供可能的执行能力；分类和适用条件仍待确认。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T010",
+          "quote": "And then what's viewed or download what's taken away from their system and given to the viewer? So they get to control that middle point.",
+          "role": "basis",
+          "start_char": 1629,
+          "end_char": 1766
+        },
+        {
+          "source_id": "DOC013:T006",
+          "quote": "so we'll have to make sure that a some viewers can't see certain things",
+          "role": "basis",
+          "start_char": 683,
+          "end_char": 754
+        }
+      ]
+    },
+    {
+      "relation_id": "R024",
+      "source_id": "G031",
+      "target_id": "G032",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "希望从订阅区查看该来源的新内容。"
+      ],
+      "assumptions": [],
+      "rationale": "受访者把从创作者账号完成订阅后的状态作为在订阅区查看其最新内容的前提。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T030",
+          "quote": "go to the accounts or creators and click on a subscribe button, at which point they can access. This in a central area known as the subscriptions tab",
+          "role": "basis",
+          "start_char": 9573,
+          "end_char": 9722
+        },
+        {
+          "source_id": "DOC013:T030",
+          "quote": "and then it will list out the latest content from said creators, who they are subscribed to.",
+          "role": "basis",
+          "start_char": 9840,
+          "end_char": 9932
+        }
+      ]
+    },
+    {
+      "relation_id": "R025",
+      "source_id": "G035",
+      "target_id": "G036",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "通过演示所述高级档订阅流程择一方案。"
+      ],
+      "assumptions": [],
+      "rationale": "访谈明确说明先选择一个方案，然后出现付款提示。学生试用与实际扣款的时序仍待确认。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T032",
+          "quote": "These are each done via radio buttons, where you can choose one of these. and then you'll be prompted for payment.",
+          "role": "basis",
+          "start_char": 10567,
+          "end_char": 10681
+        }
+      ]
+    },
+    {
+      "relation_id": "R026",
+      "source_id": "G033",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "观看者属于高级档且在其可观看的内容目录中选片。"
+      ],
+      "assumptions": [],
+      "rationale": "高级档完整目录访问可以增加观看者在选片时能接触的候选。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T004",
+          "quote": "people who are able to choose various things to watch videos and the like",
+          "role": "context",
+          "start_char": 271,
+          "end_char": 344
+        },
+        {
+          "source_id": "DOC013:T032",
+          "quote": "There is a premium tier which promises all content",
+          "role": "basis",
+          "start_char": 10191,
+          "end_char": 10241
+        }
+      ]
+    },
+    {
+      "relation_id": "R027",
+      "source_id": "G037",
+      "target_id": "G002",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "观看者已打开所选视频，需要开始或恢复播放。"
+      ],
+      "assumptions": [],
+      "rationale": "播放控件是使播放器播放所选视频的直接操作，受访者说明该按钮可在播放与暂停间切换。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T038",
+          "quote": "Pull up a pull up a video here. something random. I we'll open it up and we can talk about what our options are here.",
+          "role": "context",
+          "start_char": 11159,
+          "end_char": 11276
+        },
+        {
+          "source_id": "DOC013:T038",
+          "quote": "there is a play button, which, when clicked, turns into a pause button, and that toggles back and forth",
+          "role": "basis",
+          "start_char": 11428,
+          "end_char": 11531
+        }
+      ]
+    },
+    {
+      "relation_id": "R028",
+      "source_id": "G016",
+      "target_id": "G002",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "选中的视频内容可送达观看设备。"
+      ],
+      "assumptions": [],
+      "rationale": "流畅缓冲和减少反复卡顿有助于完成对所选视频的观看。受访者把频繁卡住列为观看阶段的障碍。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T014",
+          "quote": "and in terms of actually viewing the content. I think some obstacles might be more technical in nature of. I need to receive that content on my machine in a reasonable way. I don't want it to freeze constantly. I want a seamless stream of buffered data.",
+          "role": "basis",
+          "start_char": 3546,
+          "end_char": 3799
+        }
+      ]
+    },
+    {
+      "relation_id": "R029",
+      "source_id": "G038",
+      "target_id": "G002",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "观看者不在播放列表内，并选择接着观看推荐内容。"
+      ],
+      "assumptions": [],
+      "rationale": "观看者在当前播放器可获得一个下一条视频选项，方便选中并继续观看；是否开始播放仍取决于后续实际流程。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T038",
+          "quote": "There's a next button. If I click this, it will give me the next video it suggests. which. when not part of a playlist. This uses some sort of internal recommendation algorithm.",
+          "role": "basis",
+          "start_char": 11554,
+          "end_char": 11731
+        }
+      ]
+    },
+    {
+      "relation_id": "R030",
+      "source_id": "G044",
+      "target_id": "G037",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "不熟悉播放器的观看者此时需要用图标切换播放或暂停。"
+      ],
+      "assumptions": [],
+      "rationale": "理解控件图标有助于找准播放或暂停按钮；系统还需让控件实际执行状态切换。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T038",
+          "quote": "there is a play button, which, when clicked, turns into a pause button, and that toggles back and forth",
+          "role": "context",
+          "start_char": 11428,
+          "end_char": 11531
+        },
+        {
+          "source_id": "DOC013:T040",
+          "quote": "But if someone unfamiliar were to arrive and see these 10 icons, they might not be so well known.",
+          "role": "basis",
+          "start_char": 12585,
+          "end_char": 12682
+        }
+      ]
+    },
+    {
+      "relation_id": "R031",
+      "source_id": "G045",
+      "target_id": "G037",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "观看者在播放中找不到收起的控制区，想暂停或继续控制播放。"
+      ],
+      "assumptions": [],
+      "rationale": "在隐藏后能调出控件，使观看者可接触播放或暂停按钮。受访者提到当前做法是将鼠标移至底部。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T038",
+          "quote": "there is a play button, which, when clicked, turns into a pause button, and that toggles back and forth",
+          "role": "context",
+          "start_char": 11428,
+          "end_char": 11531
+        },
+        {
+          "source_id": "DOC013:T040",
+          "quote": "They actually disappear when the video is playing. So someone would need to realize they need to move their mouse down to the bottom to find the buttons.",
+          "role": "basis",
+          "start_char": 12683,
+          "end_char": 12836
+        }
+      ]
+    },
+    {
+      "relation_id": "R032",
+      "source_id": "G046",
+      "target_id": "G002",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "观看者依赖自动字幕理解视频，尤其是母语非英语的观看者。"
+      ],
+      "assumptions": [],
+      "rationale": "字幕内容更准确会改善这些观看者理解所选视频的机会；自动字幕当前的实际准确度未知。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T038",
+          "quote": "I can enable disable captions.",
+          "role": "context",
+          "start_char": 12130,
+          "end_char": 12160
+        },
+        {
+          "source_id": "DOC013:T040",
+          "quote": "I'm seeing that these captions can be auto generated, but I'm not sure how accurate they always are, particularly for people who don't speak English as a 1st language.",
+          "role": "basis",
+          "start_char": 12931,
+          "end_char": 13098
+        }
+      ]
+    },
+    {
+      "relation_id": "R033",
+      "source_id": "G047",
+      "target_id": "G002",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [
+        "色盲观看者难以辨识的观看对象涉及可调配色。"
+      ],
+      "assumptions": [
+        "需要确认调色所作用的区域，以及该区域是否影响实际观看。"
+      ],
+      "rationale": "受访者提出调节颜色可能帮助色盲观看者，尚无演示或影响对象说明，辅助观看的联系待确认。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T040",
+          "quote": "I'm also not sure if things like colors can be tweaked for, say. colorblind viewers, I'm not sure what sort of capabilities exist there, but that could be grounds for some work.",
+          "role": "basis",
+          "start_char": 13103,
+          "end_char": 13280
+        }
+      ]
+    },
+    {
+      "relation_id": "R034",
+      "source_id": "G042",
+      "target_id": "G046",
+      "type": "operationalization",
+      "status": "rejected",
+      "conditions": [
+        "观看者通过播放器控件打开或关闭显示已有的自动字幕。"
+      ],
+      "assumptions": [],
+      "rationale": "显示开关只控制已有文字是否可见。它对生成结果的准确性和可理解性不提供作用，无法实现准确性目标。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T038",
+          "quote": "I can enable disable captions.",
+          "role": "basis",
+          "start_char": 12130,
+          "end_char": 12160
+        },
+        {
+          "source_id": "DOC013:T040",
+          "quote": "I'm seeing that these captions can be auto generated, but I'm not sure how accurate they always are, particularly for people who don't speak English as a 1st language.",
+          "role": "basis",
+          "start_char": 12931,
+          "end_char": 13098
+        }
+      ]
+    },
+    {
+      "relation_id": "R035",
+      "source_id": "G034",
+      "target_id": "G016",
+      "type": "contribution",
+      "status": "rejected",
+      "conditions": [
+        "按演示承诺在高级档免除上述广告。"
+      ],
+      "assumptions": [],
+      "rationale": "免除广告移除的是广告干扰，所评估的终点是接收视频数据时流畅缓冲并减少冻结。原文没有连结两种机制。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T032",
+          "quote": "no interruptions where you now get access without the aforementioned ads.",
+          "role": "basis",
+          "start_char": 10243,
+          "end_char": 10316
+        },
+        {
+          "source_id": "DOC013:T014",
+          "quote": "I don't want it to freeze constantly. I want a seamless stream of buffered data.",
+          "role": "basis",
+          "start_char": 3719,
+          "end_char": 3799
+        }
+      ]
+    }
+  ],
+  "reassessments": [],
+  "relation_review": {
+    "status": "checked_relations_found",
+    "checked_scope": [
+      "specialization：核对首页浏览与一般视觉浏览是否保留同一结果，排查单项质量维度或安全限制被误作特例。",
+      "operationalization：核对搜索与选取、选中后的播放、娱乐学习用途、视频上传与直播等方式是否直接服务端点目的。",
+      "contribution：核对搜索结果质量、格式与时长、托管与内容限制、播放器可用性及观看辅助对相关目标的作用。",
+      "precedes：核对首页浏览与预览、首次创作、上传与发布、订阅回访及高级档付款的方向和条件。"
+    ],
+    "reason": "以全部目标逐项寻求相关问答和实际演示场景的联系线索。按同维度、实现途径、帮助作用、结果先后分类。依原文判断已支持、待确认或已否定，并重点保留上传完成时序和配色贡献两处未知。"
+  }
+}

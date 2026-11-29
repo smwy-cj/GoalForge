@@ -1,0 +1,290 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "45a7b53f7e11278ef6c5801223b307800284b153129dfd4705fd0c36867c46f3",
+    "judgments_sha256": "27d40a999d00fbc40a0f4de9c37afeed64c5f6e093972805d30b541603c57392"
+  },
+  "groups": [
+    {
+      "group_id": "GR1",
+      "parent_id": "G002",
+      "child_ids": [
+        "G003",
+        "G004"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "旅行前查整周（R1）与恶劣天气不购票（R2）合起来只覆盖‘带票的旅行活动’这一条路径；无票活动、行程中天气变化等情形没有子目标承接，故不能声称共同充分。",
+      "assumptions": [
+        "旅行中的户外活动都需要事先购票",
+        "一周预报足以决定是否购票"
+      ],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T019",
+          "quote": "I have to plan activities, and I have to buy ticket for tickets for those activities.",
+          "role": "basis"
+        }
+      ],
+      "relation_ids": [
+        "R1",
+        "R2"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "计划一次多日旅行，户外活动需提前购票：先查整周预报，再据此决定哪天买票。",
+          "outcome": "supports",
+          "rationale": "在此情形下两项子目标分别覆盖查看与购票决策，能支撑旅行活动安排。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "旅行中的活动无需购票（如徒步、访友），或票已售出不可退而天气临时转坏。",
+          "outcome": "counterexample",
+          "rationale": "两项子目标都不覆盖无票活动的安排与不可退票后的处置，说明该组不足以实现‘按天气安排户外活动与旅行’。"
+        }
+      ]
+    },
+    {
+      "group_id": "GR2",
+      "parent_id": "G012",
+      "child_ids": [
+        "G011",
+        "G008"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "降雨起止的频繁更新（R3）与极端天气警报（R4）只覆盖两类情形；其他天气突变、以及提醒未送达时的补救均无子目标，故共同充分性不足。",
+      "assumptions": [
+        "实时更新主要通过降雨临近提醒与极端天气警报两种形式体现"
+      ],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T069",
+          "quote": "real time updates is like the biggest issue. I want that to be something that all these new apps should have.",
+          "role": "basis"
+        }
+      ],
+      "relation_ids": [
+        "R3",
+        "R4"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "外出前降雨开始或停止，或预报出现雷暴、洪水。",
+          "outcome": "supports",
+          "rationale": "两类子目标分别给出降雨与极端天气的即时告知，正常情形下可满足实时更新诉求。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "短时预报说十分钟内不下雨、随后却下雨（T051 买咖啡被淋）。",
+          "outcome": "counterexample",
+          "rationale": "T051 说明即使有实时更新，短时预报失败时仍会被淋；原文还提到大雪、气温骤变等未覆盖情形，组无法保证该父目标。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "goal",
+      "target_id": "G004",
+      "message": "‘恶劣天气不购票’是对一次经历的叙述还是应作为要求保留？本稿按推断支持处理，请确认。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G013",
+      "message": "无广告、跨平台一致在原文中被表述为 prefer（三项偏好之一），是否按软目标保留而不升级为强制？"
+    },
+    {
+      "target_type": "group",
+      "target_id": "GR1",
+      "message": "该组缺无票活动与不可退票情形，是否允许补入相应子目标后再判为完整精化？"
+    },
+    {
+      "target_type": "group",
+      "target_id": "GR2",
+      "message": "该组只覆盖降雨与极端天气，其他天气突变与提醒失败未覆盖，是否补充子目标？"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G003",
+      "target_id": "G002",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "planning a trip"
+      ],
+      "assumptions": [
+        "整周预报是安排旅行的具体手段"
+      ],
+      "rationale": "T019 把查整周天气的理由直接落在‘要安排活动、要为活动买票’上，说明该项查看服务于旅行与活动的安排；手段→目的方向。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T019",
+          "quote": "I have to plan activities, and I have to buy ticket for tickets for those activities.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G004",
+      "target_id": "G002",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "outdoor activities that need tickets"
+      ],
+      "assumptions": [
+        "避免为恶劣天气日买票能减少计划落空"
+      ],
+      "rationale": "T021 说查天气让他在下雨/寒冷时没有买票，并称这样做‘真的有用’；即该取舍有助于安排可行的户外活动，但不足以单独完成安排。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T021",
+          "quote": "So their checking weather was really helpful.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G011",
+      "target_id": "G012",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "while rain is ongoing"
+      ],
+      "assumptions": [],
+      "rationale": "降雨期间的频繁/按小时通知是实时更新在具体情境中的目标；T063 明确把按小时更新限定在‘下雨与停雨’的极端情形。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T063",
+          "quote": "hourly, updates are important for extreme conditions when it's raining and not raining.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R4",
+      "source_id": "G008",
+      "target_id": "G012",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "extreme weather conditions"
+      ],
+      "assumptions": [],
+      "rationale": "T039 把极端天气的通知/警报作为期待，T069 把实时更新作为总体诉求；前者是后者在极端情境下的具体目标。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T039",
+          "quote": "for extreme conditions, I'm just expecting, you know, the weather app to give me notifications or alert",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R5",
+      "source_id": "G009",
+      "target_id": "G010",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "routine days"
+      ],
+      "assumptions": [
+        "固定三次的设置是他实际用来终止持续弹出的方式"
+      ],
+      "rationale": "T041 先说通知不断弹出而自己不需要，然后说把设置改成每天三次；改设置是实现‘不要一直弹’的具体方式。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T041",
+          "quote": "I made it in a way that now I get it like 3 times per day",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R6",
+      "source_id": "G014",
+      "target_id": "G012",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "comparing displayed conditions with outside weather"
+      ],
+      "assumptions": [],
+      "rationale": "T057 抱怨应用更新不频繁导致显示与窗外不符；提高刷新频率有助于接近实时更新，但 T051 表明即使更新及时仍可能被短时预报误差击败，故只作贡献。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T057",
+          "quote": "they don't get updates often.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R7",
+      "source_id": "G013",
+      "target_id": "G012",
+      "type": "contribution",
+      "status": "rejected",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "已检查：T071 把‘无广告’与‘实时更新’并列列举，仅说明两者都是偏好，未说明去除广告有助于实时更新，也无实现/具体化/先后语义；判为不成立。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T071",
+          "quote": "no ads, real time updates and should be consistent across all the platforms.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R8",
+      "source_id": "G003",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "rejected",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "已检查：T019 明确区分‘日常按天查’与‘旅行查整周’，并说日常不按周查，故周预报目标不服务每日穿着决策；不成立。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T019",
+          "quote": "I don't check it on a weekly basis. I do it daily.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R9",
+      "source_id": "G015",
+      "target_id": "G014",
+      "type": "contribution",
+      "status": "rejected",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "已检查：T057 只把‘应用显示在下雨、网站不是’作为不一致现象，未表明跨平台一致性会提升数据刷新频率；两者各自成立但无支持关系。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T057",
+          "quote": "but in the app itself is showing it's raining",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

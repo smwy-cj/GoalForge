@@ -1,0 +1,193 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "5ec438e57398e2ed9df52f95f2cd1dff35340a7bce5baf99700523fee4610f7a",
+    "judgments_sha256": "d72fc7b432bacb003693cd6925463e4ffdca829020b9844044d7efeec4e361de"
+  },
+  "groups": [],
+  "questions": [
+    {
+      "target_type": "model",
+      "target_id": "DOC004-goal-model",
+      "message": "当前 22 项已核验目标主要为并列的业务与体验目标，未在原文中发现能共同充分保证某上层父目标的 AND 精化组，故未强补根目标或精化层级；请人工确认是否保持扁平独立目标加 6 条有向联系的结构。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G009",
+      "target_id": "G010",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "在常规交易安全监控场景下，发生交易后先收到提醒通知，再视需要提起异议"
+      ],
+      "assumptions": [
+        "用户亦可通过帮助中心的索赔与争议入口直接发起交易争议，不排除无提醒时的独立发起路径。"
+      ],
+      "rationale": "DOC004:T019 明确陈述先在每笔交易发生时收到手机消费金额通知（G009），随后据此对可疑或错误交易提出异议（G010）。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T019",
+          "quote": "every time I do a transaction. I get a notification on my phone saying that this much amount of money has been spent, and then I can also contest it, which is great.",
+          "role": "basis",
+          "start_char": 6721,
+          "end_char": 6886
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G022",
+      "target_id": "G021",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "仅适用于不知道如何起步投资的新手用户场景"
+      ],
+      "assumptions": [
+        "一对一顾问指导帮助新手避免盲目亏损并顺利开启交易，但并非开展直接交易的唯一前提。"
+      ],
+      "rationale": "DOC004:T061 明确说明不知从何开始投资的用户可先与专业顾问一对一沟通（G022），在避免盲目大额亏损的同时顺利开启直接投资交易（G021）。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T061",
+          "quote": "if you don't know where to start investing, you can like talk to someone. And instead of like losing a lot of money, you know, you could talk to someone who actually knows what they're doing, and then, get started with the training, which I think is a really good option.",
+          "role": "basis",
+          "start_char": 24888,
+          "end_char": 25159
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G005",
+      "target_id": "G004",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "适用于登录后快速查看账户余额与收支概览的场景"
+      ],
+      "assumptions": [
+        "单一仪表盘概览有助于提升核心账户信息的可达性与界面条理性，但不单独覆盖跨端一致性及全部模块。"
+      ],
+      "rationale": "DOC004:T015 将登录后单一仪表盘集中展示所有账户余额及存取值、免去跨多屏切换（G005）作为界面布局清晰且核心功能易达（G004）的重要支撑。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T015",
+          "quote": "everything is presented to me in in sort of like this dashboard when I sign in. So it shows me all my bank accounts. So right now I have a checking and a savings account shows me how much it shows me the balance in each of the accounts, and it also shows me my deposits and withdrawals. So it's a good thing that I can like. Just look at all of my spends on like in like a quick glance, and don't really have to go to like multiple screens to check all of that",
+          "role": "basis",
+          "start_char": 3892,
+          "end_char": 4352
+        }
+      ]
+    },
+    {
+      "relation_id": "R4",
+      "source_id": "G006",
+      "target_id": "G004",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "适用于在主仪表盘快速查看近期交易的场景"
+      ],
+      "assumptions": [
+        "首页近期交易简表减少点击跳转，有助于提升日常查看交易的界面可达性，但本身不足以构成完整界面体验。"
+      ],
+      "rationale": "DOC004:T015 与 DOC004:T059 表明主仪表盘向下滚动直接显示近期交易简表、无需额外点击链接或按钮（G006），有助于保持日常高频查看交易的高可达性与良好 UI 体验（G004）。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T015",
+          "quote": "apart from that, they also have a as you scroll down. They also have a very small list of all the transactions, like all the recent transactions. So again, that's also good. Also because I don't have to like, you know, click on another link, or like another button, and then I'll check out this. So it's pretty convenient.",
+          "role": "basis",
+          "start_char": 4357,
+          "end_char": 4679
+        },
+        {
+          "source_id": "DOC004:T059",
+          "quote": "most of the actions that I was doing I would be doing on a daily basis, which includes like transferring money and checking my transactions and all of that. So that way for doing like all these main functions, it's really good. So it's really accessible.",
+          "role": "context",
+          "start_char": 23401,
+          "end_char": 23655
+        }
+      ]
+    },
+    {
+      "relation_id": "R5",
+      "source_id": "G004",
+      "target_id": "G015",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "适用于在网页端从账户列表或导航栏发起账户转账的场景"
+      ],
+      "assumptions": [
+        "各账户栏及顶部 pay and transfer 的高可达入口有助用户顺利找到并配置定时/重复转账，但具体排程功能仍需独立实现。"
+      ],
+      "rationale": "DOC004:T041 与 DOC004:T059 显示各账户栏均提供 transfer money 入口且顶栏设有 pay and transfer，清晰的界面布局与高可达性（G004）直接有助于用户顺畅进入并完成定时或定期账户转账（G015）。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T041",
+          "quote": "there are columns that says, transfer money on each of the accounts, so I could click on either of them. And there are. There's also another column that is, pay and transfer, so I could click on either of those. So it's super accessible.",
+          "role": "basis",
+          "start_char": 15336,
+          "end_char": 15573
+        },
+        {
+          "source_id": "DOC004:T059",
+          "quote": "most of the actions that I was doing I would be doing on a daily basis, which includes like transferring money and checking my transactions and all of that. So that way for doing like all these main functions, it's really good. So it's really accessible.",
+          "role": "context",
+          "start_char": 23401,
+          "end_char": 23655
+        }
+      ]
+    },
+    {
+      "relation_id": "R6",
+      "source_id": "G004",
+      "target_id": "G012",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "适用于在网页端查阅全部已发生交易明细的日常场景"
+      ],
+      "assumptions": [
+        "清晰的模块与仪表盘入口（含 see all transactions）提升进入完整交易明细的便捷性。"
+      ],
+      "rationale": "DOC004:T023 与 DOC004:T059 表明在主界面布局清晰的入口下点击 see all transactions，使每日高频的完整交易明细查询（G012）保持高可达性（G004）。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T059",
+          "quote": "most of the actions that I was doing I would be doing on a daily basis, which includes like transferring money and checking my transactions and all of that. So that way for doing like all these main functions, it's really good. So it's really accessible.",
+          "role": "basis",
+          "start_char": 23401,
+          "end_char": 23655
+        },
+        {
+          "source_id": "DOC004:T023",
+          "quote": "there's another section, for see all transactions. it gives me like a small like, I think, the previous 5 transactions. It shows me the previous 5 transactions, and then it gives me the option to see. Also, I'll just probably click that and then go with that.",
+          "role": "context",
+          "start_char": 9339,
+          "end_char": 9598
+        }
+      ]
+    }
+  ],
+  "reassessments": [],
+  "relation_review": {
+    "status": "checked_relations_found",
+    "checked_scope": [
+      "specialization",
+      "operationalization",
+      "contribution",
+      "precedes"
+    ],
+    "reason": "已基于 DOC004 全部 22 个已核验目标排查四类有向联系，识别并核实 6 条有依据联系（1 条 precedes：G009→G010；5 条 contribution：G022→G021、G005→G004、G006→G004、G004→G015、G004→G012）；确认跨端同类目标（G001/G017、G013/G014）、并列客服聊天期望（G018/G019）及独立理财/消费分析（G007/G011/G012）无未证明精化或依赖关系，且无子目标组合可共同充分保证任一父目标，故不强造精化组。"
+  }
+}

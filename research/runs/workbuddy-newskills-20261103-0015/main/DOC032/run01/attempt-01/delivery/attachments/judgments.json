@@ -1,0 +1,159 @@
+{
+  "schema_version": "goalforge-semantic-judgments-1",
+  "input_binding": {
+    "data_sha256": "3295caea92bef1d91bb7568f266e4cb2e534344858e99b20b7d40de53a3fd783",
+    "input_sha256": "6428cf91d51f43bd68364735b383bd459f7f77a080f02f66bdc4a84b9c1ebd8f"
+  },
+  "judgments": {
+    "G001": {
+      "target_statement": "Communicate with friends and family through the messaging app.",
+      "label": "direct",
+      "rationale": "受访者两次以“主要目标”表述与亲友沟通（T013 直述，T072 采访者复述后 T073 确认）。主体、对象（朋友与家人）、范围一致；“必须使用微信”是采用该应用的社会条件，已放入 context，不改变目标本身。",
+      "supported_parts": [
+        "主体：受访者本人",
+        "对象：朋友与家人",
+        "核心动作：沟通",
+        "强度：主要目标"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G002": {
+      "target_statement": "Use a messaging app that is simple and straightforward.",
+      "label": "inferred",
+      "rationale": "原文明确把“简单、直接”作为选择微信的原因，但这是在解释既有选择，并未提出必须保持简单的硬性要求。把它作为软性质量偏好目标需要一步推断（由选择理由推得期望属性），故判 inferred；不加入阈值、不升级为强制。origin 为 explicit 指该偏好被明确说出，label 为 inferred 指目标表述依赖推断，两者差异即在此。",
+      "supported_parts": [
+        "对象：应用的整体简洁性",
+        "方向：偏好"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [
+        "受访者希望继续获得他所赞赏的简单直接的体验"
+      ],
+      "reasoning_steps": [
+        "T005 把简洁列为选用微信而非其他应用的原因",
+        "由选择理由推断其对新应用仍期望同类属性"
+      ]
+    },
+    "G003": {
+      "target_statement": "Send a message to a colleague by searching his name in the top search bar and opening either the private chat or a group chat, then typing and sending the message.",
+      "label": "direct",
+      "rationale": "受访者按提问逐步叙述自己实际执行的发消息流程：搜索姓名→出现联系人条目及其所在群→选择私聊或群聊→输入并发送。核心动作是给同事发消息，检索与选择会话是达成该结果的操作步骤，按“一个动作的多个限定”保留在同一目标；私聊/群聊是原文并列的可选方式，未被改成必须同时使用。",
+      "supported_parts": [
+        "主体：受访者",
+        "对象：同事",
+        "动作：搜索姓名、选择私聊或群聊、输入并发送",
+        "前提：知道对方姓名"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G004": {
+      "target_statement": "Pin the chats of the friends and family he cares most about to the top of the chat list so that they are the first chats he sees when he opens the app.",
+      "label": "direct",
+      "rationale": "T021 说明置顶功能及其直接结果（打开应用后第一眼看到女友或某些群的会话），T023 给出对象与理由（最在意的朋友或家人）。对象、动作与预期结果均有原句支撑；'Ping' 为转写噪声，上下文明确指 Pin。",
+      "supported_parts": [
+        "动作：置顶会话",
+        "对象：最在意的朋友/家人及关心的群",
+        "结果：打开应用时首先看到这些会话"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G005": {
+      "target_statement": "Search for messages by typing a keyword in the search bar at the top of the screen so that relevant messages from any chat appear.",
+      "label": "direct",
+      "rationale": "原句明确：在顶部搜索栏输入关键词，相关消息无论来自私聊还是群聊都会出现。动作、入口位置与结果范围一致，未夸大返回排序或时效。",
+      "supported_parts": [
+        "动作：输入关键词检索",
+        "入口：屏幕顶部搜索栏",
+        "结果范围：任何会话中的相关消息"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G006": {
+      "target_statement": "Search for messages within a single conversation through the chat's additional-settings menu so that only messages between him and that person are returned.",
+      "label": "direct",
+      "rationale": "T025 给出条件（只想找与某人的消息）、入口（会话界面右上角三点/additional settings）与结果（只返回与该对话对象的往来消息）；T027 补充可在该检索里按关键词取回消息与图片；T031 纠正控件名称。条件与命名均保留，未把两种检索合并。",
+      "supported_parts": [
+        "条件：只想搜索与某一人的消息",
+        "入口：会话内的 additional settings",
+        "结果：仅返回该会话内的消息",
+        "命名约束：additional settings"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G007": {
+      "target_statement": "Retrieve an old image, such as a credit-card picture sent about twenty days earlier, by typing a text keyword instead of scrolling back to the original date.",
+      "label": "direct",
+      "rationale": "T045 给出目的（查卡号）与做法（在聊天界面搜 credit card），T047 给出对照结果（不必翻回约二十天前，输入关键词即可出现含该卡的消息）。检索范围（全局还是会话内）原文未点明，故 statement 只保留关键词检索与替代滚动这两项有据内容，并在问题中标注范围未定。",
+      "supported_parts": [
+        "动作：输入文本关键词",
+        "对象：旧图片（信用卡照片）",
+        "结果：免去向前翻找，直接得到含该图的消息"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G008": {
+      "target_statement": "Pay friends and merchants (for example at a restaurant) with WeChat Pay using a bound credit or debit card.",
+      "label": "direct",
+      "rationale": "T033 明确绑定信用卡/借记卡并向朋友或餐馆等商户转账；T037 与 T041 给出两种并列的扫码方向与确认方式。目标保留为“付款”这一核心动作，具体方式放入 context，未把两种扫码方式改写成必须同时采用。",
+      "supported_parts": [
+        "动作：付款/转账",
+        "对象：朋友与商户",
+        "手段：绑定信用卡或借记卡",
+        "方式：双向扫码、人脸/指纹确认"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G009": {
+      "target_statement": "Transfer files to friends, uploading large files to a cloud drive and sending the link when the file exceeds WeChat's size limit.",
+      "label": "direct",
+      "rationale": "T055 同时给出需求（有时需要给朋友传文件）、限制（微信约 25 MB，受访者自称记不准）与实际采用的方式（存网盘后发链接）。目标保留其已选定的替代方式与限额条件；未把“取消大小限制”写成要求，因为原文只描述了他如何绕过。",
+      "supported_parts": [
+        "动作：向朋友传文件",
+        "条件：文件超过约 25 MB 限额",
+        "选定方式：上传网盘并发链接"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G010": {
+      "target_statement": "Store all messages in the cloud so that they stay available at all times and are not lost when he changes or loses his phone.",
+      "label": "direct",
+      "rationale": "T071 直述“最重要的是为所有消息提供云存储”，并给出目标结果：消息随时可用、换手机时不必再担心；T059/T065 提供当前只能手动迁移、丢手机即全失的背景。云存储是受访者明确选定的方式，已写入 statement；未擅自扩展为服务端全文检索等未提到的能力。",
+      "supported_parts": [
+        "方式：消息云端存储",
+        "结果：消息随时可用",
+        "结果：换机或丢机后不丢失/不需手动迁移"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G011": {
+      "target_statement": "Free up the phone storage that the message archive currently occupies.",
+      "label": "direct",
+      "rationale": "原句明确说出代价（消息占据大量手机存储）与期望结果（可以省出空间），且该结果与“消息随时可用”是可分别验收的：只做备份不清理本地仍占空间，只清理本地不备份则换机不可用，故单列。未编造具体容量目标。",
+      "supported_parts": [
+        "现状：消息占用大量 iPhone 存储",
+        "期望结果：省出手机空间"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    }
+  }
+}

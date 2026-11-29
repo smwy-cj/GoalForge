@@ -1,0 +1,96 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "48ae1e0902c41a99bccb3e3af468afb73020f7234fbfa50ee84b5e12f43fff41",
+    "judgments_sha256": "268d3cccdc5232399d21bd6e871124a123c72c985e939ec9083802e5570d1fa5"
+  },
+  "groups": [],
+  "questions": [
+    {
+      "target_type": "model",
+      "target_id": "DOC008-goal-model",
+      "message": "AND 精化组已逐个候选父目标检查但均未成立：G002、G003 是 G001 的两个可替代具体情境（属 OR 而非共同充分子集）；G005 与 G006 分别是通知数量与音质两个维度，单独或合并都不足以覆盖对方；G004、G007、G008 之间无共同充分关系。是否需要补充原文未表达的上层目标或额外子目标？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G002",
+      "message": "受访者报告 Discord 通话在本地 Wi-Fi 与电脑正常时反复中断（T071-T075），但只说自行等待、不寻求支持（T077-T079），未提出修复诉求。该障碍是否只作为 G001/G002 的风险提示，还是应另立可靠性目标？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G007",
+      "message": "受访者只说陌生人（无共同频道）添加好友“令人担忧”，未说明期望的防护方式（限制添加、验证、举报等）；目标仅保留避免该情形，机制待确认。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G001",
+      "message": "通话中断报告中受访者将原因归于 Discord 而非本地网络，但未要求任何一方处理；责任归属保持未知，不分配实现责任。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC008-goal-model",
+      "message": "联系筛查已逐对检查但下列目标对未建立关系：G004（阅读公开频道讨论）与 G001（与朋友交谈）只共享平台与主题，原文无“为与朋友交谈而阅读”或对象重叠的依据；G008（私聊菜单导航）与 G001 无原句说明菜单改善服务于与朋友交谈；G007（陌生好友请求）与 G005/G006（通知）虽同属体验困扰但结果与对象不同，无帮助或手段关系；G003 与 G002 是两种并行存在的通话方式，原文无先后顺序或互为手段的表述。相关、相似或同主题不构成联系，故不建边。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G002",
+      "target_id": "G001",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "在与朋友并行玩其他游戏等活动时"
+      ],
+      "assumptions": [],
+      "rationale": "G002 是“边玩其他游戏边用语音交谈”，属于 G001“与朋友在线交谈”的具体情境；实现 G002 即在特定情境中实现 G001 的一部分，但 G001 仍包含群聊、私聊等其他方式，故仅为具体化而非等价。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC008:T005",
+          "quote": "And also, like voice calls. we can talk to each other, while doing other things like playing games.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G003",
+      "target_id": "G001",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "常用平台不支持视频通话时"
+      ],
+      "assumptions": [],
+      "rationale": "G003 在“常用平台不支持”的特定条件下以 Discord 承载视频通话，是 G001 与朋友交谈的具体情境；条件之外不覆盖 G001 的其他使用方式。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC008:T013",
+          "quote": "but the platform itself doesn't support it. So we use discord as like a secondary platform to host like the video call or whatnot.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G006",
+      "target_id": "G005",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "受访者把提示音不好听与“小频道也很烦”并列陈述；更悦耳的提示音能降低单条通知的干扰强度，从而有助于“不被通知淹没”，但不减少通知数量，故为贡献而非充分或精化。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC008:T051",
+          "quote": "But even like the smaller ones they can get quite annoying. I think the the discord notification sound is bomb is is not pleasant to listen to.",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

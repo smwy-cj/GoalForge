@@ -1,0 +1,153 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "5298cf6da2d6ae7bd62a6181626000f81993586123366c30916528e2868f9728",
+    "judgments_sha256": "6a86687bea25720df2b73be47cd275c90321d335fe7643b017711cb841ed5aa6"
+  },
+  "groups": [
+    {
+      "group_id": "GR1",
+      "parent_id": "G007",
+      "child_ids": [
+        "G001",
+        "G004"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "候选组：刷 Shorts 消遣与白噪音入睡分别覆盖起床后与睡前两个作息边界，可能共同满足'在日程边界放松'。但原文未说明二者合起来足以覆盖该需要；'下课后吃饭放松'场景两者都不覆盖，且睡前场景会因转入超长广告而失效（T151），故只保留为待确认候选。",
+      "assumptions": [
+        "把'作息边界放松'视为一个可被多种使用方式满足的一般目标"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC033:T063",
+          "quote": "I want to like, eat and relax for a bit before I get started with homework again",
+          "role": "basis"
+        }
+      ],
+      "relation_ids": [
+        "R1"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "刚睡醒、头脑还没进入状态时，用手机刷 Shorts 让注意力被占住，随后能起身开始一天。",
+          "outcome": "supports",
+          "rationale": "T063 明确起床后 mindless scrolling 帮助他回到现实，与该场景一致。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "下课后想吃饭放松一会儿再写作业；或睡前留视频入睡却转入长达数小时的广告。",
+          "outcome": "counterexample",
+          "rationale": "T063 的课后场景不由 G001/G004 覆盖；T151 说明睡前场景会被超长广告打断，组内子目标不能保证父目标成立。",
+          "evidence_ids": []
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "model",
+      "target_id": "DOC033-goal-model",
+      "message": "G012（临时刷新推荐）当前性与采纳均未定，是否保留为待确认需求而不是成立需求？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G003",
+      "message": "背景播放走神后他需要回看正在播什么（T065），是否需要把'可确认当前播放内容'列为独立要求？原文未提出。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G013",
+      "message": "睡眠场景的超长广告，是独立避免目标，还是应作为 G004 的障碍记录？"
+    },
+    {
+      "target_type": "group",
+      "target_id": "GR1",
+      "message": "该组缺少'下课后放松'场景覆盖，且睡前场景有反例；是否应把 G003 或 G005 纳入，或直接不成立？"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G001",
+      "target_id": "G007",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "G001 是手机端无聊时刷 Shorts 的具体情境目标，G007 是作息边界上放空/放松的一般目标；T063 明确说这些用法在日常作息中有帮助（起床后回到现实、下课后放松），故具体情境落入一般目标的适用范围，但不声称覆盖其全部情形。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC033:T063",
+          "quote": "They're pretty helpful in terms of routine, where sometimes you just want to space out and have a moment to yourself",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G008",
+      "target_id": "G002",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "when the topic has several evolved versions"
+      ],
+      "assumptions": [],
+      "rationale": "G008 是按时长与上传日期筛选这一实现方式，G002 是搜索长视频以深入主题的目的；T135 说明筛选正是为了找到既深入又最新的讲解，方式服务于目的，但不声称筛选总能保证找到合适内容。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC033:T135",
+          "quote": "So duration helps me find like the kind of content I'm looking for.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G011",
+      "target_id": "G009",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "sharing happens after watching, not immediately"
+      ],
+      "assumptions": [],
+      "rationale": "能有效搜索 Shorts 会让他更容易把之前看过的短片发给亲友；T173 直接说明搜索能力使分享更容易，属有帮助而非充分保证。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC033:T173",
+          "quote": "And searching Youtube shorts would help me share videos more easily, because sometimes I don't share videos as soon as I see them",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R4",
+      "source_id": "G006",
+      "target_id": "G007",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "个性化信息流通过减少无关推荐，帮助他在想放松时不被干扰；T053 把无关推荐在放松时的出现描述为恼人，故相关性对放松有正向帮助，但不等于保证放松效果。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC033:T053",
+          "quote": "seeing recommendations that were not related to what I wanted to watch all over my feed was pretty annoying when all I wanted to do was relax",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

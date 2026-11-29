@@ -1,0 +1,1389 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "bcd694c4cc58a45d8adf58c79aa5fc864c60a58844a6141144dc2a7768a1fd7e",
+    "judgments_sha256": "8e0624ea9af5d0add4261d0315ebd3432fabecb74eac90327008cab6807e41a4"
+  },
+  "groups": [
+    {
+      "group_id": "A001",
+      "parent_id": "G012",
+      "child_ids": [
+        "G031",
+        "G032",
+        "G035",
+        "G043"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "这些做法可省去找入口、离开页面和重填已有字段等耗时动作，可组成候选申请流程。各项均达到时，若页内门户又要求多次验证等额外操作，完整申请仍可能更费时，整组尚不充分。",
+      "assumptions": [
+        "候选流程涉及能够显示的公司申请门户。资料传递与对应表单字段匹配是针对相同信息免重填的条件。申请人可能仍要做验证、补材料或选填。"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T061",
+          "quote": "So that's an extra efforts I should be putting from my end",
+          "role": "basis",
+          "start_char": 10639,
+          "end_char": 10697
+        },
+        {
+          "source_id": "DOC017:T066",
+          "quote": "an in page view of the company's specific job portal",
+          "role": "basis",
+          "start_char": 11527,
+          "end_char": 11579
+        },
+        {
+          "source_id": "DOC017:T067",
+          "quote": "Yeah, that would be really great to have integrated right? And also, I would also prefer that all the details from my job portal is already like transferred to those reviews or Company's website. So that would be really great feature. Thank you.",
+          "role": "basis",
+          "start_char": 11601,
+          "end_char": 11846
+        },
+        {
+          "source_id": "DOC017:T073",
+          "quote": "It's like a lot of manual effort. and it consumes a lot of time as well.",
+          "role": "basis",
+          "start_char": 12924,
+          "end_char": 12996
+        },
+        {
+          "source_id": "DOC017:T099",
+          "quote": "if there is a quick, apply button right?",
+          "role": "basis",
+          "start_char": 17923,
+          "end_char": 17963
+        }
+      ],
+      "relation_ids": [
+        "R024",
+        "R025",
+        "R026",
+        "R029"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "用户从岗位更新点快速入口。在原页打开公司门户，表单接收已保存而且与简历相同的资料。申请表只需用户确认便可正常提交。",
+          "outcome": "supports",
+          "rationale": "该假设中三类可替代的操作确实被省掉，并能在公司流程中提交，因此更少耗时和操作。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "四项子目标均达到。但页内门户无法沿用本人已有的公司网站登录状态，需要重复登录和多一步验证。直接在公司原网页办理可以沿用已有会话。",
+          "outcome": "counterexample",
+          "rationale": "新增操作可能抵消节省的时间和工作。即使已经快速进入、页内查看、预填并免去重复录入，仍无法推出全程办完申请更省耗时和操作。"
+        }
+      ]
+    },
+    {
+      "group_id": "A002",
+      "parent_id": "G026",
+      "child_ids": [
+        "G024",
+        "G025",
+        "G027",
+        "G039"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "预设目标岗位、详填个人资料、关键词设置和跨次保有为自动筛选提供条件。访谈说明受访者希望直接拿到相关列表，没有证明列表会在每次生成时处理并正确应用已保存的条件。",
+      "assumptions": [
+        "预设角色、档案、关键词可由本人设置并保留。用于返回默认清单的匹配步骤可能与关键词单独搜索不同。"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T039",
+          "quote": "Customize. Okay. I think I would actually have my roles defined. I mean, like, I will actually like, provide what are works I have done so far, and I kind of. I kinda assume that it's already set right when it provides me the job list. and I don't need to add any more filters, right? So based on my experience, based on my skill sets. And what are the things I think project all that? Maybe I'll be mentioning in my profile.",
+          "role": "basis",
+          "start_char": 8071,
+          "end_char": 8496
+        },
+        {
+          "source_id": "DOC017:T041",
+          "quote": "Also customizing few keywords for the job search to kind of get me the relevant result right?",
+          "role": "basis",
+          "start_char": 8546,
+          "end_char": 8639
+        },
+        {
+          "source_id": "DOC017:T043",
+          "quote": "That will be great to have a that will be great to customize in my profile. Yeah.",
+          "role": "basis",
+          "start_char": 8686,
+          "end_char": 8767
+        },
+        {
+          "source_id": "DOC017:T081",
+          "quote": "If I configure my details in the Linkedin, it kind of persist.",
+          "role": "basis",
+          "start_char": 14769,
+          "end_char": 14831
+        },
+        {
+          "source_id": "DOC017:T091",
+          "quote": "it just finds your interest and matches with your skill set and gets you the necessary roles.",
+          "role": "basis",
+          "start_char": 16673,
+          "end_char": 16766
+        }
+      ],
+      "relation_ids": [
+        "R017",
+        "R018",
+        "R019",
+        "R020",
+        "R021"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "用户设置角色、档案详情及关键词并保有这些资料。每次打开默认列表，系统均按本人条件正确匹配职位。",
+          "outcome": "supports",
+          "rationale": "在有额外匹配步骤且执行正确的情形，子目标提供所需输入，用户直接拿到相关清单并无须再加条件。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "资料和目标岗位均已配置并保有，关键词搜索也能得出相关结果，但默认列表忽略档案里的技能条件，仍给出一批不相关职位。",
+          "outcome": "counterexample",
+          "rationale": "设置输入和关键词搜索可分别满足，默认列表依然没有可靠应用本人条件，整组不足以推出父目标。"
+        }
+      ]
+    },
+    {
+      "group_id": "A003",
+      "parent_id": "G001",
+      "child_ids": [
+        "G026",
+        "G004"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "按档案预设得到相关清单和通过首选邮件收更新是可以组合的候选途径。资料没有确认邮件会采用列表筛选结果，这一缺口也无法由邮件通道单独解决。",
+      "assumptions": [
+        "邮件是受访者通常首选的投递通道。预设职位清单与推送输入可能共用筛选条件，也可能分别运行。"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T003",
+          "quote": "job updates based on whatever is my skill set.",
+          "role": "basis",
+          "start_char": 516,
+          "end_char": 562
+        },
+        {
+          "source_id": "DOC017:T007",
+          "quote": "I would generally prefer getting via emails.",
+          "role": "basis",
+          "start_char": 1329,
+          "end_char": 1373
+        },
+        {
+          "source_id": "DOC017:T039",
+          "quote": "Customize. Okay. I think I would actually have my roles defined. I mean, like, I will actually like, provide what are works I have done so far, and I kind of. I kinda assume that it's already set right when it provides me the job list. and I don't need to add any more filters, right? So based on my experience, based on my skill sets. And what are the things I think project all that? Maybe I'll be mentioning in my profile.",
+          "role": "basis",
+          "start_char": 8071,
+          "end_char": 8496
+        },
+        {
+          "source_id": "DOC017:T099",
+          "quote": "if it's kind of matching with my criteria.",
+          "role": "basis",
+          "start_char": 17839,
+          "end_char": 17881
+        }
+      ],
+      "relation_ids": [
+        "R001",
+        "R034"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "站内默认清单正确采用本人条件，系统从这批匹配岗位挑选更新并发到本人选定的邮箱。",
+          "outcome": "supports",
+          "rationale": "当推送的岗位沿用正确的筛选结果时，所收邮件可以提供符合条件的更新。选内容的步骤是额外条件。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "默认清单符合档案条件，邮件也能送达，但邮件触发规则仅看新发布，未沿用任何个人条件。",
+          "outcome": "counterexample",
+          "rationale": "两项子目标可分别满足，投递内容仍不相关。需要查明清单和通知的条件是否贯通。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "group",
+      "target_id": "A001",
+      "message": "公司门户能否在原页完成提交，预填覆盖哪些重复字段，身份核验及必填步骤是否仍抵消节省的时间和操作？"
+    },
+    {
+      "target_type": "group",
+      "target_id": "A002",
+      "message": "默认清单生成时会读取哪些已保存条件，如何确认它们实际参与匹配并减少再次添加条件的需要？"
+    },
+    {
+      "target_type": "group",
+      "target_id": "A003",
+      "message": "采用首选邮件时，是否以同一份档案条件为输入筛选推送岗位？"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R027",
+      "message": "联络方依据哪些可见资料判断要联系谁？可否核对详细资料和无关联络之间的关系及共享范围？"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R001",
+      "source_id": "G004",
+      "target_id": "G001",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "本人选择邮件作为接收渠道",
+        "需先有按本人条件选出的岗位更新内容"
+      ],
+      "assumptions": [],
+      "rationale": "邮件是受访者选出的直接投递渠道，可用于接收已选好的岗位更新。筛选条件由岗位内容侧保障。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T003",
+          "quote": "job updates based on whatever is my skill set.",
+          "role": "basis",
+          "start_char": 516,
+          "end_char": 562
+        },
+        {
+          "source_id": "DOC017:T007",
+          "quote": "I would generally prefer getting via emails.",
+          "role": "basis",
+          "start_char": 1329,
+          "end_char": 1373
+        }
+      ]
+    },
+    {
+      "relation_id": "R002",
+      "source_id": "G005",
+      "target_id": "G001",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "手机通知简单且不占满通知栏",
+        "所送内容已按本人条件选出"
+      ],
+      "assumptions": [],
+      "rationale": "移动端通知在操作简单且不会占满通知栏时可接受。作为通道可实现接收环节，相关内容需预先选出。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T006",
+          "quote": "through which channels for example, email or through mobile notifications",
+          "role": "context",
+          "start_char": 1192,
+          "end_char": 1265
+        },
+        {
+          "source_id": "DOC017:T007",
+          "quote": "job notifications would also be great unless it's like too complicated. And it's like filling all my notification tab in my mobile yeah.",
+          "role": "basis",
+          "start_char": 1440,
+          "end_char": 1576
+        },
+        {
+          "source_id": "DOC017:T003",
+          "quote": "job updates based on whatever is my skill set.",
+          "role": "basis",
+          "start_char": 516,
+          "end_char": 562
+        }
+      ]
+    },
+    {
+      "relation_id": "R003",
+      "source_id": "G007",
+      "target_id": "G043",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "岗位更新通过电子邮件送达"
+      ],
+      "assumptions": [],
+      "rationale": "两个端点都是用岗位更新内的按钮发起申请。邮件内直达按钮对应其中的邮件场景。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T009",
+          "quote": "should be having a direct apply button in the email itself",
+          "role": "basis",
+          "start_char": 1929,
+          "end_char": 1987
+        },
+        {
+          "source_id": "DOC017:T099",
+          "quote": "if there is a quick, apply button right?",
+          "role": "basis",
+          "start_char": 17923,
+          "end_char": 17963
+        }
+      ]
+    },
+    {
+      "relation_id": "R004",
+      "source_id": "G008",
+      "target_id": "G010",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "受访者目前通过 LinkedIn 先手动筛选再看详情"
+      ],
+      "assumptions": [],
+      "rationale": "筛出列表后才从其中选岗位查看详情和技能匹配，顺序由受访者明确叙述。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T011",
+          "quote": "So I apply all the filters. And then it gives me a list of job. Right? I kind of pick suitable jobs based on my skill set. And yeah, just go to the details. See what all skill set matches like.",
+          "role": "basis",
+          "start_char": 2718,
+          "end_char": 2911
+        }
+      ]
+    },
+    {
+      "relation_id": "R005",
+      "source_id": "G009",
+      "target_id": "G010",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "受访者先阅读具有明确技能描述的岗位，再借助工具比较"
+      ],
+      "assumptions": [],
+      "rationale": "这一已用流程先确认所需技能，再拿这些技能与本人技能作比较。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T033",
+          "quote": "I see if there is a a skill set defined, necessary, skill set defined. And then I kind of use some tool out Plugin. I see if I can actually match those skill sets with me",
+          "role": "basis",
+          "start_char": 7062,
+          "end_char": 7232
+        }
+      ]
+    },
+    {
+      "relation_id": "R006",
+      "source_id": "G010",
+      "target_id": "G015",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "本人比较适合程度后决定是否考虑申请"
+      ],
+      "assumptions": [],
+      "rationale": "技能匹配是本人判断是否适合岗位的参考，申请先后还取决于岗位兴趣、报酬、地点和声誉。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T011",
+          "quote": "I think I will apply for that job.",
+          "role": "basis",
+          "start_char": 3003,
+          "end_char": 3037
+        },
+        {
+          "source_id": "DOC017:T033",
+          "quote": "it can also give some percentage out of it. So with that, I'll consider.",
+          "role": "basis",
+          "start_char": 7238,
+          "end_char": 7310
+        },
+        {
+          "source_id": "DOC017:T019",
+          "quote": "I'll see if the role is really interesting. And I'm suitable for that role",
+          "role": "basis",
+          "start_char": 4459,
+          "end_char": 4533
+        }
+      ]
+    },
+    {
+      "relation_id": "R007",
+      "source_id": "G013",
+      "target_id": "G012",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "从个人招聘帖进入申请，尤其想尽快申请时"
+      ],
+      "assumptions": [],
+      "rationale": "少等待发帖人提供链接能够降低申请路径前段的耗时，之后的页面和提交步骤仍可能耗时。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T013",
+          "quote": "then they send us the link. So that is like a lot of process. And there's a lot of waiting time over there itself.",
+          "role": "basis",
+          "start_char": 3627,
+          "end_char": 3741
+        },
+        {
+          "source_id": "DOC017:T015",
+          "quote": "When I want to do my application quickly right.",
+          "role": "basis",
+          "start_char": 4050,
+          "end_char": 4097
+        }
+      ]
+    },
+    {
+      "relation_id": "R008",
+      "source_id": "G016",
+      "target_id": "G015",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "本人看现职员工评价后考虑职位"
+      ],
+      "assumptions": [],
+      "rationale": "现职员工的评价是受访者明确会用于考虑申请的参考，其中的内容可以帮助判断岗位背景。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T021",
+          "quote": "I would consider the reviews from the current employees.",
+          "role": "basis",
+          "start_char": 4886,
+          "end_char": 4942
+        },
+        {
+          "source_id": "DOC017:T021",
+          "quote": "So based on that, I think it will be. I'll be considering.",
+          "role": "basis",
+          "start_char": 5084,
+          "end_char": 5142
+        },
+        {
+          "source_id": "DOC017:T019",
+          "quote": "So, considering all these factors, I think I'll be like writing, seeing the job listing. And yeah, I'll apply for it.",
+          "role": "context",
+          "start_char": 4624,
+          "end_char": 4741
+        }
+      ]
+    },
+    {
+      "relation_id": "R009",
+      "source_id": "G017",
+      "target_id": "G015",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "能看到正在进行的实际工作内容"
+      ],
+      "assumptions": [],
+      "rationale": "知道团队做什么有助受访者判断岗位兴趣和适合度。受访者把它作为考虑一项职位的资料。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T021",
+          "quote": "What work they are specifically working on,",
+          "role": "basis",
+          "start_char": 4943,
+          "end_char": 4986
+        },
+        {
+          "source_id": "DOC017:T021",
+          "quote": "So based on that, I think it will be. I'll be considering.",
+          "role": "basis",
+          "start_char": 5084,
+          "end_char": 5142
+        },
+        {
+          "source_id": "DOC017:T019",
+          "quote": "I'll see if the role is really interesting. And I'm suitable for that role",
+          "role": "context",
+          "start_char": 4459,
+          "end_char": 4533
+        }
+      ]
+    },
+    {
+      "relation_id": "R010",
+      "source_id": "G018",
+      "target_id": "G015",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "本人把岗位技术栈作为决定是否考虑该职位的参考"
+      ],
+      "assumptions": [],
+      "rationale": "技术栈作为独立信息有助了解岗位技术内容并考虑申请。当前职位仍要结合其他个人因素评价。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T021",
+          "quote": "what text they are using.",
+          "role": "basis",
+          "start_char": 4987,
+          "end_char": 5012
+        },
+        {
+          "source_id": "DOC017:T021",
+          "quote": "So based on that, I think it will be. I'll be considering.",
+          "role": "basis",
+          "start_char": 5084,
+          "end_char": 5142
+        },
+        {
+          "source_id": "DOC017:T023",
+          "quote": "get the actual details about the tech stack or whatever it is.",
+          "role": "context",
+          "start_char": 5939,
+          "end_char": 6001
+        }
+      ]
+    },
+    {
+      "relation_id": "R011",
+      "source_id": "G019",
+      "target_id": "G015",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "本人需了解该职位预期的团队或组织贡献"
+      ],
+      "assumptions": [],
+      "rationale": "预期个人贡献是受访者会参考的信息，可帮助其判断岗位是否合适或有兴趣。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T021",
+          "quote": "And how will I be contributing to their team right? Or to the company?",
+          "role": "basis",
+          "start_char": 5013,
+          "end_char": 5083
+        },
+        {
+          "source_id": "DOC017:T021",
+          "quote": "So based on that, I think it will be. I'll be considering.",
+          "role": "basis",
+          "start_char": 5084,
+          "end_char": 5142
+        },
+        {
+          "source_id": "DOC017:T019",
+          "quote": "I'll see if the role is really interesting. And I'm suitable for that role",
+          "role": "context",
+          "start_char": 4459,
+          "end_char": 4533
+        }
+      ]
+    },
+    {
+      "relation_id": "R012",
+      "source_id": "G020",
+      "target_id": "G018",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "职位详情中实际有技术栈信息"
+      ],
+      "assumptions": [],
+      "rationale": "结构化格式可让已有技术栈信息更好找。岗位详情没有技术栈内容时，仅调整版式仍无法读到该内容。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T023",
+          "quote": "formatted in terms of list cars and tables that would be really helpful for me to navigate and get the actual details about the tech stack or whatever it is.",
+          "role": "basis",
+          "start_char": 5844,
+          "end_char": 6001
+        }
+      ]
+    },
+    {
+      "relation_id": "R013",
+      "source_id": "G001",
+      "target_id": "G021",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "受访者因大量通知中混入无关岗位而难以注意到重要岗位"
+      ],
+      "assumptions": [],
+      "rationale": "更相关的匹配内容有助减少无关通知干扰，降低重要机会被淹没的风险。总量与提醒安排仍影响漏过机会。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T025",
+          "quote": "And it was sending almost like what? All the jobs right? So few of the jobs were not relevant to me.",
+          "role": "basis",
+          "start_char": 6443,
+          "end_char": 6543
+        },
+        {
+          "source_id": "DOC017:T027",
+          "quote": "And with that I kind of missed few of the important jobs.",
+          "role": "basis",
+          "start_char": 6590,
+          "end_char": 6647
+        },
+        {
+          "source_id": "DOC017:T069",
+          "quote": "one is getting random job notifications.",
+          "role": "context",
+          "start_char": 12011,
+          "end_char": 12051
+        }
+      ]
+    },
+    {
+      "relation_id": "R014",
+      "source_id": "G022",
+      "target_id": "G015",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "受访者把 AI 的契合建议作为参考"
+      ],
+      "assumptions": [],
+      "rationale": "AI 给出的适合度建议帮助本人考虑是否申请，兴趣、报酬以及地点等其他决策因素仍由本人权衡。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T035",
+          "quote": "this job is really like you can go for it. You can apply your perfect for this job.",
+          "role": "basis",
+          "start_char": 7456,
+          "end_char": 7539
+        },
+        {
+          "source_id": "DOC017:T037",
+          "quote": "With that also, I think I will consider applying it.",
+          "role": "basis",
+          "start_char": 7591,
+          "end_char": 7643
+        },
+        {
+          "source_id": "DOC017:T093",
+          "quote": "Of course it will be great to actually identify jobs.",
+          "role": "context",
+          "start_char": 17030,
+          "end_char": 17083
+        }
+      ]
+    },
+    {
+      "relation_id": "R015",
+      "source_id": "G022",
+      "target_id": "G026",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "在筛找岗位时实际采用 AI 识别用于补充按兴趣、技能的匹配"
+      ],
+      "assumptions": [
+        "这里判断的是筛到合适岗位的帮助，未验证 AI 与档案预设流程的实现依赖。"
+      ],
+      "rationale": "受访者认可 AI 识别岗位，也认可平台按兴趣和技能找岗位的效果。识别辅助有助列表相关性，但没有给出它自动沿用全部档案条件的机制。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T087",
+          "quote": "Linkedin kind of uses AI features, which is really great.",
+          "role": "basis",
+          "start_char": 16125,
+          "end_char": 16182
+        },
+        {
+          "source_id": "DOC017:T091",
+          "quote": "it just finds your interest and matches with your skill set and gets you the necessary roles.",
+          "role": "basis",
+          "start_char": 16673,
+          "end_char": 16766
+        },
+        {
+          "source_id": "DOC017:T093",
+          "quote": "Of course it will be great to actually identify jobs.",
+          "role": "basis",
+          "start_char": 17030,
+          "end_char": 17083
+        }
+      ]
+    },
+    {
+      "relation_id": "R016",
+      "source_id": "G023",
+      "target_id": "G015",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "决定要不要申请并评估工作资格时"
+      ],
+      "assumptions": [],
+      "rationale": "签证与经验资格影响哪些职位合适和能继续考虑，是本人选择申请的另一个依据。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T037",
+          "quote": "the other policies and stuff like visa, status, etcetera, or whether I'm eligible to work based on my experience.",
+          "role": "basis",
+          "start_char": 7696,
+          "end_char": 7809
+        },
+        {
+          "source_id": "DOC017:T019",
+          "quote": "And I'm suitable for that role",
+          "role": "context",
+          "start_char": 4503,
+          "end_char": 4533
+        }
+      ]
+    },
+    {
+      "relation_id": "R017",
+      "source_id": "G024",
+      "target_id": "G026",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "采取本人所说的已定义角色和预设列表流程"
+      ],
+      "assumptions": [],
+      "rationale": "受访者先给出目标岗位，然后希望在拿到列表时筛选条件已经生效。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T039",
+          "quote": "I think I would actually have my roles defined.",
+          "role": "basis",
+          "start_char": 8088,
+          "end_char": 8135
+        },
+        {
+          "source_id": "DOC017:T039",
+          "quote": "I kinda assume that it's already set right when it provides me the job list. and I don't need to add any more filters, right?",
+          "role": "basis",
+          "start_char": 8230,
+          "end_char": 8355
+        }
+      ]
+    },
+    {
+      "relation_id": "R018",
+      "source_id": "G025",
+      "target_id": "G026",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "列表实际利用受访者填写的经历、技能或项目匹配岗位"
+      ],
+      "assumptions": [],
+      "rationale": "档案详情提供筛出相关岗位所需的信息。资料填得充分时仍需要匹配和过滤工作，不能由录入直接推出整张清单相关。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T039",
+          "quote": "So based on my experience, based on my skill sets. And what are the things I think project all that? Maybe I'll be mentioning in my profile.",
+          "role": "basis",
+          "start_char": 8356,
+          "end_char": 8496
+        },
+        {
+          "source_id": "DOC017:T055",
+          "quote": "we don't provide much of our profess like profile details. and it lists like unrelevant jobs to us.",
+          "role": "basis",
+          "start_char": 9767,
+          "end_char": 9866
+        }
+      ]
+    },
+    {
+      "relation_id": "R019",
+      "source_id": "G027",
+      "target_id": "G026",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "求职列表由使用档案中自选关键词的搜索产生或缩小"
+      ],
+      "assumptions": [],
+      "rationale": "设置并使用自选关键词，是受访者选择的直接取得更相关搜索结果的方式。此判断限于关键词参与的查找。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T041",
+          "quote": "customizing few keywords for the job search to kind of get me the relevant result right?",
+          "role": "basis",
+          "start_char": 8551,
+          "end_char": 8639
+        },
+        {
+          "source_id": "DOC017:T043",
+          "quote": "That will be great to have a that will be great to customize in my profile. Yeah.",
+          "role": "basis",
+          "start_char": 8686,
+          "end_char": 8767
+        }
+      ]
+    },
+    {
+      "relation_id": "R020",
+      "source_id": "G025",
+      "target_id": "G039",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "输入个人资料后，跨次使用时继续保留"
+      ],
+      "assumptions": [],
+      "rationale": "受访者先配置资料，随后观察到已配置内容持续保存。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T081",
+          "quote": "If I configure my details in the Linkedin, it kind of persist. Right? I don't wanna again change those.",
+          "role": "basis",
+          "start_char": 14769,
+          "end_char": 14872
+        }
+      ]
+    },
+    {
+      "relation_id": "R021",
+      "source_id": "G039",
+      "target_id": "G026",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "列表需要读取已经设置的求职条件"
+      ],
+      "assumptions": [],
+      "rationale": "档案长期保有可给之后生成的列表提供原先条件，从而减少反复配置。仍需匹配步骤应用资料。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T081",
+          "quote": "If I configure my details in the Linkedin, it kind of persist.",
+          "role": "basis",
+          "start_char": 14769,
+          "end_char": 14831
+        },
+        {
+          "source_id": "DOC017:T039",
+          "quote": "I kinda assume that it's already set right when it provides me the job list. and I don't need to add any more filters, right?",
+          "role": "basis",
+          "start_char": 8230,
+          "end_char": 8355
+        }
+      ]
+    },
+    {
+      "relation_id": "R022",
+      "source_id": "G029",
+      "target_id": "G026",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "本人已把不符合条件的结果标为不感兴趣"
+      ],
+      "assumptions": [],
+      "rationale": "移除已明确不感兴趣的岗位能让本人之后看到的列表更贴合取舍，帮助限于已标记的岗位。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T055",
+          "quote": "it lists like unrelevant jobs to us.",
+          "role": "basis",
+          "start_char": 9830,
+          "end_char": 9866
+        },
+        {
+          "source_id": "DOC017:T057",
+          "quote": "I just say that I'm uninterested. and I hope that it doesn't come.",
+          "role": "basis",
+          "start_char": 10055,
+          "end_char": 10121
+        }
+      ]
+    },
+    {
+      "relation_id": "R023",
+      "source_id": "G030",
+      "target_id": "G015",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "本人从岗位清单挑选要申请的职位"
+      ],
+      "assumptions": [],
+      "rationale": "受访者说列表过大时会难以选择。将规模保持在易处理的范围有助挑选要申请的岗位。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T059",
+          "quote": "if the if there is giving me a huge list of jobs I'll get confused. What to apply for.",
+          "role": "basis",
+          "start_char": 10377,
+          "end_char": 10463
+        },
+        {
+          "source_id": "DOC017:T019",
+          "quote": "So, considering all these factors, I think I'll be like writing, seeing the job listing. And yeah, I'll apply for it.",
+          "role": "context",
+          "start_char": 4624,
+          "end_char": 4741
+        }
+      ]
+    },
+    {
+      "relation_id": "R024",
+      "source_id": "G031",
+      "target_id": "G012",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "所需公司门户可在当前页整合查看"
+      ],
+      "assumptions": [],
+      "rationale": "页内接入是为减少另开公司页面而认可的直接操作途径。办完后续申请仍取决于具体门户。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T061",
+          "quote": "So that's an extra efforts I should be putting from my end",
+          "role": "basis",
+          "start_char": 10639,
+          "end_char": 10697
+        },
+        {
+          "source_id": "DOC017:T066",
+          "quote": "Would it be more likely to that you apply if you have an in page view of the company's specific job portal.",
+          "role": "basis",
+          "start_char": 11473,
+          "end_char": 11580
+        },
+        {
+          "source_id": "DOC017:T067",
+          "quote": "Yeah, that would be really great to have integrated right?",
+          "role": "basis",
+          "start_char": 11601,
+          "end_char": 11659
+        }
+      ]
+    },
+    {
+      "relation_id": "R025",
+      "source_id": "G032",
+      "target_id": "G035",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "发送方资料与简历中重填的字段相同，接收网站接受对应字段"
+      ],
+      "assumptions": [
+        "此联系只覆盖可复用字段，技术兼容性和共享授权仍需确认。"
+      ],
+      "rationale": "预带可复用资料是直接消除这部分手填的方式。覆盖不了未保存、需另验证或者本人想主动调整的项目。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T067",
+          "quote": "I would also prefer that all the details from my job portal is already like transferred to those reviews or Company's website.",
+          "role": "basis",
+          "start_char": 11670,
+          "end_char": 11796
+        },
+        {
+          "source_id": "DOC017:T072",
+          "quote": "even after uploading in resume. They ask us to fill all the information again",
+          "role": "basis",
+          "start_char": 12685,
+          "end_char": 12762
+        },
+        {
+          "source_id": "DOC017:T073",
+          "quote": "it's a hindrance for me to again fill all those details. Right? It's like a lot of manual effort. and it consumes a lot of time as well.",
+          "role": "basis",
+          "start_char": 12860,
+          "end_char": 12996
+        }
+      ]
+    },
+    {
+      "relation_id": "R026",
+      "source_id": "G035",
+      "target_id": "G012",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "简历中已有可复用信息，申请表还会要相同信息"
+      ],
+      "assumptions": [],
+      "rationale": "减少重复填写能减少部分申请耗时和操作。受访者直接说明当前重填费时费力。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T072",
+          "quote": "even after uploading in resume. They ask us to fill all the information again",
+          "role": "basis",
+          "start_char": 12685,
+          "end_char": 12762
+        },
+        {
+          "source_id": "DOC017:T073",
+          "quote": "It's like a lot of manual effort. and it consumes a lot of time as well.",
+          "role": "basis",
+          "start_char": 12924,
+          "end_char": 12996
+        }
+      ]
+    },
+    {
+      "relation_id": "R027",
+      "source_id": "G025",
+      "target_id": "G033",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [
+        "潜在联系方实际参考本人允许使用的详细资料来判断岗位相关性"
+      ],
+      "assumptions": [
+        "受访者的归因还缺其他证据。"
+      ],
+      "rationale": "受访者猜测缺少详细教育和工作背景会引来无关岗位联络。若成立，较完整资料可能减少这部分联络，仍需确认实际筛选及资料可见方式。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T089",
+          "quote": "You can't tell more details about your work experience, or your schooling and stuff. And because of that, I think people reach you out for irrelevant roles.",
+          "role": "basis",
+          "start_char": 16342,
+          "end_char": 16498
+        },
+        {
+          "source_id": "DOC017:T069",
+          "quote": "Random people reaching me out in Linkedin or what there it is.",
+          "role": "context",
+          "start_char": 12052,
+          "end_char": 12114
+        }
+      ]
+    },
+    {
+      "relation_id": "R028",
+      "source_id": "G038",
+      "target_id": "G037",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "想稍后跟进感兴趣的岗位，站内记录可回访"
+      ],
+      "assumptions": [],
+      "rationale": "将岗位记录保存在招聘门户是受访者选出的直接保留途径，延续之前在外部文档记职位 ID 以便跟进的用途。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T075",
+          "quote": "I just note down what the job id or whatever in a separate Doc, or something right? Maybe use notion, etc, right? And then maybe track in the later days of the week.",
+          "role": "basis",
+          "start_char": 13745,
+          "end_char": 13910
+        },
+        {
+          "source_id": "DOC017:T076",
+          "quote": "I would like to follow up to the notion thing that you mentioned. So should there be a tool like notion in, built in a job listing application? Or do you want it to be a separate it just like syncs the data with the notion notebook.",
+          "role": "context",
+          "start_char": 13943,
+          "end_char": 14175
+        },
+        {
+          "source_id": "DOC017:T077",
+          "quote": "It'd be great to have such features in the job portal itself, because I again, as I said, I don't want to navigate to another application, right for just",
+          "role": "basis",
+          "start_char": 14196,
+          "end_char": 14349
+        },
+        {
+          "source_id": "DOC017:T079",
+          "quote": "Simple purpose. Everything is present in the job portal. It will be really great right.",
+          "role": "basis",
+          "start_char": 14395,
+          "end_char": 14482
+        }
+      ]
+    },
+    {
+      "relation_id": "R029",
+      "source_id": "G043",
+      "target_id": "G012",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "由已收到的岗位更新开始申请"
+      ],
+      "assumptions": [],
+      "rationale": "快速入口有助节省找入口的时间，受访者以邮件内按钮说明可减少跳转。按钮所处阶段止于发起申请，整个办理还受申请表等因素影响。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T099",
+          "quote": "if there is a quick, apply button right?",
+          "role": "basis",
+          "start_char": 17923,
+          "end_char": 17963
+        },
+        {
+          "source_id": "DOC017:T009",
+          "quote": "should be having a direct apply button in the email itself, so that I don't need to waste time then navigating to the app, and then again, going to the company's portal and applying right?",
+          "role": "basis",
+          "start_char": 1929,
+          "end_char": 2117
+        }
+      ]
+    },
+    {
+      "relation_id": "R030",
+      "source_id": "G011",
+      "target_id": "G044",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "跟踪同一份已正式投递的申请"
+      ],
+      "assumptions": [],
+      "rationale": "受访者描述先投递，再希望跟踪该申请的状态，后续是否收到面试邀约不确定。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T011",
+          "quote": "I need to go to the company's portal, and then again, apply.",
+          "role": "basis",
+          "start_char": 3061,
+          "end_char": 3121
+        },
+        {
+          "source_id": "DOC017:T109",
+          "quote": "Even if I apply today I might get it's uncertain that I'll get what to say. Interview, call.",
+          "role": "basis",
+          "start_char": 19074,
+          "end_char": 19166
+        },
+        {
+          "source_id": "DOC017:T111",
+          "quote": "It would be great if I can track those status.",
+          "role": "basis",
+          "start_char": 19213,
+          "end_char": 19259
+        }
+      ]
+    },
+    {
+      "relation_id": "R031",
+      "source_id": "G011",
+      "target_id": "G045",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "同一份已提交的申请如有反馈"
+      ],
+      "assumptions": [],
+      "rationale": "反馈针对实际申请，出现在提交之后以便改善后续申请。保留是否有反馈的条件。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T011",
+          "quote": "I need to go to the company's portal, and then again, apply.",
+          "role": "context",
+          "start_char": 3061,
+          "end_char": 3121
+        },
+        {
+          "source_id": "DOC017:T105",
+          "quote": "And of course, if there is any feedback that would be really great for me to improve in my further applications.",
+          "role": "basis",
+          "start_char": 18693,
+          "end_char": 18805
+        },
+        {
+          "source_id": "DOC017:T107",
+          "quote": "Today. I think most of the job portals or any company, even companies. Job portals right? They don't like provide proper feedbacks.",
+          "role": "basis",
+          "start_char": 18860,
+          "end_char": 18991
+        }
+      ]
+    },
+    {
+      "relation_id": "R032",
+      "source_id": "G008",
+      "target_id": "G026",
+      "type": "operationalization",
+      "status": "rejected",
+      "conditions": [
+        "检验目前追加手工筛选是否直接实现无需反复加条件的预设列表"
+      ],
+      "assumptions": [],
+      "rationale": "手工添加条件是当前路径。预设列表依赖已填资料并希望省去重复添加，手动路径无法实现这一选定方式。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T011",
+          "quote": "So I apply all the filters. And then it gives me a list of job.",
+          "role": "basis",
+          "start_char": 2718,
+          "end_char": 2781
+        },
+        {
+          "source_id": "DOC017:T039",
+          "quote": "I kinda assume that it's already set right when it provides me the job list. and I don't need to add any more filters, right?",
+          "role": "basis",
+          "start_char": 8230,
+          "end_char": 8355
+        }
+      ]
+    },
+    {
+      "relation_id": "R033",
+      "source_id": "G009",
+      "target_id": "G001",
+      "type": "specialization",
+      "status": "rejected",
+      "conditions": [
+        "检验是否可把在岗位说明中看到所需技能视为收到匹配岗位更新的特例"
+      ],
+      "assumptions": [],
+      "rationale": "显示所需技能使本人能检查岗位要求。收到的岗位仍可能与自己条件不符，两个端点的结果不同。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T003",
+          "quote": "job updates based on whatever is my skill set.",
+          "role": "basis",
+          "start_char": 516,
+          "end_char": 562
+        },
+        {
+          "source_id": "DOC017:T033",
+          "quote": "I see if there is a a skill set defined, necessary, skill set defined. And then I kind of use some tool out Plugin. I see if I can actually match those skill sets with me",
+          "role": "basis",
+          "start_char": 7062,
+          "end_char": 7232
+        },
+        {
+          "source_id": "DOC017:T099",
+          "quote": "if it's kind of matching with my criteria.",
+          "role": "basis",
+          "start_char": 17839,
+          "end_char": 17881
+        }
+      ]
+    },
+    {
+      "relation_id": "R034",
+      "source_id": "G026",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [
+        "更新筛选以与预设列表相同的个人求职条件为输入"
+      ],
+      "assumptions": [
+        "受访者未确认通知与列表是否选自同一批职位。"
+      ],
+      "rationale": "档案预筛若用于挑选推送内容，可帮助避免无关通知。列表和通知各自有依据，共用筛选及条件传递需核对。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T003",
+          "quote": "job updates based on whatever is my skill set.",
+          "role": "basis",
+          "start_char": 516,
+          "end_char": 562
+        },
+        {
+          "source_id": "DOC017:T039",
+          "quote": "I kinda assume that it's already set right when it provides me the job list. and I don't need to add any more filters, right?",
+          "role": "basis",
+          "start_char": 8230,
+          "end_char": 8355
+        },
+        {
+          "source_id": "DOC017:T099",
+          "quote": "if it's kind of matching with my criteria.",
+          "role": "basis",
+          "start_char": 17839,
+          "end_char": 17881
+        }
+      ]
+    },
+    {
+      "relation_id": "R035",
+      "source_id": "G031",
+      "target_id": "G011",
+      "type": "specialization",
+      "status": "rejected",
+      "conditions": [
+        "检验在当前页查看公司门户是否是完成正式申请的同结果特例"
+      ],
+      "assumptions": [],
+      "rationale": "受访者在旧路径提到去公司门户申请，也接受新路径的页内展示。能页内查看无法推出能够完成提交，两项结果不同。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC017:T011",
+          "quote": "I need to go to the company's portal, and then again, apply.",
+          "role": "basis",
+          "start_char": 3061,
+          "end_char": 3121
+        },
+        {
+          "source_id": "DOC017:T066",
+          "quote": "an in page view of the company's specific job portal",
+          "role": "basis",
+          "start_char": 11527,
+          "end_char": 11579
+        },
+        {
+          "source_id": "DOC017:T067",
+          "quote": "Yeah, that would be really great to have integrated right?",
+          "role": "basis",
+          "start_char": 11601,
+          "end_char": 11659
+        }
+      ]
+    }
+  ],
+  "reassessments": [],
+  "relation_review": {
+    "status": "checked_relations_found",
+    "checked_scope": [
+      "specialization、operationalization、contribution、precedes 的方向、状态与证据",
+      "岗位更新、渠道、技能匹配和详情展示",
+      "个人档案、筛选、搜索结果和求职决定",
+      "申请入口、门户整合、资料复用、提交与状态",
+      "个人联络、内推和延后跟进的条件边界"
+    ],
+    "reason": "按共同问答、场景和跨轮指代排查与各目标直接有关的联系。邮件按钮是快速入口的场景特例。信息足以供查看和判断、采用直接操作方式、只贡献部分效果、发生在先分别处理。保留招聘方及隐私适用边界，对没有可判联系的目标不强接。两条仍待确认的贡献和三条明确不成立的具体类型已登记。"
+  }
+}

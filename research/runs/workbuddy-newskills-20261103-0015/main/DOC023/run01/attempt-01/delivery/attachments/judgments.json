@@ -1,0 +1,132 @@
+{
+  "schema_version": "goalforge-semantic-judgments-1",
+  "input_binding": {
+    "data_sha256": "81cace1f5e503a5b83b9cd2f02ffbc221b93a382a147ed78e78e0651b71e4774",
+    "input_sha256": "463ac24152498a2f7797d3a7e4f0c0544c95f944d1c772e30c6f542fb99b405c"
+  },
+  "judgments": {
+    "G001": {
+      "target_statement": "Increase the number of connections displayed on my LinkedIn profile.",
+      "label": "direct",
+      "rationale": "原句直接陈述首要目标之一是扩大个人主页上的连接数量，主体（本人主页）、对象（连接数）与方向（增加）一致；未设具体阈值，目标也不含阈值。",
+      "supported_parts": [
+        "主体：本人LinkedIn主页",
+        "对象：连接数量",
+        "方向：增加"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G002": {
+      "target_statement": "Show people that I am active on LinkedIn.",
+      "label": "direct",
+      "rationale": "原句明确说明提高连接数的目的是让人看到自己在LinkedIn上活跃，目的本身被直接表述，未额外添加受众范围或指标。",
+      "supported_parts": [
+        "结果：被他人视为活跃",
+        "平台：LinkedIn"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G003": {
+      "target_statement": "Obtain referrals from current employees of the company I am applying to, for the position being applied to.",
+      "label": "direct",
+      "rationale": "原句直接表述第二目标为从当前雇员处获得推荐，并说明职位类型与竞争背景；转写中\"for my 3rd company\"指代不明，目标按\"正在申请的公司\"表述，该处歧义另列入限制与问题，不视为新增含义。",
+      "supported_parts": [
+        "主体：本人",
+        "对象：公司现职员工的推荐",
+        "条件：申请实习或全职岗位",
+        "强度：第二首要目标"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [
+        "\"my 3rd company\"指正在申请的目标公司"
+      ],
+      "reasoning_steps": [
+        "结合T003后半段\"application for the internships and full time jobs\"与T011\"only company employee is able to refer me\"判定推荐对象为申请岗位所属公司"
+      ]
+    },
+    "G004": {
+      "target_statement": "Search LinkedIn with the company name and the university name to get a list of people who share the same company and university background.",
+      "label": "direct",
+      "rationale": "原句逐步描述以公司名与学校名同时搜索，期望得到同背景人员列表；两个关键词的AND关系保留在目标与条件中，未改成任一关键词即可。",
+      "supported_parts": [
+        "动作：关键词搜索",
+        "关键词：公司名+学校名（同时）",
+        "预期结果：同背景人员列表"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G005": {
+      "target_statement": "Screen candidates' profiles and keep only people who are currently employed at the target company and who attended my university, excluding former employees and people who meet only one or none of the requirements.",
+      "label": "direct",
+      "rationale": "查看资料经历与\"只选现职且本校校友\"是同一筛选动作的两处表述，合并为一个筛选目标并保留AND约束与排除项；未拆成两个目标以免丢失同一对象须同时满足的限定。",
+      "supported_parts": [
+        "动作：筛选",
+        "条件：现职员工 AND 本校校友",
+        "排除：前员工、只满足其一或不满足者"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G006": {
+      "target_statement": "Send a connection request with a note that introduces myself and may also mention that I was a student at the same university and ask whether they would refer me for the position.",
+      "label": "direct",
+      "rationale": "备注内容（自我介绍、同校背景、询问是否愿意推荐）均由原句直接支持，并保留\"usually/maybe\"的可选语气与200字符限制，未把可选内容写成必选。",
+      "supported_parts": [
+        "动作：随邀请发送备注",
+        "内容：自我介绍",
+        "内容：同校背景（可选）",
+        "内容：询问是否推荐（可选）",
+        "限制：非会员200字符"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G007": {
+      "target_statement": "Continue chatting with the person after the invitation is accepted, to get further details.",
+      "label": "direct",
+      "rationale": "原句以接受邀请为条件说明随后继续聊天获取更多细节；条件与\"未接受则停留pending\"的例外一并保留。",
+      "supported_parts": [
+        "动作：接受后继续对话",
+        "目的：获取更多细节",
+        "条件：邀请被接受"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G008": {
+      "target_statement": "Purchase LinkedIn Premium to access as many potential connections as I want.",
+      "label": "direct",
+      "rationale": "原句直接表述通常采用购买Premium以获取尽量多潜在连接的方式，并同时给出费用高的限制；目标保留\"usually\"而不写成唯一方式。",
+      "supported_parts": [
+        "动作：购买Premium",
+        "预期结果：可访问尽量多的潜在连接",
+        "强度：usually（常规做法之一）"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G009": {
+      "target_statement": "Modify the search keywords by deleting one or two of them or making them more specific, to get more precise results matching the background I am looking for.",
+      "label": "direct",
+      "rationale": "原句表述通过删除一到两个关键词或写得更具体来获得更精确结果，两种调整方式以\"or\"并存，目标保留该选择关系。",
+      "supported_parts": [
+        "动作：调整搜索关键词",
+        "方式：删减或细化（任选）",
+        "预期结果：更精确的同背景人员"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    }
+  }
+}

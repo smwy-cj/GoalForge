@@ -1,0 +1,226 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "24d00a9844be86d0ebbfddcca6534843b4d45176a3679c116f52fd3992429c93",
+    "judgments_sha256": "3b52a6b46de42f415edf7a90293774045e6d7c99b09e93b1663ad3cf957872fb"
+  },
+  "groups": [
+    {
+      "group_id": "GR1",
+      "parent_id": "G007",
+      "child_ids": [
+        "G003",
+        "G004"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "候选组合：模板清单覆盖每周固定项，历史订单清单补上近期买过的项，两者叠加可让常规采购清单更完整。但原文只说明两条来源各自减少遗漏，未说明两者合起来足以覆盖所有应买商品；聚会采购、首次购买的新品类都不在模板和历史中，仍会漏，故保留为待确认组。",
+      "assumptions": [
+        "模板与历史订单覆盖的是同一批常规商品",
+        "下单前用户会核对清单"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC007:T078",
+          "quote": "and also be more comprehensive, because sometimes I just like, forget things",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC007:T034",
+          "quote": "and like come up with a grocery list for me",
+          "role": "basis"
+        }
+      ],
+      "relation_ids": [
+        "R3",
+        "R4"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "每周常规采购：模板覆盖固定项，历史订单补上近期买过但不在模板里的项，下单前清单没有明显遗漏。",
+          "outcome": "supports",
+          "rationale": "两条来源覆盖常买集合的不同部分，符合她对“更完整、少漏项”的描述。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "聚会采购或首次购买的新品类：既未进入模板，也不在历史订单中，清单仍会漏项。",
+          "outcome": "counterexample",
+          "rationale": "原文只把模板与复用作为来源，未提供新品类或一次性场景的补充机制，异常场景存在缺口。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "goal",
+      "target_id": "G005",
+      "message": "双周自动清单与签核下单，是否与模板清单（G003）、历史订单清单（G004）并存，还是同一需求的不同强度表述？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G016",
+      "message": "“overwhelming”要求的是收敛可见商品范围到所选门店，还是仅改善界面密度？原文两种解读都说得通。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G014",
+      "message": "拒绝替代的条件是否只适用于食谱专用/价格敏感品项？对普通品项她仍接受店员推荐的最接近替代。"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R4",
+      "message": "历史订单生成清单对完整性（G007）的帮助是否有原文依据？目前只有“规划清单很难/凭记忆会漏”的间接线索。"
+    },
+    {
+      "target_type": "group",
+      "target_id": "GR1",
+      "message": "模板清单与历史订单清单是否足以覆盖常规采购？异常场景（聚会、新品类）缺少来源，组是否应降为 partial 之外还需补充第三类来源？"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC007-goal-model",
+      "message": "本次未建立配送/自取切换、账户与隐私方面的目标；是否确无意图，还是仅因受访者未展开？"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G009",
+      "target_id": "G008",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "用户未先选定门店就开始搜索商品时"
+      ],
+      "assumptions": [
+        "标记可见性是判断商品是否属于所选门店的主要途径之一"
+      ],
+      "rationale": "她指出 Whole Foods 图标就标在可用商品下方，但不够显眼、容易漏看，随后才出现加入不可用商品与回退重找；把标记做清楚是避免不可用商品进入购物车的一种实现方式。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC007:T032",
+          "quote": "there's like a whole foods icon that appears under the ones that like are actually available in whole foods. But it's not like that visible. So like, it's easy to miss.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G003",
+      "target_id": "G006",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "常规/重复性采购"
+      ],
+      "assumptions": [
+        "模板清单可覆盖一次订单的大部分商品"
+      ],
+      "rationale": "她把“点击一份清单逐项过一遍”与“每次重建清单”对照，作为减少打字与点击的方式；模板清单正是这种可复用清单。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC007:T078",
+          "quote": "I just like click on one list and read through it rather than like having to reconstruct the list every time.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G003",
+      "target_id": "G007",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "模板清单基于过往常买项，能减少凭记忆下单"
+      ],
+      "rationale": "同一段里她把“用一份现成清单”的改动评价为 reduce typing 之外还会 more comprehensive，因为现在每次靠记忆会漏项；模板清单对该完整性结果有贡献，但不保证覆盖所有商品。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC007:T078",
+          "quote": "and also be more comprehensive, because sometimes I just like, forget things",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R4",
+      "source_id": "G004",
+      "target_id": "G007",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [
+        "历史订单能代表本次要买的常买商品"
+      ],
+      "assumptions": [
+        "以历史订单生成的清单减少遗漏"
+      ],
+      "rationale": "她希望系统看历史订单替她生成清单，动机是规划清单很难、凭记忆容易漏；原文未直接说明历史清单能提高完整性，故仅作待确认的贡献。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC007:T034",
+          "quote": "But I it would be cool if they could look at all of my past orders, and like come up with a grocery list for me.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R5",
+      "source_id": "G002",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "线上采购情境"
+      ],
+      "assumptions": [],
+      "rationale": "她把“不浪费时间随机浏览”与“我线上买菜就是为了效率、不是来看的”直接对照，避免线上探索服务于效率目标。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC007:T050",
+          "quote": "like I'm really there for efficiency. I'm not there to look around.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R6",
+      "source_id": "G006",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "重复性下单"
+      ],
+      "assumptions": [
+        "打字与点击是当前下单耗时的主要部分"
+      ],
+      "rationale": "她把减少打字与点击视为“更 streamlined”的核心结果，而 streamlined 正是她对效率目标的具体化；该目标帮助效率目标但不等于全部效率。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC007:T078",
+          "quote": "So I think it would like reduce the amount of typing and clicking",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC007:T050",
+          "quote": "like I'm really there for efficiency.",
+          "role": "context"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

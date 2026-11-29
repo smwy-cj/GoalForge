@@ -1,0 +1,973 @@
+{
+  "role": "posthoc comparison; not gold; no paper LLM rerun",
+  "document_key": "3",
+  "upstream_commit": "16c4ce8bed513bbfdada7ac900ba6b718617a6eb",
+  "file_sha256": {
+    "extracted-goals": "0152f457d5eac1aeb5ad5cd7ce69e5fb79ee4c54e7cfbff935277c5585092832",
+    "sampled-goals": "16e8ae625bb34ec61b955ceb138e9fe45c346facb040c146707e630a5e7f8d9c",
+    "summarized": "fef45ca1ea04afb791a85ac3784d524c7175b2514654b077d2ee916e829aa000",
+    "models": "63655befe5fa6b48eb2efc4afbd5f73a286dd57808001f5033eaed666af78ea8",
+    "graphs": "ebc122e4314b8b6189b7f09375e2974bd9b1dcee8619fd4949c710e1f55cbfb2"
+  },
+  "counts": {
+    "extracted_window_entries": 82,
+    "extracted_goal_occurrences": 233,
+    "sampled_goals": 30,
+    "summarized_goals": 114,
+    "model_samples": 10
+  },
+  "graph_samples": [
+    {
+      "sample_index": 0,
+      "nodes": 117,
+      "edges": 22,
+      "implied": [
+        "g114",
+        "g115",
+        "g116"
+      ],
+      "saved_failures": 0,
+      "input_goal_texts_absent_in_graph": []
+    },
+    {
+      "sample_index": 1,
+      "nodes": 116,
+      "edges": 23,
+      "implied": [
+        "g109a",
+        "g112a"
+      ],
+      "saved_failures": 0,
+      "input_goal_texts_absent_in_graph": []
+    },
+    {
+      "sample_index": 2,
+      "nodes": 114,
+      "edges": 23,
+      "implied": [
+        "g110",
+        "g111",
+        "g112"
+      ],
+      "saved_failures": 0,
+      "input_goal_texts_absent_in_graph": [
+        "Reduce the time needed to navigate the user interface.",
+        "Minimize the mental load when using the user interface.",
+        "Increase user familiarity with the interface for quick input and search."
+      ]
+    },
+    {
+      "sample_index": 3,
+      "nodes": 116,
+      "edges": 103,
+      "implied": [
+        "g113",
+        "g114",
+        "g115"
+      ],
+      "saved_failures": 0,
+      "input_goal_texts_absent_in_graph": [
+        "Enhance the efficiency and accuracy of research activities."
+      ]
+    },
+    {
+      "sample_index": 4,
+      "nodes": 117,
+      "edges": 32,
+      "implied": [
+        "gX1",
+        "gX2",
+        "gX3"
+      ],
+      "saved_failures": 0,
+      "input_goal_texts_absent_in_graph": []
+    },
+    {
+      "sample_index": 5,
+      "nodes": 117,
+      "edges": 25,
+      "implied": [
+        "g_implied_1",
+        "g_implied_2",
+        "g_implied_3"
+      ],
+      "saved_failures": 0,
+      "input_goal_texts_absent_in_graph": []
+    },
+    {
+      "sample_index": 6,
+      "nodes": 116,
+      "edges": 10,
+      "implied": [
+        "ig1",
+        "ig2"
+      ],
+      "saved_failures": 0,
+      "input_goal_texts_absent_in_graph": []
+    },
+    {
+      "sample_index": 7,
+      "nodes": 117,
+      "edges": 8,
+      "implied": [
+        "g114",
+        "g115",
+        "g116"
+      ],
+      "saved_failures": 1,
+      "input_goal_texts_absent_in_graph": []
+    },
+    {
+      "sample_index": 8,
+      "nodes": 117,
+      "edges": 11,
+      "implied": [
+        "Gx",
+        "Gy",
+        "Gz"
+      ],
+      "saved_failures": 0,
+      "input_goal_texts_absent_in_graph": [
+        "Allow flexible search for flight deals over different timeframes.",
+        "Allow users to personalize flight options and specify traveler details.",
+        "Provide notifications for limited quantity award seats availability."
+      ]
+    },
+    {
+      "sample_index": 9,
+      "nodes": 117,
+      "edges": 31,
+      "implied": [
+        "implied_g1",
+        "implied_g2",
+        "implied_g3"
+      ],
+      "saved_failures": 0,
+      "input_goal_texts_absent_in_graph": []
+    }
+  ],
+  "cases": [
+    {
+      "title": "飞行体验偏好",
+      "skills_ids": [
+        "C007",
+        "C037"
+      ],
+      "review_note": "论文保留了最大化飞行时间和多停体验；Skills 排除 C007 且未在所称条件中承接。论文保留这些句子不自动证明其整体模型正确。",
+      "summarized": [
+        {
+          "index": 26,
+          "id": "g26",
+          "text": "Maximize time in the air during travel."
+        },
+        {
+          "index": 29,
+          "id": "g29",
+          "text": "Experience different cities and lounges by selecting flights with multiple stops."
+        }
+      ],
+      "extracted_windows": [
+        {
+          "index": 8,
+          "source_turn_range_inferred_from_code": [
+            16,
+            19
+          ],
+          "goals": [
+            "Help friends and family save money by booking flights using extra points or gift vouchers.",
+            "Maximize time in the air during travel.",
+            "Experience different cities and airport lounges by taking flights with multiple stops."
+          ]
+        },
+        {
+          "index": 9,
+          "source_turn_range_inferred_from_code": [
+            18,
+            21
+          ],
+          "goals": [
+            "Maximize time in the air",
+            "Visit different cities",
+            "Visit different lounges"
+          ]
+        }
+      ],
+      "graph0_incident_edges": [],
+      "graph0_code_lines": [
+        {
+          "line": 34,
+          "text": "g26 = Goal(\"Maximize time in the air during travel.\")"
+        },
+        {
+          "line": 37,
+          "text": "g29 = Goal(\"Experience different cities and lounges by selecting flights with multiple stops.\")"
+        },
+        {
+          "line": 157,
+          "text": "g26 = Goal(\"Maximize time in the air during travel.\")"
+        },
+        {
+          "line": 160,
+          "text": "g29 = Goal(\"Experience different cities and lounges by selecting flights with multiple stops.\")"
+        }
+      ]
+    },
+    {
+      "title": "MCT 倍数",
+      "skills_ids": [
+        "C075"
+      ],
+      "review_note": "论文摘要 g28 保留至少 1.5 倍；另一窗口本身混写至少 1.5 至 2 倍。Skills 自检后写成区间，上限问题仍存在；必须回 T123 判断。",
+      "summarized": [
+        {
+          "index": 28,
+          "id": "g28",
+          "text": "Ensure stopover time is at least 1.5 times the minimum connection time to account for delays."
+        }
+      ],
+      "extracted_windows": [
+        {
+          "index": 60,
+          "source_turn_range_inferred_from_code": [
+            120,
+            123
+          ],
+          "goals": [
+            "Ensure that the stopover time is at least 1.5 to 2 times the minimum connection time (Mct) for the airport to account for delays.",
+            "Provide information on lounge availability at the airport during the layover time.",
+            "Enable access to information about different lounges in various countries."
+          ]
+        },
+        {
+          "index": 61,
+          "source_turn_range_inferred_from_code": [
+            122,
+            125
+          ],
+          "goals": [
+            "Ensure stopover time is at least 1.5 times the Minimum Connection Time (MCT) to account for delays.",
+            "Check if airport lounges are open during stopover for global access through priority pass.",
+            "Maintain a database of lounge access options linked to individual credit card benefits and costs.",
+            "Provide updated information on available lounge access and options at different airports."
+          ]
+        }
+      ],
+      "graph0_incident_edges": [],
+      "graph0_code_lines": [
+        {
+          "line": 36,
+          "text": "g28 = Goal(\"Ensure stopover time is at least 1.5 times the minimum connection time to account for delays.\")"
+        },
+        {
+          "line": 159,
+          "text": "g28 = Goal(\"Ensure stopover time is at least 1.5 times the minimum connection time to account for delays.\")"
+        }
+      ]
+    },
+    {
+      "title": "候机室信息整合",
+      "skills_ids": [
+        "C078",
+        "C079",
+        "C077"
+      ],
+      "review_note": "论文保留更新、卡片权益等部分内容，摘要也有泛化为权限管理的风险；Skills 错将愿望与当前回源策略作同条件冲突，并丢掉更新/卡片限制。",
+      "summarized": [
+        {
+          "index": 40,
+          "id": "g40",
+          "text": "Provide up-to-date information on lounge availability at airports."
+        },
+        {
+          "index": 41,
+          "id": "g41",
+          "text": "Offer information about lounge access options globally."
+        },
+        {
+          "index": 42,
+          "id": "g42",
+          "text": "Link lounge access information to individual credit card benefits and costs."
+        },
+        {
+          "index": 88,
+          "id": "g88",
+          "text": "Determine user access based on input of personal data and access rules."
+        },
+        {
+          "index": 89,
+          "id": "g89",
+          "text": "Update users on their permissions and access rights."
+        }
+      ],
+      "extracted_windows": [
+        {
+          "index": 61,
+          "source_turn_range_inferred_from_code": [
+            122,
+            125
+          ],
+          "goals": [
+            "Ensure stopover time is at least 1.5 times the Minimum Connection Time (MCT) to account for delays.",
+            "Check if airport lounges are open during stopover for global access through priority pass.",
+            "Maintain a database of lounge access options linked to individual credit card benefits and costs.",
+            "Provide updated information on available lounge access and options at different airports."
+          ]
+        },
+        {
+          "index": 62,
+          "source_turn_range_inferred_from_code": [
+            124,
+            127
+          ],
+          "goals": [
+            "Keep everything updated about what I have and what that would grant me access to.",
+            "Integrate the system with other services to provide accurate lounge access information.",
+            "Provide accurate and up-to-date information about cards and lounge access options.",
+            "Allow input of personal data to determine what access is granted.",
+            "Handle variations in access rules depending on the issuer of the card or pass."
+          ]
+        }
+      ],
+      "graph0_incident_edges": [],
+      "graph0_code_lines": [
+        {
+          "line": 48,
+          "text": "g40 = Goal(\"Provide up-to-date information on lounge availability at airports.\")"
+        },
+        {
+          "line": 49,
+          "text": "g41 = Goal(\"Offer information about lounge access options globally.\")"
+        },
+        {
+          "line": 50,
+          "text": "g42 = Goal(\"Link lounge access information to individual credit card benefits and costs.\")"
+        },
+        {
+          "line": 96,
+          "text": "g88 = Goal(\"Determine user access based on input of personal data and access rules.\")"
+        },
+        {
+          "line": 97,
+          "text": "g89 = Goal(\"Update users on their permissions and access rights.\")"
+        },
+        {
+          "line": 171,
+          "text": "g40 = Goal(\"Provide up-to-date information on lounge availability at airports.\")"
+        },
+        {
+          "line": 172,
+          "text": "g41 = Goal(\"Offer information about lounge access options globally.\")"
+        },
+        {
+          "line": 173,
+          "text": "g42 = Goal(\"Link lounge access information to individual credit card benefits and costs.\")"
+        },
+        {
+          "line": 219,
+          "text": "g88 = Goal(\"Determine user access based on input of personal data and access rules.\")"
+        },
+        {
+          "line": 220,
+          "text": "g89 = Goal(\"Update users on their permissions and access rights.\")"
+        }
+      ]
+    },
+    {
+      "title": "红眼与休息",
+      "skills_ids": [
+        "C074"
+      ],
+      "review_note": "论文 g33 的 avoid red-eye 与原文可接受红眼有强度偏差；Skills 显式保留可让步条件。这是本例中 Skills 边界表达更忠实的案例。",
+      "summarized": [
+        {
+          "index": 33,
+          "id": "g33",
+          "text": "Ensure selection of flights that depart at convenient times to avoid red-eye flights."
+        },
+        {
+          "index": 54,
+          "id": "g54",
+          "text": "Schedule transportation according to personal time-of-day preferences."
+        },
+        {
+          "index": 55,
+          "id": "g55",
+          "text": "Avoid scheduling transportation during times that interfere with sleep."
+        }
+      ],
+      "extracted_windows": [
+        {
+          "index": 58,
+          "source_turn_range_inferred_from_code": [
+            116,
+            119
+          ],
+          "goals": [
+            "Ensure itineraries match the schedules of other modes of transport.",
+            "Ensure itineraries match the schedules of the person being visited.",
+            "Ensure flights depart at a reasonable time of day, avoiding red-eye flights for better rest."
+          ]
+        }
+      ],
+      "graph0_incident_edges": [],
+      "graph0_code_lines": [
+        {
+          "line": 41,
+          "text": "g33 = Goal(\"Ensure selection of flights that depart at convenient times to avoid red-eye flights.\")"
+        },
+        {
+          "line": 62,
+          "text": "g54 = Goal(\"Schedule transportation according to personal time-of-day preferences.\")"
+        },
+        {
+          "line": 63,
+          "text": "g55 = Goal(\"Avoid scheduling transportation during times that interfere with sleep.\")"
+        },
+        {
+          "line": 164,
+          "text": "g33 = Goal(\"Ensure selection of flights that depart at convenient times to avoid red-eye flights.\")"
+        },
+        {
+          "line": 185,
+          "text": "g54 = Goal(\"Schedule transportation according to personal time-of-day preferences.\")"
+        },
+        {
+          "line": 186,
+          "text": "g55 = Goal(\"Avoid scheduling transportation during times that interfere with sleep.\")"
+        }
+      ]
+    },
+    {
+      "title": "源码与信任",
+      "skills_ids": [
+        "C052"
+      ],
+      "review_note": "论文 g87 将信任前提转为提供源码功能；Skills 保留受访者信任条件，避免直接生成开放源码需求。",
+      "summarized": [
+        {
+          "index": 86,
+          "id": "g86",
+          "text": "Ensure user trust through transparent practices."
+        },
+        {
+          "index": 87,
+          "id": "g87",
+          "text": "Allow users to access the source code of the system."
+        }
+      ],
+      "extracted_windows": [
+        {
+          "index": 45,
+          "source_turn_range_inferred_from_code": [
+            90,
+            93
+          ],
+          "goals": [
+            "Ensure user trust through transparent practices.",
+            "Allow users access to the source code."
+          ]
+        }
+      ],
+      "graph0_incident_edges": [],
+      "graph0_code_lines": [
+        {
+          "line": 94,
+          "text": "g86 = Goal(\"Ensure user trust through transparent practices.\")"
+        },
+        {
+          "line": 95,
+          "text": "g87 = Goal(\"Allow users to access the source code of the system.\")"
+        },
+        {
+          "line": 217,
+          "text": "g86 = Goal(\"Ensure user trust through transparent practices.\")"
+        },
+        {
+          "line": 218,
+          "text": "g87 = Goal(\"Allow users to access the source code of the system.\")"
+        }
+      ]
+    },
+    {
+      "title": "组合检索",
+      "skills_ids": [
+        "C057",
+        "C085"
+      ],
+      "review_note": "论文将输入方式/结果展开成多个节点，其中 up to 500 把约数变成上限；Skills 将数字列为示例、保留一键目标，但 C057/C085 的重叠仍待厘清。",
+      "summarized": [
+        {
+          "index": 37,
+          "id": "g37",
+          "text": "Allow users to perform up to 500 simultaneous searches for travel options."
+        },
+        {
+          "index": 39,
+          "id": "g39",
+          "text": "Display optimal combinations of cities, dates, and times for travel."
+        },
+        {
+          "index": 75,
+          "id": "g75",
+          "text": "Enable users to discover and explore different options and combinations."
+        },
+        {
+          "index": 76,
+          "id": "g76",
+          "text": "Automatically provide users with all possible routes and combinations."
+        },
+        {
+          "index": 77,
+          "id": "g77",
+          "text": "Determine and display the cheapest option among available combinations."
+        },
+        {
+          "index": 94,
+          "id": "g94",
+          "text": "Enable users to input all travel parameters in one place and receive the best travel option."
+        },
+        {
+          "index": 95,
+          "id": "g95",
+          "text": "Enable users to change the origin to multiple airports or locations including cities and countries."
+        },
+        {
+          "index": 96,
+          "id": "g96",
+          "text": "Allow users to search for flights by selecting a destination country or region with multiple airports."
+        },
+        {
+          "index": 97,
+          "id": "g97",
+          "text": "Enable users to search for flights from a specified country to a specified set of airports in another country."
+        },
+        {
+          "index": 98,
+          "id": "g98",
+          "text": "Allow selection of specific departure and arrival airports or cities for flights."
+        },
+        {
+          "index": 99,
+          "id": "g99",
+          "text": "Enable users to select specific departure and return dates."
+        },
+        {
+          "index": 100,
+          "id": "g100",
+          "text": "Allow users to search for travel options within a date range."
+        },
+        {
+          "index": 101,
+          "id": "g101",
+          "text": "Allow users to choose the class of service."
+        },
+        {
+          "index": 102,
+          "id": "g102",
+          "text": "Provide options to search for different classes of service."
+        }
+      ],
+      "extracted_windows": [
+        {
+          "index": 47,
+          "source_turn_range_inferred_from_code": [
+            94,
+            97
+          ],
+          "goals": [
+            "Perform around 500 searches at the same time for various combinations of city pairs, country pairs, dates, travelers, and classes.",
+            "Find all possible routes for specific travel plans.",
+            "Discover different tricks for getting cheaper prices, better pathways, and better deals.",
+            "Reduce the time investment required for conducting extensive travel searches and optimizations."
+          ]
+        },
+        {
+          "index": 48,
+          "source_turn_range_inferred_from_code": [
+            96,
+            99
+          ],
+          "goals": [
+            "Enable parallel searches for multiple airport combinations.",
+            "Allow searching across a range of departure and return dates.",
+            "Support searches for different classes of service.",
+            "Facilitate separate searches for points-based segments."
+          ]
+        },
+        {
+          "index": 49,
+          "source_turn_range_inferred_from_code": [
+            98,
+            101
+          ],
+          "goals": [
+            "Search for all possible airports from a specified country to a specified set of airports in another country.",
+            "Search with a specified date range on both departure and return sides.",
+            "Include different classes of service such as premium economy and economy in searches.",
+            "Repeat searches for points segments with differing search criteria.",
+            "Calculate different combinations of flights, dates, and itineraries based on specified inputs.",
+            "Determine and display the cheapest option among a set of searched combinations."
+          ]
+        },
+        {
+          "index": 50,
+          "source_turn_range_inferred_from_code": [
+            100,
+            103
+          ],
+          "goals": [
+            "Allow users to search flights based on a country or multiple cities.",
+            "Enable users to select a date range for departure and return.",
+            "Provide a matrix of flight options to identify the cheapest option.",
+            "Offer flexibility in searching flights based on specific timeframes like weeks or months for vacations.",
+            "Allow users to research various itineraries and compare different booking options for the best price.",
+            "Provide protection and offer coupons as incentives for booking through the system."
+          ]
+        }
+      ],
+      "graph0_incident_edges": [],
+      "graph0_code_lines": [
+        {
+          "line": 45,
+          "text": "g37 = Goal(\"Allow users to perform up to 500 simultaneous searches for travel options.\")"
+        },
+        {
+          "line": 47,
+          "text": "g39 = Goal(\"Display optimal combinations of cities, dates, and times for travel.\")"
+        },
+        {
+          "line": 83,
+          "text": "g75 = Goal(\"Enable users to discover and explore different options and combinations.\")"
+        },
+        {
+          "line": 84,
+          "text": "g76 = Goal(\"Automatically provide users with all possible routes and combinations.\")"
+        },
+        {
+          "line": 85,
+          "text": "g77 = Goal(\"Determine and display the cheapest option among available combinations.\")"
+        },
+        {
+          "line": 102,
+          "text": "g94 = Goal(\"Enable users to input all travel parameters in one place and receive the best travel option.\")"
+        },
+        {
+          "line": 103,
+          "text": "g95 = Goal(\"Enable users to change the origin to multiple airports or locations including cities and countries.\")"
+        },
+        {
+          "line": 104,
+          "text": "g96 = Goal(\"Allow users to search for flights by selecting a destination country or region with multiple airports.\")"
+        },
+        {
+          "line": 105,
+          "text": "g97 = Goal(\"Enable users to search for flights from a specified country to a specified set of airports in another country.\")"
+        },
+        {
+          "line": 106,
+          "text": "g98 = Goal(\"Allow selection of specific departure and arrival airports or cities for flights.\")"
+        },
+        {
+          "line": 107,
+          "text": "g99 = Goal(\"Enable users to select specific departure and return dates.\")"
+        },
+        {
+          "line": 108,
+          "text": "g100 = Goal(\"Allow users to search for travel options within a date range.\")"
+        },
+        {
+          "line": 109,
+          "text": "g101 = Goal(\"Allow users to choose the class of service.\")"
+        },
+        {
+          "line": 110,
+          "text": "g102 = Goal(\"Provide options to search for different classes of service.\")"
+        },
+        {
+          "line": 168,
+          "text": "g37 = Goal(\"Allow users to perform up to 500 simultaneous searches for travel options.\")"
+        },
+        {
+          "line": 170,
+          "text": "g39 = Goal(\"Display optimal combinations of cities, dates, and times for travel.\")"
+        },
+        {
+          "line": 206,
+          "text": "g75 = Goal(\"Enable users to discover and explore different options and combinations.\")"
+        },
+        {
+          "line": 207,
+          "text": "g76 = Goal(\"Automatically provide users with all possible routes and combinations.\")"
+        },
+        {
+          "line": 208,
+          "text": "g77 = Goal(\"Determine and display the cheapest option among available combinations.\")"
+        },
+        {
+          "line": 225,
+          "text": "g94 = Goal(\"Enable users to input all travel parameters in one place and receive the best travel option.\")"
+        },
+        {
+          "line": 226,
+          "text": "g95 = Goal(\"Enable users to change the origin to multiple airports or locations including cities and countries.\")"
+        },
+        {
+          "line": 227,
+          "text": "g96 = Goal(\"Allow users to search for flights by selecting a destination country or region with multiple airports.\")"
+        },
+        {
+          "line": 228,
+          "text": "g97 = Goal(\"Enable users to search for flights from a specified country to a specified set of airports in another country.\")"
+        },
+        {
+          "line": 229,
+          "text": "g98 = Goal(\"Allow selection of specific departure and arrival airports or cities for flights.\")"
+        },
+        {
+          "line": 230,
+          "text": "g99 = Goal(\"Enable users to select specific departure and return dates.\")"
+        },
+        {
+          "line": 231,
+          "text": "g100 = Goal(\"Allow users to search for travel options within a date range.\")"
+        },
+        {
+          "line": 232,
+          "text": "g101 = Goal(\"Allow users to choose the class of service.\")"
+        },
+        {
+          "line": 233,
+          "text": "g102 = Goal(\"Provide options to search for different classes of service.\")"
+        }
+      ]
+    },
+    {
+      "title": "用券与助人省钱",
+      "skills_ids": [
+        "C006",
+        "C005"
+      ],
+      "review_note": "双方受益在原文明确；论文侧强调省钱，Skills C006 两项一起保留，需进一步检验是否应拆分为两个独立结果。",
+      "summarized": [
+        {
+          "index": 22,
+          "id": "g22",
+          "text": "Help users save money by booking flights using discounts or vouchers."
+        }
+      ],
+      "extracted_windows": [
+        {
+          "index": 8,
+          "source_turn_range_inferred_from_code": [
+            16,
+            19
+          ],
+          "goals": [
+            "Help friends and family save money by booking flights using extra points or gift vouchers.",
+            "Maximize time in the air during travel.",
+            "Experience different cities and airport lounges by taking flights with multiple stops."
+          ]
+        }
+      ],
+      "graph0_incident_edges": [],
+      "graph0_code_lines": [
+        {
+          "line": 30,
+          "text": "g22 = Goal(\"Help users save money by booking flights using discounts or vouchers.\")"
+        },
+        {
+          "line": 153,
+          "text": "g22 = Goal(\"Help users save money by booking flights using discounts or vouchers.\")"
+        }
+      ]
+    },
+    {
+      "title": "省时与认知负担",
+      "skills_ids": [
+        "C054",
+        "C087",
+        "C092"
+      ],
+      "review_note": "论文形成多个相近目标，Skills 收敛为省时/负担/准确性；不能仅因数量减少判断更好，需检查长期迁移条件和相互关系。",
+      "summarized": [
+        {
+          "index": 72,
+          "id": "g72",
+          "text": "Reduce the time required for conducting travel searches."
+        },
+        {
+          "index": 73,
+          "id": "g73",
+          "text": "Facilitate intuitive user navigation without active searching."
+        },
+        {
+          "index": 74,
+          "id": "g74",
+          "text": "Reduce mental load during searches."
+        },
+        {
+          "index": 107,
+          "id": "g107",
+          "text": "Enable users to quickly obtain and search for information."
+        },
+        {
+          "index": 108,
+          "id": "g108",
+          "text": "Facilitate faster research."
+        },
+        {
+          "index": 110,
+          "id": "g110",
+          "text": "Reduce the time needed to navigate the user interface."
+        },
+        {
+          "index": 111,
+          "id": "g111",
+          "text": "Minimize the mental load when using the user interface."
+        },
+        {
+          "index": 112,
+          "id": "g112",
+          "text": "Increase user familiarity with the interface for quick input and search."
+        },
+        {
+          "index": 113,
+          "id": "g113",
+          "text": "Enhance the efficiency and accuracy of research activities."
+        }
+      ],
+      "extracted_windows": [
+        {
+          "index": 72,
+          "source_turn_range_inferred_from_code": [
+            144,
+            147
+          ],
+          "goals": [
+            "Reduce the time taken to navigate different user interfaces.",
+            "Minimize the mental load involved in adapting to different user interfaces.",
+            "Increase familiarity with the user interface to allow quick input and search."
+          ]
+        },
+        {
+          "index": 73,
+          "source_turn_range_inferred_from_code": [
+            146,
+            149
+          ],
+          "goals": [
+            "Reduce mental load during searches.",
+            "Become familiar with the user interface.",
+            "Quickly key in and search for information.",
+            "Save time during searches.",
+            "Conduct research at a quicker pace.",
+            "Accurately research topics while spending less time."
+          ]
+        },
+        {
+          "index": 74,
+          "source_turn_range_inferred_from_code": [
+            148,
+            151
+          ],
+          "goals": [
+            "Conduct research at a much quicker pace.",
+            "Explore a larger number of combinations simultaneously.",
+            "Research more accurately while spending less time."
+          ]
+        },
+        {
+          "index": 75,
+          "source_turn_range_inferred_from_code": [
+            150,
+            153
+          ],
+          "goals": []
+        },
+        {
+          "index": 77,
+          "source_turn_range_inferred_from_code": [
+            154,
+            157
+          ],
+          "goals": []
+        }
+      ],
+      "graph0_incident_edges": [],
+      "graph0_code_lines": [
+        {
+          "line": 80,
+          "text": "g72 = Goal(\"Reduce the time required for conducting travel searches.\")"
+        },
+        {
+          "line": 81,
+          "text": "g73 = Goal(\"Facilitate intuitive user navigation without active searching.\")"
+        },
+        {
+          "line": 82,
+          "text": "g74 = Goal(\"Reduce mental load during searches.\")"
+        },
+        {
+          "line": 115,
+          "text": "g107 = Goal(\"Enable users to quickly obtain and search for information.\")"
+        },
+        {
+          "line": 116,
+          "text": "g108 = Goal(\"Facilitate faster research.\")"
+        },
+        {
+          "line": 118,
+          "text": "g110 = Goal(\"Reduce the time needed to navigate the user interface.\")"
+        },
+        {
+          "line": 119,
+          "text": "g111 = Goal(\"Minimize the mental load when using the user interface.\")"
+        },
+        {
+          "line": 120,
+          "text": "g112 = Goal(\"Increase user familiarity with the interface for quick input and search.\")"
+        },
+        {
+          "line": 121,
+          "text": "g113 = Goal(\"Enhance the efficiency and accuracy of research activities.\")"
+        },
+        {
+          "line": 203,
+          "text": "g72 = Goal(\"Reduce the time required for conducting travel searches.\")"
+        },
+        {
+          "line": 204,
+          "text": "g73 = Goal(\"Facilitate intuitive user navigation without active searching.\")"
+        },
+        {
+          "line": 205,
+          "text": "g74 = Goal(\"Reduce mental load during searches.\")"
+        },
+        {
+          "line": 238,
+          "text": "g107 = Goal(\"Enable users to quickly obtain and search for information.\")"
+        },
+        {
+          "line": 239,
+          "text": "g108 = Goal(\"Facilitate faster research.\")"
+        },
+        {
+          "line": 241,
+          "text": "g110 = Goal(\"Reduce the time needed to navigate the user interface.\")"
+        },
+        {
+          "line": 242,
+          "text": "g111 = Goal(\"Minimize the mental load when using the user interface.\")"
+        },
+        {
+          "line": 243,
+          "text": "g112 = Goal(\"Increase user familiarity with the interface for quick input and search.\")"
+        },
+        {
+          "line": 244,
+          "text": "g113 = Goal(\"Enhance the efficiency and accuracy of research activities.\")"
+        }
+      ]
+    }
+  ]
+}

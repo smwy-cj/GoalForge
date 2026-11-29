@@ -1,0 +1,1331 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "bfb0ed70d222fd875b4b1a3425e37b0f44d249c8728aa9f1b9a0f1558af7e6a1",
+    "judgments_sha256": "77c0c03f822aa433be4b6570a99440cbca7b113f800f42f5c865e521867adc46"
+  },
+  "groups": [
+    {
+      "group_id": "F001",
+      "parent_id": "G032",
+      "child_ids": [
+        "G010",
+        "G033",
+        "G034"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "受访者用理解当下走势和即时交易解释轻松交易，也希望先顺畅接入银行账户。此组检验即时路径，原文未界定每笔交易的复杂度、处理质量和即时性的完整标准。",
+      "assumptions": [
+        "分析受访者选择所述即时方式的场景，使用其原有轻松交易的范围。"
+      ],
+      "relation_ids": [
+        "R006",
+        "R019",
+        "R031"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "用户已顺畅接入银行账户，可以理解目标股票当前走势，并可从可辨识的入口按决定即时交易。",
+          "outcome": "supports",
+          "rationale": "在此普通情形，这些能力共同支持受访者描述的轻松交易。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "已能顺畅接入银行并看懂走势，找到交易功能后也能即刻交易。入口或参数始终难找难懂，用户每次都要费力才能发起。",
+          "outcome": "counterexample",
+          "rationale": "三个结果均可满足，日常交易仍可能不轻松。完整标准和重复操作的负担缺少边界。"
+        }
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T028",
+          "quote": "an ideal experience generally involves having a seamless integration with the bank account initially, because I think in my experience, that has been the deciding factor of using or not using an app because some of them have very easy processes to integrate your bank account into their application, in which you can just in which they just verify whether, you. What you're saying is correct, and they integrate the account with your bank account, and you are able to make exchanges.",
+          "role": "basis",
+          "start_char": 13194,
+          "end_char": 13677
+        },
+        {
+          "source_id": "DOC019:T028",
+          "quote": "And then if once you are able to do that I think I am. Now you're if you are able to make trades easily. When I say trades easily, it means that I'm able to understand how the how a particular stock is moving at that point of time, and I'm able to make a trade instantly, or I'm able to set up rules of for trading.",
+          "role": "basis",
+          "start_char": 13678,
+          "end_char": 13993
+        },
+        {
+          "source_id": "DOC019:T050",
+          "quote": "for me, that is very straightforward, because you just need to place an order in which you go to the orders, Tab, and you place an order, and it asks you for a set of parameters that you want to place an order for.",
+          "role": "context",
+          "start_char": 22030,
+          "end_char": 22244
+        }
+      ]
+    },
+    {
+      "group_id": "F002",
+      "parent_id": "G032",
+      "child_ids": [
+        "G010",
+        "G033",
+        "G035"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "将规则设定作为受访者提出的另一条路径试验，连同前置银行接入和行情理解。原文没有说明规则能如何作用到实际交易，行情理解在这条路径的条件也有待确认。",
+      "assumptions": [
+        "分析受访者选用规则方式的场景。没有预设自动执行已经可用。"
+      ],
+      "relation_ids": [
+        "R007",
+        "R019",
+        "R031"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "账户已顺畅接入，用户理解个股走势，可设定其想要的交易规则。完整交易仍取决于系统是否能应用这些规则。",
+          "outcome": "unknown",
+          "rationale": "原文没有说明设置完成后如何把规则作用于交易。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "用户可完成账户接入、了解走势并保存规则。规则仅能保存在个人设置中，触发时没有可用的交易过程，仍须从头手动录入。",
+          "outcome": "counterexample",
+          "rationale": "单有规则设定能力即可让全部子目标满足，此时仍无法由规则直接完成轻松交易。"
+        }
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T028",
+          "quote": "an ideal experience generally involves having a seamless integration with the bank account initially, because I think in my experience, that has been the deciding factor of using or not using an app because some of them have very easy processes to integrate your bank account into their application, in which you can just in which they just verify whether, you. What you're saying is correct, and they integrate the account with your bank account, and you are able to make exchanges.",
+          "role": "basis",
+          "start_char": 13194,
+          "end_char": 13677
+        },
+        {
+          "source_id": "DOC019:T028",
+          "quote": "And then if once you are able to do that I think I am. Now you're if you are able to make trades easily. When I say trades easily, it means that I'm able to understand how the how a particular stock is moving at that point of time, and I'm able to make a trade instantly, or I'm able to set up rules of for trading.",
+          "role": "basis",
+          "start_char": 13678,
+          "end_char": 13993
+        }
+      ]
+    },
+    {
+      "group_id": "F003",
+      "parent_id": "G018",
+      "child_ids": [
+        "G022",
+        "G023",
+        "G024",
+        "G025",
+        "G026"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "受访者以市值分类、期间表现和几种持有或退出情境解释其调整决定。该组只覆盖所举的既有持仓情境。对在哪些标的加买、不同市场情境及其他持仓情况还缺充分条件。",
+      "assumptions": [
+        "以下场景采用受访者的个人评估框架，覆盖范围保留其原述定期重新决定投向的含义。"
+      ],
+      "relation_ids": [
+        "R001",
+        "R002",
+        "R003",
+        "R015",
+        "R016",
+        "R033",
+        "R034"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "一个调整周期需要评估小盘股、大盘股及一笔已达预期收益的股票。条件分别符合继续持有小盘、退出大盘、卖出兑现。",
+          "outcome": "supports",
+          "rationale": "所列检查和条件化策略在这些例子里能给出相应保留或退出的决定。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "一轮调整除几个已持有股票的持有或退出外，还需决定是否增配某只中盘股，或者把卖出余款配置到哪些新股票。已完成所有已有持仓的评估和条件化决策。",
+          "outcome": "counterexample",
+          "rationale": "组内没有给出加买和新投向的选择，所列策略无法覆盖父目标包含的整轮投资决定。"
+        }
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T020",
+          "quote": "Every day I I used to keep a track of whatever I have invested whatever, how the market has moved. I used to keep a track of which particular stocks are performing well, which which of them are not performing good. And then based on that, I used to take decisions on a monthly basis, or like a fortnightly basis to realign. Where do I want to invest.",
+          "role": "basis",
+          "start_char": 7859,
+          "end_char": 8209
+        },
+        {
+          "source_id": "DOC019:T030",
+          "quote": "once in 2 weeks or so I will open it for some time to refactor my investments. As I said before I try to. I try to look what decisions I have to make and try to refactor. Where do I need to sell? Where do I need to buy more and stuff that that I do once in 2 weeks or once in a month.",
+          "role": "basis",
+          "start_char": 14863,
+          "end_char": 15147
+        },
+        {
+          "source_id": "DOC019:T022",
+          "quote": "what kind of an investment have I made? So there are. There can be. There is a 1 kind of segmentation called a small cap, mid cap and large cap, stocks.",
+          "role": "basis",
+          "start_char": 9520,
+          "end_char": 9672
+        },
+        {
+          "source_id": "DOC019:T022",
+          "quote": "So keeping the these things in mind, I see how they have performed in the past 3 months. How has their performance been so?",
+          "role": "basis",
+          "start_char": 10588,
+          "end_char": 10711
+        },
+        {
+          "source_id": "DOC019:T022",
+          "quote": "If it, if it is a small cap stock, and in the past 3 months. If they have not performed well, even if they have gone a bit down, I would still be fine with it, because I am taking a risk here, and if I have a positive outlook for this particular stock",
+          "role": "basis",
+          "start_char": 10712,
+          "end_char": 10963
+        },
+        {
+          "source_id": "DOC019:T022",
+          "quote": "I would keep a bet on it. but for a large cap stock, if I try to see like how they have done it. and if they have not really performed well in the past 6 months.",
+          "role": "basis",
+          "start_char": 11142,
+          "end_char": 11303
+        },
+        {
+          "source_id": "DOC019:T022",
+          "quote": "So it at this point of time I would be inclined to get my stocks out of here.",
+          "role": "basis",
+          "start_char": 11555,
+          "end_char": 11632
+        },
+        {
+          "source_id": "DOC019:T022",
+          "quote": "So if I feel that I have maximized the amount of profit that I have to take from this particular transaction or trade, I would buy out my profits and sell the stock.",
+          "role": "basis",
+          "start_char": 11734,
+          "end_char": 11899
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "group",
+      "target_id": "F001",
+      "message": "即时路线还需核对重复交易的实际操作负担与即时性的判据。"
+    },
+    {
+      "target_type": "group",
+      "target_id": "F002",
+      "message": "待确认规则设定后如何触发或执行交易，以及查看个股走势是否与这条路线同样相关。"
+    },
+    {
+      "target_type": "group",
+      "target_id": "F003",
+      "message": "所举持有和卖出判断未覆盖加买或选择新投向，定期调整的完整条件待确认。"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R005",
+      "message": "需区分地区差异和产品差异，才能确认印度情境对已认可顺畅交易体验的具体化。"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R022",
+      "message": "需要具体服务措施才能验证了解当地监管如何改善交易便利度。"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R018",
+      "message": "独立新闻入口能否支持原有决策，需要确认新闻范围、时效和资产相关性。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R001",
+      "source_id": "G024",
+      "target_id": "G018",
+      "type": "specialization",
+      "status": "supported",
+      "rationale": "继续持有近三个月表现不佳而仍看好的小盘股，是重新决定股票投向时针对一种现有持仓的留仓决定。",
+      "conditions": [
+        "评估既有的小盘股持仓时。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T022",
+          "quote": "If it, if it is a small cap stock, and in the past 3 months. If they have not performed well, even if they have gone a bit down, I would still be fine with it, because I am taking a risk here, and if I have a positive outlook for this particular stock",
+          "role": "basis",
+          "start_char": 10712,
+          "end_char": 10963
+        },
+        {
+          "source_id": "DOC019:T022",
+          "role": "basis",
+          "quote": "I would keep a bet on it.",
+          "start_char": 11142,
+          "end_char": 11167
+        },
+        {
+          "source_id": "DOC019:T020",
+          "quote": "Every day I I used to keep a track of whatever I have invested whatever, how the market has moved. I used to keep a track of which particular stocks are performing well, which which of them are not performing good. And then based on that, I used to take decisions on a monthly basis, or like a fortnightly basis to realign. Where do I want to invest.",
+          "role": "context",
+          "start_char": 7859,
+          "end_char": 8209
+        }
+      ]
+    },
+    {
+      "relation_id": "R002",
+      "source_id": "G025",
+      "target_id": "G018",
+      "type": "specialization",
+      "status": "supported",
+      "rationale": "大盘股近六个月表现欠佳时倾向退出，是重新确定股票投向的一种卖出决定。",
+      "conditions": [
+        "评估已持有的大盘股，且回看近六个月时。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T022",
+          "quote": "I would keep a bet on it. but for a large cap stock, if I try to see like how they have done it. and if they have not really performed well in the past 6 months.",
+          "role": "basis",
+          "start_char": 11142,
+          "end_char": 11303
+        },
+        {
+          "source_id": "DOC019:T022",
+          "quote": "So it at this point of time I would be inclined to get my stocks out of here.",
+          "role": "basis",
+          "start_char": 11555,
+          "end_char": 11632
+        },
+        {
+          "source_id": "DOC019:T030",
+          "quote": "once in 2 weeks or so I will open it for some time to refactor my investments. As I said before I try to. I try to look what decisions I have to make and try to refactor. Where do I need to sell? Where do I need to buy more and stuff that that I do once in 2 weeks or once in a month.",
+          "role": "context",
+          "start_char": 14863,
+          "end_char": 15147
+        }
+      ]
+    },
+    {
+      "relation_id": "R003",
+      "source_id": "G026",
+      "target_id": "G018",
+      "type": "specialization",
+      "status": "supported",
+      "rationale": "自判股票收益已经达到所期望的水平后卖出，是确定股票投向时具体的兑现决定。",
+      "conditions": [
+        "评估已持有的股票并考虑兑现时。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T022",
+          "quote": "So if I feel that I have maximized the amount of profit that I have to take from this particular transaction or trade, I would buy out my profits and sell the stock.",
+          "role": "basis",
+          "start_char": 11734,
+          "end_char": 11899
+        },
+        {
+          "source_id": "DOC019:T030",
+          "quote": "once in 2 weeks or so I will open it for some time to refactor my investments. As I said before I try to. I try to look what decisions I have to make and try to refactor. Where do I need to sell? Where do I need to buy more and stuff that that I do once in 2 weeks or once in a month.",
+          "role": "context",
+          "start_char": 14863,
+          "end_char": 15147
+        }
+      ]
+    },
+    {
+      "relation_id": "R004",
+      "source_id": "G002",
+      "target_id": "G029",
+      "type": "specialization",
+      "status": "proposed",
+      "rationale": "网上学习是受访者在初期提高金融素养的一个方向。是否属于后来所说的投资过程，需要确认后者是否包含实际交易前的准备。",
+      "conditions": [
+        "跨入门学习与使用应用阶段比较时。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T012",
+          "quote": "when I started earning like, there were a lot of education based material that I came across which used to elicit a lot about investing and saving money and making a financial plan for yourself. And I did not. I was not really very financially Literate at that point of time. So I just started diving into it by myself on the Internet, just trying to find stuff.",
+          "role": "basis",
+          "start_char": 1724,
+          "end_char": 2086
+        },
+        {
+          "source_id": "DOC019:T012",
+          "quote": "and 0, Dha has their own sort of academy in which they have kind of a they have a web interface, and on which you can try to understand what what are the terminology is used in finance? What is the what is the literacy that you need to understand before delving into the world of finance and talk exchanges. And how does this whole world work? So that is where I came to understand everything about it",
+          "role": "basis",
+          "start_char": 2137,
+          "end_char": 2538
+        },
+        {
+          "source_id": "DOC019:T024",
+          "quote": "Then there are some secondary goals to this one is becoming more financially literate in the process, trying to understand how markets work trying to understand new algorithms that can be used to gardener profits",
+          "role": "context",
+          "start_char": 12572,
+          "end_char": 12784
+        }
+      ]
+    },
+    {
+      "relation_id": "R005",
+      "source_id": "G008",
+      "target_id": "G006",
+      "type": "specialization",
+      "status": "proposed",
+      "rationale": "在印度完成加密货币交易的便利度可能是一般交易便利度的地域情境。两端还涉及不同平台与时点，结果维度与相同适用范围待确认。",
+      "conditions": [
+        "需要确认当时不同平台的交易条件是否影响结果可比性。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T016",
+          "quote": "Coinbase at that point of time was only focusing much on Us. Customers, and for Indian customers that were not so easy to perform a trade",
+          "role": "basis",
+          "start_char": 4480,
+          "end_char": 4617
+        },
+        {
+          "source_id": "DOC019:T016",
+          "quote": "still be able to perform a trade in the least amount of time with the least amount of effort",
+          "role": "context",
+          "start_char": 4345,
+          "end_char": 4437
+        },
+        {
+          "source_id": "DOC019:T018",
+          "quote": "they had showed me some features on the video which I wasn't able to see in the app that I had downloaded in India. So I figured they are doing something, especially for the Us. People which I am not able to access.",
+          "role": "context",
+          "start_char": 5826,
+          "end_char": 6041
+        }
+      ]
+    },
+    {
+      "relation_id": "R006",
+      "source_id": "G034",
+      "target_id": "G032",
+      "type": "operationalization",
+      "status": "supported",
+      "rationale": "受访者将即时交易直接列为轻松交易的一种操作方式，并提到理解个股当下走势。",
+      "conditions": [
+        "银行接入后选用即时方式。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T028",
+          "quote": "And then if once you are able to do that I think I am. Now you're if you are able to make trades easily. When I say trades easily, it means that I'm able to understand how the how a particular stock is moving at that point of time, and I'm able to make a trade instantly, or I'm able to set up rules of for trading.",
+          "role": "basis",
+          "start_char": 13678,
+          "end_char": 13993
+        }
+      ]
+    },
+    {
+      "relation_id": "R007",
+      "source_id": "G035",
+      "target_id": "G032",
+      "type": "operationalization",
+      "status": "supported",
+      "rationale": "设定规则是受访者在描述轻松交易时提出的另一操作方式。规则怎么用于后续交易仍待确认。",
+      "conditions": [
+        "银行接入后选用规则方式。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T028",
+          "quote": "And then if once you are able to do that I think I am. Now you're if you are able to make trades easily. When I say trades easily, it means that I'm able to understand how the how a particular stock is moving at that point of time, and I'm able to make a trade instantly, or I'm able to set up rules of for trading.",
+          "role": "basis",
+          "start_char": 13678,
+          "end_char": 13993
+        }
+      ]
+    },
+    {
+      "relation_id": "R008",
+      "source_id": "G041",
+      "target_id": "G032",
+      "type": "operationalization",
+      "status": "supported",
+      "rationale": "受访者说明了从订单页填写简明参数提交新订单的操作，并明确称其简单直接。有此方式可进行下单操作。",
+      "conditions": [
+        "在所述股票平台上按订单页途径提交新订单。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T050",
+          "quote": "for me, that is very straightforward, because you just need to place an order in which you go to the orders, Tab, and you place an order, and it asks you for a set of parameters that you want to place an order for.",
+          "role": "basis",
+          "start_char": 22030,
+          "end_char": 22244
+        },
+        {
+          "source_id": "DOC019:T032",
+          "quote": "I can make some new orders if I want to.",
+          "role": "context",
+          "start_char": 16404,
+          "end_char": 16444
+        },
+        {
+          "source_id": "DOC019:T028",
+          "quote": "And then if once you are able to do that I think I am. Now you're if you are able to make trades easily. When I say trades easily, it means that I'm able to understand how the how a particular stock is moving at that point of time, and I'm able to make a trade instantly, or I'm able to set up rules of for trading.",
+          "role": "context",
+          "start_char": 13678,
+          "end_char": 13993
+        }
+      ]
+    },
+    {
+      "relation_id": "R009",
+      "source_id": "G051",
+      "target_id": "G049",
+      "type": "operationalization",
+      "status": "supported",
+      "rationale": "语音摘要是受访者为减轻频繁进入应用查询的麻烦而提出的方式。语音摘要直接提供所请求信息的概要。",
+      "conditions": [
+        "技术可行且可返回所需信息的摘要。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T058",
+          "quote": "an addition of a voicing feature would be very good. I'm not sure. So voice based orders, if it is possible. or voice based summarization. Because I think that would help me reduce the pain of going into the app all the time to check it whatever I want to ask. so if that is possible, it would be great.",
+          "role": "basis",
+          "start_char": 23561,
+          "end_char": 23864
+        }
+      ]
+    },
+    {
+      "relation_id": "R010",
+      "source_id": "G050",
+      "target_id": "G049",
+      "type": "operationalization",
+      "status": "rejected",
+      "rationale": "语音下单的结果是下达交易订单。语音摘要是原文并列的另一种选择。缺乏语音下单能直接取得待查信息的依据。",
+      "conditions": [
+        "目标限定为减轻反复进入应用查询信息的麻烦。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T058",
+          "quote": "an addition of a voicing feature would be very good. I'm not sure. So voice based orders, if it is possible. or voice based summarization. Because I think that would help me reduce the pain of going into the app all the time to check it whatever I want to ask. so if that is possible, it would be great.",
+          "role": "basis",
+          "start_char": 23561,
+          "end_char": 23864
+        }
+      ]
+    },
+    {
+      "relation_id": "R011",
+      "source_id": "G036",
+      "target_id": "G044",
+      "type": "operationalization",
+      "status": "rejected",
+      "rationale": "应用内独立新闻支持内部查阅。受访者目前是因应用缺少新闻区才另开站点。两条取新闻的途径有各自条件，内部入口不能实现外部核查这个动作。",
+      "conditions": [
+        "当所用股票应用没有金融新闻界面时，采用实际的外部核查办法。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T028",
+          "quote": "I would like to have a separate interface to get in financial news and understand what all things have happened in the market that can affect the different stocks.",
+          "role": "basis",
+          "start_char": 14051,
+          "end_char": 14214
+        },
+        {
+          "source_id": "DOC019:T036",
+          "quote": "on the side I also use like some news portals and stuff to like check, whether what corresponds the changes in the stocks that have taken place.",
+          "role": "basis",
+          "start_char": 17579,
+          "end_char": 17723
+        },
+        {
+          "source_id": "DOC019:T038",
+          "role": "basis",
+          "quote": "Financial news section. No, so I it does not have that. You have to like. Have something opened up.",
+          "start_char": 18327,
+          "end_char": 18426
+        }
+      ]
+    },
+    {
+      "relation_id": "R012",
+      "source_id": "G015",
+      "target_id": "G018",
+      "type": "contribution",
+      "status": "supported",
+      "rationale": "受访者用持仓表现作为定期决定投资去向的输入。单页组合信息让他看到自己的持仓表现。",
+      "conditions": [
+        "受访者重新考虑股票投资的去向时。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T020",
+          "quote": "Every day I I used to keep a track of whatever I have invested whatever, how the market has moved. I used to keep a track of which particular stocks are performing well, which which of them are not performing good. And then based on that, I used to take decisions on a monthly basis, or like a fortnightly basis to realign. Where do I want to invest.",
+          "role": "basis",
+          "start_char": 7859,
+          "end_char": 8209
+        },
+        {
+          "source_id": "DOC019:T032",
+          "quote": "Portfolio is another tab in which I can look at my investments. I can see how it has been performing, and what is the net, profit, or net loss that I am that I have been incurring?",
+          "role": "context",
+          "start_char": 16178,
+          "end_char": 16358
+        },
+        {
+          "source_id": "DOC019:T036",
+          "quote": "the most frequently used tool that I use is the portfolio dashboard. Here it gives me like in in one page it gives me an insight into everything that has happened in the happened in the day. It gives me like a detailed list of whatever has been in lost whatever has gone up, whatever has gone down in price in prices, I mean. I think this dashboard is one of the good things that I like about 0 da",
+          "role": "context",
+          "start_char": 17008,
+          "end_char": 17405
+        }
+      ]
+    },
+    {
+      "relation_id": "R013",
+      "source_id": "G016",
+      "target_id": "G018",
+      "type": "contribution",
+      "status": "supported",
+      "rationale": "逐日市场变动为受访者按月或双周重新决定投资去向提供信息。",
+      "conditions": [
+        "依据此前市场变动作定期调整时。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T020",
+          "quote": "Every day I I used to keep a track of whatever I have invested whatever, how the market has moved. I used to keep a track of which particular stocks are performing well, which which of them are not performing good. And then based on that, I used to take decisions on a monthly basis, or like a fortnightly basis to realign. Where do I want to invest.",
+          "role": "basis",
+          "start_char": 7859,
+          "end_char": 8209
+        },
+        {
+          "source_id": "DOC019:T030",
+          "quote": "So for stock exchanges it is once a day, because every day at the end of the day I would just check. What has the day been like? Has there been any changes? How have the changes been?",
+          "role": "context",
+          "start_char": 14637,
+          "end_char": 14820
+        }
+      ]
+    },
+    {
+      "relation_id": "R014",
+      "source_id": "G017",
+      "target_id": "G018",
+      "type": "contribution",
+      "status": "supported",
+      "rationale": "受访者明确说明先跟踪个股表现，再基于它们重新决定投资投向。",
+      "conditions": [
+        "基于个别股票表现作定期投资决定时。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T020",
+          "quote": "I used to keep a track of which particular stocks are performing well, which which of them are not performing good. And then based on that, I used to take decisions on a monthly basis, or like a fortnightly basis to realign. Where do I want to invest.",
+          "role": "basis",
+          "start_char": 7958,
+          "end_char": 8209
+        }
+      ]
+    },
+    {
+      "relation_id": "R015",
+      "source_id": "G022",
+      "target_id": "G018",
+      "type": "contribution",
+      "status": "supported",
+      "rationale": "回答如何定期作投资决定时，受访者首先说明了考虑股票市值类别、风险和流动性。",
+      "conditions": [
+        "以受访者对不同市值类别的个人判断为限。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T021",
+          "role": "context",
+          "quote": "Based on how the market has been. So could you walk me through? How that decision making process goes through generally.",
+          "start_char": 9265,
+          "end_char": 9385
+        },
+        {
+          "source_id": "DOC019:T022",
+          "quote": "what kind of an investment have I made? So there are. There can be. There is a 1 kind of segmentation called a small cap, mid cap and large cap, stocks.",
+          "role": "basis",
+          "start_char": 9520,
+          "end_char": 9672
+        },
+        {
+          "source_id": "DOC019:T022",
+          "quote": "Then there are mid cap stocks in which the amount of risk that you are taking is a little less. There are a little larger number of people that have invested in this, so your risk is shared and they are. The the stock is a little more liquid by liquid. What I mean is, you can sell it, or you can buy it easily, much easier than a small cap stock.",
+          "role": "basis",
+          "start_char": 10059,
+          "end_char": 10406
+        }
+      ]
+    },
+    {
+      "relation_id": "R016",
+      "source_id": "G023",
+      "target_id": "G018",
+      "type": "contribution",
+      "status": "supported",
+      "rationale": "回顾股票对应期间的表现为受访者的持有或退出决定提供判断依据。",
+      "conditions": [
+        "定期重估自己持有的股票时。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T022",
+          "quote": "So keeping the these things in mind, I see how they have performed in the past 3 months. How has their performance been so?",
+          "role": "basis",
+          "start_char": 10588,
+          "end_char": 10711
+        },
+        {
+          "source_id": "DOC019:T022",
+          "quote": "If it, if it is a small cap stock, and in the past 3 months. If they have not performed well, even if they have gone a bit down, I would still be fine with it, because I am taking a risk here, and if I have a positive outlook for this particular stock",
+          "role": "basis",
+          "start_char": 10712,
+          "end_char": 10963
+        },
+        {
+          "source_id": "DOC019:T022",
+          "quote": "I would keep a bet on it. but for a large cap stock, if I try to see like how they have done it. and if they have not really performed well in the past 6 months.",
+          "role": "basis",
+          "start_char": 11142,
+          "end_char": 11303
+        },
+        {
+          "source_id": "DOC019:T022",
+          "quote": "So it at this point of time I would be inclined to get my stocks out of here.",
+          "role": "basis",
+          "start_char": 11555,
+          "end_char": 11632
+        }
+      ]
+    },
+    {
+      "relation_id": "R017",
+      "source_id": "G044",
+      "target_id": "G018",
+      "type": "contribution",
+      "status": "supported",
+      "rationale": "受访者把多渠道新闻及其与股价变化的对应关系作为重要的投资判断信息。",
+      "conditions": [
+        "所用股票应用缺少内置新闻且需要解释观察到的个股变化时。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T036",
+          "quote": "on the side I also use like some news portals and stuff to like check, whether what corresponds the changes in the stocks that have taken place.",
+          "role": "basis",
+          "start_char": 17579,
+          "end_char": 17723
+        },
+        {
+          "source_id": "DOC019:T040",
+          "quote": "it's generally like 99% of it is news. So because it from news from various sources. It can be newspapers, online articles, Youtube channels and stuff. But yeah, I don't really think it is anything else apart from news. And whatever has happened in the day.",
+          "role": "basis",
+          "start_char": 19268,
+          "end_char": 19525
+        },
+        {
+          "source_id": "DOC019:T020",
+          "quote": "Every day I I used to keep a track of whatever I have invested whatever, how the market has moved. I used to keep a track of which particular stocks are performing well, which which of them are not performing good. And then based on that, I used to take decisions on a monthly basis, or like a fortnightly basis to realign. Where do I want to invest.",
+          "role": "context",
+          "start_char": 7859,
+          "end_char": 8209
+        }
+      ]
+    },
+    {
+      "relation_id": "R018",
+      "source_id": "G036",
+      "target_id": "G018",
+      "type": "contribution",
+      "status": "proposed",
+      "rationale": "如果应用内的新闻能覆盖受访者用于解释行情的事件，可为调整投向提供线索。所期望界面与实际使用的多种来源之间的覆盖关系待确认。",
+      "conditions": [
+        "应用内新闻需要提供与具体市场及股票变化有关的信息。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T028",
+          "quote": "I would like to have a separate interface to get in financial news and understand what all things have happened in the market that can affect the different stocks.",
+          "role": "basis",
+          "start_char": 14051,
+          "end_char": 14214
+        },
+        {
+          "source_id": "DOC019:T036",
+          "quote": "on the side I also use like some news portals and stuff to like check, whether what corresponds the changes in the stocks that have taken place.",
+          "role": "context",
+          "start_char": 17579,
+          "end_char": 17723
+        },
+        {
+          "source_id": "DOC019:T040",
+          "quote": "it's generally like 99% of it is news. So because it from news from various sources. It can be newspapers, online articles, Youtube channels and stuff. But yeah, I don't really think it is anything else apart from news. And whatever has happened in the day.",
+          "role": "context",
+          "start_char": 19268,
+          "end_char": 19525
+        }
+      ]
+    },
+    {
+      "relation_id": "R019",
+      "source_id": "G033",
+      "target_id": "G032",
+      "type": "contribution",
+      "status": "supported",
+      "rationale": "理解特定股票当下走势是轻松交易体验的一项信息需要。行情信息能支持交易判断，实际交易动作仍须可用。",
+      "conditions": [
+        "决定是否以及何时交易目标股票时。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T028",
+          "quote": "And then if once you are able to do that I think I am. Now you're if you are able to make trades easily. When I say trades easily, it means that I'm able to understand how the how a particular stock is moving at that point of time, and I'm able to make a trade instantly, or I'm able to set up rules of for trading.",
+          "role": "basis",
+          "start_char": 13678,
+          "end_char": 13993
+        }
+      ]
+    },
+    {
+      "relation_id": "R020",
+      "source_id": "G010",
+      "target_id": "G011",
+      "type": "contribution",
+      "status": "supported",
+      "rationale": "受访者提出把银行账户顺畅接入作为改善银行资金兑币的一条途径。接入提供资金入口，兑换还需要转账与可用的交易渠道。",
+      "conditions": [
+        "在所选方式需要使用自己的银行账户资金时。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T018",
+          "quote": "if they had a seamless interface to integrate our bank accounts with coinbase at that point of time, or even some kind of a payment interface to get my cryptocurrencies into cash or cash to cryptocurrency conversions, because that is one thing I was not able to do. I was not able to get my cash from my bank to oh. a coin that I wanted to invest in. I wasn't able to do that at at the 1st place in Coinbase.",
+          "role": "basis",
+          "start_char": 6319,
+          "end_char": 6727
+        },
+        {
+          "source_id": "DOC019:T028",
+          "quote": "an ideal experience generally involves having a seamless integration with the bank account initially, because I think in my experience, that has been the deciding factor of using or not using an app because some of them have very easy processes to integrate your bank account into their application, in which you can just in which they just verify whether, you. What you're saying is correct, and they integrate the account with your bank account, and you are able to make exchanges.",
+          "role": "context",
+          "start_char": 13194,
+          "end_char": 13677
+        }
+      ]
+    },
+    {
+      "relation_id": "R021",
+      "source_id": "G011",
+      "target_id": "G008",
+      "type": "contribution",
+      "status": "supported",
+      "rationale": "能用银行资金兑换想投资的币可缓解受访者所述在印度试用 Coinbase 时的具体障碍。",
+      "conditions": [
+        "当印度本地的交易者所选交易需要用银行资金购买币种时。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T018",
+          "quote": "if they had a seamless interface to integrate our bank accounts with coinbase at that point of time, or even some kind of a payment interface to get my cryptocurrencies into cash or cash to cryptocurrency conversions, because that is one thing I was not able to do. I was not able to get my cash from my bank to oh. a coin that I wanted to invest in. I wasn't able to do that at at the 1st place in Coinbase.",
+          "role": "basis",
+          "start_char": 6319,
+          "end_char": 6727
+        },
+        {
+          "source_id": "DOC019:T016",
+          "quote": "Coinbase at that point of time was only focusing much on Us. Customers, and for Indian customers that were not so easy to perform a trade",
+          "role": "context",
+          "start_char": 4480,
+          "end_char": 4617
+        }
+      ]
+    },
+    {
+      "relation_id": "R022",
+      "source_id": "G009",
+      "target_id": "G008",
+      "type": "contribution",
+      "status": "proposed",
+      "rationale": "受访者认为了解规则可能帮助服务印度市场。当地客户能否更方便地交易还取决于银行接入、交易支持等后续改变。",
+      "conditions": [
+        "讨论改善 Coinbase 当时的印度本地支持时。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T018",
+          "quote": "if Coinbase would have, you know, gotten deeper into the regulations that are present for. or cryptocurrency exchanges in India. it would have been helpful for tapping into the Indian market.",
+          "role": "basis",
+          "start_char": 6121,
+          "end_char": 6312
+        },
+        {
+          "source_id": "DOC019:T016",
+          "quote": "Coinbase at that point of time was only focusing much on Us. Customers, and for Indian customers that were not so easy to perform a trade",
+          "role": "context",
+          "start_char": 4480,
+          "end_char": 4617
+        },
+        {
+          "source_id": "DOC019:T018",
+          "quote": "if they had a seamless interface to integrate our bank accounts with coinbase at that point of time, or even some kind of a payment interface to get my cryptocurrencies into cash or cash to cryptocurrency conversions, because that is one thing I was not able to do. I was not able to get my cash from my bank to oh. a coin that I wanted to invest in. I wasn't able to do that at at the 1st place in Coinbase.",
+          "role": "context",
+          "start_char": 6319,
+          "end_char": 6727
+        }
+      ]
+    },
+    {
+      "relation_id": "R023",
+      "source_id": "G020",
+      "target_id": "G021",
+      "type": "contribution",
+      "status": "supported",
+      "rationale": "受访者谈到骗币顾虑后，解释了选择自认为相对安全的知名币这一做法。联系反映其风险选择本身。",
+      "conditions": [
+        "以受访者的判断与个人选币习惯为限。"
+      ],
+      "assumptions": [
+        "未另外核验具体交易对象身份及骗局风险。"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T020",
+          "quote": "and sometimes there are scam coins that just come up in cryptocurrency. So I I was a very averse person from that kind of an aspect also.",
+          "role": "basis",
+          "start_char": 8578,
+          "end_char": 8715
+        },
+        {
+          "source_id": "DOC019:T020",
+          "quote": "I did used to invest in blue chip coins that you you can call them blue chip coins, the ones that are very popular, like bitcoin, ethereum, polygon, and stuff. So I did use to continually invest in them, because they are relatively safe investments.",
+          "role": "basis",
+          "start_char": 8720,
+          "end_char": 8969
+        }
+      ]
+    },
+    {
+      "relation_id": "R024",
+      "source_id": "G027",
+      "target_id": "G028",
+      "type": "contribution",
+      "status": "supported",
+      "rationale": "受访者把未来退休存钱直接说明为长期规划的方向。围绕该结果做规划帮助设定储备方向，实际积累需进一步行动。",
+      "conditions": [
+        "受访者做以自己退休为目的的财务规划时。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T024",
+          "quote": "my, my primary goal is financial planning long term financial planning. I want to be I want to be able to save up money for the future whenever I retire. That is my long term plan.",
+          "role": "basis",
+          "start_char": 12391,
+          "end_char": 12571
+        }
+      ]
+    },
+    {
+      "relation_id": "R025",
+      "source_id": "G014",
+      "target_id": "G027",
+      "type": "contribution",
+      "status": "proposed",
+      "rationale": "受访者曾经主要做股票长线投资，并把长期财务规划置于首位。股票投资在其规划中的实际作用没有交代。",
+      "conditions": [
+        "长线投资属于受访者的长期规划实践时。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T020",
+          "quote": "I started seriously trading and when I say trading, I mean long term investments, mostly not intraday trading",
+          "role": "basis",
+          "start_char": 7735,
+          "end_char": 7844
+        },
+        {
+          "source_id": "DOC019:T024",
+          "quote": "my, my primary goal is financial planning long term financial planning. I want to be I want to be able to save up money for the future whenever I retire. That is my long term plan.",
+          "role": "context",
+          "start_char": 12391,
+          "end_char": 12571
+        }
+      ]
+    },
+    {
+      "relation_id": "R026",
+      "source_id": "G045",
+      "target_id": "G030",
+      "type": "contribution",
+      "status": "proposed",
+      "rationale": "进阶课程可能帮助了解新算法。课程包含哪些受访者所找的、可能用于获益的方法需要确认。",
+      "conditions": [
+        "已经入门，并且进阶指导包含相关投资算法内容时。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T044",
+          "quote": "they had very basic algorithms to just get you started with the app. And so that you can just start using it and playing around with it. It would be, I think, good for me if I have some more guidance on advanced algorithms. Once I am into the app and playing around with it, because at that point of time I was very I I was very blank as to how should I go about progressing from here?",
+          "role": "basis",
+          "start_char": 20055,
+          "end_char": 20440
+        },
+        {
+          "source_id": "DOC019:T024",
+          "quote": "Then there are some secondary goals to this one is becoming more financially literate in the process, trying to understand how markets work trying to understand new algorithms that can be used to gardener profits",
+          "role": "context",
+          "start_char": 12572,
+          "end_char": 12784
+        }
+      ]
+    },
+    {
+      "relation_id": "R027",
+      "source_id": "G046",
+      "target_id": "G030",
+      "type": "contribution",
+      "status": "proposed",
+      "rationale": "自行研究用来理解其他交易者及公司的算法。它能否覆盖受访者提到的可能获益算法的学习需要仍待确认。",
+      "conditions": [
+        "缺少进阶课程且能从外部取得相关内容时。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T044",
+          "quote": "I had to do a lot of research at the point of time to understand different algorithms that companies use. And what do like active traders to and stuff like that.",
+          "role": "basis",
+          "start_char": 20444,
+          "end_char": 20605
+        },
+        {
+          "source_id": "DOC019:T024",
+          "quote": "Then there are some secondary goals to this one is becoming more financially literate in the process, trying to understand how markets work trying to understand new algorithms that can be used to gardener profits",
+          "role": "context",
+          "start_char": 12572,
+          "end_char": 12784
+        }
+      ]
+    },
+    {
+      "relation_id": "R028",
+      "source_id": "G002",
+      "target_id": "G004",
+      "type": "precedes",
+      "status": "supported",
+      "rationale": "受访者先通过所述券商学院了解股票相关内容，随后用同一券商平台开始股票交易。",
+      "conditions": [
+        "受访者选择该券商平台的历史入门情境。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T012",
+          "quote": "since I was using 0 Dha's own learning platform to understand it I figured I should use Ruda's own platform to go into stock exchanges. and that is where I came across Stock Exchange per se.",
+          "role": "basis",
+          "start_char": 2544,
+          "end_char": 2734
+        }
+      ]
+    },
+    {
+      "relation_id": "R029",
+      "source_id": "G003",
+      "target_id": "G045",
+      "type": "precedes",
+      "status": "supported",
+      "rationale": "先借助基础材料开始尝试，在使用后才希望获取更进阶的算法指导。两阶段的顺序在陈述中明确。",
+      "conditions": [
+        "从所述学院支持的入门阶段进入进阶阶段。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T044",
+          "quote": "they had very basic algorithms to just get you started with the app. And so that you can just start using it and playing around with it.",
+          "role": "basis",
+          "start_char": 20055,
+          "end_char": 20191
+        },
+        {
+          "source_id": "DOC019:T044",
+          "quote": "they had very basic algorithms to just get you started with the app. And so that you can just start using it and playing around with it. It would be, I think, good for me if I have some more guidance on advanced algorithms. Once I am into the app and playing around with it, because at that point of time I was very I I was very blank as to how should I go about progressing from here?",
+          "role": "basis",
+          "start_char": 20055,
+          "end_char": 20440
+        }
+      ]
+    },
+    {
+      "relation_id": "R030",
+      "source_id": "G013",
+      "target_id": "G014",
+      "type": "precedes",
+      "status": "supported",
+      "rationale": "受访者先以小额试用了解交易，约一个月后开始较正式、以长期投资为主的交易。",
+      "conditions": [
+        "受访者在印度初用股票应用到较正式投资的个人时间线。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T020",
+          "role": "basis",
+          "quote": "I did that for about a month, and then after that, I started seriously trading and when I say trading, I mean long term investments, mostly not intraday trading",
+          "start_char": 7684,
+          "end_char": 7844
+        }
+      ]
+    },
+    {
+      "relation_id": "R031",
+      "source_id": "G010",
+      "target_id": "G032",
+      "type": "precedes",
+      "status": "supported",
+      "rationale": "受访者先讲首次接入银行账户，接着说完成接入后希望能容易地进行交易。",
+      "conditions": [
+        "按受访者描述的理想交易流程。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T028",
+          "quote": "an ideal experience generally involves having a seamless integration with the bank account initially, because I think in my experience, that has been the deciding factor of using or not using an app because some of them have very easy processes to integrate your bank account into their application, in which you can just in which they just verify whether, you. What you're saying is correct, and they integrate the account with your bank account, and you are able to make exchanges.",
+          "role": "basis",
+          "start_char": 13194,
+          "end_char": 13677
+        },
+        {
+          "source_id": "DOC019:T028",
+          "quote": "And then if once you are able to do that I think I am. Now you're if you are able to make trades easily. When I say trades easily, it means that I'm able to understand how the how a particular stock is moving at that point of time, and I'm able to make a trade instantly, or I'm able to set up rules of for trading.",
+          "role": "basis",
+          "start_char": 13678,
+          "end_char": 13993
+        }
+      ]
+    },
+    {
+      "relation_id": "R032",
+      "source_id": "G017",
+      "target_id": "G018",
+      "type": "precedes",
+      "status": "supported",
+      "rationale": "每天跟踪个股表现发生在基于这些信息作股票投资调整决定之前。",
+      "conditions": [
+        "在受访者跟踪个股后做本期定期调整时。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T020",
+          "quote": "I used to keep a track of which particular stocks are performing well, which which of them are not performing good. And then based on that, I used to take decisions on a monthly basis, or like a fortnightly basis to realign. Where do I want to invest.",
+          "role": "basis",
+          "start_char": 7958,
+          "end_char": 8209
+        }
+      ]
+    },
+    {
+      "relation_id": "R033",
+      "source_id": "G023",
+      "target_id": "G024",
+      "type": "precedes",
+      "status": "supported",
+      "rationale": "先回查小盘股近三个月表现，才结合看好程度与风险判断是否继续持有。",
+      "conditions": [
+        "评价同一小盘股的所述情形。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T022",
+          "quote": "If it, if it is a small cap stock, and in the past 3 months. If they have not performed well, even if they have gone a bit down, I would still be fine with it, because I am taking a risk here, and if I have a positive outlook for this particular stock",
+          "role": "basis",
+          "start_char": 10712,
+          "end_char": 10963
+        },
+        {
+          "source_id": "DOC019:T022",
+          "role": "basis",
+          "quote": "I would keep a bet on it.",
+          "start_char": 11142,
+          "end_char": 11167
+        }
+      ]
+    },
+    {
+      "relation_id": "R034",
+      "source_id": "G023",
+      "target_id": "G025",
+      "type": "precedes",
+      "status": "supported",
+      "rationale": "先回查同一大盘股近六个月表现，再倾向根据结果退出。",
+      "conditions": [
+        "评价同一大盘股近期表现欠佳时。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T022",
+          "quote": "I would keep a bet on it. but for a large cap stock, if I try to see like how they have done it. and if they have not really performed well in the past 6 months.",
+          "role": "basis",
+          "start_char": 11142,
+          "end_char": 11303
+        },
+        {
+          "source_id": "DOC019:T022",
+          "quote": "So it at this point of time I would be inclined to get my stocks out of here.",
+          "role": "basis",
+          "start_char": 11555,
+          "end_char": 11632
+        }
+      ]
+    },
+    {
+      "relation_id": "R035",
+      "source_id": "G038",
+      "target_id": "G039",
+      "type": "precedes",
+      "status": "supported",
+      "rationale": "针对同一只股票，先添加进自选列表，才会成为打开自选列表能查看的股票。没有要求每次打开均添加新股。",
+      "conditions": [
+        "适用于同一个自选项。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T032",
+          "quote": "it shows me a dashboard in which I can like view whatever stocks that I have put in my watch list. Bo watches is basically a set of stocks that you are watching that you are interested in. and you you may decide something on that.",
+          "role": "basis",
+          "start_char": 15915,
+          "end_char": 16145
+        }
+      ]
+    },
+    {
+      "relation_id": "R036",
+      "source_id": "G041",
+      "target_id": "G040",
+      "type": "precedes",
+      "status": "supported",
+      "rationale": "仅针对同一笔订单，先提交订单，随后该笔订单可成为已提交的查询对象。典型会话中也可查看以前的订单后再新下单。",
+      "conditions": [
+        "适用于查询本次新提交的同一笔订单。"
+      ],
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC019:T032",
+          "quote": "I can look at the orders that I have placed.",
+          "role": "basis",
+          "start_char": 16359,
+          "end_char": 16403
+        },
+        {
+          "source_id": "DOC019:T032",
+          "quote": "I can make some new orders if I want to.",
+          "role": "basis",
+          "start_char": 16404,
+          "end_char": 16444
+        }
+      ]
+    }
+  ],
+  "reassessments": [],
+  "relation_review": {
+    "status": "checked_relations_found",
+    "checked_scope": [
+      "specialization",
+      "operationalization",
+      "contribution",
+      "precedes"
+    ],
+    "reason": "按同一问答和跨轮指代核对入门与进阶、地区及银行接入、股票投资决策、新闻来源、子任务与语音方式。具体化限于同一结果维度，途径按各自适用条件处理，信息与判断分开。先后按入门阶段、接入先决条件及同一股票或订单对象判定。保留直接证据、未确认范围和实际否定的方向。"
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "04fe8aed12713a9ed36baf32cdd32c517e33f46e517fd15c46ab2bf0e74623b4",
+    "judgments_sha256": "3ecafe470391ff9205f81ec0c3e2414ca63ca1e7c6abc2dcc64ceb8447d6b834"
+  },
+  "groups": [
+    {
+      "group_id": "GR1",
+      "parent_id": "G010",
+      "child_ids": [
+        "G003",
+        "G004",
+        "G005"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "若观众能文本检索、可视化浏览且播放不卡顿，在内容已在库的前提下可较快获得所需信息；但组内没有'能够播放视频'这一可独立满足的目标，G005 只保证流式质量，且异常情境（内容不在库、已知直链）下不成立，因此不能声称共同充分实现父目标，保持 proposed/partial。",
+      "assumptions": [
+        "所需内容已在平台目录中且可播放",
+        "观众通常需要先发现内容才能获取信息",
+        "检索、浏览与播放三项目标互不排斥"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T016",
+          "quote": "I want to gain information. So I don't wanna read a book. I want to have a quick search",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC013:T014",
+          "quote": "some simple obstacles might be not finding what I'm looking for. even if it hypothetically should exist",
+          "role": "basis"
+        }
+      ],
+      "relation_ids": [
+        "R1"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "观众只记得主题而不知片名：先用文本检索或可视化浏览定位内容，再在连续缓冲的播放中获得所需信息。",
+          "outcome": "supports",
+          "rationale": "三种能力覆盖'发现—观看'的常见路径，正常情境下父目标可达成。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "所需内容不在平台目录内，或观众已持有直链无需检索/浏览。",
+          "outcome": "counterexample",
+          "rationale": "该组无法覆盖这两种情境，说明它并非在所有适用条件下充分；且缺少'能够播放'目标，播放环节只有质量约束，故不能标为 complete。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "model",
+      "target_id": "DOC013-goal-model",
+      "message": "联系阶段逐项检查后，以下组合未找到可支撑的联系原句，故不建边：① G004 可视化浏览与 G003 文本检索是并列的发现方式，原文未分主次或手段-目的；② G005 流畅播放与 G010 快速获取信息分处 T014/T016，无一句把前者作为后者手段；③ G007 描述/字幕与 G003 检索之间未说明检索会用到这些元数据；④ G014/G015 与 G010 只有主题相近；⑤ G016 无广告与 G005 不冻结是两类不同中断；⑥ G007/G008 编辑与 G006 上传之间只说明编辑在上传后可选，未说明帮助关系；⑦ G013 的 24 小时等待是 G006 直播方式的附加条件，已在目标条件中保留而不另建联系。上述均为'已检查但无依据'，不表示这些目标互不相关。"
+    },
+    {
+      "target_type": "group",
+      "target_id": "GR1",
+      "message": "GR1 缺'能够播放视频'的子目标，且异常情境（内容不在库/已知直链）显示不充分；是否应改为更窄的'帮助观众找到内容'父目标，或补充播放能力目标后重评？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G016",
+      "message": "premium 的套餐结构（个人月/年付、家庭 5 人、学生 1 个月试用）未纳入目标，仅作为被排除的参考服务细节；若这些组合是本平台要求，应回提取拆为目标。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G019",
+      "message": "字幕准确性没有阈值与语言范围，目标只保留'尤其对非英语母语者准确'；是否需明确可接受准确率或语言清单？"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G003",
+      "target_id": "G010",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "观众需要先检索到内容才能获得信息"
+      ],
+      "rationale": "T016 把 'quick search' 直接作为获取信息的手段（'I want to have a quick search. Give me some information'），检索目标服务于快速获取信息这一目的，方向为方式→目的。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T016",
+          "quote": "I want to gain information. So I don't wanna read a book. I want to have a quick search",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G009",
+      "target_id": "G003",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "检索条件的模糊程度不改变内容是否在库"
+      ],
+      "rationale": "T014 把'用模糊条件检索仍要有意义结果'与检索能力写在同一句；有意义的模糊检索提高检索目标的可达成度，但不是其充分条件，故用 contribution。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T014",
+          "quote": "I want to be able to search, using vague criteria, but that should still get me meaningful results",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G011",
+      "target_id": "G006",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "格式不兼容或长度限制会导致上传失败或复杂化"
+      ],
+      "rationale": "T018 把格式兼容与长度要求列为上传既有视频时的技术麻烦；消除这两类阻碍有助于'上传视频'目标，但不等于创建内容的全部条件。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T018",
+          "quote": "there might be some technical complications there of making sure their formats are compatible with the system, making sure there's no length requirements",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R4",
+      "source_id": "G002",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [],
+      "assumptions": [
+        "被禁止分享的内容正是部分观众不应看到的内容"
+      ],
+      "rationale": "T006 以 'from the other side' 并列两侧限制：禁止 streamer 分享可减少不当内容进入平台，从而有助于观众看不到；但原文未把前者说成后者的手段，故标 proposed。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T006",
+          "quote": "so we'll have to make sure that a some viewers can't see certain things, and from the other side there's some sorts of content that streamers should not be allowed to share with anybody",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R5",
+      "source_id": "G018",
+      "target_id": "G017",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "控件在播放时自动隐藏"
+      ],
+      "rationale": "T040 指出控件令人困惑且在播放时消失，用户须自行发现鼠标位置；控件难以发现会削弱播放控制目标的实际可用性，故可发现性有助于该目标。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T040",
+          "quote": "They actually disappear when the video is playing. So someone would need to realize they need to move their mouse down to the bottom to find the buttons",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

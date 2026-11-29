@@ -1,0 +1,1012 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "46631fec863bac2a3e161251428fde83772b7126c7c3576fa70f750e92fe7472",
+    "judgments_sha256": "c71b123fa77a7f14255038654b0152d27a13db3044b288c7fad04b31d0536bc0"
+  },
+  "groups": [],
+  "questions": [],
+  "relations": [
+    {
+      "relation_id": "R01",
+      "source_id": "C072",
+      "target_id": "C069",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "仅在有地面接续段、或需判断是否要订酒店的行程中生效"
+      ],
+      "assumptions": [
+        "C069 的适用范围大于 C072，后者不覆盖 C069 的全部内容"
+      ],
+      "rationale": "T119 把「与地面交通班次对得上」作为说明「好行程」的一种具体方式提出（'a way to do it would be to say that ...'），属同一情境下的一般目标的具体化。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T119",
+          "quote": "is it matching up with the schedules of the other modes of transport I'm planning to",
+          "role": "basis",
+          "start_char": 42557,
+          "end_char": 42641
+        }
+      ]
+    },
+    {
+      "relation_id": "R02",
+      "source_id": "C073",
+      "target_id": "C069",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "仅在此行有会面安排时生效"
+      ],
+      "assumptions": [
+        "该问句为受访者自述的分解项，非访问者提示"
+      ],
+      "rationale": "T119 在同一段中把「与会面对象日程对得上」列为好行程的判断项，属具体化。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T119",
+          "quote": "Is it matching up with the schedules of the person who, if I'm going to meet somebody, and that's it. Is it matching up with their schedules.",
+          "role": "basis",
+          "start_char": 42643,
+          "end_char": 42784
+        }
+      ]
+    },
+    {
+      "relation_id": "R03",
+      "source_id": "C074",
+      "target_id": "C069",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "偏好强度不因具体化而升级为硬性要求"
+      ],
+      "rationale": "T119 把「起飞时段是否合适」列为好行程的判断项；强度为偏好（可接受红眼但不首选），故为具体化而非充分条件。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T119",
+          "quote": "Is it a good time of the day to fly?",
+          "role": "basis",
+          "start_char": 42785,
+          "end_char": 42821
+        }
+      ]
+    },
+    {
+      "relation_id": "R04",
+      "source_id": "C075",
+      "target_id": "C069",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "仅在有经停的行程中生效"
+      ],
+      "assumptions": [
+        "经停维度属于 C069 所涉行程质量的一部分"
+      ],
+      "rationale": "访问者问行程是否含经停次数后，T123 以 MCT 倍数为答，属「好行程」在经停维度上的具体判断标准。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T123",
+          "quote": "I generally tend to at least go for 1.5 x or 2 x of that for a stopover",
+          "role": "basis",
+          "start_char": 43868,
+          "end_char": 43939
+        }
+      ]
+    },
+    {
+      "relation_id": "R05",
+      "source_id": "C076",
+      "target_id": "C069",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "仅当经停涉及签证要求时生效"
+      ],
+      "assumptions": [
+        "C076 本身为 inferred，其具体化方向按同段语境判断"
+      ],
+      "rationale": "T123 在同一段中把签证问题列为经停维度上唯一在意的约束，属好行程的具体化。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T123",
+          "quote": "Unless I have visa issues, I generally don't care very much about it",
+          "role": "basis",
+          "start_char": 43159,
+          "end_char": 43227
+        }
+      ]
+    },
+    {
+      "relation_id": "R06",
+      "source_id": "C077",
+      "target_id": "C069",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "仅在有中转、且该机场有可用候机室时生效"
+      ],
+      "assumptions": [
+        "候机室是否开放为判断因素之一，非否决条件"
+      ],
+      "rationale": "T123 把「中转时段候机室是否开放」列为判断因素之一，属好行程在经停维度的具体化。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T123",
+          "quote": "will the lounge at that airport be open at that point of time?",
+          "role": "basis",
+          "start_char": 43998,
+          "end_char": 44060
+        }
+      ]
+    },
+    {
+      "relation_id": "R07",
+      "source_id": "C016",
+      "target_id": "C069",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "仅在有中转或跨城接续的行程中生效"
+      ],
+      "assumptions": [],
+      "rationale": "T031 把「让行程各环节衔接、不在中转城市长时间空等」作为规划行程时的具体要求，属好行程的具体化。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T031",
+          "quote": "I try to plan out my travel, such that things fall into place",
+          "role": "basis",
+          "start_char": 8957,
+          "end_char": 9018
+        }
+      ]
+    },
+    {
+      "relation_id": "R08",
+      "source_id": "C037",
+      "target_id": "C069",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "主要在国际航线、候选极多时生效"
+      ],
+      "assumptions": [
+        "该时长量级为口语举例，不是精确阈值"
+      ],
+      "rationale": "T073 以「不愿接受 40、50、60 小时空中时长」解释国际航线改用 best 分区的理由，属好行程在时长维度上的具体化。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T073",
+          "quote": "filled with a lot of stuff that's like 40, 50, 60",
+          "role": "basis",
+          "start_char": 23611,
+          "end_char": 23660
+        }
+      ]
+    },
+    {
+      "relation_id": "R09",
+      "source_id": "C040",
+      "target_id": "C071",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "限于同一行程的提供商列表页"
+      ],
+      "assumptions": [
+        "C071 为三次目标陈述中的一项，C040 为其实践形态"
+      ],
+      "rationale": "C071 是比较不同预订网站并选组合最优者；T077 描述的是同一行程下逐个比较各提供商最终费用与折扣的具体做法，范围更窄，属具体化。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T077",
+          "quote": "you can compare discounts on different providers. The final costs on different providers.",
+          "role": "basis",
+          "start_char": 26401,
+          "end_char": 26490
+        }
+      ]
+    },
+    {
+      "relation_id": "R10",
+      "source_id": "C006",
+      "target_id": "C005",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "仅在本人手上有剩余积分或礼券时生效"
+      ],
+      "assumptions": [],
+      "rationale": "T017 在同一句里把「用剩余积分/礼券帮朋友订得更便宜」作为替他人订票的一种情形，属具体化。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T017",
+          "quote": "plans for my parents, my sister, my girlfriend. I book their flights.",
+          "role": "basis",
+          "start_char": 3402,
+          "end_char": 3471
+        }
+      ]
+    },
+    {
+      "relation_id": "R11",
+      "source_id": "C057",
+      "target_id": "C085",
+      "type": "proposed",
+      "status": "proposed",
+      "conditions": [
+        "限于需要跨机场/跨日期组合检索的国际行程"
+      ],
+      "assumptions": [
+        "C085 为 inferred，其一般性来自 T137 的缺失陈述；C057 的宽度来自 T099"
+      ],
+      "rationale": "C057 把「一次给出参数即得最优」具体化为 20 个出发机场 × 5–6 个到达机场 × 7 天区间 × 2 种舱位的矩阵检索；原文未把两者并置，是否构成具体化需人工确认。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T099",
+          "quote": "I'd like to search for all possible airports",
+          "role": "basis",
+          "start_char": 35633,
+          "end_char": 35677
+        }
+      ]
+    },
+    {
+      "relation_id": "R12",
+      "source_id": "C025",
+      "target_id": "C086",
+      "type": "proposed",
+      "status": "proposed",
+      "conditions": [
+        "限于检索阶段的信息获取，不涉及出票"
+      ],
+      "assumptions": [
+        "把现有能力描述视作愿望的部分实现，属分析性判断"
+      ],
+      "rationale": "C025 是现有聚合器「把多家预订网站结果汇到同一界面」的能力描述，C086 是「在一处取得全部所需信息」的愿望；两者范围不同（后者还含中转时长、当地时间等细节），是否构成具体化待确认。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T043",
+          "quote": "it aggregates the results from all of these and gives you the results in a convenient interface.",
+          "role": "basis",
+          "start_char": 13225,
+          "end_char": 13321
+        }
+      ]
+    },
+    {
+      "relation_id": "R13",
+      "source_id": "C003",
+      "target_id": "C070",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "限于可提前规划的行程；临期行程不适用"
+      ],
+      "assumptions": [
+        "提前预订是手段之一，不保证一定拿到好价"
+      ],
+      "rationale": "T015 明确以「提前 1 至 1.5 个月」为换取更好价格的手段（'just to get like a better price at a better deal'）。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T015",
+          "quote": "just to get like a better price at a better deal",
+          "role": "basis",
+          "start_char": 2966,
+          "end_char": 3014
+        }
+      ]
+    },
+    {
+      "relation_id": "R14",
+      "source_id": "C010",
+      "target_id": "C070",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "限于现金票检索"
+      ],
+      "assumptions": [],
+      "rationale": "T025 自述跨数十个网站核查的目的即「确保拿到可能最优价」，属以核查方式服务价格目标。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T025",
+          "quote": "I check like dozens of different websites to just make sure I'm having the best deal possible.",
+          "role": "basis",
+          "start_char": 6285,
+          "end_char": 6379
+        }
+      ]
+    },
+    {
+      "relation_id": "R15",
+      "source_id": "C028",
+      "target_id": "C029",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "检索现金票时；积分票必须登录，不适用"
+      ],
+      "assumptions": [
+        "受访者对平台抬价机制的判断按自述采信，不作外部核实"
+      ],
+      "rationale": "T053 先述匿名做法，随后给出理由：被追踪或被高频检索可能被抬价；匿名是实现「避免被抬价」的方式。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T053",
+          "quote": "So I avoid logging in, and I try to keep myself as anonymized as possible.",
+          "role": "basis",
+          "start_char": 15206,
+          "end_char": 15280
+        },
+        {
+          "source_id": "DOC003:T053",
+          "quote": "they might increase the flight prices for you",
+          "role": "basis",
+          "start_char": 15417,
+          "end_char": 15462
+        }
+      ]
+    },
+    {
+      "relation_id": "R16",
+      "source_id": "C019",
+      "target_id": "C070",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "偶尔使用，非常规路径"
+      ],
+      "assumptions": [],
+      "rationale": "T031 说明绕开聚合器直连提供商是获取更好折扣的方式（'Sometimes you can get a better discount that way'），服务价格目标。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T031",
+          "quote": "Sometimes you can get a better discount that way.",
+          "role": "basis",
+          "start_char": 10097,
+          "end_char": 10146
+        }
+      ]
+    },
+    {
+      "relation_id": "R17",
+      "source_id": "C024",
+      "target_id": "C070",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "限于现金票；技巧来自个人经验与论坛，非平台功能"
+      ],
+      "assumptions": [
+        "「压过航司定价」按相对更便宜理解，非保证低于航司任何报价"
+      ],
+      "rationale": "T033 自述把论坛学到的购票技巧用于检索，'that's how you sort of get ahead of the airlines'，即以技巧压低成交价。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T033",
+          "quote": "that's that's how you sort of get ahead of the airlines",
+          "role": "basis",
+          "start_char": 11386,
+          "end_char": 11441
+        }
+      ]
+    },
+    {
+      "relation_id": "R18",
+      "source_id": "C040",
+      "target_id": "C070",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "限于已在结果页选定行程之后"
+      ],
+      "assumptions": [],
+      "rationale": "T103 说明比较各预订选项的作用是「为该行程找到最好价格」，有帮助但不保证全局最优。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T103",
+          "quote": "they allow me to find the best price for that itinerary. comparing all of the different booking options",
+          "role": "basis",
+          "start_char": 38329,
+          "end_char": 38432
+        }
+      ]
+    },
+    {
+      "relation_id": "R19",
+      "source_id": "C009",
+      "target_id": "C070",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "检索分散在数天至数周时；当天完成的临期订票不适用"
+      ],
+      "assumptions": [],
+      "rationale": "T025 以固定间隔回查来确认「是否拿到好价」，属对价格目标的辅助，而非获取价格的手段本身。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T025",
+          "quote": "So I keep on checking at regular intervals, just to make sure. Hey, am I getting a good deal?",
+          "role": "basis",
+          "start_char": 6191,
+          "end_char": 6284
+        }
+      ]
+    },
+    {
+      "relation_id": "R20",
+      "source_id": "C068",
+      "target_id": "C070",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "主要在陌生市场；熟悉市场后不再需要"
+      ],
+      "assumptions": [
+        "该比较目前发生在 Google Flights，非检索平台内置"
+      ],
+      "rationale": "T109 说明借助中位价判断偏高偏低，用来决定价格是否可接受，帮助达成价格目标但不决定成交价。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T109",
+          "quote": "it tells me if the price is above, below, or lower than the Median",
+          "role": "basis",
+          "start_char": 41025,
+          "end_char": 41091
+        }
+      ]
+    },
+    {
+      "relation_id": "R21",
+      "source_id": "C048",
+      "target_id": "C070",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "仅在愿意等待、且行程时间允许时"
+      ],
+      "assumptions": [
+        "该经历仅出现一次，频次不作推断"
+      ],
+      "rationale": "T087 以跌价提醒促成下单，属帮助拿到较低价格的方式，但不保证价格会跌。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T087",
+          "quote": "if any one of them goes down in price. I I book it",
+          "role": "basis",
+          "start_char": 31692,
+          "end_char": 31742
+        }
+      ]
+    },
+    {
+      "relation_id": "R22",
+      "source_id": "C062",
+      "target_id": "C070",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "条件语气：仅在对自己有利时选择该聚合器"
+      ],
+      "assumptions": [
+        "C062 为 inferred，贡献方向按同段语境判断"
+      ],
+      "rationale": "T103 把聚合器自有优惠券与交易保护列为选择理由，优惠券可降低实际支出，属帮助关系。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T103",
+          "quote": "they also provide a certain level of protection, and they also provide their own set of coupons",
+          "role": "basis",
+          "start_char": 38445,
+          "end_char": 38540
+        }
+      ]
+    },
+    {
+      "relation_id": "R23",
+      "source_id": "C064",
+      "target_id": "C070",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "触发条件为结果不理想或价格偏高"
+      ],
+      "assumptions": [],
+      "rationale": "T105 说明在默认平台「拿不到最好结果」时改用其它聚合器，切换帮助改善结果，但不保证拿到最优价。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T105",
+          "quote": "That's when I go to Google flights, or to kayak",
+          "role": "basis",
+          "start_char": 39392,
+          "end_char": 39439
+        }
+      ]
+    },
+    {
+      "relation_id": "R24",
+      "source_id": "C029",
+      "target_id": "C070",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "限匿名检索情境"
+      ],
+      "assumptions": [
+        "抬价机制为受访者判断，未核实"
+      ],
+      "rationale": "避免被判定为高频检索而遭抬价，有助于维持可接受价格，但不等于主动获取低价。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T053",
+          "quote": "they might increase the flight prices for you",
+          "role": "basis",
+          "start_char": 15417,
+          "end_char": 15462
+        }
+      ]
+    },
+    {
+      "relation_id": "R25",
+      "source_id": "C085",
+      "target_id": "C054",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "C085 为 inferred；帮助方向按 T137 同段并列陈述判断"
+      ],
+      "rationale": "T137 把「没有一键平台」与「必须投入大量时间找理想选项」并列陈述，一次给出参数即得最优可直接减少研究耗时。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T137",
+          "quote": "There's no one click platform where I can just give it all of my parameters, and it will find the best option for me.",
+          "role": "basis",
+          "start_char": 49695,
+          "end_char": 49812
+        }
+      ]
+    },
+    {
+      "relation_id": "R26",
+      "source_id": "C086",
+      "target_id": "C054",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "C086 为 inferred"
+      ],
+      "rationale": "T137 把需访问 10–12 个站点列为障碍，集中获取信息可减少跨站耗时，属帮助关系。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T137",
+          "quote": "I end up having to visit at least 10 to 12 different sites",
+          "role": "basis",
+          "start_char": 49940,
+          "end_char": 49998
+        }
+      ]
+    },
+    {
+      "relation_id": "R27",
+      "source_id": "C057",
+      "target_id": "C054",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "限于需要组合式检索的行程"
+      ],
+      "assumptions": [],
+      "rationale": "T095 说明希望同时发起数百次检索，正因为逐次检索极其耗时；批量检索帮助缩短研究时间。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T095",
+          "quote": "it ends up being a very time intensive thing",
+          "role": "basis",
+          "start_char": 34657,
+          "end_char": 34701
+        }
+      ]
+    },
+    {
+      "relation_id": "R28",
+      "source_id": "C057",
+      "target_id": "C070",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "限于可用矩阵检索的聚合器"
+      ],
+      "assumptions": [],
+      "rationale": "T101 说明矩阵式结果可看到整批组合中的最便宜项，批量检索因此有助于拿到较低价格，但不保证全局最优。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T101",
+          "quote": "It makes like a whole matrix for you, where you can see the cheapest option among the entire matrix.",
+          "role": "basis",
+          "start_char": 37303,
+          "end_char": 37403
+        }
+      ]
+    },
+    {
+      "relation_id": "R29",
+      "source_id": "C027",
+      "target_id": "C023",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "限于经聚合器跳转到伙伴网站的路径；直连提供商时无此预填"
+      ],
+      "assumptions": [],
+      "rationale": "T047 说明跳转到已预填行程的预订页后，只剩确认信息与付款，属对完成支付的帮助。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T047",
+          "quote": "So it's just like a confirmation of details and making the final payment.",
+          "role": "basis",
+          "start_char": 14569,
+          "end_char": 14642
+        }
+      ]
+    },
+    {
+      "relation_id": "R30",
+      "source_id": "C086",
+      "target_id": "C087",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "该帮助关系为分析性判断，原文未直接把两者并列"
+      ],
+      "rationale": "T147 把数十次检索的负担归因于心理负担与时间双重成本，减少跨站切换可降低操作与心智负担。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T147",
+          "quote": "the mental load makes you take more time",
+          "role": "basis",
+          "start_char": 52421,
+          "end_char": 52461
+        }
+      ]
+    },
+    {
+      "relation_id": "R31",
+      "source_id": "C020",
+      "target_id": "C023",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "限于同一预订流程内"
+      ],
+      "assumptions": [
+        "前后顺序来自同一轮的连续叙述"
+      ],
+      "rationale": "T031 的叙述顺序为先核对航站楼与物流信息、再填写信息并付款；只记录先后，不表示核对必然导致支付成功。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T031",
+          "quote": "I'll just make sure all the terminal, all the logistics. Information is correct.",
+          "role": "basis",
+          "start_char": 9933,
+          "end_char": 10013
+        }
+      ]
+    },
+    {
+      "relation_id": "R32",
+      "source_id": "C057",
+      "target_id": "C014",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "限于两段式检索流程"
+      ],
+      "assumptions": [
+        "C057 为期望能力、C014 为现行做法，顺序按同一叙述判断"
+      ],
+      "rationale": "T031 描述先以宽范围（国家/地区对、邻近机场、候选日期）扫，再对中意城市对或日期细化；属过程先后。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T031",
+          "quote": "if I'm finding something that I'm liking, I might search for that in more detail",
+          "role": "basis",
+          "start_char": 8421,
+          "end_char": 8501
+        }
+      ]
+    },
+    {
+      "relation_id": "R33",
+      "source_id": "C048",
+      "target_id": "C023",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "仅在等待跌价后下单的情境"
+      ],
+      "assumptions": [
+        "该流程仅出现一次"
+      ],
+      "rationale": "T087 描述设提醒、等跌价、再下单的先后；仅记录顺序，不表示提醒必然带来低价或成功支付。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T087",
+          "quote": "I needed a reminder on a few different routes",
+          "role": "basis",
+          "start_char": 31622,
+          "end_char": 31667
+        }
+      ]
+    },
+    {
+      "relation_id": "R34",
+      "source_id": "C028",
+      "target_id": "C049",
+      "type": "contribution",
+      "status": "rejected",
+      "conditions": [
+        "不适用（已否定）"
+      ],
+      "assumptions": [
+        "同一取向的两个表现不自动成为联系"
+      ],
+      "rationale": "考虑过「匿名检索有助于不把数据交给额外平台」，但两者是同一隐私取向的行为面与边界面，原文未表达一方帮助另一方实现；判为不构成帮助关系。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T089",
+          "quote": "I generally don't want my data to be shared",
+          "role": "basis",
+          "start_char": 32781,
+          "end_char": 32824
+        }
+      ]
+    },
+    {
+      "relation_id": "R35",
+      "source_id": "C009",
+      "target_id": "C048",
+      "type": "contribution",
+      "status": "rejected",
+      "conditions": [
+        "不适用（已否定）"
+      ],
+      "assumptions": [],
+      "rationale": "考虑过「价格提醒有助于人工回查」，但原文把提醒视作替代人工反复检索的手段（'better alert options'），两者是同目的的两种手段，不是一方帮助另一方。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T085",
+          "quote": "there could be better alert options to just let me know when flight prices drop down",
+          "role": "basis",
+          "start_char": 30134,
+          "end_char": 30218
+        }
+      ]
+    },
+    {
+      "relation_id": "R36",
+      "source_id": "C031",
+      "target_id": "C028",
+      "type": "operationalization",
+      "status": "rejected",
+      "conditions": [
+        "不适用（已否定）"
+      ],
+      "assumptions": [],
+      "rationale": "考虑过「积分票直连航司是实现匿名检索的方式」，但原文把积分票明说为必须登录的例外，方向相反，故否定。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T053",
+          "quote": "unless I'm booking with points because you just can't book flights with points without while still being anonymous",
+          "role": "basis",
+          "start_char": 15555,
+          "end_char": 15669
+        }
+      ]
+    },
+    {
+      "relation_id": "R37",
+      "source_id": "C078",
+      "target_id": "C077",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [
+        "仅在整合信息与原始出处一致、且覆盖用户卡片组合时"
+      ],
+      "assumptions": [
+        "C078 支持不足，任何依赖它的联系都不得标 supported"
+      ],
+      "rationale": "若候机室准入信息整合进检索平台，可能有助于判断中转时段候机室是否开放；但 C078 自身支持不足（同一轮内又有「以原始出处为准」的相反取向），贡献方向待确认。",
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T125",
+          "quote": "that would be integrated with skyscanner. That would be wonderful.",
+          "role": "basis",
+          "start_char": 45195,
+          "end_char": 45261
+        }
+      ]
+    }
+  ],
+  "reassessments": [],
+  "refinement_groups": [
+    {
+      "group_id": "G1",
+      "parent_id": "C069",
+      "child_ids": [
+        "C072",
+        "C073",
+        "C074",
+        "C016",
+        "C037",
+        "C075",
+        "C076",
+        "C077"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "受访者把「好行程」逐一分解为时刻衔接、等待时长、空中时长、经停约束等判断项（T119、T123），这些项在同一父目标下可作为一个 AND 候选组；但受访者本人明确说该标准高度情境化、给不出客观判据（T109、T119），且 T083 显示价格权衡可以否决时刻更合适的方案，故共同充分性未被原文支持，保留为待确认组。",
+      "assumptions": [
+        "把 T119/T123 的逐项自述视为对同一父目标的分解，而非各自独立的目标",
+        "各子目标均按当前已核验的支持判断（direct/inferred）成立"
+      ],
+      "evidence_ids": [],
+      "relation_ids": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "source",
+          "scenario": "受访者复述检索目标时，把好行程限定为「时刻合适 + 符合自身处境」，8 项判断项在其中同时被提到",
+          "outcome": "supports",
+          "rationale": "该复述说明这些判断项确实围绕同一父目标组织；但复述本身不是充分性声明。",
+          "evidence_ids": [
+            "E0004"
+          ]
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "分析假设：一次行程的 8 项条件全部满足，但价格差异远高于可接受范围（T083 描述的情形）",
+          "outcome": "counterexample",
+          "rationale": "T083 自述「价格差异过大时就负担不起」，说明时刻类条件共同满足仍可能被价格否决，故 8 项不足以共同充分实现好行程；该场景由原文权衡陈述构造，未在原文以完整案例出现。",
+          "evidence_ids": []
+        }
+      ],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T129",
+          "quote": "It should give me a good itinerary in terms of times, and it should match my situations.",
+          "role": "basis",
+          "start_char": 46866,
+          "end_char": 46954
+        }
+      ]
+    },
+    {
+      "group_id": "G2",
+      "parent_id": "C070",
+      "child_ids": [
+        "C003",
+        "C009",
+        "C010",
+        "C068",
+        "C029",
+        "C048",
+        "C064"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "受访者把拿到好价格的实践描述为「提前订 + 跨站核查 + 定期回查 + 基准比较 + 避免被抬价 + 提醒 + 换站」的一组做法，可作为价格目标的 AND 候选组；但 T085 明确说定价由航司控制、给不出准确规则、看不到改进空间，因此这些做法即使全部执行也不足以保证好价格，保留为待确认组。",
+      "assumptions": [
+        "这些做法被受访者当作实现价格目标的组合手段，而非彼此独立的偏好",
+        "「好价格」按受访者自述视为情境依赖，不设绝对阈值"
+      ],
+      "evidence_ids": [],
+      "relation_ids": [
+        "R13",
+        "R14",
+        "R19",
+        "R20",
+        "R21",
+        "R23",
+        "R24"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "分析假设：在受访者熟悉的国内航线上，按提前预订、跨 3–4 个聚合器核查、定期回查、与中位价比较、匿名检索、设置提醒、必要时换站的顺序执行",
+          "outcome": "supports",
+          "rationale": "按 T025/T031/T053/T109 的自述，这套做法确实能收敛到其可接受的价格区间；该场景为分析构造。",
+          "evidence_ids": []
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "分析假设：全部做法执行完毕，但航司在检索后大幅调价（T085、T087 描述的价格跳变）",
+          "outcome": "counterexample",
+          "rationale": "T085 自述「pricing is controlled by the airlines」「I don't see much scope for improvement here」，T087 记录一天内 6 倍涨幅，说明该组不足以共同充分实现价格目标。",
+          "evidence_ids": []
+        }
+      ],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T115",
+          "quote": "finding a good price that works for me",
+          "role": "basis",
+          "start_char": 41874,
+          "end_char": 41912
+        }
+      ]
+    },
+    {
+      "group_id": "G3",
+      "parent_id": "C054",
+      "child_ids": [
+        "C085",
+        "C086",
+        "C057"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "受访者把研究耗时归因于两个障碍：没有一键平台、信息分散在 10–12 个站点（T137），并要求一次发起数百次组合检索（T095/T099）。三者同时实现时研究时间应显著下降，可作为一个 AND 候选组；但 T151 说明省时诉求随忙碌程度变化，T081 显示结果到手后仍需逐项复核，故共同充分性未确立，保留为待确认组。",
+      "assumptions": [
+        "C085、C086 为 inferred，其表述来自 T137 的缺失陈述",
+        "把「缩短检索时间」理解为检索阶段耗时，不含后续人工复核与付款"
+      ],
+      "evidence_ids": [],
+      "relation_ids": [
+        "R25",
+        "R26",
+        "R27"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "source",
+          "scenario": "受访者描述理想形态：给出全部参数即返回最优选项，且不必在十余个站点之间来回",
+          "outcome": "supports",
+          "rationale": "T137 把两个障碍并列陈述，二者同时消除即指向耗时下降；但原文未给出耗时下降的量级。",
+          "evidence_ids": [
+            "E0067"
+          ]
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "分析假设：三项目标都已满足，但一次性返回 11,760 个组合仍需人工逐项复核（T081 描述的「重跑所有选项」）",
+          "outcome": "unknown",
+          "rationale": "复核环节未被该组覆盖，耗时是否下降取决于复核成本，原文无据可判，故记为 unknown 而非反例。",
+          "evidence_ids": []
+        }
+      ],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC003:T137",
+          "quote": "I end up having to visit at least 10 to 12 different sites",
+          "role": "basis",
+          "start_char": 49940,
+          "end_char": 49998
+        }
+      ]
+    }
+  ]
+}

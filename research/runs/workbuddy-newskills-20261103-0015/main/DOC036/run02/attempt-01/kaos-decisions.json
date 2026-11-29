@@ -1,0 +1,269 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "878fdd494985d10dcc5d91629528084eb0b7754b6a2d20bf86aea098d4711427",
+    "judgments_sha256": "de14b3a327d9ba171af6178c5ce407839280ad40c44c075ec75820ac451ef2f8"
+  },
+  "groups": [],
+  "questions": [
+    {
+      "target_type": "model",
+      "target_id": "DOC036-goal-model",
+      "message": "精化组检查：曾评估以 G016（按卖家号码付款）与 G017（在确认地址收货）共同满足取得所购商品的 AND 组；父目标在原文中只有流程叙述（T058），没有独立的目标表述，且恶意账号收钱不发货是明确反例（T014、T062），共同充分性不成立，故不建组。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC036-goal-model",
+      "message": "精化组检查：G002（知道要买什么时按品名搜索）与 G006（不知道要买什么时浏览卖家图集）是两种情境下的替代路径，任一单独即可找到候选商品，属 OR 而非 AND，故不建组。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC036-goal-model",
+      "message": "精化组检查：G010（在线状态仅好友可见）与 G011（帖子仅好友可见）没有显式父目标；把二者概括为个人状态仅对好友可见属分析者抽象，且私有账号能否限制在线状态原文无依据，故不建组。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC036-goal-model",
+      "message": "精化组检查：G015（看到标价）与 G003（联系卖家）只是 G016（付款）的前置条件，不能共同充分实现付款，属前提而非精化，故不建组。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC036-goal-model",
+      "message": "对以下相邻或同主题的目标对做了联系检查但未建边：G010 与 G011（同属隐私，无方向依据，且私有账号是否覆盖在线状态无依据）；G004 与 G001、G014（线上看款、线下购买，原文无目的-手段句）；G012 与购物目标（T030 属社交维系，采访者 T031 亦将其另列）；G013 与 G009（限制使用与匿名浏览并列陈述，无相互支持句）；G006 与 G014（浏览发生在已找到的卖家页内）。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G002",
+      "target_id": "G001",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "he knows which product he wants"
+      ],
+      "assumptions": [
+        "搜索结果中的卖家即候选礼物卖家"
+      ],
+      "rationale": "按品名搜索并限定地区，是找到对应礼物卖家账号的具体做法；原句把输入 cakes 与返回本地区蛋糕卖家直接连在一起。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC036:T012",
+          "quote": "So in my case, I would be like cakes. and it's really good, because what happens is, I don't know if this is a feature that is really integrated in the system is it will search for like cake vendors in the area you are in right.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G001",
+      "target_id": "G014",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "shopping for a dated occasion in a place he is staying in"
+      ],
+      "assumptions": [
+        "情人节买蛋糕属于在陌生地点找本地卖家的一个具体情境"
+      ],
+      "rationale": "G001 是特定场合、特定礼物对象的找卖家目标，属于 G014 所述新地点快速找本地卖家这一一般目标的具体情境。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC036:T010",
+          "quote": "So I use Instagram mainly to shop on days like Valentine's Day, for example.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC036:T056",
+          "quote": "when you go to a new place. You don't really know, like the vendors there, you don't know what they have to offer.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G001",
+      "target_id": "G003",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "先找到卖家账号并看到其联系方式，之后才向其发起联系；原句用 and then 明确了两步顺序。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC036:T010",
+          "quote": "I would go and see the the contact of the shop, and then I would use that now to reach out to them, either like to a landline or or, you know, using Whatsapp",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R4",
+      "source_id": "G003",
+      "target_id": "G016",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "price is agreed through WhatsApp or a call"
+      ],
+      "assumptions": [],
+      "rationale": "先通过联系问清价格，之后才索要付款号码并付款；T058 的叙述把询价放在付款之前。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC036:T058",
+          "quote": "once I find out, figure out the price of the product. I would go ahead to ask for the phone number I can use for the payment.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R5",
+      "source_id": "G015",
+      "target_id": "G016",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "prices are shown on the business page"
+      ],
+      "assumptions": [
+        "看到标价后仍按卖家提供的号码付款"
+      ],
+      "rationale": "页面标价可直接得到付款所需的价格信息，减少询价环节，有助于完成付款；但标价不保证付款本身。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC036:T058",
+          "quote": "They don't put the price of the products. They just show you what the products are.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC036:T058",
+          "quote": "I would go ahead to ask for the phone number I can use for the payment.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R6",
+      "source_id": "G008",
+      "target_id": "G016",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "gallery engagement data is visible"
+      ],
+      "assumptions": [
+        "互动模式能反映账号是否为恶意账号"
+      ],
+      "rationale": "在付款前判断账号可信度，能避免向恶意账号付款；受访者说这一判断让他省了钱，但不足以独自保证付款安全。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC036:T062",
+          "quote": "It just helps me to know which accounts are probably good and which ones are not good I should buy from, and I should not buy from.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC036:T062",
+          "quote": "And it saved me some money actually with, there was one account.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R7",
+      "source_id": "G005",
+      "target_id": "G016",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "the vendor accepts delivery before payment"
+      ],
+      "assumptions": [],
+      "rationale": "先交货后付款的规则约束付款顺序，降低付款后收不到货的损失；它帮助付款安全，但不构成付款本身。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC036:T014",
+          "quote": "You know you have to deliver before I pay you.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R8",
+      "source_id": "G009",
+      "target_id": "G014",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "the profile is visible without an account"
+      ],
+      "assumptions": [],
+      "rationale": "免登录即可查看卖家主页，才能在落地新地点时快速了解卖家；强制登录会把这一查看动作推迟到注册之后。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC036:T052",
+          "quote": "even if it's to view the profile of the vendor.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC036:T052",
+          "quote": "I could do things without needing to log in",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R9",
+      "source_id": "G007",
+      "target_id": "G014",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "the vendor was searched before"
+      ],
+      "assumptions": [],
+      "rationale": "复用以前用过的卖家，省去重新搜索，直接帮助在新地点快速找到可用卖家；但不保证这些卖家仍营业。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC036:T024",
+          "quote": "It's gonna save my search results right in a dropdown.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC036:T024",
+          "quote": "I can just pick one I used in the past.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R10",
+      "source_id": "G016",
+      "target_id": "G017",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "delivery address is confirmed after payment"
+      ],
+      "assumptions": [],
+      "rationale": "先完成付款并确认地址，之后才等待派送电话并取货；T058 用 then 与 wait 明确顺序。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC036:T058",
+          "quote": "I once I conduct that payment. I would confirm my address where the whatever I'm buying, you know, should be delivered to.",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

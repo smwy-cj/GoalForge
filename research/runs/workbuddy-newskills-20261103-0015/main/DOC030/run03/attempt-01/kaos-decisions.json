@@ -1,0 +1,361 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "87aa6ad0ce71a5b49bef958f22fb3634d12b5fca1746642db20da00a37b62cac",
+    "judgments_sha256": "7eb1885f72fa4aad9e800cb93bfae43708e02f2689d4ba652a96daafce9756d0"
+  },
+  "groups": [],
+  "questions": [
+    {
+      "target_type": "model",
+      "target_id": "DOC030-goal-model",
+      "message": "精化组候选 1：以 G003（面试准备）为父目标，子目标 G005（NeetCode 面试精选）+ G011（面试前每日练习）+ G019（面试自信）是否共同充分？已检查但判定不充分：原文没有任何“这些合起来就足以准备面试”的自述，且缺简历/投递/模拟面试等环节，异常场景（面试题型变化、岗位不匹配）无覆盖，故不建组。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC030-goal-model",
+      "message": "精化组候选 2：以 G002（编码技能）为父目标，子目标 G016（超时加练）+ G029（研读解答）+ G030（回访防遗忘）是否共同充分？已检查但判定不充分：T017 自述对不熟悉算法“cannot solve it”，说明三者不能保证技能覆盖；组合充分性无显式依据，保留为不建组。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC030-goal-model",
+      "message": "精化组候选 3：以 G020（周赛题读题迁移）为父目标、G021（不参赛）为子目标是否构成 AND 组？子目标只有一个且属执行条件，不满足“共同满足”的多子目标语义，改为贡献联系 R11。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G015",
+      "message": "中档题目标时长究竟是 20-40 分钟（T019，与难题同档）还是 20-30 分钟（T029）？请确认，当前按原话分别保存在 G015 与 G017。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G019",
+      "message": "T033 中“200 题→更有自信”的因果表述较弱，是否可把自信目标视为刷题数量的直接结果？当前仅建贡献联系 R10，未建精化。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC030-goal-model",
+      "message": "T027 的提交冷却与性能反馈不稳定只作为抱怨记录、未转成平台改进目标；是否需要把它们作为新的功能需求（会影响 G028/G029 的练习流程）？"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G003",
+      "target_id": "G001",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "准备面试是获得工作的途经之一，但非全部条件"
+      ],
+      "rationale": "受访者把练题目的归为求职，又把练题用途归为面试准备：面试准备是其实现求职的方式层目标。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC030:T009",
+          "quote": "Oh, so the main purpose is just to get a job.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC030:T001",
+          "quote": "I practice them mainly for the job interviews.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G004",
+      "target_id": "G003",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "选择 LeetCode 的理由是公司从中出题，这直接服务于“练面试会考的题”这一准备目的。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC030:T003",
+          "quote": "all the companies take questions or variations of the questions from the leetcode, and it's the primary reason I use leetcode",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G005",
+      "target_id": "G003",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "原句直说用 NeetCode 练“questions specific for job interviews”，是该准备目的的具体实现方式。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC030:T007",
+          "quote": "I used NeetCode to practice the questions specific for job interviews.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R4",
+      "source_id": "G006",
+      "target_id": "G002",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "题目属于尚未学过的算法"
+      ],
+      "assumptions": [],
+      "rationale": "以随机题发现未学算法并学习，能提升编码技能，但不保证系统性覆盖。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC030:T007",
+          "quote": "to to see if there's a new algorithm that I haven't learned. And I find it might be beneficial to learn it.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R5",
+      "source_id": "G007",
+      "target_id": "G029",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "LeetCode 的说明不足以理解"
+      ],
+      "assumptions": [],
+      "rationale": "更详细、带算法走查的解答有助于在解不出后理解解法，服务于研读解答这一目标。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC030:T003",
+          "quote": "I mainly use it to find find a like more explained solution because on the leetcode platform, like the solutions are told, and the descriptions are not really helpful",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R6",
+      "source_id": "G009",
+      "target_id": "G008",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "双方使用同一平台"
+      ],
+      "assumptions": [],
+      "rationale": "有了题号即可定位到同一道题，讨论同一题才可行；题号共享帮助讨论目标。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC030:T005",
+          "quote": "if we're using the same platform he can just send me the number, and I can look at the exact question.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R7",
+      "source_id": "G011",
+      "target_id": "G003",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "面试临近"
+      ],
+      "assumptions": [],
+      "rationale": "面试前每日练习使头脑更在状态、准备更充分，直接帮助面试准备目标。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC030:T015",
+          "quote": "I will practice daily if I know that an interview is coming is coming up",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC030:T015",
+          "quote": "Because after you practice right before the interview, your your brain is more functioning and you can prepare better",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R8",
+      "source_id": "G014",
+      "target_id": "G002",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "以少量易-中题维持手感、避免生疏，是对编码技能的维持性帮助。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC030:T013",
+          "quote": "just to keep my brain functioning, and just to not be so rusty",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R9",
+      "source_id": "G016",
+      "target_id": "G002",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "超出该类题的推荐用时"
+      ],
+      "assumptions": [],
+      "rationale": "对超时类别加练以“下次做得更好”，直接指向技能提升。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC030:T019",
+          "quote": "I will just try to practice more on this category of questions, so I can do better next time.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R10",
+      "source_id": "G018",
+      "target_id": "G019",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "数量积累带来的可见进步是自信的来源之一"
+      ],
+      "rationale": "看到已完成题量后“really gives me confidence”，该记录目标帮助面试自信目标。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC030:T033",
+          "quote": "I have, like 200 questions done like it really gives me confidence",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R11",
+      "source_id": "G021",
+      "target_id": "G020",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "只取周赛题、不进赛场，使其能在自选时间练周赛题，从而保留读题迁移练习。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC030:T037",
+          "quote": "So I just pick the questions from the contest. But I don't really join the contest.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R12",
+      "source_id": "G025",
+      "target_id": "G015",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "平台给出的推荐用时可作为每题目标时长的参照，帮助当前按难度分配的时长目标。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC030:T031",
+          "quote": "I want to see, like what the legal people think, that how much time it should be on solving like, for example, this type of question",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R13",
+      "source_id": "G010",
+      "target_id": "G027",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "在 NeetCode 的某一类别内"
+      ],
+      "assumptions": [],
+      "rationale": "“完成某类别全部题目”是按类别练习在具体里程碑情境下的形态，方向为具体→一般。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC030:T011",
+          "quote": "I basically just set a milestone that I want to finish all the array questions in this category in the neetcode",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R14",
+      "source_id": "G029",
+      "target_id": "G002",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "自己无法解出"
+      ],
+      "assumptions": [],
+      "rationale": "研读并理解解答、再自行重做，能提升编码技能；原文称解答“help me to get understanding”。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC030:T017",
+          "quote": "the solutions will typically help me to get understanding of how this question is supposed to be solved",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R15",
+      "source_id": "G030",
+      "target_id": "G002",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "隔时回访已做题目以防遗忘，维持并巩固编码技能。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC030:T017",
+          "quote": "it's also really important to go back to this question some other time to make sure that you don't forget.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R16",
+      "source_id": "G028",
+      "target_id": "G010",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "在同一类别题目列表内"
+      ],
+      "assumptions": [],
+      "rationale": "优先选无完成标记的题，才能逐步做完某类别全部题目；该选择帮助里程碑目标。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC030:T025",
+          "quote": "And then there is like a list of dynamic programming questions, and then I will select the one that doesn't have a check mark",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

@@ -1,0 +1,519 @@
+{
+  "schema_version": "extraction-ledger-1",
+  "document_id": "DOC025",
+  "input_binding": {
+    "source_input_sha256": "d19df5da122052e4a391fc0ba98cf2241ca9264aa94d03883660d67d22ccc21e",
+    "source_sha256": "60dd50ac11eedde508a572585eef2739e31ba01a2f48fdce984f23f1f9af7a85",
+    "windows_sha256": "4700eb844d9d3cc94f15fb8db8b44d66bb999dffcb3dad464eed2ad8cf8b7d98",
+    "candidates_sha256": "4ebd306309e45ab34590d80cbe612f36800d3f4c9c88547e90f3e69667bec389",
+    "extraction_sha256": "04a90a851a99307a87615ad28ef1ac8aba00765fe5b400dde80eff408036bd85"
+  },
+  "run": {
+    "strategy": "windowed",
+    "model": "deepseek-v4.1-flash",
+    "temperature": "unknown",
+    "budget": "1 initial pass + <=2 repair rounds",
+    "usage": "unknown",
+    "skill_revision": "a5952d426b1624a3fcb2ce2829e1ae1ceb15e19dc3309d9571f3bc6b465deb6f",
+    "prompt_revision": "task-prompt-v1",
+    "planned_passes": 1,
+    "stop_reason": "完成 13 个窗口的一轮初始提取与全篇校正，候选处置、联系与精化组判断均已编制；剩余缺口（G015 未说明解决方式、GR1/GR2 完整性不足）原文无法解决，保留为问题后停止。",
+    "passes": [
+      {
+        "pass_id": "P1",
+        "kind": "initial",
+        "context": "isolated",
+        "status": "completed",
+        "window_results": [
+          {
+            "window_id": "DOC025:W0001",
+            "status": "processed",
+            "reason": ""
+          },
+          {
+            "window_id": "DOC025:W0002",
+            "status": "processed",
+            "reason": ""
+          },
+          {
+            "window_id": "DOC025:W0003",
+            "status": "processed",
+            "reason": ""
+          },
+          {
+            "window_id": "DOC025:W0004",
+            "status": "processed",
+            "reason": ""
+          },
+          {
+            "window_id": "DOC025:W0005",
+            "status": "processed",
+            "reason": ""
+          },
+          {
+            "window_id": "DOC025:W0006",
+            "status": "processed",
+            "reason": ""
+          },
+          {
+            "window_id": "DOC025:W0007",
+            "status": "processed",
+            "reason": ""
+          },
+          {
+            "window_id": "DOC025:W0008",
+            "status": "processed",
+            "reason": ""
+          },
+          {
+            "window_id": "DOC025:W0009",
+            "status": "processed",
+            "reason": ""
+          },
+          {
+            "window_id": "DOC025:W0010",
+            "status": "processed",
+            "reason": ""
+          },
+          {
+            "window_id": "DOC025:W0011",
+            "status": "processed",
+            "reason": ""
+          },
+          {
+            "window_id": "DOC025:W0012",
+            "status": "processed",
+            "reason": ""
+          },
+          {
+            "window_id": "DOC025:W0013",
+            "status": "processed",
+            "reason": ""
+          }
+        ]
+      }
+    ]
+  },
+  "full_context_review": {
+    "status": "completed",
+    "reason": "回查全部 27 轮：核对 T003 中“usually want to”三选一在 G004/G011/G016 之间的分配与“still explore”让步；T005 搜索→选职位→Easy Apply→提交的步骤顺序与选定方式；T007 动态来源与点赞/评论条件；T011 已知联系人与群组推荐（依据 profile 与 connections）两问的范围；T013/T015 保存筛选、提醒开关、频率与通知类型的条件继承；T017 已保存职位与其他分类的差别；T019 第二人称功能描述（简历、open to work）的归属；T021 两处障碍（筛选粒度不足、连接请求被忽略）与其受阻目的；T023 使用时段仅作背景，未造目标。",
+    "source_ids": [
+      "DOC025:T000",
+      "DOC025:T001",
+      "DOC025:T002",
+      "DOC025:T003",
+      "DOC025:T004",
+      "DOC025:T005",
+      "DOC025:T006",
+      "DOC025:T007",
+      "DOC025:T008",
+      "DOC025:T009",
+      "DOC025:T010",
+      "DOC025:T011",
+      "DOC025:T012",
+      "DOC025:T013",
+      "DOC025:T014",
+      "DOC025:T015",
+      "DOC025:T016",
+      "DOC025:T017",
+      "DOC025:T018",
+      "DOC025:T019",
+      "DOC025:T020",
+      "DOC025:T021",
+      "DOC025:T022",
+      "DOC025:T023",
+      "DOC025:T024",
+      "DOC025:T025",
+      "DOC025:T026"
+    ]
+  },
+  "entries": [
+    {
+      "candidate_id": "C001",
+      "disposition": "keep",
+      "final_goal_ids": [
+        "G001"
+      ],
+      "reason": "让步句直接表达在行情不好时仍在多个招聘网站找机会，原意为上层探索目标。"
+    },
+    {
+      "candidate_id": "C002",
+      "disposition": "split",
+      "final_goal_ids": [
+        "G011",
+        "G016"
+      ],
+      "reason": "同一句列出两个可独立满足的结果：扩展职业人脉、跟进行业动态，分别成目标；平台限定 LinkedIn 由两句共同继承。"
+    },
+    {
+      "candidate_id": "C003",
+      "disposition": "merge",
+      "final_goal_ids": [
+        "G004"
+      ],
+      "reason": "“explore job opportunities there”与在应用内浏览职位/推荐同指 LinkedIn 内的机会浏览，合并保留原表述。"
+    },
+    {
+      "candidate_id": "C004",
+      "disposition": "split",
+      "final_goal_ids": [
+        "G011",
+        "G016",
+        "G004"
+      ],
+      "reason": "打开应用时通常想要的三件事分别对应建立新连接、看网络动态、浏览职位与推荐；三者为“或”关系，按独立结果拆分。"
+    },
+    {
+      "candidate_id": "C005",
+      "disposition": "keep",
+      "final_goal_ids": [
+        "G002"
+      ],
+      "reason": "关键词、地点与筛选构成同一次定向搜索的多个限定，保留为一个搜索目标。"
+    },
+    {
+      "candidate_id": "C006",
+      "disposition": "keep",
+      "final_goal_ids": [
+        "G003"
+      ],
+      "reason": "Easy Apply 与提交同属一次申请动作，效率收益与选定方式保留在目标内。"
+    },
+    {
+      "candidate_id": "C007",
+      "disposition": "merge",
+      "final_goal_ids": [
+        "G003"
+      ],
+      "reason": "回顾详情与应答提示是同一申请流程的步骤，非独立动作，并入 G003 的 context。"
+    },
+    {
+      "candidate_id": "C008",
+      "disposition": "keep",
+      "final_goal_ids": [
+        "G016"
+      ],
+      "reason": "最常使用功能为查看动态，来源清单保留在 statement 中。"
+    },
+    {
+      "candidate_id": "C009",
+      "disposition": "keep",
+      "final_goal_ids": [
+        "G017"
+      ],
+      "reason": "条件触发的点赞或评论为可独立满足的互动意图，保留“或”与 sometimes。"
+    },
+    {
+      "candidate_id": "C010",
+      "disposition": "keep",
+      "final_goal_ids": [
+        "G012"
+      ],
+      "reason": "对象限定为已认识的人并附个性化留言，构成一个连接请求目标。"
+    },
+    {
+      "candidate_id": "C011",
+      "disposition": "keep",
+      "final_goal_ids": [
+        "G013"
+      ],
+      "reason": "推荐依据与“活跃且相关”的加入判断同属一个加入群组目标的条件。"
+    },
+    {
+      "candidate_id": "C012",
+      "disposition": "split",
+      "final_goal_ids": [
+        "G016",
+        "G014"
+      ],
+      "reason": "加入群组后可看群组帖子（并入动态来源目标）与可在群内连接他人（独立结果），分别承接。"
+    },
+    {
+      "candidate_id": "C013",
+      "disposition": "keep",
+      "final_goal_ids": [
+        "G005"
+      ],
+      "reason": "开启提醒后收到推荐职位清单，是提醒接收目标的核心结果。"
+    },
+    {
+      "candidate_id": "C014",
+      "disposition": "merge",
+      "final_goal_ids": [
+        "G005"
+      ],
+      "reason": "应用或邮件为同一提醒的渠道选项，写入 G005 statement，不另立目标。"
+    },
+    {
+      "candidate_id": "C015",
+      "disposition": "keep",
+      "final_goal_ids": [
+        "G006"
+      ],
+      "reason": "按每个保存筛选设置每日/每周频率为一个设置动作目标。"
+    },
+    {
+      "candidate_id": "C016",
+      "disposition": "merge",
+      "final_goal_ids": [
+        "G006"
+      ],
+      "reason": "通知类型与频率同属提醒设置，合为一个设置目标，未拆成两个节点。"
+    },
+    {
+      "candidate_id": "C017",
+      "disposition": "keep",
+      "final_goal_ids": [
+        "G007"
+      ],
+      "reason": "查看全部已保存职位列表为明确动作与结果。"
+    },
+    {
+      "candidate_id": "C018",
+      "disposition": "exclude",
+      "final_goal_ids": [],
+      "reason": "仅列举界面中并列存在的分类（in progress/applied/archived），未表达使用目的或取舍，属能力/界面清单描述，不构成目标；相关信息不影响 G007 的含义。"
+    },
+    {
+      "candidate_id": "C019",
+      "disposition": "keep",
+      "final_goal_ids": [
+        "G008"
+      ],
+      "reason": "自述多次编辑并说明编辑分区与保存生效，为一个资料编辑目标。"
+    },
+    {
+      "candidate_id": "C020",
+      "disposition": "keep",
+      "final_goal_ids": [
+        "G009"
+      ],
+      "reason": "上传简历是独立于分区编辑的另一个资料动作，按“一目标一核心动作”单列，强度不升级。"
+    },
+    {
+      "candidate_id": "C021",
+      "disposition": "keep",
+      "final_goal_ids": [
+        "G010"
+      ],
+      "reason": "把状态标为 open to work 并设偏好为独立动作与结果，单列目标。"
+    },
+    {
+      "candidate_id": "C022",
+      "disposition": "keep",
+      "final_goal_ids": [
+        "G018"
+      ],
+      "reason": "明确愿望（often wish）构成改善型目标，保留“技能/技术”与“仅职位名称、地点”的对比。"
+    },
+    {
+      "candidate_id": "C023",
+      "disposition": "merge",
+      "final_goal_ids": [
+        "G018"
+      ],
+      "reason": "“找提及特定软件/编程语言的职位”是该筛选愿望所要的结果，同属一个目标，避免手段与目的重复建点。"
+    },
+    {
+      "candidate_id": "C024",
+      "disposition": "keep",
+      "final_goal_ids": [
+        "G015"
+      ],
+      "reason": "障碍段落支撑“获得网络外联系人接受”的受阻目的，作为推断目标保留并标注方式未知。"
+    },
+    {
+      "candidate_id": "C025",
+      "disposition": "exclude",
+      "final_goal_ids": [],
+      "reason": "每日 2–3 小时与早晨查看属使用习惯与频率，未表达新的期望或取舍；其查看动态/推荐的意图已由 G016、G004 承接，避免重复建点。"
+    }
+  ],
+  "source_checks": [
+    {
+      "check_id": "S1",
+      "evidence_candidates": [
+        {
+          "source_id": "DOC025:T003",
+          "quote": "But I still like explored the opportunities on various job boards.",
+          "role": "basis",
+          "start_char": 254,
+          "end_char": 320
+        }
+      ],
+      "candidate_ids": [
+        "C001"
+      ],
+      "final_goal_ids": [
+        "G001"
+      ],
+      "outcome": "represented",
+      "reason": "回查让步结构，确认“still”与“various job boards”已进入目标，未被弱化为仅 LinkedIn。"
+    },
+    {
+      "check_id": "S2",
+      "evidence_candidates": [
+        {
+          "source_id": "DOC025:T005",
+          "quote": "So this feature saves me a lot of time because I can automatically use my Linkedin profile for the application.",
+          "role": "basis",
+          "start_char": 1553,
+          "end_char": 1664
+        }
+      ],
+      "candidate_ids": [
+        "C006"
+      ],
+      "final_goal_ids": [
+        "G003"
+      ],
+      "outcome": "represented",
+      "reason": "核对效率收益与 Easy Apply 方式均在 G003 中保留，未把节省时间写成必然结果。"
+    },
+    {
+      "check_id": "S3",
+      "evidence_candidates": [
+        {
+          "source_id": "DOC025:T007",
+          "quote": "the posts are usually from the updates of my connections. Companies that I follow or Linkedin suggested Post, or like the post, from the groups that I joined",
+          "role": "basis",
+          "start_char": 2306,
+          "end_char": 2463
+        }
+      ],
+      "candidate_ids": [
+        "C008",
+        "C012"
+      ],
+      "final_goal_ids": [
+        "G016"
+      ],
+      "outcome": "represented",
+      "reason": "动态来源三类保留在 G016；群组帖子来自加入群组的关系用于 R6。"
+    },
+    {
+      "check_id": "S4",
+      "evidence_candidates": [
+        {
+          "source_id": "DOC025:T011",
+          "quote": "Linkedin will display the suggested groups like their recommendation, that, based on my profile and connections.",
+          "role": "basis",
+          "start_char": 4069,
+          "end_char": 4181
+        }
+      ],
+      "candidate_ids": [
+        "C011"
+      ],
+      "final_goal_ids": [
+        "G013"
+      ],
+      "outcome": "represented",
+      "reason": "推荐依据（资料与连接）写入 G013 的 context，未被写成任意群组加入。"
+    },
+    {
+      "check_id": "S5",
+      "evidence_candidates": [
+        {
+          "source_id": "DOC025:T013",
+          "quote": "You can either receive the notification through the app or through email like, based on your setting.",
+          "role": "basis",
+          "start_char": 5320,
+          "end_char": 5421
+        }
+      ],
+      "candidate_ids": [
+        "C014"
+      ],
+      "final_goal_ids": [
+        "G005"
+      ],
+      "outcome": "represented",
+      "reason": "渠道二选一保留在 G005 statement，未被固定为单一渠道，也未另造目标。"
+    },
+    {
+      "check_id": "S6",
+      "evidence_candidates": [
+        {
+          "source_id": "DOC025:T017",
+          "quote": "and beside this you can also see other categories that are which are in progress or applied or archived.",
+          "role": "basis",
+          "start_char": 6597,
+          "end_char": 6701
+        }
+      ],
+      "candidate_ids": [
+        "C018"
+      ],
+      "final_goal_ids": [],
+      "outcome": "excluded",
+      "reason": "回查确认该句仅为界面分类清单，未表达追踪申请状态的目的或偏好，故排除并保留理由。"
+    },
+    {
+      "check_id": "S7",
+      "evidence_candidates": [
+        {
+          "source_id": "DOC025:T019",
+          "quote": "And also, you can upload your resume to Linkedin.",
+          "role": "basis",
+          "start_char": 7534,
+          "end_char": 7583
+        }
+      ],
+      "candidate_ids": [
+        "C020",
+        "C021"
+      ],
+      "final_goal_ids": [
+        "G009",
+        "G010"
+      ],
+      "outcome": "uncertain",
+      "reason": "两句均为第二人称功能描述，缺少明确的期望或使用频率；按其处于资料维护叙述中保留为目标，但资格存疑，已列入 review_questions。"
+    },
+    {
+      "check_id": "S8",
+      "evidence_candidates": [
+        {
+          "source_id": "DOC025:T021",
+          "quote": "But sometimes I don't get a response, or my request is ignored because Linkedin limits the direct connections with people outside the network.",
+          "role": "basis",
+          "start_char": 8578,
+          "end_char": 8720
+        }
+      ],
+      "candidate_ids": [
+        "C024"
+      ],
+      "final_goal_ids": [
+        "G015"
+      ],
+      "outcome": "uncertain",
+      "reason": "确认为受阻情境而非明确期望，目标由受阻目的推断；未说明可接受方式，缺口保留在问题中。"
+    },
+    {
+      "check_id": "S9",
+      "evidence_candidates": [
+        {
+          "source_id": "DOC025:T023",
+          "quote": "I mostly used it in the morning, like, after I wake up, I'll just check to some post or some job recommendation.",
+          "role": "basis",
+          "start_char": 8938,
+          "end_char": 9050
+        }
+      ],
+      "candidate_ids": [
+        "C025"
+      ],
+      "final_goal_ids": [],
+      "outcome": "excluded",
+      "reason": "核对为使用时段与频率的习惯描述，无新增意图，排除后由 G016、G004 承接其查看行为。"
+    }
+  ],
+  "limitations": [
+    "转写稿为口语体且存在拼写与编码异常（如 DOC025:T023 的“2, 3Â HAA day”），异常片段仅作背景，引用避开该字符串。",
+    "访谈以界面操作叙述为主，多数目标未出现 must/should 等强度词，故一律未提升为强制要求，强度按原句（usually / sometimes / often wish）保留。",
+    "原文未给出 LinkedIn 之外招聘网站的名称与其他渠道细节，G001 的范围按“various job boards”原文保留，未具体化。",
+    "受访者对上传简历、open to work 等仅作第二人称功能描述，其目标资格存在解释空间，已列入 review_questions。"
+  ]
+}

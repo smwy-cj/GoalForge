@@ -1,0 +1,899 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "976f25bf453a052094dc13079cdd3fc378433f693691148e14361b3973a8ac5f",
+    "judgments_sha256": "91a9ad07379650c9545ee91eadfa9db2618cbf25bcdb47435dffe55b0dc77c4a"
+  },
+  "groups": [
+    {
+      "group_id": "F001",
+      "parent_id": "G003",
+      "child_ids": [
+        "G012",
+        "G022",
+        "G011"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "访谈中的筛选、建立链接和沟通是受访者争取内推的连续结果，实际提出和完成内推仍需对方决策。",
+      "assumptions": [],
+      "relation_ids": [
+        "R009",
+        "R012",
+        "R013"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T009",
+          "quote": "So just for this example, I will. I will only choose people who is currently a company employee and who was my university's student.",
+          "role": "basis",
+          "start_char": 3964,
+          "end_char": 4096
+        },
+        {
+          "source_id": "DOC023:T007",
+          "quote": "when I want to connect with people for a referral.",
+          "role": "context",
+          "start_char": 1815,
+          "end_char": 1865
+        },
+        {
+          "source_id": "DOC023:T007",
+          "quote": "I will just like wait to see if they except my invitation to connect. and if they do, I can then start to chat with them for the further details.",
+          "role": "context",
+          "start_char": 2802,
+          "end_char": 2947
+        }
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "受访者选出符合两项条件的人，对方接受邀请，双方讨论职位内推，随后员工愿意并完成公司内推流程。",
+          "outcome": "supports",
+          "rationale": "三项共同促成沟通，员工完成内推是该情形中的额外事件。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "合适的现任员工接受邀请且就职位进行了沟通，后来婉拒内推。",
+          "outcome": "counterexample",
+          "rationale": "三个子目标都可以完成，但父目标仍未满足。"
+        }
+      ]
+    },
+    {
+      "group_id": "F002",
+      "parent_id": "G012",
+      "child_ids": [
+        "G005",
+        "G006"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "关键词提供核查对象，查阅资料提供判断线索。共同完成搜索和查阅后，还需要证据可靠且受访者实际作出正确筛选。",
+      "assumptions": [],
+      "relation_ids": [
+        "R003",
+        "R004",
+        "R023"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T007",
+          "quote": "I will like type my company and my university in the search bar to and then Kim will give me the list of people who has the same background is me",
+          "role": "basis",
+          "start_char": 2059,
+          "end_char": 2204
+        },
+        {
+          "source_id": "DOC023:T007",
+          "quote": "and then I am going to click on, click into their profile and to see about their experience.",
+          "role": "context",
+          "start_char": 2322,
+          "end_char": 2414
+        },
+        {
+          "source_id": "DOC023:T009",
+          "quote": "So just for this example, I will. I will only choose people who is currently a company employee and who was my university's student.",
+          "role": "context",
+          "start_char": 3964,
+          "end_char": 4096
+        }
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "两项关键词找到多名候选，个人资料准确展示当前任职与同校就读信息，受访者据此留出符合两项的人。",
+          "outcome": "supports",
+          "rationale": "说明搜索和资料阅读在有足够可信信息、随后进行选择时能够协助筛选。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "习惯的双关键词搜索已有结果，也逐一打开资料检查，但资料的任职信息已过期。",
+          "outcome": "counterexample",
+          "rationale": "实际身份仍无法正确确定，两项检查动作都完成也不能保证选出符合两项的人。"
+        }
+      ]
+    },
+    {
+      "group_id": "F003",
+      "parent_id": "G002",
+      "child_ids": [
+        "G001"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "受访者使用人脉数量表达活跃度。观看者从数量作出何种判断仍未知。",
+      "assumptions": [],
+      "relation_ids": [
+        "R001"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T003",
+          "quote": "to increase the numbers, to make sure that I to to show people that I'm active on Linkedin.",
+          "role": "basis",
+          "start_char": 812,
+          "end_char": 903
+        }
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "查看者看到数量增加，恰好将增长理解为受访者最近更活跃。",
+          "outcome": "supports",
+          "rationale": "该读法与受访者使用数量展示活跃度的目的相符。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "资料中显示的人脉数量已增加，但一位首次浏览的查看者将人数看成以前积累的结果。",
+          "outcome": "counterexample",
+          "rationale": "父目标涉及看出活跃，单看人数无法保证观看者得出这一印象。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "relation",
+      "target_id": "R004",
+      "message": "请确认筛选现任任职和同校背景时使用个人资料上的哪些信息，缺项或过期时如何判定。"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R020",
+      "message": "增加可浏览名单后，是否实际多看到符合要求的人，以及在哪些搜索中有帮助？"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R022",
+      "message": "何种附言改进既能传达所需内容，也能减少为满足字符限制而删减文字的耗时？"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R024",
+      "message": "收到接受结果后，资料显示的人脉数是否会因该联系人而增加？"
+    },
+    {
+      "target_type": "group",
+      "target_id": "F001",
+      "message": "这组流程的充分性还取决于员工是否愿意并实际完成内推。"
+    },
+    {
+      "target_type": "group",
+      "target_id": "F002",
+      "message": "搜索和查看后的双项筛选仍取决于资料的时效性、完整性和实际选择。"
+    },
+    {
+      "target_type": "group",
+      "target_id": "F003",
+      "message": "需要确认资料浏览者如何用人脉数量判断活跃程度。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R001",
+      "source_id": "G001",
+      "target_id": "G002",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "浏览受访者的个人资料时"
+      ],
+      "assumptions": [],
+      "rationale": "受访者明确以增加资料显示的人脉数量来表现活跃。联系记录的是受访者采用的信号，访客解读取决于对数量的判断。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T003",
+          "quote": "to increase the numbers, to make sure that I to to show people that I'm active on Linkedin.",
+          "role": "basis",
+          "start_char": 812,
+          "end_char": 903
+        }
+      ]
+    },
+    {
+      "relation_id": "R002",
+      "source_id": "G003",
+      "target_id": "G004",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "申请实习或全职职位时"
+      ],
+      "assumptions": [],
+      "rationale": "受访者说内推有时有助于简历被招聘人员看见，原话支持提高可能性的贡献。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T003",
+          "quote": "And sometimes a referral really helps to get my resume being seen by recruiters.",
+          "role": "basis",
+          "start_char": 1221,
+          "end_char": 1301
+        }
+      ]
+    },
+    {
+      "relation_id": "R003",
+      "source_id": "G005",
+      "target_id": "G006",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "按意向公司和自己的大学关键词找内推联系人时"
+      ],
+      "assumptions": [],
+      "rationale": "人员搜索先得到列表，受访者随后从该列表打开候选人的个人资料查阅经历。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T007",
+          "quote": "I will like type my company and my university in the search bar to and then Kim will give me the list of people who has the same background is me",
+          "role": "basis",
+          "start_char": 2059,
+          "end_char": 2204
+        },
+        {
+          "source_id": "DOC023:T007",
+          "quote": "and then I am going to click on, click into their profile and to see about their experience.",
+          "role": "context",
+          "start_char": 2322,
+          "end_char": 2414
+        }
+      ]
+    },
+    {
+      "relation_id": "R004",
+      "source_id": "G006",
+      "target_id": "G012",
+      "type": "operationalization",
+      "status": "proposed",
+      "conditions": [
+        "若个人资料记录了可用的公司任职与学校信息"
+      ],
+      "assumptions": [],
+      "rationale": "资料核对发生在筛选附近。还需确认是否以个人资料核实当前任职和同校两项，以及资料缺项时如何处理。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T007",
+          "quote": "and then I am going to click on, click into their profile and to see about their experience.",
+          "role": "basis",
+          "start_char": 2322,
+          "end_char": 2414
+        },
+        {
+          "source_id": "DOC023:T009",
+          "quote": "So just for this example, I will. I will only choose people who is currently a company employee and who was my university's student.",
+          "role": "context",
+          "start_char": 3964,
+          "end_char": 4096
+        }
+      ]
+    },
+    {
+      "relation_id": "R005",
+      "source_id": "G012",
+      "target_id": "G007",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "按这两项条件挑选内推联系人时"
+      ],
+      "assumptions": [],
+      "rationale": "受访者先选符合条件的潜在联系人，在认为候选人经历符合后才发邀请。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T009",
+          "quote": "So just for this example, I will. I will only choose people who is currently a company employee and who was my university's student.",
+          "role": "basis",
+          "start_char": 3964,
+          "end_char": 4096
+        },
+        {
+          "source_id": "DOC023:T007",
+          "quote": "If their experience are the exactly what I'm looking for. Then I'm going to hit the connect button",
+          "role": "context",
+          "start_char": 2415,
+          "end_char": 2513
+        }
+      ]
+    },
+    {
+      "relation_id": "R006",
+      "source_id": "G006",
+      "target_id": "G007",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "查阅后判定候选人经历符合要求时"
+      ],
+      "assumptions": [],
+      "rationale": "受访者说先看候选人资料，经历符合需求才点击建立联系。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T007",
+          "quote": "and then I am going to click on, click into their profile and to see about their experience.",
+          "role": "basis",
+          "start_char": 2322,
+          "end_char": 2414
+        },
+        {
+          "source_id": "DOC023:T007",
+          "quote": "If their experience are the exactly what I'm looking for. Then I'm going to hit the connect button",
+          "role": "context",
+          "start_char": 2415,
+          "end_char": 2513
+        }
+      ]
+    },
+    {
+      "relation_id": "R007",
+      "source_id": "G007",
+      "target_id": "G010",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "同一 LinkedIn 联系邀请"
+      ],
+      "assumptions": [],
+      "rationale": "等待查看邀请有无获接受的状态发生在发出邀请之后。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T007",
+          "quote": "If their experience are the exactly what I'm looking for. Then I'm going to hit the connect button",
+          "role": "basis",
+          "start_char": 2415,
+          "end_char": 2513
+        },
+        {
+          "source_id": "DOC023:T007",
+          "quote": "I will just like wait to see if they except my invitation to connect. and if they do, I can then start to chat with them for the further details.",
+          "role": "context",
+          "start_char": 2802,
+          "end_char": 2947
+        }
+      ]
+    },
+    {
+      "relation_id": "R008",
+      "source_id": "G007",
+      "target_id": "G022",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "以联系邀请建立 LinkedIn 联系时"
+      ],
+      "assumptions": [],
+      "rationale": "向符合条件的人发送邀请是受访者使用的建立联系路径。在这一路径上，对方响应决定是否形成联系。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T007",
+          "quote": "when I want to connect with people for a referral.",
+          "role": "basis",
+          "start_char": 1815,
+          "end_char": 1865
+        },
+        {
+          "source_id": "DOC023:T007",
+          "quote": "If their experience are the exactly what I'm looking for. Then I'm going to hit the connect button",
+          "role": "context",
+          "start_char": 2415,
+          "end_char": 2513
+        },
+        {
+          "source_id": "DOC023:T007",
+          "quote": "I will just like wait to see if they except my invitation to connect. and if they do, I can then start to chat with them for the further details.",
+          "role": "context",
+          "start_char": 2802,
+          "end_char": 2947
+        }
+      ]
+    },
+    {
+      "relation_id": "R009",
+      "source_id": "G022",
+      "target_id": "G011",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "该联系人接受邀请并在 LinkedIn 进一步沟通时"
+      ],
+      "assumptions": [],
+      "rationale": "受访者的流程中，成立联系的状态先于后续内推细节沟通。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T007",
+          "quote": "when I want to connect with people for a referral.",
+          "role": "basis",
+          "start_char": 1815,
+          "end_char": 1865
+        },
+        {
+          "source_id": "DOC023:T007",
+          "quote": "I will just like wait to see if they except my invitation to connect. and if they do, I can then start to chat with them for the further details.",
+          "role": "context",
+          "start_char": 2802,
+          "end_char": 2947
+        }
+      ]
+    },
+    {
+      "relation_id": "R010",
+      "source_id": "G009",
+      "target_id": "G011",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "附言实际提出了内推请求，且该联系人随后接受邀请时"
+      ],
+      "assumptions": [],
+      "rationale": "附言中的询问随邀请发出，内推细节是在接受后才继续沟通。这条顺序针对选择在附言询问的情况。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T007",
+          "quote": "and I maybe will also tell them like I want to. If they will like to refer me for the position.",
+          "role": "basis",
+          "start_char": 2679,
+          "end_char": 2774
+        },
+        {
+          "source_id": "DOC023:T007",
+          "quote": "I will just like wait to see if they except my invitation to connect. and if they do, I can then start to chat with them for the further details.",
+          "role": "context",
+          "start_char": 2802,
+          "end_char": 2947
+        }
+      ]
+    },
+    {
+      "relation_id": "R011",
+      "source_id": "G009",
+      "target_id": "G003",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "联系邀请发给受访者希望内推的意向公司现任员工，且受访者选用附言进行询问时"
+      ],
+      "assumptions": [],
+      "rationale": "在附言直接询问对方是否愿意为该职位内推，是受访者可能采取的争取内推途径。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T007",
+          "quote": "when I want to connect with people for a referral.",
+          "role": "basis",
+          "start_char": 1815,
+          "end_char": 1865
+        },
+        {
+          "source_id": "DOC023:T007",
+          "quote": "and I maybe will also tell them like I want to. If they will like to refer me for the position.",
+          "role": "context",
+          "start_char": 2679,
+          "end_char": 2774
+        }
+      ]
+    },
+    {
+      "relation_id": "R012",
+      "source_id": "G011",
+      "target_id": "G003",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "联系获接受并与意向公司现任员工继续商谈时"
+      ],
+      "assumptions": [],
+      "rationale": "为内推而建立联系之后，受访者以聊天进一步讨论相关细节。这一步是直接向该员工争取内推的沟通方式。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T007",
+          "quote": "when I want to connect with people for a referral.",
+          "role": "basis",
+          "start_char": 1815,
+          "end_char": 1865
+        },
+        {
+          "source_id": "DOC023:T007",
+          "quote": "I will just like wait to see if they except my invitation to connect. and if they do, I can then start to chat with them for the further details.",
+          "role": "context",
+          "start_char": 2802,
+          "end_char": 2947
+        }
+      ]
+    },
+    {
+      "relation_id": "R013",
+      "source_id": "G012",
+      "target_id": "G003",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "受访者按现任且同校两项筛选意向公司人选时"
+      ],
+      "assumptions": [],
+      "rationale": "受访者根据前员工可能无法内推来排查资格，并把同校可能提高助人意愿当作进一步取舍依据。筛选有助于找到既可能有资格也可能愿意的人。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T009",
+          "quote": "Some people they were previous company employee. They are not current employees, so they are not able to refer me for the position.",
+          "role": "basis",
+          "start_char": 3510,
+          "end_char": 3641
+        },
+        {
+          "source_id": "DOC023:T009",
+          "quote": "So just for this example, I will. I will only choose people who is currently a company employee and who was my university's student.",
+          "role": "context",
+          "start_char": 3964,
+          "end_char": 4096
+        },
+        {
+          "source_id": "DOC023:T009",
+          "quote": "So when I send them messages I can tell them that I was also like a student in my university, and to increase the possibility that they want to refer me for the position.",
+          "role": "context",
+          "start_char": 4107,
+          "end_char": 4277
+        }
+      ]
+    },
+    {
+      "relation_id": "R014",
+      "source_id": "G013",
+      "target_id": "G003",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "和具备同校背景的潜在内推员工沟通时"
+      ],
+      "assumptions": [],
+      "rationale": "受访者希望借介绍同校经历增进对方帮忙的意愿。该联系表达其个人预期，实际能否获得内推仍取决于对方。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T009",
+          "quote": "So when I send them messages I can tell them that I was also like a student in my university, and to increase the possibility that they want to refer me for the position.",
+          "role": "basis",
+          "start_char": 4107,
+          "end_char": 4277
+        }
+      ]
+    },
+    {
+      "relation_id": "R015",
+      "source_id": "G015",
+      "target_id": "G018",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "未购买 LinkedIn Premium 时"
+      ],
+      "assumptions": [],
+      "rationale": "两项目标都要求有足量可浏览的候选。免费使用情形是查看足量名单的一种具体适用范围。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T013",
+          "quote": "But if you are not, you're probably gonna able to access like a limited list of people. So, and in the worst case, like there are just like one or 2, or even none of the people in the search result. It's the one that you want to be a connect with.",
+          "role": "basis",
+          "start_char": 5756,
+          "end_char": 6003
+        },
+        {
+          "source_id": "DOC023:T015",
+          "quote": "is just to purchase the linking premium, because, like this, allow me to access like as much as possible potential connections as I want to.",
+          "role": "context",
+          "start_char": 6206,
+          "end_char": 6346
+        }
+      ]
+    },
+    {
+      "relation_id": "R016",
+      "source_id": "G016",
+      "target_id": "G018",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "受访者付费使用 LinkedIn Premium 时"
+      ],
+      "assumptions": [],
+      "rationale": "购买会员是受访者用来扩大可浏览候选范围的当前手段。名单能否足以完成特定搜索仍取决于候选和访问条件。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T015",
+          "quote": "is just to purchase the linking premium, because, like this, allow me to access like as much as possible potential connections as I want to.",
+          "role": "basis",
+          "start_char": 6206,
+          "end_char": 6346
+        },
+        {
+          "source_id": "DOC023:T013",
+          "quote": "But if you are not, you're probably gonna able to access like a limited list of people. So, and in the worst case, like there are just like one or 2, or even none of the people in the search result. It's the one that you want to be a connect with.",
+          "role": "context",
+          "start_char": 5756,
+          "end_char": 6003
+        }
+      ]
+    },
+    {
+      "relation_id": "R017",
+      "source_id": "G017",
+      "target_id": "G014",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "愿意试调人员搜索关键词时"
+      ],
+      "assumptions": [],
+      "rationale": "删掉不合适的词或改得更具体是受访者明确用来尝试得到背景更贴合人选的方法。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T015",
+          "quote": "so I may kind of like delete one or 2 of the keyword. or like to be more specific, so to see like, if Lincoln is giving me so like a more precise people with like a more precise background that I'm looking for.",
+          "role": "basis",
+          "start_char": 6507,
+          "end_char": 6717
+        }
+      ]
+    },
+    {
+      "relation_id": "R018",
+      "source_id": "G014",
+      "target_id": "G019",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "在查阅流程相近且有更多相关结果的情况下"
+      ],
+      "assumptions": [],
+      "rationale": "受访者将搜索偏差与大量无效查阅联系在一起。减少无关条目进入要检查的范围可减轻这部分负担。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T013",
+          "quote": "Linking doesn't like always provides me with the result I want. So sometimes I may go through like a lot of people in the search result. And I and found out they are not like satisfied with my target potential connections",
+          "role": "basis",
+          "start_char": 5316,
+          "end_char": 5537
+        }
+      ]
+    },
+    {
+      "relation_id": "R019",
+      "source_id": "G017",
+      "target_id": "G015",
+      "type": "operationalization",
+      "status": "rejected",
+      "conditions": [
+        "以改词作为不购买会员时的搜索应对做法"
+      ],
+      "assumptions": [],
+      "rationale": "访谈给换词的直接用途是改变人选背景的匹配程度。非会员可浏览名单受访问额度影响，因此换词作为扩大免费访问量的直接手段缺乏依据。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T013",
+          "quote": "But if you are not, you're probably gonna able to access like a limited list of people. So, and in the worst case, like there are just like one or 2, or even none of the people in the search result. It's the one that you want to be a connect with.",
+          "role": "basis",
+          "start_char": 5756,
+          "end_char": 6003
+        },
+        {
+          "source_id": "DOC023:T015",
+          "quote": "so I may kind of like delete one or 2 of the keyword. or like to be more specific, so to see like, if Lincoln is giving me so like a more precise people with like a more precise background that I'm looking for.",
+          "role": "context",
+          "start_char": 6507,
+          "end_char": 6717
+        }
+      ]
+    },
+    {
+      "relation_id": "R020",
+      "source_id": "G018",
+      "target_id": "G012",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [
+        "新增可浏览候选中可能包含符合两项条件的人"
+      ],
+      "assumptions": [],
+      "rationale": "受访者报告在可见名单受限时偶有极少或找不到合适人；扩大可浏览范围可能提高筛中概率，额外条目的实际匹配情况待确认。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T013",
+          "quote": "But if you are not, you're probably gonna able to access like a limited list of people. So, and in the worst case, like there are just like one or 2, or even none of the people in the search result. It's the one that you want to be a connect with.",
+          "role": "basis",
+          "start_char": 5756,
+          "end_char": 6003
+        },
+        {
+          "source_id": "DOC023:T015",
+          "quote": "is just to purchase the linking premium, because, like this, allow me to access like as much as possible potential connections as I want to.",
+          "role": "context",
+          "start_char": 6206,
+          "end_char": 6346
+        }
+      ]
+    },
+    {
+      "relation_id": "R021",
+      "source_id": "G020",
+      "target_id": "G009",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "受访者打算在发邀请的附言中询问目标职位的内推时"
+      ],
+      "assumptions": [],
+      "rationale": "表达空间可让受访者更完整地说出内推相关事项。原文分别确认发送邀请时可选询问和当时内容表达受限。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T007",
+          "quote": "and I maybe will also tell them like I want to. If they will like to refer me for the position.",
+          "role": "basis",
+          "start_char": 2679,
+          "end_char": 2774
+        },
+        {
+          "source_id": "DOC023:T017",
+          "quote": "a character limitations for the note before you, the people you want to connect accept your connection so usually for a non-member is 200 characters. And that's gonna be like only a limited like number of words to really convey what I want to talk to them.",
+          "role": "context",
+          "start_char": 7186,
+          "end_char": 7442
+        }
+      ]
+    },
+    {
+      "relation_id": "R022",
+      "source_id": "G020",
+      "target_id": "G021",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [
+        "形成内容完整的附言时"
+      ],
+      "assumptions": [],
+      "rationale": "受访者认为长度限制既影响传达范围，又带来缩字耗时。能否在传达完整内容的同时少花时间，取决于用扩充空间、反复压缩或其他方法。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T017",
+          "quote": "a character limitations for the note before you, the people you want to connect accept your connection so usually for a non-member is 200 characters. And that's gonna be like only a limited like number of words to really convey what I want to talk to them.",
+          "role": "basis",
+          "start_char": 7186,
+          "end_char": 7442
+        },
+        {
+          "source_id": "DOC023:T017",
+          "quote": "because it really takes some time for me to like, shrink them words in my message. I want to send to people.",
+          "role": "context",
+          "start_char": 7476,
+          "end_char": 7584
+        }
+      ]
+    },
+    {
+      "relation_id": "R023",
+      "source_id": "G005",
+      "target_id": "G012",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "按目标公司和自己大学寻找内推联系人时"
+      ],
+      "assumptions": [],
+      "rationale": "双关键词产生供挑选的候选。受访者随后说明会从该列表中筛掉前员工和不符合组合条件的人。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T007",
+          "quote": "I will like type my company and my university in the search bar to and then Kim will give me the list of people who has the same background is me",
+          "role": "basis",
+          "start_char": 2059,
+          "end_char": 2204
+        },
+        {
+          "source_id": "DOC023:T009",
+          "quote": "So just for this example, I will. I will only choose people who is currently a company employee and who was my university's student.",
+          "role": "context",
+          "start_char": 3964,
+          "end_char": 4096
+        },
+        {
+          "source_id": "DOC023:T013",
+          "quote": "Linking doesn't like always provides me with the result I want. So sometimes I may go through like a lot of people in the search result. And I and found out they are not like satisfied with my target potential connections",
+          "role": "context",
+          "start_char": 5316,
+          "end_char": 5537
+        }
+      ]
+    },
+    {
+      "relation_id": "R024",
+      "source_id": "G022",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [
+        "新建立的联系会计入资料显示的数量，且其他连接数未抵消时"
+      ],
+      "assumptions": [],
+      "rationale": "成功建立新联系可能增加资料上的数量，访谈没有确认这类内推联系的接受会怎样更新所见数字。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC023:T007",
+          "quote": "I will just like wait to see if they except my invitation to connect. and if they do, I can then start to chat with them for the further details.",
+          "role": "basis",
+          "start_char": 2802,
+          "end_char": 2947
+        },
+        {
+          "source_id": "DOC023:T003",
+          "quote": "to increase the numbers, to make sure that I to to show people that I'm active on Linkedin.",
+          "role": "context",
+          "start_char": 812,
+          "end_char": 903
+        }
+      ]
+    }
+  ],
+  "reassessments": [],
+  "relation_review": {
+    "status": "checked_relations_found",
+    "checked_scope": [
+      "specialization：不同会员条件下的可浏览名单及其他相似目标的范围",
+      "operationalization：资料活跃展示、联系和内推沟通、搜索与会员做法",
+      "contribution：搜索匹配与查看负担、资格与商谈、申请中简历可见、附言空间",
+      "precedes：搜索与查看、筛选与邀请、建立联系和后续沟通"
+    ],
+    "reason": "先在同一问答及跨轮呼应的场景逐项检查方向和条件，再核对两端的实际陈述、直接方式与间接帮助的区别、以及联系能否支撑整组精化。保留准确率、状态和数量等未决影响，另行登记经排查缺乏依据的换词到免费名单扩容联系。"
+  }
+}

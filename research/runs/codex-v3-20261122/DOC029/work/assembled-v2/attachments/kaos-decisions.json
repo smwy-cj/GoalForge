@@ -1,0 +1,263 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "8f6b10f9567dddcb4ca459a32215579019d747c7c6b2c91de9e0967e9aa772dd",
+    "judgments_sha256": "865acc5e87f51b304bc38f4a22b9f0c1a1e96a0fdc795830c9f6085baa5d8b0d"
+  },
+  "groups": [
+    {
+      "group_id": "A001",
+      "parent_id": "G015",
+      "child_ids": [
+        "G013",
+        "G014"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "Notice and timely viewing plausibly avoid additional subscriptions for the saved titles, but these steps do not establish the full spending outcome in all cases.",
+      "assumptions": [
+        "Analysis considers the desired titles mentioned in the interview; no restriction is added to redefine the parent goal."
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC029:T029",
+          "quote": "Yeah. So I have a suggestion, if I may. So what Netflix can actually do is they can probably send me. They can start recommending me the videos that I wanna watch that are in my list start recommending me like one month before they get removed. That these shows might not be available on Netflix. So I can prioritize what I want to watch and based on that, I can start watching the videos that want to get churned, churned this way. I don't have to like burn a lot of cash for watching movies that were a little time ago on Netflix, and I have subscription off on any other streaming service like Hulu or Amazon, prime.",
+          "role": "basis",
+          "start_char": 9060,
+          "end_char": 9679
+        }
+      ],
+      "relation_ids": [
+        "R002",
+        "R003",
+        "R004"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "A saved title is recommended in advance and the viewer has time to finish it before removal.",
+          "outcome": "supports",
+          "rationale": "Viewing while subscribed avoids needing another subscription for that title."
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "Many desired titles leave together and the viewer cannot finish them despite receiving notice.",
+          "outcome": "counterexample",
+          "rationale": "Advance recommendations and prioritization do not guarantee avoiding extra expenditure."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "group",
+      "target_id": "A001",
+      "message": "The proposed group lacks sufficient coverage of limited viewing time and simultaneous removals; retained partial with counterexample."
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G020",
+      "message": "Retention is a stakeholder prediction; no effect size, implementation result or empirical validation is available."
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R001",
+      "source_id": "G009",
+      "target_id": "G008",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "In the proposed or reported workflow; implementation and predicted benefit remain unverified."
+      ],
+      "assumptions": [],
+      "rationale": "Knowing the current timestamp helps the user understand where resumption begins, without guaranteeing easy resumption.",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC029:T017",
+          "quote": "Of course. I when I search Netflix when I type Netflix in the browser I get presented with its home screen, which has a big banner of some of the shows that it's suggesting to me this banner can be an static image. This can be a live animation, a clip from the show or the movie. and it shows with a title along with a little description about the movie or the show and a play button and a more info button. If I don't want to watch that show or movie. I have options at the top given by Netflix that help me filter out based on home TV shows, movies. new and popular. And my list, which is basically the movies or shows I have planned to watch later on in the day later on, at any time when I feel like basically the show that I didn't get time to watch right now. it also offers a search bar which helps me navigate through any of the specific movie titles or specific shows that I wanna watch. you know, for me the option to change my profile or change the user or sign out from the application next to it. Below the main banner. They mostly show me the recommendation that they have. But even before that they show me the con continue watching for my Carousal. Basically, that carousal is a collection of all the TV shows or the movies that I was watching in the past usage of the app. But I didn't get time to complete. So this is a very helpful feature that I like about Netflix is that right where I left off they I'm able to get back into it in like a very short amount of time in a very convenient manner. So, for example, if I was watching breaking bad yesterday. I can just simply go to the breaking bads icon. It will expand a bit, and it will show me the option to start playing. to add it to my my list, to remove from my list. and to like or double like this also, it will show me how much of the episode I have already completed, and at what timestamp I am at. so it becomes very convenient to know what? At what point? I'm jumping into the series. And yeah, so it basically shows me array of all the movies or TV show that I was watching in the past instances of using the app. But I didn't get time to complete, and it helps me choose. If I want to continue watching the those cities or shows below them, there is a bunch of genres that they offer me based on my personalized content. I think they show me Bollywood. They show me critically acclaimed TV shows and other genres, basically. And they list a bunch of movies in those genres. So it becomes pretty easy for me to decide if I'm in the mood of something special, specific, like some specific genre. Yeah.",
+          "role": "basis",
+          "start_char": 3134,
+          "end_char": 5715
+        }
+      ]
+    },
+    {
+      "relation_id": "R002",
+      "source_id": "G013",
+      "target_id": "G014",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "In the proposed or reported workflow; implementation and predicted benefit remain unverified."
+      ],
+      "assumptions": [],
+      "rationale": "Advance recommendations identifying leaving saved titles are the proposed method for prioritizing viewing before removal.",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC029:T029",
+          "quote": "Yeah. So I have a suggestion, if I may. So what Netflix can actually do is they can probably send me. They can start recommending me the videos that I wanna watch that are in my list start recommending me like one month before they get removed. That these shows might not be available on Netflix. So I can prioritize what I want to watch and based on that, I can start watching the videos that want to get churned, churned this way. I don't have to like burn a lot of cash for watching movies that were a little time ago on Netflix, and I have subscription off on any other streaming service like Hulu or Amazon, prime.",
+          "role": "basis",
+          "start_char": 9060,
+          "end_char": 9679
+        }
+      ]
+    },
+    {
+      "relation_id": "R003",
+      "source_id": "G014",
+      "target_id": "G015",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "In the proposed or reported workflow; implementation and predicted benefit remain unverified."
+      ],
+      "assumptions": [],
+      "rationale": "Watching desired titles while still available is the stated strategy for avoiding another subscription for those titles.",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC029:T029",
+          "quote": "Yeah. So I have a suggestion, if I may. So what Netflix can actually do is they can probably send me. They can start recommending me the videos that I wanna watch that are in my list start recommending me like one month before they get removed. That these shows might not be available on Netflix. So I can prioritize what I want to watch and based on that, I can start watching the videos that want to get churned, churned this way. I don't have to like burn a lot of cash for watching movies that were a little time ago on Netflix, and I have subscription off on any other streaming service like Hulu or Amazon, prime.",
+          "role": "basis",
+          "start_char": 9060,
+          "end_char": 9679
+        }
+      ]
+    },
+    {
+      "relation_id": "R004",
+      "source_id": "G013",
+      "target_id": "G014",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "In the proposed or reported workflow; implementation and predicted benefit remain unverified."
+      ],
+      "assumptions": [],
+      "rationale": "The advance notice comes before the resulting prioritization and viewing.",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC029:T029",
+          "quote": "Yeah. So I have a suggestion, if I may. So what Netflix can actually do is they can probably send me. They can start recommending me the videos that I wanna watch that are in my list start recommending me like one month before they get removed. That these shows might not be available on Netflix. So I can prioritize what I want to watch and based on that, I can start watching the videos that want to get churned, churned this way. I don't have to like burn a lot of cash for watching movies that were a little time ago on Netflix, and I have subscription off on any other streaming service like Hulu or Amazon, prime.",
+          "role": "basis",
+          "start_char": 9060,
+          "end_char": 9679
+        }
+      ]
+    },
+    {
+      "relation_id": "R005",
+      "source_id": "G017",
+      "target_id": "G018",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "In the proposed or reported workflow; implementation and predicted benefit remain unverified."
+      ],
+      "assumptions": [],
+      "rationale": "The proposed workflow previews the show and then offers direct playback if the viewer chooses it.",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC029:T033",
+          "quote": "Yeah, sure. Sure. I feel like one thing that they can really pick up from maybe pick up, pick up an idea from Youtube, maybe is like, I, I'm sometimes undecisive, undecisive of what I want to watch. So what I do is I go to Youtube. I just type, the show that I want to watch. For example, let's say, if I want to watch office. So I go to the Youtube, I go to Youtube. And I watch like 2 or 3Â min clips of the office on Youtube. And I decide if I'm in the back. So Netflix itself can start offering me a recommendation carousel, which only has like which only has a selective clip of a show that is only 2, 3Â min long, so that if I want to try a new show, I can like straight away, go to those clips and decide if that suits me like those clips can have a diverse range of genres. For example, they can be funny clips. They can be suspenseful or cliffhanger clips. Yeah. And then I can decide if I want to watch them. and if I want to watch them, then over there, Netflix can probably provide me with a play option, and I can directly jump back to the show that I wanna watch.",
+          "role": "basis",
+          "start_char": 10351,
+          "end_char": 11428
+        }
+      ]
+    },
+    {
+      "relation_id": "R006",
+      "source_id": "G019",
+      "target_id": "G017",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "In the proposed or reported workflow; implementation and predicted benefit remain unverified."
+      ],
+      "assumptions": [],
+      "rationale": "Hover autoplay is a suggested interaction for delivering the proposed clip carousel.",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC029:T035",
+          "quote": "Can be a carousal. Yeah, it can be a carousal, like, if I hover. Yeah, if I hover on a banner, it just starts playing a 2Â min video or a clip of some sort of a preview of the show. a personalized review, maybe.",
+          "role": "basis",
+          "start_char": 11602,
+          "end_char": 11813
+        }
+      ]
+    },
+    {
+      "relation_id": "R007",
+      "source_id": "G017",
+      "target_id": "G020",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "In the proposed or reported workflow; implementation and predicted benefit remain unverified."
+      ],
+      "assumptions": [],
+      "rationale": "The stakeholder predicts in-platform previews can reduce departure to YouTube; this is a predicted benefit rather than an established causal effect.",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC029:T037",
+          "quote": "For sure, I think, that would help bridge the friction between Netflix and Youtube. Definitely. Because, like, I said, sometimes I'm indecisive. And I just want to have a preview of the show but I'm not able to do that on Netflix itself. So I have to go to another app. This might also cause churning towards some users like they don't even like watch on Netflix anymore. They just go straight, go straight away, go to the Youtube and just watch over there. So I think definitely like, this feature can help reduce the churn rate of Netflix also retain the users if they're even confused about watching a TV show or a movie. So yeah, it can help the user stay on the platform itself.",
+          "role": "basis",
+          "start_char": 12182,
+          "end_char": 12865
+        }
+      ]
+    },
+    {
+      "relation_id": "R008",
+      "source_id": "G018",
+      "target_id": "G020",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "In the proposed or reported workflow; implementation and predicted benefit remain unverified."
+      ],
+      "assumptions": [],
+      "rationale": "The stakeholder proposes direct playback after a preview and predicts this integrated preview workflow helps viewers stay in Netflix; direct playback is an auxiliary contribution, not sufficient retention.",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC029:T033",
+          "quote": "Yeah, sure. Sure. I feel like one thing that they can really pick up from maybe pick up, pick up an idea from Youtube, maybe is like, I, I'm sometimes undecisive, undecisive of what I want to watch. So what I do is I go to Youtube. I just type, the show that I want to watch. For example, let's say, if I want to watch office. So I go to the Youtube, I go to Youtube. And I watch like 2 or 3Â min clips of the office on Youtube. And I decide if I'm in the back. So Netflix itself can start offering me a recommendation carousel, which only has like which only has a selective clip of a show that is only 2, 3Â min long, so that if I want to try a new show, I can like straight away, go to those clips and decide if that suits me like those clips can have a diverse range of genres. For example, they can be funny clips. They can be suspenseful or cliffhanger clips. Yeah. And then I can decide if I want to watch them. and if I want to watch them, then over there, Netflix can probably provide me with a play option, and I can directly jump back to the show that I wanna watch.",
+          "role": "basis",
+          "start_char": 10351,
+          "end_char": 11428
+        },
+        {
+          "source_id": "DOC029:T037",
+          "quote": "For sure, I think, that would help bridge the friction between Netflix and Youtube. Definitely. Because, like, I said, sometimes I'm indecisive. And I just want to have a preview of the show but I'm not able to do that on Netflix itself. So I have to go to another app. This might also cause churning towards some users like they don't even like watch on Netflix anymore. They just go straight, go straight away, go to the Youtube and just watch over there. So I think definitely like, this feature can help reduce the churn rate of Netflix also retain the users if they're even confused about watching a TV show or a movie. So yeah, it can help the user stay on the platform itself.",
+          "role": "basis",
+          "start_char": 12182,
+          "end_char": 12865
+        }
+      ]
+    }
+  ],
+  "reassessments": [],
+  "relation_review": {
+    "status": "checked_relations_found",
+    "checked_scope": [
+      "specialization",
+      "operationalization",
+      "contribution",
+      "precedes"
+    ],
+    "reason": "Reviewed same-turn purpose/method and workflow clusters, repeated recommendation examples and isolated goals. No specialization asserted: occasion or similarity dimensions do not establish the whole quality-and-selection goal as a same-dimension superclass. Alternative preview methods are not linked as implementations of each other."
+  }
+}

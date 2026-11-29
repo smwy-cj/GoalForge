@@ -1,0 +1,179 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "04248eace69f12c4720f53686aa9ba26a854952cefca58ef268c5759fcf8acf5",
+    "judgments_sha256": "b4212bb2fb50d2f1cffe5d1cd02a2bcb6f899ee64e74eb9983fbb3a9d15bd422"
+  },
+  "groups": [
+    {
+      "group_id": "GR1",
+      "parent_id": "G005",
+      "child_ids": [
+        "G009",
+        "G010"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "若把父目标理解为'每次出门前获得天气信息'，清晨/下午/傍晚三次定时通知加上持续降雨期间的起止通知，可能替代手动查看。但原文只说通知时点与通常出门时间吻合，没有说可以完全替代查看；三时点之外的临时外出没有覆盖，故仅作候选，不标成立。",
+      "assumptions": [
+        "notification delivery is reliable",
+        "the user reads the notification before leaving"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T041",
+          "quote": "So that's that's likely to blend in into my routine, because that's when I go. Usually go out.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC010:T049",
+          "quote": "But like just to add, there for when there's like a rain like ongoing rain, for that I have like a frequent notifications like when it's stopping, when it's adding like when it's going so, for when it's about rain, I like have a like frequent notifications.",
+          "role": "basis"
+        }
+      ],
+      "relation_ids": [
+        "R1"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "source",
+          "scenario": "按 T041 的通常节奏，早晨、下午、晚上各出门一次，三次定时通知在出门前提供天气，用户无需再手动打开 app 查看。",
+          "outcome": "supports",
+          "evidence_ids": [
+            "K0001"
+          ],
+          "rationale": "在原文自述的三个出门时点内，通知节奏与出门节奏对齐，可覆盖常规外出前的信息需求。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "三时点之外临时出门（例如临时下楼买咖啡），或降雨在两小时内开始/结束而定时通知尚未触发。",
+          "outcome": "counterexample",
+          "rationale": "此时既无定时通知也无降雨变化通知，父目标要求的'每次'出门前查看没有被覆盖，整组不充分，故不标 supported/complete。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "group",
+      "target_id": "GR1",
+      "message": "三时点之外的临时外出、以及通知间隔内发生的降雨变化没有覆盖；是否需要把父目标收窄为'通常出门时点'，或补充目标？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G011",
+      "message": "实时更新是否需要明确时延或精度指标？原文只给出'未来 10 分钟'的失败例子，且 T055 说技术尚未达到，无法据此定阈值。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC010-goal-model",
+      "message": "已检查但未建的关系与组：G013→G011（一致性有助实时准确）只有问题描述、没有关系原句，未建边；G008+G011 对 G007 只在信息层面有帮助，不能保证'不外出'的行为结果，无充分性依据，未建组；G012/G013/G011 对'理想体验'没有显式父目标，不造根，故未建组。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G012",
+      "message": "无广告是否意味着可接受付费订阅？原文只描述未订阅时出现随机广告，商业模式信息缺失。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G009",
+      "target_id": "G005",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "the outing falls at the usual morning, afternoon or evening times"
+      ],
+      "assumptions": [
+        "notifications are delivered before the user leaves"
+      ],
+      "rationale": "T041 明确说三次通知的时点正是通常出门的时间，因此定时通知直接服务于出门前获知天气这一目标。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T041",
+          "quote": "So that's that's likely to blend in into my routine, because that's when I go. Usually go out.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G008",
+      "target_id": "G007",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "the extreme weather alert arrives before the planned event"
+      ],
+      "assumptions": [],
+      "rationale": "T035 说明看到极端天气信息就推迟整个活动并不出门；T039 期望 app 对极端天气给提醒，提醒是触发该判断的信息来源。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T039",
+          "quote": "for extreme conditions, I'm just expecting, you know, the weather app to give me notifications or alert",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC010:T035",
+          "quote": "Because if I see those kind of things. On my web app. I just like postpone the entire event and don't. Don't go out at all.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G011",
+      "target_id": "G005",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "a short-term decision such as walking or taking the bus"
+      ],
+      "assumptions": [
+        "real-time data is closer to actual conditions than a periodic forecast"
+      ],
+      "rationale": "T051 的买菜例子说明出门前的步行/坐车决定依赖实时更新；数据未及时更新导致被淋湿，故实时更新帮助出门前查看这一目标。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T051",
+          "quote": "last week, when I went for grocery shopping I had to make this make this decision to whether walk to the grocery store or take a bus.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC010:T051",
+          "quote": "But then it started raining and I got wet. So I I would like emphasize that real time updates are very important.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R4",
+      "source_id": "G003",
+      "target_id": "G002",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "the trip destination weather is checked before booking"
+      ],
+      "assumptions": [],
+      "rationale": "T017 说明查目的地天气正是为了决定和朋友能安排哪些户外活动，购票在之后；查整周预报对户外活动安排有帮助。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC010:T017",
+          "quote": "So I have to look up the information like, what's the weather there is like, and what kind of outdoor activities I can plan with my friends before, you know. Take like buying tickets for some stuff, I guess.",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

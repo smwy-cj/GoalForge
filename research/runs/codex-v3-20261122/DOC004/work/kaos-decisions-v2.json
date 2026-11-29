@@ -1,0 +1,1279 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "292ce844cdb0f1ac14633c63bb170522720f6f806ce715778777f97e93174800",
+    "judgments_sha256": "6f7ad9642e2d7ee9c1af102a046e27a2b9527cdcf9632faf0be6486a5346ddc2"
+  },
+  "groups": [
+    {
+      "group_id": "F001",
+      "parent_id": "G004",
+      "child_ids": [
+        "G005",
+        "G006",
+        "G007",
+        "G014",
+        "G022",
+        "G028"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "受访者以转账、查看交易和布局清楚解释其对主要功能的评价。看板入口、账户概览、近期至完整交易观察及普通账户转账途径共同支持部分体验；对其他日常主要任务、完整交易检索或异常状态的易用性没有共同充分的证据。",
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T015",
+          "quote": "and everything is like properly laid out here. So I have access to accounts, pay and transfer plan and track investments, security and all of the other stuff. Right? So everything is presented to me in in sort of like this dashboard when I sign in.",
+          "role": "basis",
+          "start_char": 3723,
+          "end_char": 3971
+        },
+        {
+          "source_id": "DOC004:T015",
+          "quote": "So it shows me all my bank accounts. So right now I have a checking and a savings account shows me how much it shows me the balance in each of the accounts, and it also shows me my deposits and withdrawals. So it's a good thing that I can like. Just look at all of my spends on like in like a quick glance, and don't really have to go to like multiple screens to check all of that",
+          "role": "basis",
+          "start_char": 3972,
+          "end_char": 4352
+        },
+        {
+          "source_id": "DOC004:T015",
+          "quote": "as you scroll down. They also have a very small list of all the transactions, like all the recent transactions. So again, that's also good. Also because I don't have to like, you know, click on another link, or like another button, and then I'll check out this. So it's pretty convenient.",
+          "role": "basis",
+          "start_char": 4391,
+          "end_char": 4679
+        },
+        {
+          "source_id": "DOC004:T021",
+          "quote": "they do give me a good way of checking all the transactions I made. although I'm not really sure if they let's say, track, what kind of expenses I do.",
+          "role": "basis",
+          "start_char": 7768,
+          "end_char": 7918
+        },
+        {
+          "source_id": "DOC004:T023",
+          "quote": "as I scroll down, there's another section, for see all transactions. it gives me like a small like, I think, the previous 5 transactions. It shows me the previous 5 transactions, and then it gives me the option to see. Also, I'll just probably click that and then go with that.",
+          "role": "basis",
+          "start_char": 9321,
+          "end_char": 9598
+        },
+        {
+          "source_id": "DOC004:T023",
+          "quote": "So as I scroll down I just see what how much is spent, and where. and at what time? And what is the balance at that point in time?",
+          "role": "basis",
+          "start_char": 9876,
+          "end_char": 10006
+        },
+        {
+          "source_id": "DOC004:T040",
+          "quote": "Let's just say, like you, you have to transfer like $1, just for the purpose of this assignment.",
+          "role": "context",
+          "start_char": 14959,
+          "end_char": 15055
+        },
+        {
+          "source_id": "DOC004:T041",
+          "quote": "on the dashboard, it shows again. It shows me the different accounts as I mentioned. So there are columns that says, transfer money on each of the accounts, so I could click on either of them. And there are. There's also another column that is, pay and transfer, so I could click on either of those. So it's super accessible.",
+          "role": "basis",
+          "start_char": 15248,
+          "end_char": 15573
+        },
+        {
+          "source_id": "DOC004:T045",
+          "quote": "if you just wanna do an account transfer. Then it's great, because, like, it's super intuitive, and then it makes sure that you don't send the wrong amount, or like to the wrong person.",
+          "role": "basis",
+          "start_char": 19490,
+          "end_char": 19675
+        },
+        {
+          "source_id": "DOC004:T059",
+          "quote": "But I still stand by my statement that it is a very good ui. that's mainly because, most of the actions that I was doing I would be doing on a daily basis, which includes like transferring money and checking my transactions and all of that. So that way for doing like all these main functions, it's really good. So it's really accessible.",
+          "role": "basis",
+          "start_char": 23317,
+          "end_char": 23655
+        }
+      ],
+      "relation_ids": [
+        "R001",
+        "R002",
+        "R003",
+        "R004",
+        "R005",
+        "R006",
+        "R007"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "网页登录后，使用者可由清楚的看板找到常用功能，能快速查看账户概况、在近期列表和完整交易明细之间查看，并顺利完成普通转账。",
+          "outcome": "supports",
+          "rationale": "两条常用路径及现有看板安排在这一场景下支持主流程的易用性。该场景只检验已列任务。",
+          "evidence_ids": []
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "全部交易和逐笔信息都可浏览，普通转账入口及流程仍直观。查找一笔较早的特定交易却要逐页翻找，另一常用账户操作的页面也难导航。",
+          "outcome": "counterexample",
+          "rationale": "子目标仍可满足，日常主要功能的范围却还存在可用性缺口。列举的子目标未覆盖父目标。",
+          "evidence_ids": []
+        }
+      ]
+    },
+    {
+      "group_id": "F002",
+      "parent_id": "G029",
+      "child_ids": [
+        "G025",
+        "G028"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "提交前确认和直观操作可能共同减少误转。确认内容及实际拦截、纠正机制未核实；阅读或通过确认步骤不能保证正确金额及收款方。",
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T043",
+          "quote": "So once I've entered all the details. I can just click on next date. So then it tells me it asks me if everything looks okay. So just to confirm which is a great detail. so it tells me that the amount I'm sending is one. The transfer date is 31st of October, which is the 30th of October. I'm sorry now and then. Notice, self is none right? So alright. So basically, once I click transfer money, it should be that.",
+          "role": "basis",
+          "start_char": 18354,
+          "end_char": 18768
+        },
+        {
+          "source_id": "DOC004:T045",
+          "quote": "if you just wanna do an account transfer. Then it's great, because, like, it's super intuitive, and then it makes sure that you don't send the wrong amount, or like to the wrong person.",
+          "role": "basis",
+          "start_char": 19490,
+          "end_char": 19675
+        },
+        {
+          "source_id": "DOC004:T045",
+          "quote": "if you just wanna do an account transfer. Then it's great, because, like, it's super intuitive, and then it makes sure that you don't send the wrong amount, or like to the wrong person. So that is great",
+          "role": "basis",
+          "start_char": 19490,
+          "end_char": 19692
+        }
+      ],
+      "relation_ids": [
+        "R023",
+        "R024"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "提交前确认清晰显示实际收款方和金额，使用者核对时发现并纠正输错的金额，最后转账信息与本意一致。",
+          "outcome": "supports",
+          "rationale": "确认步骤加上信息可见、用户认真核对并能纠正时，这次误发得到避免。",
+          "evidence_ids": []
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "选错了名称相近的收款方，确认步骤顺利完成。使用者没有发现错误或页面没有突出可辨认的收款信息，随后提交。",
+          "outcome": "counterexample",
+          "rationale": "流程直观、确认完成仍可能误发；检查步骤与最终正确结果之间缺少纠正或拦截。",
+          "evidence_ids": []
+        }
+      ]
+    },
+    {
+      "group_id": "F003",
+      "parent_id": "G017",
+      "child_ids": [
+        "G008",
+        "G009",
+        "G016",
+        "G018"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "设立金额目标、取得月度指引、掌握进度和控制支出能够共同辅助按期达成。材料未说明实际收入、储蓄投入或其他条件足以达成指定金额。",
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T017",
+          "quote": "they also have like this plan and track feature where you can like track like, you can basically set monetary goals. And then track how you're doing that.",
+          "role": "basis",
+          "start_char": 5608,
+          "end_char": 5762
+        },
+        {
+          "source_id": "DOC004:T021",
+          "quote": "it lets me set a goal and then tells me how much exactly I'm supposed to be earning, and are spending every month to make sure I hit that goal by a specified timeframe which is good, because, like obviously helps me keep on track and not really spend a lot",
+          "role": "basis",
+          "start_char": 8167,
+          "end_char": 8423
+        },
+        {
+          "source_id": "DOC004:T021",
+          "quote": "and then tells me how much exactly I'm supposed to be earning, and are spending every month to make sure I hit that goal by a specified timeframe which is good, because, like obviously helps me keep on track and not really spend a lot",
+          "role": "basis",
+          "start_char": 8189,
+          "end_char": 8423
+        }
+      ],
+      "relation_ids": [
+        "R012",
+        "R013",
+        "R014",
+        "R015",
+        "R016"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "使用者设定目标并查看进度，用月度指引调整开支，实际资金流入达到所需水平且定期把结余投入目标。",
+          "outcome": "supports",
+          "rationale": "在实际收入和投入也到位时，四个子目标支持该用户按期达到金额目标。",
+          "evidence_ids": []
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "使用者设定目标、得到金额指引、能查进度，也控制了开支。期间收入仍不足以留下达到目标所需的结余。",
+          "outcome": "counterexample",
+          "rationale": "全部子目标可同时满足，指定期限结束时金额仍可能不够。",
+          "evidence_ids": []
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "group",
+      "target_id": "F001",
+      "message": "哪些日常主要任务和异常流程是整体易用性验收所需范围？现有组合遗漏完整历史查询效率及未讨论的主要任务。"
+    },
+    {
+      "target_type": "group",
+      "target_id": "F002",
+      "message": "在确认时能否辨识和纠正收款方及金额，提交时是否进行拦截或复验？目前缺能共同充分避免误转的证据。"
+    },
+    {
+      "target_type": "group",
+      "target_id": "F003",
+      "message": "用于验收按时达成目标的实际收入与储蓄行为有哪些条件？当前资料只证明受访者肯定指引的帮助。"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R014",
+      "message": "进度查看是否单独改变了受访者的执行行动，仍待确认。"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R017",
+      "message": "实际每月资金出入是否用于生成金额建议，材料未交代。"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R018",
+      "message": "受访者是否会用分项支出洞察来控制开支？"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R019",
+      "message": "在限额功能可用的账户及网页条件下，改善入口会怎样帮助完成设置？"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R024",
+      "message": "流程直观独立如何减少误发，仍需具体机制或观察。"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R029",
+      "message": "总结中较少使用却重要的功能是否包括借记卡限额设置？"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC004-goal-model",
+      "message": "浏览状态和已表达愿望以本人操作版本为边界。网页功能、账户范围、投资服务和语音转写需在后续有材料时核对。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R001",
+      "source_id": "G005",
+      "target_id": "G004",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "已登录的网站看板"
+      ],
+      "assumptions": [],
+      "rationale": "常用入口集中呈现，让用户在网银更容易开始日常任务；任务内部的易用性仍取决于各流程。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T015",
+          "quote": "and everything is like properly laid out here. So I have access to accounts, pay and transfer plan and track investments, security and all of the other stuff. Right? So everything is presented to me in in sort of like this dashboard when I sign in.",
+          "role": "basis",
+          "start_char": 3723,
+          "end_char": 3971
+        },
+        {
+          "source_id": "DOC004:T059",
+          "quote": "But I still stand by my statement that it is a very good ui. that's mainly because, most of the actions that I was doing I would be doing on a daily basis, which includes like transferring money and checking my transactions and all of that. So that way for doing like all these main functions, it's really good. So it's really accessible.",
+          "role": "basis",
+          "start_char": 23317,
+          "end_char": 23655
+        }
+      ]
+    },
+    {
+      "relation_id": "R002",
+      "source_id": "G006",
+      "target_id": "G004",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "在看板上概览本人多个账户"
+      ],
+      "assumptions": [],
+      "rationale": "余额和存取款集中一眼可看，减少日常查账户的跳转，从而改善主流程的使用体验。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T015",
+          "quote": "So it shows me all my bank accounts. So right now I have a checking and a savings account shows me how much it shows me the balance in each of the accounts, and it also shows me my deposits and withdrawals. So it's a good thing that I can like. Just look at all of my spends on like in like a quick glance, and don't really have to go to like multiple screens to check all of that",
+          "role": "basis",
+          "start_char": 3972,
+          "end_char": 4352
+        },
+        {
+          "source_id": "DOC004:T059",
+          "quote": "But I still stand by my statement that it is a very good ui. that's mainly because, most of the actions that I was doing I would be doing on a daily basis, which includes like transferring money and checking my transactions and all of that. So that way for doing like all these main functions, it's really good. So it's really accessible.",
+          "role": "basis",
+          "start_char": 23317,
+          "end_char": 23655
+        }
+      ]
+    },
+    {
+      "relation_id": "R003",
+      "source_id": "G007",
+      "target_id": "G004",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "在已登录的看板查看近期交易"
+      ],
+      "assumptions": [],
+      "rationale": "近期交易可下滚直达、无需再点击，是网页日常主功能易找且易用在近期交易浏览中的具体情形。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T015",
+          "quote": "as you scroll down. They also have a very small list of all the transactions, like all the recent transactions. So again, that's also good. Also because I don't have to like, you know, click on another link, or like another button, and then I'll check out this. So it's pretty convenient.",
+          "role": "basis",
+          "start_char": 4391,
+          "end_char": 4679
+        },
+        {
+          "source_id": "DOC004:T059",
+          "quote": "But I still stand by my statement that it is a very good ui. that's mainly because, most of the actions that I was doing I would be doing on a daily basis, which includes like transferring money and checking my transactions and all of that. So that way for doing like all these main functions, it's really good. So it's really accessible.",
+          "role": "basis",
+          "start_char": 23317,
+          "end_char": 23655
+        }
+      ]
+    },
+    {
+      "relation_id": "R004",
+      "source_id": "G014",
+      "target_id": "G004",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "通过看板近期列表进入全部交易"
+      ],
+      "assumptions": [],
+      "rationale": "日常查交易时可从短表进入完整明细，提供被受访者肯定的查找方式，为其评价主功能易用提供依据。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T021",
+          "quote": "they do give me a good way of checking all the transactions I made. although I'm not really sure if they let's say, track, what kind of expenses I do.",
+          "role": "basis",
+          "start_char": 7768,
+          "end_char": 7918
+        },
+        {
+          "source_id": "DOC004:T023",
+          "quote": "as I scroll down, there's another section, for see all transactions. it gives me like a small like, I think, the previous 5 transactions. It shows me the previous 5 transactions, and then it gives me the option to see. Also, I'll just probably click that and then go with that.",
+          "role": "basis",
+          "start_char": 9321,
+          "end_char": 9598
+        },
+        {
+          "source_id": "DOC004:T023",
+          "quote": "So as I scroll down I just see what how much is spent, and where. and at what time? And what is the balance at that point in time?",
+          "role": "basis",
+          "start_char": 9876,
+          "end_char": 10006
+        },
+        {
+          "source_id": "DOC004:T059",
+          "quote": "But I still stand by my statement that it is a very good ui. that's mainly because, most of the actions that I was doing I would be doing on a daily basis, which includes like transferring money and checking my transactions and all of that. So that way for doing like all these main functions, it's really good. So it's really accessible.",
+          "role": "basis",
+          "start_char": 23317,
+          "end_char": 23655
+        }
+      ]
+    },
+    {
+      "relation_id": "R005",
+      "source_id": "G028",
+      "target_id": "G004",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "普通账户转账属于受访者称赞的日常业务"
+      ],
+      "assumptions": [],
+      "rationale": "普通转账流程直观，有助于受访者所述的整体主要功能易用；其他主要任务仍各有路径。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T045",
+          "quote": "if you just wanna do an account transfer. Then it's great, because, like, it's super intuitive, and then it makes sure that you don't send the wrong amount, or like to the wrong person.",
+          "role": "basis",
+          "start_char": 19490,
+          "end_char": 19675
+        },
+        {
+          "source_id": "DOC004:T059",
+          "quote": "But I still stand by my statement that it is a very good ui. that's mainly because, most of the actions that I was doing I would be doing on a daily basis, which includes like transferring money and checking my transactions and all of that. So that way for doing like all these main functions, it's really good. So it's really accessible.",
+          "role": "basis",
+          "start_char": 23317,
+          "end_char": 23655
+        }
+      ]
+    },
+    {
+      "relation_id": "R006",
+      "source_id": "G022",
+      "target_id": "G028",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "从网站首页开始普通账户转账"
+      ],
+      "assumptions": [],
+      "rationale": "各账户与支付转账入口降低开始普通转账的查找难度，改善其整体流程体验。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T041",
+          "quote": "on the dashboard, it shows again. It shows me the different accounts as I mentioned. So there are columns that says, transfer money on each of the accounts, so I could click on either of them. And there are. There's also another column that is, pay and transfer, so I could click on either of those. So it's super accessible.",
+          "role": "basis",
+          "start_char": 15248,
+          "end_char": 15573
+        },
+        {
+          "source_id": "DOC004:T045",
+          "quote": "if you just wanna do an account transfer. Then it's great, because, like, it's super intuitive, and then it makes sure that you don't send the wrong amount, or like to the wrong person.",
+          "role": "basis",
+          "start_char": 19490,
+          "end_char": 19675
+        }
+      ]
+    },
+    {
+      "relation_id": "R007",
+      "source_id": "G007",
+      "target_id": "G014",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "使用看板的近期交易列表进入完整清单时"
+      ],
+      "assumptions": [],
+      "rationale": "演示先看见少量近期交易，再打开查看全部交易的入口，其后才阅览明细。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T023",
+          "quote": "as I scroll down, there's another section, for see all transactions. it gives me like a small like, I think, the previous 5 transactions. It shows me the previous 5 transactions, and then it gives me the option to see. Also, I'll just probably click that and then go with that.",
+          "role": "basis",
+          "start_char": 9321,
+          "end_char": 9598
+        },
+        {
+          "source_id": "DOC004:T023",
+          "quote": "So as I scroll down I just see what how much is spent, and where. and at what time? And what is the balance at that point in time?",
+          "role": "basis",
+          "start_char": 9876,
+          "end_char": 10006
+        }
+      ]
+    },
+    {
+      "relation_id": "R008",
+      "source_id": "G011",
+      "target_id": "G010",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "首次在该笔记本登录网页银行"
+      ],
+      "assumptions": [],
+      "rationale": "受访者明确用所遇的额外身份验证解释为何相信网站安全，直接体现对个人资金安全感的帮助。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T019",
+          "quote": "I put in my username and password. But it was the 1st time I was signing in on my laptop. So it. They had this whole 2 factor thing authentication thing set up like from the get go. So that was good. So that way. That's like an additional layer of security.",
+          "role": "basis",
+          "start_char": 6389,
+          "end_char": 6646
+        },
+        {
+          "source_id": "DOC004:T019",
+          "quote": "And I believe, like my funds are pretty safe with the bank. because, like every time I do a transaction. I get a notification on my phone saying that this much amount of money has been spent, and then I can also contest it, which is great.",
+          "role": "basis",
+          "start_char": 6647,
+          "end_char": 6886
+        }
+      ]
+    },
+    {
+      "relation_id": "R009",
+      "source_id": "G012",
+      "target_id": "G010",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "受访者交易后收到手机上的金额提醒"
+      ],
+      "assumptions": [],
+      "rationale": "受访者把看到交易发生及金额作为相信其资金安全的理由之一。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T019",
+          "quote": "And I believe, like my funds are pretty safe with the bank. because, like every time I do a transaction. I get a notification on my phone saying that this much amount of money has been spent, and then I can also contest it, which is great.",
+          "role": "basis",
+          "start_char": 6647,
+          "end_char": 6886
+        }
+      ]
+    },
+    {
+      "relation_id": "R010",
+      "source_id": "G013",
+      "target_id": "G010",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "本人发现交易且对其有争议时"
+      ],
+      "assumptions": [],
+      "rationale": "受访者在谈资金安全信心时称自己能提出交易争议，这一可见的处理途径支持其信心。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T019",
+          "quote": "And I believe, like my funds are pretty safe with the bank. because, like every time I do a transaction. I get a notification on my phone saying that this much amount of money has been spent, and then I can also contest it, which is great.",
+          "role": "basis",
+          "start_char": 6647,
+          "end_char": 6886
+        }
+      ]
+    },
+    {
+      "relation_id": "R011",
+      "source_id": "G012",
+      "target_id": "G013",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "本人通过手机交易提醒获知需要质疑的交易时"
+      ],
+      "assumptions": [],
+      "rationale": "受访者说先获悉消费金额，随后可以提出争议。该顺序适用于由提醒发现交易的情形。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T019",
+          "quote": "every time I do a transaction. I get a notification on my phone saying that this much amount of money has been spent, and then I can also contest it, which is great.",
+          "role": "basis",
+          "start_char": 6721,
+          "end_char": 6886
+        }
+      ]
+    },
+    {
+      "relation_id": "R012",
+      "source_id": "G008",
+      "target_id": "G009",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "在 Plan and Track 跟踪新设本人金额目标"
+      ],
+      "assumptions": [],
+      "rationale": "受访者明确先设立金额目标，再跟踪它的进度。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T017",
+          "quote": "they also have like this plan and track feature where you can like track like, you can basically set monetary goals. And then track how you're doing that.",
+          "role": "basis",
+          "start_char": 5608,
+          "end_char": 5762
+        }
+      ]
+    },
+    {
+      "relation_id": "R013",
+      "source_id": "G008",
+      "target_id": "G016",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "通过 Plan and Track 获取特定金额目标的月度指引"
+      ],
+      "assumptions": [],
+      "rationale": "受访者说明先建立目标，随后收到按照目标与指定期限给出的指引。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T021",
+          "quote": "it lets me set a goal and then tells me how much exactly I'm supposed to be earning, and are spending every month to make sure I hit that goal by a specified timeframe which is good, because, like obviously helps me keep on track and not really spend a lot",
+          "role": "basis",
+          "start_char": 8167,
+          "end_char": 8423
+        }
+      ]
+    },
+    {
+      "relation_id": "R014",
+      "source_id": "G009",
+      "target_id": "G017",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [
+        "用户会根据进度继续调整行动时"
+      ],
+      "assumptions": [
+        "查看进度可使偏离目标变得可见，原文没有交代其后续行动。"
+      ],
+      "rationale": "查看目标进度可能帮助本人按期推进。受访者对达成帮助的具体说明谈的是月度金额指引，尚无法确认进度查看本身产生了这项帮助。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T017",
+          "quote": "they also have like this plan and track feature where you can like track like, you can basically set monetary goals. And then track how you're doing that.",
+          "role": "basis",
+          "start_char": 5608,
+          "end_char": 5762
+        },
+        {
+          "source_id": "DOC004:T021",
+          "quote": "and then tells me how much exactly I'm supposed to be earning, and are spending every month to make sure I hit that goal by a specified timeframe which is good, because, like obviously helps me keep on track and not really spend a lot",
+          "role": "basis",
+          "start_char": 8189,
+          "end_char": 8423
+        }
+      ]
+    },
+    {
+      "relation_id": "R015",
+      "source_id": "G016",
+      "target_id": "G017",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "为指定期限内的个人金额目标获取月度指引"
+      ],
+      "assumptions": [],
+      "rationale": "受访者明确说月度赚取和支出的指导帮助自己跟上计划，以便在指定时限达到目标。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T021",
+          "quote": "and then tells me how much exactly I'm supposed to be earning, and are spending every month to make sure I hit that goal by a specified timeframe which is good, because, like obviously helps me keep on track and not really spend a lot",
+          "role": "basis",
+          "start_char": 8189,
+          "end_char": 8423
+        }
+      ]
+    },
+    {
+      "relation_id": "R016",
+      "source_id": "G016",
+      "target_id": "G018",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "受访者用指导对照追求金额目标时的月度支出"
+      ],
+      "assumptions": [],
+      "rationale": "受访者明确认为月度金额指引有助于不花费过多，实际花费还取决于个人执行。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T021",
+          "quote": "and then tells me how much exactly I'm supposed to be earning, and are spending every month to make sure I hit that goal by a specified timeframe which is good, because, like obviously helps me keep on track and not really spend a lot",
+          "role": "basis",
+          "start_char": 8189,
+          "end_char": 8423
+        }
+      ]
+    },
+    {
+      "relation_id": "R017",
+      "source_id": "G015",
+      "target_id": "G016",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [
+        "若实际月度资金出入被纳入指引的计算或校正"
+      ],
+      "assumptions": [
+        "受访者在同一段描述两个能力，未说明底层计算依据。"
+      ],
+      "rationale": "已有资金收支观察可能辅助指引的生成或比较，材料未确认两者的具体依赖。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T021",
+          "quote": "they have this plan and track feature where it basically keeps track of how much money I'm spending every month and how much money I'm actually getting, let's say, through income or some other means.",
+          "role": "basis",
+          "start_char": 7964,
+          "end_char": 8163
+        },
+        {
+          "source_id": "DOC004:T021",
+          "quote": "it lets me set a goal and then tells me how much exactly I'm supposed to be earning, and are spending every month to make sure I hit that goal by a specified timeframe which is good, because, like obviously helps me keep on track and not really spend a lot",
+          "role": "basis",
+          "start_char": 8167,
+          "end_char": 8423
+        }
+      ]
+    },
+    {
+      "relation_id": "R018",
+      "source_id": "G019",
+      "target_id": "G018",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [
+        "受访者用用途金额发现可调整的支出时"
+      ],
+      "assumptions": [
+        "未讨论受访者是否会依据支出用途分类主动调整开支。"
+      ],
+      "rationale": "受访者看重支出用途洞察，也看重控制开支；是否会用这些分项落实控制仍待确认。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T021",
+          "quote": "I don't really think it gives me like a breakdown of how much I'm spending and where. So I I think that it would be great to see something like that. So I believe it's pretty easy to like categorize what we are spending on. And then I think it would be like a very valuable insight. For the users.",
+          "role": "basis",
+          "start_char": 8449,
+          "end_char": 8746
+        },
+        {
+          "source_id": "DOC004:T021",
+          "quote": "and then tells me how much exactly I'm supposed to be earning, and are spending every month to make sure I hit that goal by a specified timeframe which is good, because, like obviously helps me keep on track and not really spend a lot",
+          "role": "basis",
+          "start_char": 8189,
+          "end_char": 8423
+        }
+      ]
+    },
+    {
+      "relation_id": "R019",
+      "source_id": "G021",
+      "target_id": "G020",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [
+        "网站对该账户开放自助设置借记卡限额时"
+      ],
+      "assumptions": [
+        "限额功能存在及适用范围需先核对。"
+      ],
+      "rationale": "更直观的入口能减少查找障碍，实际设置仍取决于网页限额功能和权限。受访者在本次演示没有找到功能。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T033",
+          "quote": "but I don't see like a separate column to like set limits my transaction, because the last time I used this was on the mobile app.",
+          "role": "basis",
+          "start_char": 12214,
+          "end_char": 12344
+        },
+        {
+          "source_id": "DOC004:T035",
+          "quote": "Let me just go back and check again. Yeah, so obviously, it's not very intuitive. I would really like it to be a bit more better.",
+          "role": "basis",
+          "start_char": 13139,
+          "end_char": 13268
+        },
+        {
+          "source_id": "DOC004:T035",
+          "quote": "I don't think they really have like a specific option where I can, like, you know. change my change the limits on the card per se, yeah.",
+          "role": "context",
+          "start_char": 13447,
+          "end_char": 13583
+        },
+        {
+          "source_id": "DOC004:T036",
+          "quote": "If this is something you would want to be able to do on the website.",
+          "role": "context",
+          "start_char": 13745,
+          "end_char": 13813
+        },
+        {
+          "source_id": "DOC004:T037",
+          "quote": "Yeah, of course. So obviously, that is something I would really like on my that. That's obviously something I'd really like to have. But then the only reason I'm I haven't used it yet is because most of my funds are in my savings account, which is not tied to my debit card anyway. So even if let's say that limit really matters to me, I can't really go above it, because most of my funds are in savings, anyway. Right? But obviously like at 1 point in time, I would like to use it at some point, because I remember using it for my previous credit and debit cards.",
+          "role": "basis",
+          "start_char": 13890,
+          "end_char": 14454
+        }
+      ]
+    },
+    {
+      "relation_id": "R020",
+      "source_id": "G022",
+      "target_id": "G023",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "在本次路径从账户入口进入普通预约转账时"
+      ],
+      "assumptions": [],
+      "rationale": "受访者先从首页的账户入口进入转账，再为本人账户间转账选择日期。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T041",
+          "quote": "on the dashboard, it shows again. It shows me the different accounts as I mentioned. So there are columns that says, transfer money on each of the accounts, so I could click on either of them. And there are. There's also another column that is, pay and transfer, so I could click on either of those. So it's super accessible.",
+          "role": "basis",
+          "start_char": 15248,
+          "end_char": 15573
+        },
+        {
+          "source_id": "DOC004:T043",
+          "quote": "And it says, transfer date. So I'm assuming that's the date I want to schedule the transfer, for I'll keep it for today itself, so that, you know it gets done quickly.",
+          "role": "basis",
+          "start_char": 17317,
+          "end_char": 17484
+        }
+      ]
+    },
+    {
+      "relation_id": "R021",
+      "source_id": "G023",
+      "target_id": "G025",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "填写普通预约转账后、正式提交之前"
+      ],
+      "assumptions": [],
+      "rationale": "受访者先在表单选日期，填写完后才进入确认并核对。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T043",
+          "quote": "And it says, transfer date. So I'm assuming that's the date I want to schedule the transfer, for I'll keep it for today itself, so that, you know it gets done quickly.",
+          "role": "basis",
+          "start_char": 17317,
+          "end_char": 17484
+        },
+        {
+          "source_id": "DOC004:T043",
+          "quote": "So once I've entered all the details. I can just click on next date. So then it tells me it asks me if everything looks okay. So just to confirm which is a great detail. so it tells me that the amount I'm sending is one. The transfer date is 31st of October, which is the 30th of October. I'm sorry now and then. Notice, self is none right? So alright. So basically, once I click transfer money, it should be that.",
+          "role": "basis",
+          "start_char": 18354,
+          "end_char": 18768
+        }
+      ]
+    },
+    {
+      "relation_id": "R022",
+      "source_id": "G025",
+      "target_id": "G026",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "确认并提交同笔预约转账后进行状态查询"
+      ],
+      "assumptions": [],
+      "rationale": "受访者先核对再提交，之后提到从转账活动查预约状态；现场未记录活动页实际打开结果。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T043",
+          "quote": "So once I've entered all the details. I can just click on next date. So then it tells me it asks me if everything looks okay. So just to confirm which is a great detail. so it tells me that the amount I'm sending is one. The transfer date is 31st of October, which is the 30th of October. I'm sorry now and then. Notice, self is none right? So alright. So basically, once I click transfer money, it should be that.",
+          "role": "basis",
+          "start_char": 18354,
+          "end_char": 18768
+        },
+        {
+          "source_id": "DOC004:T043",
+          "quote": "Yeah, so, but it has been scheduled. And then once I go to transfer activity. it'll basically show me that it has been scheduled.",
+          "role": "basis",
+          "start_char": 18921,
+          "end_char": 19050
+        }
+      ]
+    },
+    {
+      "relation_id": "R023",
+      "source_id": "G025",
+      "target_id": "G029",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "确认页面显示待提交信息；受访者在本次明确读到金额等字段"
+      ],
+      "assumptions": [],
+      "rationale": "提交前核对提供纠正错误信息的机会，尤其是明确展示的金额。收款字段是否展示没有核实，贡献限确实展示并检查的字段。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T043",
+          "quote": "So once I've entered all the details. I can just click on next date. So then it tells me it asks me if everything looks okay. So just to confirm which is a great detail. so it tells me that the amount I'm sending is one. The transfer date is 31st of October, which is the 30th of October. I'm sorry now and then. Notice, self is none right? So alright. So basically, once I click transfer money, it should be that.",
+          "role": "basis",
+          "start_char": 18354,
+          "end_char": 18768
+        },
+        {
+          "source_id": "DOC004:T045",
+          "quote": "if you just wanna do an account transfer. Then it's great, because, like, it's super intuitive, and then it makes sure that you don't send the wrong amount, or like to the wrong person. So that is great",
+          "role": "basis",
+          "start_char": 19490,
+          "end_char": 19692
+        }
+      ]
+    },
+    {
+      "relation_id": "R024",
+      "source_id": "G028",
+      "target_id": "G029",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [
+        "普通账户转账流程中"
+      ],
+      "assumptions": [],
+      "rationale": "受访者同时认可流程直观及防误发价值，未说明流畅感本身会减少金额或收款方错误。具体帮助尚待确认。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T045",
+          "quote": "if you just wanna do an account transfer. Then it's great, because, like, it's super intuitive, and then it makes sure that you don't send the wrong amount, or like to the wrong person.",
+          "role": "basis",
+          "start_char": 19490,
+          "end_char": 19675
+        },
+        {
+          "source_id": "DOC004:T045",
+          "quote": "if you just wanna do an account transfer. Then it's great, because, like, it's super intuitive, and then it makes sure that you don't send the wrong amount, or like to the wrong person. So that is great",
+          "role": "basis",
+          "start_char": 19490,
+          "end_char": 19692
+        }
+      ]
+    },
+    {
+      "relation_id": "R025",
+      "source_id": "G026",
+      "target_id": "G029",
+      "type": "contribution",
+      "status": "rejected",
+      "conditions": [
+        "通过活动页查看已经预约的同一笔转账"
+      ],
+      "assumptions": [],
+      "rationale": "本次路径的活动查询在提交后。记录只说可看预约状态，未见其在提交前阻止发错同一笔款项或提供及时纠正。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T043",
+          "quote": "Yeah, so, but it has been scheduled. And then once I go to transfer activity. it'll basically show me that it has been scheduled.",
+          "role": "basis",
+          "start_char": 18921,
+          "end_char": 19050
+        },
+        {
+          "source_id": "DOC004:T045",
+          "quote": "if you just wanna do an account transfer. Then it's great, because, like, it's super intuitive, and then it makes sure that you don't send the wrong amount, or like to the wrong person. So that is great",
+          "role": "basis",
+          "start_char": 19490,
+          "end_char": 19692
+        }
+      ]
+    },
+    {
+      "relation_id": "R026",
+      "source_id": "G027",
+      "target_id": "G001",
+      "type": "operationalization",
+      "status": "rejected",
+      "conditions": [
+        "给亲友进行小额 Zelle 付款时"
+      ],
+      "assumptions": [],
+      "rationale": "受访者希望改从网页完成 Zelle，以减少使用手机。网页支付不会直接实现手机端支付这个既有用途。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T045",
+          "quote": "I would like to see them implement Zelle on on the web app because I think it. It'll just be more convenient, so that I don't have to like reach. Reach my phone every time.",
+          "role": "basis",
+          "start_char": 19264,
+          "end_char": 19436
+        },
+        {
+          "source_id": "DOC004:T005",
+          "quote": "the main reason I use the app is to do sell payments to like a few of my friends. Basically split split costs and all of that.",
+          "role": "basis",
+          "start_char": 939,
+          "end_char": 1065
+        }
+      ]
+    },
+    {
+      "relation_id": "R027",
+      "source_id": "G032",
+      "target_id": "G031",
+      "type": "operationalization",
+      "status": "rejected",
+      "conditions": [
+        "受访者讨论网页文字支持的两种选择时"
+      ],
+      "assumptions": [],
+      "rationale": "机器人回答文字问题无法直接满足与真实银行工作人员文字交谈的目标。采访未提及机器人转接真人。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T055",
+          "quote": "Normally. I am very used to having a chat based interface when it comes to support, because it lets I don't know. It's just more relaxing. It's not really it doesn't. It's not really anxiety inducing as much as the call. So and I can like multitask while texting like, let's say, the bank representative. So that would be a great option.",
+          "role": "basis",
+          "start_char": 21652,
+          "end_char": 21989
+        },
+        {
+          "source_id": "DOC004:T055",
+          "quote": "Let's say, through an AI bot. Obviously, people are more well versed with technology will will just be able to click on links and then get it done. But for, let's say, people who who don't exactly know how to get around the website. It'd be great to just like text the AI bot. And then, like, get responses and all of that. So that would be great, too.",
+          "role": "basis",
+          "start_char": 22136,
+          "end_char": 22488
+        }
+      ]
+    },
+    {
+      "relation_id": "R028",
+      "source_id": "G034",
+      "target_id": "G033",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "较少使用的借记卡锁定或解锁入口"
+      ],
+      "assumptions": [],
+      "rationale": "受访者用锁卡入口路径长举例，再提出部分重要功能应更可访问。该入口可达性是较窄场景中的同一改进结果。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T059",
+          "quote": "But then, obviously, some of the most niche features like. Let's say, adding a lock like I I'd had to like score to like multiple. I had to click. I I think I had to click like 7 or 8 times to even get to locking or unlocking my debit card, which is. which is honestly kind of bad design. But honestly, I understand that because I don't think people use that as often.",
+          "role": "basis",
+          "start_char": 23656,
+          "end_char": 24024
+        },
+        {
+          "source_id": "DOC004:T059",
+          "quote": "although I think, like some of the more important features should be more accessible.",
+          "role": "basis",
+          "start_char": 24124,
+          "end_char": 24209
+        },
+        {
+          "source_id": "DOC004:T059",
+          "quote": "Let's say, adding a lock like I I'd had to like score to like multiple. I had to click. I I think I had to click like 7 or 8 times to even get to locking or unlocking my debit card, which is. which is honestly kind of bad design. But honestly, I understand that because I don't think people use that as often.",
+          "role": "basis",
+          "start_char": 23715,
+          "end_char": 24024
+        },
+        {
+          "source_id": "DOC004:T059",
+          "quote": "although I think, like some of the more important features should be more accessible.",
+          "role": "context",
+          "start_char": 24124,
+          "end_char": 24209
+        }
+      ]
+    },
+    {
+      "relation_id": "R029",
+      "source_id": "G021",
+      "target_id": "G033",
+      "type": "specialization",
+      "status": "proposed",
+      "conditions": [
+        "如果本人把借记卡限额设置归入所说较少用而重要的功能"
+      ],
+      "assumptions": [],
+      "rationale": "限额入口难找且目前需求不迫切。受访者总结时明确列的是锁卡，未说明限额也纳入该范围。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T033",
+          "quote": "but I don't see like a separate column to like set limits my transaction, because the last time I used this was on the mobile app.",
+          "role": "basis",
+          "start_char": 12214,
+          "end_char": 12344
+        },
+        {
+          "source_id": "DOC004:T035",
+          "quote": "Let me just go back and check again. Yeah, so obviously, it's not very intuitive. I would really like it to be a bit more better.",
+          "role": "basis",
+          "start_char": 13139,
+          "end_char": 13268
+        },
+        {
+          "source_id": "DOC004:T035",
+          "quote": "I don't think they really have like a specific option where I can, like, you know. change my change the limits on the card per se, yeah.",
+          "role": "context",
+          "start_char": 13447,
+          "end_char": 13583
+        },
+        {
+          "source_id": "DOC004:T036",
+          "quote": "If this is something you would want to be able to do on the website.",
+          "role": "context",
+          "start_char": 13745,
+          "end_char": 13813
+        },
+        {
+          "source_id": "DOC004:T037",
+          "quote": "Yeah, of course. So obviously, that is something I would really like on my that. That's obviously something I'd really like to have. But then the only reason I'm I haven't used it yet is because most of my funds are in my savings account, which is not tied to my debit card anyway. So even if let's say that limit really matters to me, I can't really go above it, because most of my funds are in savings, anyway. Right? But obviously like at 1 point in time, I would like to use it at some point, because I remember using it for my previous credit and debit cards.",
+          "role": "basis",
+          "start_char": 13890,
+          "end_char": 14454
+        },
+        {
+          "source_id": "DOC004:T059",
+          "quote": "But then, obviously, some of the most niche features like. Let's say, adding a lock like I I'd had to like score to like multiple. I had to click. I I think I had to click like 7 or 8 times to even get to locking or unlocking my debit card, which is. which is honestly kind of bad design. But honestly, I understand that because I don't think people use that as often.",
+          "role": "basis",
+          "start_char": 23656,
+          "end_char": 24024
+        },
+        {
+          "source_id": "DOC004:T059",
+          "quote": "although I think, like some of the more important features should be more accessible.",
+          "role": "basis",
+          "start_char": 24124,
+          "end_char": 24209
+        }
+      ]
+    },
+    {
+      "relation_id": "R030",
+      "source_id": "G035",
+      "target_id": "G036",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [
+        "尚无相应交易账户的客户选择自行投资时"
+      ],
+      "assumptions": [],
+      "rationale": "受访者把新开户与随后能直接交易按此顺序描述，已开户的客户无需重复开户。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T061",
+          "quote": "So I believe they've they had. They're partnered with Jp. Morgan. So they let you open and like open a trading account, and then trade directly",
+          "role": "basis",
+          "start_char": 24570,
+          "end_char": 24713
+        }
+      ]
+    },
+    {
+      "relation_id": "R031",
+      "source_id": "G037",
+      "target_id": "G038",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "不知从何处开始投资而希望借助专业指导的用户"
+      ],
+      "assumptions": [],
+      "rationale": "与懂投资的人一对一沟通，被受访者明确作为获得起步方向的方式。可咨询的选择仍不能保证所有人在实际投资中顺利开始。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T061",
+          "quote": "but they also have, like a team of advisors, or like you can have a 1 to one with an advisor which is a really good features. Be really good feature, because if you're not, if you don't know where to start investing, you can like talk to someone. And instead of like losing a lot of money, you know, you could talk to someone who actually knows what they're doing, and then, get started with the training, which I think is a really good option.",
+          "role": "basis",
+          "start_char": 24715,
+          "end_char": 25159
+        },
+        {
+          "source_id": "DOC004:T061",
+          "quote": "if you don't know where to start investing, you can like talk to someone. And instead of like losing a lot of money, you know, you could talk to someone who actually knows what they're doing, and then, get started with the training, which I think is a really good option.",
+          "role": "basis",
+          "start_char": 24888,
+          "end_char": 25159
+        }
+      ]
+    },
+    {
+      "relation_id": "R032",
+      "source_id": "G037",
+      "target_id": "G039",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "希望了解方向以减少盲目开展投资风险的初学者"
+      ],
+      "assumptions": [],
+      "rationale": "受访者明确把咨询知情者与贸然投资导致大额损失相对照。它能帮助理解选项；实际损失还受投资选择与市场条件影响。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T061",
+          "quote": "but they also have, like a team of advisors, or like you can have a 1 to one with an advisor which is a really good features. Be really good feature, because if you're not, if you don't know where to start investing, you can like talk to someone. And instead of like losing a lot of money, you know, you could talk to someone who actually knows what they're doing, and then, get started with the training, which I think is a really good option.",
+          "role": "basis",
+          "start_char": 24715,
+          "end_char": 25159
+        },
+        {
+          "source_id": "DOC004:T061",
+          "quote": "if you don't know where to start investing, you can like talk to someone. And instead of like losing a lot of money, you know, you could talk to someone who actually knows what they're doing, and then, get started with the training, which I think is a really good option.",
+          "role": "basis",
+          "start_char": 24888,
+          "end_char": 25159
+        }
+      ]
+    }
+  ],
+  "reassessments": [],
+  "relation_review": {
+    "status": "checked_relations_found",
+    "checked_scope": [
+      "specialization：核对入口与常用功能可达性的场景细化（G004、G007、G021、G033、G034）",
+      "operationalization：核对手机及网页 Zelle 方式、人工及 AI 文字支持、投资顾问与入门目的（G001、G027、G031、G032、G037、G038）",
+      "contribution：核对看板和账户转账体验、可见安全措施与信心、月度指引与收支目的、限额入口、预约确认和投资风险",
+      "precedes：核对近期至全部交易、提醒与争议、目标设定与进度指引、普通预约各步骤、先开户后交易",
+      "回查独立的线上线下支付、重复规则、带情境的支持方式和实际投资服务描述"
+    ],
+    "reason": "按共享场景、明确因由、操作顺序和直接用途逐项核对；保留有依据的方向与范围，具体关系无法确认时留待定。核对了网页与手机、人工与机器人两种不同方式，未把并列方案或事后状态直接当成另一目标的实现手段。"
+  }
+}

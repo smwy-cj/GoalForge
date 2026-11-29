@@ -1,0 +1,834 @@
+{
+  "generated_at": "2026-11-09T01:11:31+08:00",
+  "experiment_root": "extra/runs/workbuddy-newskills-20261103-0015",
+  "note": "所有哈希为文件字节 SHA-256；records 为逻辑条数（行/任务/文档）。",
+  "inputs": [
+    {
+      "path": "extra/runs/workbuddy-newskills-20261103-0015/run-index.jsonl",
+      "role": "任务状态与真实 attempt 索引",
+      "records": 102,
+      "bytes": 349226,
+      "sha256": "263b5a8a60e918fea4eb5232088fee268b88074a6d43be16934ad61346e27a01"
+    },
+    {
+      "path": "extra/runs/workbuddy-newskills-20261103-0015/delivery-index.csv",
+      "role": "交付路径与 manifest 哈希",
+      "records": 102,
+      "bytes": 26424,
+      "sha256": "d8240a66f6d99330bc90f6c02150b5c9697db3dd11408ff6d5837ae2fa1b1c7b"
+    },
+    {
+      "path": "extra/runs/workbuddy-newskills-20261103-0015/protocol.md",
+      "role": "冻结协议",
+      "records": null,
+      "bytes": 6750,
+      "sha256": "f41dd5dfa63eabac9556d2248027e3576a52a92bcaa1cdaf99318e7cf539b219"
+    },
+    {
+      "path": "extra/runs/workbuddy-newskills-20261103-0015/task-manifest.json",
+      "role": "任务顺序与参数",
+      "records": 102,
+      "bytes": 17590,
+      "sha256": "4622a57deedeffc453c80398c048c1c81937f1e5274b763469936ec1bd47baab"
+    },
+    {
+      "path": "extra/runs/workbuddy-newskills-20261103-0015/versions/manifest.json",
+      "role": "冻结技能哈希",
+      "records": 44,
+      "bytes": 8484,
+      "sha256": "b7cbed4afef8189e6c78d754343426e1242607c847b16725eadc81cea440a5be"
+    },
+    {
+      "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/input-inventory.json",
+      "role": "白名单输入哈希",
+      "records": 68,
+      "bytes": 21752,
+      "sha256": "559aed0b178b8395e0ebfb0833c32d7c65961d7003e310c008a2cff9e83bc932"
+    },
+    {
+      "path": "datasets/processed/goalforge-v1/upstream_reference/original_annotations.jsonl",
+      "role": "上游作者参考目标",
+      "records": 34,
+      "bytes": 489415,
+      "sha256": "aa30eb916bcb2d439a39c947d8f1d6be61db33e42499d0928db0963d414b7e4e"
+    },
+    {
+      "path": "datasets/baselines/paper-study1/study1/data1/sampled-goals.json",
+      "role": "论文抽样参考目标",
+      "records": 34,
+      "bytes": 33806,
+      "sha256": "16e8ae625bb34ec61b955ceb138e9fe45c346facb040c146707e630a5e7f8d9c"
+    },
+    {
+      "path": "extra/runs/workbuddy-newskills-20261103-0015/evaluation/eval-input.json",
+      "role": "参考池 786 + 生成目标 1901",
+      "records": null,
+      "bytes": 473999,
+      "sha256": "563d7d8250e1017bc9afb465f55cdfa8d81e8f1211e62e082ba588037901f7c6"
+    },
+    {
+      "path": "extra/runs/workbuddy-newskills-20261103-0015/evaluation/semantic-B.json",
+      "role": "8 篇独立语义判定",
+      "records": 8,
+      "bytes": 63127,
+      "sha256": "9b20267806e6f2cdd4d706e95e12a328655c7a20e66e4029235ebc17577230a9"
+    },
+    {
+      "path": "extra/runs/workbuddy-newskills-20261103-0015/evaluation/eval-per-document.csv",
+      "role": "逐文档指标",
+      "records": 34,
+      "bytes": 2710,
+      "sha256": "c4e85018ec151c3ce962bea6a23c941a613cfd2294fe3a4f7079498bc8dbf7ce"
+    },
+    {
+      "path": "extra/runs/workbuddy-newskills-20261103-0015/evaluation/eval-summary.json",
+      "role": "评估汇总与口径",
+      "records": null,
+      "bytes": 4060,
+      "sha256": "3e0cfb3ae68b37435b4674a84be6042de72e26ee31ddc810f201e6191e38b72e"
+    },
+    {
+      "path": "datasets/processed/goalforge-v1/development_reference/goals.jsonl",
+      "role": "人工确认目标（3 篇）",
+      "records": null,
+      "bytes": 27916,
+      "sha256": "df6137e03bdf0b19f80a33d17ab5296c54be07c14ef75ccab3332351405ec109"
+    },
+    {
+      "path": "datasets/processed/goalforge-v1/development_reference/pairs.jsonl",
+      "role": "人工关系标签（3 篇）",
+      "records": 111,
+      "bytes": 51288,
+      "sha256": "0351d65ee6eaa9b3bf6e2bb7d437e1d362a17b7db1e6b900e14cdff35d7520fd"
+    },
+    {
+      "path": "extra/runs/workbuddy-newskills-20261103-0015/evaluation/analysis/human-gold-mapping.json",
+      "role": "人工判定表与 goal-id 映射（补录）",
+      "records": null,
+      "bytes": 3329,
+      "sha256": "8bf5cf4521a8686838fa15900aab66fa9dcf150d0310e60546f1c40b2ccff326"
+    }
+  ],
+  "generated_models": {
+    "count": 102,
+    "path_pattern": "main/<DOC>/runNN/<attempt>/delivery/goal-model.json",
+    "files": [
+      {
+        "task_id": "DOC028-run02",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC028/run02/attempt-01/delivery/goal-model.json",
+        "sha256": "e40edb3d6184781acc15d1feaf84a5e56eaeab672fb20b5307c9d6dbdf7d18ed"
+      },
+      {
+        "task_id": "DOC003-run01",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC003/run01/attempt-01/delivery/goal-model.json",
+        "sha256": "2852063dbc4180797715715eb35f6f80d8b3b4a78801f8369c616ed54c69e4e1"
+      },
+      {
+        "task_id": "DOC018-run03",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC018/run03/attempt-02/delivery/goal-model.json",
+        "sha256": "33cde09cdeb79f180fce154c4b4c6578768c7a1d65a24c4aef9f37b1edda2641"
+      },
+      {
+        "task_id": "DOC034-run02",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC034/run02/attempt-01/delivery/goal-model.json",
+        "sha256": "99c3a524a2e43b60d63f77471566c3d36c6dee89435384aa0888f8b45516db3b"
+      },
+      {
+        "task_id": "DOC017-run03",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC017/run03/attempt-03/delivery/goal-model.json",
+        "sha256": "43d4803d6b9e490fdb664a7982c81e6b936edebf6e15b02be5d4162f23e804d0"
+      },
+      {
+        "task_id": "DOC035-run01",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC035/run01/attempt-03/delivery/goal-model.json",
+        "sha256": "ed8967b4fe81283f2005e081b9736a6c2f80c2f775569897920bfff539c95382"
+      },
+      {
+        "task_id": "DOC018-run01",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC018/run01/attempt-01/delivery/goal-model.json",
+        "sha256": "b7a4b456052f1ac6d4457d64bccbdc5434e2caf84a48889196d840bf84744d6e"
+      },
+      {
+        "task_id": "DOC026-run03",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC026/run03/attempt-01/delivery/goal-model.json",
+        "sha256": "f6ca49cca636e3656cea99cb4ce49d1739bc097816f88d8dd90f8cbc6bdbd037"
+      },
+      {
+        "task_id": "DOC005-run02",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC005/run02/attempt-02/delivery/goal-model.json",
+        "sha256": "8952082c34bad7d1525f8dbb0ede3ce3ce7b15470dd380d2e6ab2de59e87a151"
+      },
+      {
+        "task_id": "DOC020-run02",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC020/run02/attempt-03/delivery/goal-model.json",
+        "sha256": "97035fc462884abb2f7c51da4f99092fe780be77a27b6e00c5d308094bb5f9cd"
+      },
+      {
+        "task_id": "DOC014-run01",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC014/run01/attempt-01/delivery/goal-model.json",
+        "sha256": "436b4812da8d281e7f762aa85481ee441d1bc9e8c20eecefa62e972e997aeaa7"
+      },
+      {
+        "task_id": "DOC031-run01",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC031/run01/attempt-01/delivery/goal-model.json",
+        "sha256": "78847c58930ae284da14b5c792a5c1735279b1e6137f9a4f4d9dfcdda7448fae"
+      },
+      {
+        "task_id": "DOC026-run02",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC026/run02/attempt-01/delivery/goal-model.json",
+        "sha256": "7e1104ab4eb51b9ca7d0b5eba5b1675fe7162481bce92015588ab3a2074aa386"
+      },
+      {
+        "task_id": "DOC026-run01",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC026/run01/attempt-02/delivery/goal-model.json",
+        "sha256": "0f406db6a4ede9a85b3139d38d26269e443a6e7c86916a8ca906279b1966b119"
+      },
+      {
+        "task_id": "DOC021-run01",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC021/run01/attempt-01/delivery/goal-model.json",
+        "sha256": "224a83d3dd1bddcb7a040736fb264c244792b313520e4497ce4fec98d618eefa"
+      },
+      {
+        "task_id": "DOC019-run02",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC019/run02/attempt-03/delivery/goal-model.json",
+        "sha256": "bae0c380d771ed030ea9e06637ec6a8c7f48e78b944523d1cae605d38d0f9e17"
+      },
+      {
+        "task_id": "DOC030-run01",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC030/run01/attempt-02/delivery/goal-model.json",
+        "sha256": "823a12bc630887ecde0333d382845419bff2847458e8091f9b3c4270f23e4d0c"
+      },
+      {
+        "task_id": "DOC029-run03",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC029/run03/attempt-03/delivery/goal-model.json",
+        "sha256": "fbb40b0fd1cf71de9e12673fc9a60b9ae82a49feb0bcf3a57b5073cffe9a86e1"
+      },
+      {
+        "task_id": "DOC018-run02",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC018/run02/attempt-02/delivery/goal-model.json",
+        "sha256": "00e9bc036c2b41c102e6f45109373fea101231b66cb21d94a635e78c87376f28"
+      },
+      {
+        "task_id": "DOC020-run01",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC020/run01/attempt-02/delivery/goal-model.json",
+        "sha256": "e2c19be9a17ad96881c9f58f06834e66852c36e00598b29699dd933c6888e024"
+      },
+      {
+        "task_id": "DOC027-run03",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC027/run03/attempt-02/delivery/goal-model.json",
+        "sha256": "87ceef67e0f137d5f404a4f52c514dacf0e915967b7b9fb625b8778aadc8a6d7"
+      },
+      {
+        "task_id": "DOC025-run03",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC025/run03/attempt-02/delivery/goal-model.json",
+        "sha256": "262c227e5b0a3e092586f331171c4698a936a78ed1fec21eaeb4b711dd69d88a"
+      },
+      {
+        "task_id": "DOC032-run02",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC032/run02/attempt-02/delivery/goal-model.json",
+        "sha256": "8b4f72fec1deb6bad091e38395919a2e73f64313ad162befe4d9a204d66e5603"
+      },
+      {
+        "task_id": "DOC017-run01",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC017/run01/attempt-02/delivery/goal-model.json",
+        "sha256": "07cc435504da7c75949663a11bd21868f51cb956823f2f2ef3f88455a0ae4090"
+      },
+      {
+        "task_id": "DOC015-run03",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC015/run03/attempt-02/delivery/goal-model.json",
+        "sha256": "a318f3dec21abc6ae157cca1a36bdddfedc60317a1bb5f8ee7e2d986dd4a945c"
+      },
+      {
+        "task_id": "DOC012-run02",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC012/run02/attempt-02/delivery/goal-model.json",
+        "sha256": "1e5fd17e892a822f6d5674bbb57a210ea6e340d2a868875058620a92145c2fdd"
+      },
+      {
+        "task_id": "DOC022-run03",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC022/run03/attempt-02/delivery/goal-model.json",
+        "sha256": "788d4c7a82b54a29bbca732e389eafbce3112f169488870e3c4685534f081049"
+      },
+      {
+        "task_id": "DOC004-run02",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC004/run02/attempt-02/delivery/goal-model.json",
+        "sha256": "3308521f3140021baa46ac9249cc2e24ae0c796070a344e0a7be889871d7080c"
+      },
+      {
+        "task_id": "DOC035-run03",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC035/run03/attempt-02/delivery/goal-model.json",
+        "sha256": "ac22a6ade075fc043d18bb2e064388c524025a444f99449ce438ac92e6361ec6"
+      },
+      {
+        "task_id": "DOC036-run03",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC036/run03/attempt-02/delivery/goal-model.json",
+        "sha256": "dfc19ee01f4d9159121c139ebd532bbbddb27d7fe4f6a107e39aad1cdf8bbb6b"
+      },
+      {
+        "task_id": "DOC009-run02",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC009/run02/attempt-02/delivery/goal-model.json",
+        "sha256": "e18f4f1162b5189ed231378f20d4d7ebdc7baf13aa99049a1816be2ae65c2998"
+      },
+      {
+        "task_id": "DOC014-run03",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC014/run03/attempt-01/delivery/goal-model.json",
+        "sha256": "365f703f7f85429c132bc33ace313f1bf9a929b87a969dfe051658519e6bae6f"
+      },
+      {
+        "task_id": "DOC014-run02",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC014/run02/attempt-01/delivery/goal-model.json",
+        "sha256": "b5d666b258962bf370b4395993386a71078ac6c5a1af3e96f0feb53c0caf604a"
+      },
+      {
+        "task_id": "DOC023-run03",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC023/run03/attempt-02/delivery/goal-model.json",
+        "sha256": "ac192a353a655068e791d7921e39187b72cb88d8235fa7bfc56b15bca97f2a8f"
+      },
+      {
+        "task_id": "DOC019-run01",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC019/run01/attempt-01/delivery/goal-model.json",
+        "sha256": "e45efef672d60e969c301a9f60525d777332df2aa0a1bd6a196890958e61889d"
+      },
+      {
+        "task_id": "DOC033-run02",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC033/run02/attempt-01/delivery/goal-model.json",
+        "sha256": "8125d7505704f536eb642cffd6bb523c3fde93c400faf6fe6dfe10e2956bb105"
+      },
+      {
+        "task_id": "DOC031-run02",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC031/run02/attempt-01/delivery/goal-model.json",
+        "sha256": "4ee9e1b4c3a26e6a06f92c5fa36dc3b0d4fcbe1963ccd4fb47c7202d6ec3589f"
+      },
+      {
+        "task_id": "DOC021-run02",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC021/run02/attempt-01/delivery/goal-model.json",
+        "sha256": "1d009db7b5c843402c04603a28f7c0ade183a9a4e708a6dfa9909f8b7a12d6a4"
+      },
+      {
+        "task_id": "DOC006-run02",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC006/run02/attempt-02/delivery/goal-model.json",
+        "sha256": "379586ba9f147f9590743b5ba6eb04cc890321d126298d6b675f26f332fa802e"
+      },
+      {
+        "task_id": "DOC028-run01",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC028/run01/attempt-01/delivery/goal-model.json",
+        "sha256": "d6e9d063a3a66bae794e172330063d8c364e0e95b36b55cf5ea67da5e2a5a6b2"
+      },
+      {
+        "task_id": "DOC021-run03",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC021/run03/attempt-01/delivery/goal-model.json",
+        "sha256": "44125580e8da613821b280b32d93564e8411c19bf8f3e0abb9346612cd2b9f4f"
+      },
+      {
+        "task_id": "DOC034-run03",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC034/run03/attempt-01/delivery/goal-model.json",
+        "sha256": "7e4e6a4035385f30d416f78eb7d28dcdb75b90080761c05f4d04da9becdaa22f"
+      },
+      {
+        "task_id": "DOC003-run02",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC003/run02/attempt-01/delivery/goal-model.json",
+        "sha256": "f13635e30e1d6d6c0ebacab7939b4419b1f23bc81ad5d823993f990fafebbbff"
+      },
+      {
+        "task_id": "DOC013-run01",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC013/run01/attempt-01/delivery/goal-model.json",
+        "sha256": "d88dc6ee1bba808518264d2f6d4e26375717ced1b2641533a91084a60f390b86"
+      },
+      {
+        "task_id": "DOC024-run01",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC024/run01/attempt-01/delivery/goal-model.json",
+        "sha256": "94a46cfaa53801f7575108ed75066b88b244cdd32d6d04ae54ec7d1d62b47bf6"
+      },
+      {
+        "task_id": "DOC027-run01",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC027/run01/attempt-01/delivery/goal-model.json",
+        "sha256": "1266decffe0a2cd4f5b995e626119e8f397babc4d3b6f51904de9ca7fd284dfb"
+      },
+      {
+        "task_id": "DOC007-run02",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC007/run02/attempt-01/delivery/goal-model.json",
+        "sha256": "7710bcc14d8d497c9567ec820ecbf90f2784a674d0e8572ed49df8cdce1475d0"
+      },
+      {
+        "task_id": "DOC010-run01",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC010/run01/attempt-01/delivery/goal-model.json",
+        "sha256": "d0da0b0a7924d8e7f080466eef34b21fae77222615b80e1b5719a50639378485"
+      },
+      {
+        "task_id": "DOC034-run01",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC034/run01/attempt-01/delivery/goal-model.json",
+        "sha256": "d03236d8b3f52fe2da57636e97988db55042cf86efd8f07a599906fb21402401"
+      },
+      {
+        "task_id": "DOC015-run01",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC015/run01/attempt-01/delivery/goal-model.json",
+        "sha256": "e3c1f65d11bf83d22d570d3cc114e72395441bde227490213d4eea867395ce65"
+      },
+      {
+        "task_id": "DOC023-run01",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC023/run01/attempt-01/delivery/goal-model.json",
+        "sha256": "a6eaa045c96f425aab74c38f28080b0b6d7e0429ea5876cb5ec9de2593fd3a69"
+      },
+      {
+        "task_id": "DOC008-run02",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC008/run02/attempt-01/delivery/goal-model.json",
+        "sha256": "72025ca04ecd8ebf71edcddc8973a70cb8898ba1ae2e58079c8c17afa55113ac"
+      },
+      {
+        "task_id": "DOC036-run02",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC036/run02/attempt-01/delivery/goal-model.json",
+        "sha256": "59ecb48877d09cdb41eda72ecca2b55175716c9554d85ac390b4ff9fa11b8334"
+      },
+      {
+        "task_id": "DOC015-run02",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC015/run02/attempt-01/delivery/goal-model.json",
+        "sha256": "83eee932ce6e0585f36131ba819089aedbf88c6cb825bf1665d237e20ecd6f67"
+      },
+      {
+        "task_id": "DOC007-run01",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC007/run01/attempt-01/delivery/goal-model.json",
+        "sha256": "80bb37858433948fd1dc427c54545d9ea7cfcc959f919d976c6bb3d6d48e523a"
+      },
+      {
+        "task_id": "DOC019-run03",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC019/run03/attempt-01/delivery/goal-model.json",
+        "sha256": "f3f067ed5e8f080264d6b99c191afa743abeab070b4b44ed83127ec1a0e78214"
+      },
+      {
+        "task_id": "DOC020-run03",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC020/run03/attempt-01/delivery/goal-model.json",
+        "sha256": "090f844e59b1f095555748c92c020291bc0f9f84e3a66deb96ee0ceec8603c48"
+      },
+      {
+        "task_id": "DOC005-run03",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC005/run03/attempt-01/delivery/goal-model.json",
+        "sha256": "e8140e14cea85878f33ce0938f29d94a6aff26f9d674b7c949dc105d334ea4d2"
+      },
+      {
+        "task_id": "DOC027-run02",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC027/run02/attempt-01/delivery/goal-model.json",
+        "sha256": "c292717874df1f801bcffeb0f1317cdf7302167efb2b8b9e732ee1c0ef6d9ab5"
+      },
+      {
+        "task_id": "DOC004-run03",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC004/run03/attempt-01/delivery/goal-model.json",
+        "sha256": "0cc545fdc3e01a00ac8981556d8632e44277b349e6e4d2ead7a251e2108fd582"
+      },
+      {
+        "task_id": "DOC003-run03",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC003/run03/attempt-01/delivery/goal-model.json",
+        "sha256": "1fa16d72d5b49e3a79c582669c9b95bbcc674a8a65605a0e3a7d6d1086672414"
+      },
+      {
+        "task_id": "DOC010-run03",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC010/run03/attempt-01/delivery/goal-model.json",
+        "sha256": "b4a79efbcd886f16c667c4bbe938ee205fdfd69021258634d82965820a4df9ea"
+      },
+      {
+        "task_id": "DOC011-run02",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC011/run02/attempt-01/delivery/goal-model.json",
+        "sha256": "ef628741ffaec739022d3355158a1a4ede0e69e7bf2eda24491588fcc3181db7"
+      },
+      {
+        "task_id": "DOC032-run03",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC032/run03/attempt-01/delivery/goal-model.json",
+        "sha256": "d858795ea29fd6b0bf67372b496243038d74a978d11a1fe55d706d03d78ce930"
+      },
+      {
+        "task_id": "DOC012-run03",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC012/run03/attempt-01/delivery/goal-model.json",
+        "sha256": "d7328171443cbfc096c515f5169dc8798e02b79b63e7fd49d4833ac12678d225"
+      },
+      {
+        "task_id": "DOC023-run02",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC023/run02/attempt-01/delivery/goal-model.json",
+        "sha256": "8a71d7ce73c5eb578fd2de69a714f0c8262e1800e8badc6216812e7161fb4531"
+      },
+      {
+        "task_id": "DOC025-run01",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC025/run01/attempt-01/delivery/goal-model.json",
+        "sha256": "14040acaa07594dd289c5534932fd8cf27f0f31785212a4afa67dcab026a92e3"
+      },
+      {
+        "task_id": "DOC012-run01",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC012/run01/attempt-01/delivery/goal-model.json",
+        "sha256": "1d3d50bb9fc5d6852204f7ee050f5f483551a447069b6bbbc28e047e4ba0e587"
+      },
+      {
+        "task_id": "DOC016-run01",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC016/run01/attempt-01/delivery/goal-model.json",
+        "sha256": "812a28075fcb1c0ac26a9d623819970ba1df986eb29951f08753a0637f154863"
+      },
+      {
+        "task_id": "DOC006-run01",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC006/run01/attempt-01/delivery/goal-model.json",
+        "sha256": "4c703949c22ba92ce39a2a3ab6380a7c0ba0d1923baf7e0091c488977d8e3250"
+      },
+      {
+        "task_id": "DOC004-run01",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC004/run01/attempt-01/delivery/goal-model.json",
+        "sha256": "f83964318f7f11ac1bdf3ff8fc13aa48eb228c95ea7466dbf2be1d2195c138c2"
+      },
+      {
+        "task_id": "DOC008-run01",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC008/run01/attempt-01/delivery/goal-model.json",
+        "sha256": "90938bcf9d006dfc92790d6dbe60f0d4eeb066086b68b1ff97538ab3cefe9b81"
+      },
+      {
+        "task_id": "DOC033-run01",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC033/run01/attempt-01/delivery/goal-model.json",
+        "sha256": "ee3e128f0094fad9a93bc639fa92721fb751d40356d46df8df6317cb56903c94"
+      },
+      {
+        "task_id": "DOC013-run02",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC013/run02/attempt-01/delivery/goal-model.json",
+        "sha256": "095f1682e3188577f987208baa1f30b6ba4ec0742b8fcc699144958db9dfe7a3"
+      },
+      {
+        "task_id": "DOC011-run03",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC011/run03/attempt-01/delivery/goal-model.json",
+        "sha256": "891ec1b2196972eeb5ea35b2d82439ecd57175e67e77010812d20874e055c876"
+      },
+      {
+        "task_id": "DOC028-run03",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC028/run03/attempt-01/delivery/goal-model.json",
+        "sha256": "421cc96af9833940ef048c4c6d413a8bccbfe892ddb7c73491c0c9b05094c733"
+      },
+      {
+        "task_id": "DOC017-run02",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC017/run02/attempt-01/delivery/goal-model.json",
+        "sha256": "eb0e5bf27cd645a5d2dfa7abe7474d3022bc99f00bbec7c002dd0077defb58c9"
+      },
+      {
+        "task_id": "DOC022-run02",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC022/run02/attempt-01/delivery/goal-model.json",
+        "sha256": "b8e59d7e0be1f98d3d78cf909b48271a1c7da755b20fd9b29bfa3deee95ead89"
+      },
+      {
+        "task_id": "DOC030-run03",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC030/run03/attempt-01/delivery/goal-model.json",
+        "sha256": "76a6523907b713ffdd5ebde34a27c8cf090c202eab6f57f2572fdc15f29ce047"
+      },
+      {
+        "task_id": "DOC016-run02",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC016/run02/attempt-01/delivery/goal-model.json",
+        "sha256": "d46048b3254ca55b540885617f6abf4502d7b9b7f1f9fb3f6b109bb6dbe030c4"
+      },
+      {
+        "task_id": "DOC031-run03",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC031/run03/attempt-01/delivery/goal-model.json",
+        "sha256": "f2ff8c0264c573d6abc7c9badc58e6883d14bbec93911ca44f085c55f0389480"
+      },
+      {
+        "task_id": "DOC024-run02",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC024/run02/attempt-01/delivery/goal-model.json",
+        "sha256": "44a2156534ec62e47d46402576ca73906bfdb2c6b45288d6874a9397f10400cf"
+      },
+      {
+        "task_id": "DOC030-run02",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC030/run02/attempt-01/delivery/goal-model.json",
+        "sha256": "d48419eb135f26eeef890ecda369932affa1354019c492ac159d32cbb43388e9"
+      },
+      {
+        "task_id": "DOC016-run03",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC016/run03/attempt-01/delivery/goal-model.json",
+        "sha256": "6b142b7d1ea60d6f4b4e341abe0c727109cb91e98c5039b02efb2496ebead93a"
+      },
+      {
+        "task_id": "DOC035-run02",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC035/run02/attempt-01/delivery/goal-model.json",
+        "sha256": "2f786d6c73fe68e2c824e051922b08448dfb0a7fab4f91fd2ba4f5e802f4f65d"
+      },
+      {
+        "task_id": "DOC022-run01",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC022/run01/attempt-01/delivery/goal-model.json",
+        "sha256": "955505ad2179ac2562d7246b50632aec35bea223881ee7842bdbc51f73bb4588"
+      },
+      {
+        "task_id": "DOC010-run02",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC010/run02/attempt-01/delivery/goal-model.json",
+        "sha256": "f3071293fe8571f033a1dfb566a6108bc30eeefffc694dc3614af59d098c080e"
+      },
+      {
+        "task_id": "DOC007-run03",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC007/run03/attempt-01/delivery/goal-model.json",
+        "sha256": "44b75c70d7424c9ce268294a6bcc206096ee7c6363082910a9ee92a9e020dbfa"
+      },
+      {
+        "task_id": "DOC024-run03",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC024/run03/attempt-01/delivery/goal-model.json",
+        "sha256": "1f7a3beb4d821c08784e59e19be97175cd7923bbb994eb9d585400f8d3193b1b"
+      },
+      {
+        "task_id": "DOC032-run01",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC032/run01/attempt-01/delivery/goal-model.json",
+        "sha256": "8065e711fde86d66af2b98066479296674a1dabe2fc30670cd07503df286bb59"
+      },
+      {
+        "task_id": "DOC033-run03",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC033/run03/attempt-01/delivery/goal-model.json",
+        "sha256": "23ca7e971a69001fad01904fe4bf1b8e9353997ffa3af68814f70b14539dcbf5"
+      },
+      {
+        "task_id": "DOC013-run03",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC013/run03/attempt-01/delivery/goal-model.json",
+        "sha256": "4430b808f5ac3d95aeb3c7059b7b7c47c5de9f947857ef273b5d899807d6e7de"
+      },
+      {
+        "task_id": "DOC025-run02",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC025/run02/attempt-01/delivery/goal-model.json",
+        "sha256": "3ce729aa3d57c1a23737ced97365312c64b6ff664615f9a3bc40460bfa7e0166"
+      },
+      {
+        "task_id": "DOC005-run01",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC005/run01/attempt-01/delivery/goal-model.json",
+        "sha256": "8f9440194118cc4ece8624c575004f7e663a1b580c14fc0d01d5803c01f6b3b9"
+      },
+      {
+        "task_id": "DOC008-run03",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC008/run03/attempt-01/delivery/goal-model.json",
+        "sha256": "96e4ce55b0bcca7c1605ff570f55a634fdc7fc60948557fb417f9098cdd859ba"
+      },
+      {
+        "task_id": "DOC029-run01",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC029/run01/attempt-01/delivery/goal-model.json",
+        "sha256": "29da9138a6ef8784512eba2ed2767e567f5319960ae5ad9151753ba9270a21ed"
+      },
+      {
+        "task_id": "DOC029-run02",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC029/run02/attempt-01/delivery/goal-model.json",
+        "sha256": "49c037ce83cb0b450dc0b597edfd4c942f9a3cc20ed1d6481783e6e3a402327c"
+      },
+      {
+        "task_id": "DOC011-run01",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC011/run01/attempt-01/delivery/goal-model.json",
+        "sha256": "5000fe87effb9158ec6cc3ac861b411508d5217e78b6ed05103afd214c87cc16"
+      },
+      {
+        "task_id": "DOC036-run01",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC036/run01/attempt-01/delivery/goal-model.json",
+        "sha256": "995eb66eb5d6e860e22b9cc95fc2422cc97e2b2a7f6e0256f7390fe836cd63ec"
+      },
+      {
+        "task_id": "DOC009-run03",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC009/run03/attempt-01/delivery/goal-model.json",
+        "sha256": "ac1328d3199a49057f44fd9e83e19c9c2046cbb7f3ec1b839191cc324c60edae"
+      },
+      {
+        "task_id": "DOC009-run01",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC009/run01/attempt-01/delivery/goal-model.json",
+        "sha256": "f4b377780eb7ecc0deb43040fdd6ce4238bd5bab714eb4cf90e0ef9a3f3ba3aa"
+      },
+      {
+        "task_id": "DOC006-run03",
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/main/DOC006/run03/attempt-01/delivery/goal-model.json",
+        "sha256": "dccc0f4ab0764f04bf61374d97f2db2128fdf178de72023c5ceb239035304ae3"
+      }
+    ]
+  },
+  "source_documents": {
+    "count": 34,
+    "total_turns": 2692,
+    "files": [
+      {
+        "document_id": "DOC003",
+        "turns": 163,
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/source/DOC003.json"
+      },
+      {
+        "document_id": "DOC004",
+        "turns": 67,
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/source/DOC004.json"
+      },
+      {
+        "document_id": "DOC005",
+        "turns": 116,
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/source/DOC005.json"
+      },
+      {
+        "document_id": "DOC006",
+        "turns": 46,
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/source/DOC006.json"
+      },
+      {
+        "document_id": "DOC007",
+        "turns": 86,
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/source/DOC007.json"
+      },
+      {
+        "document_id": "DOC008",
+        "turns": 98,
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/source/DOC008.json"
+      },
+      {
+        "document_id": "DOC009",
+        "turns": 59,
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/source/DOC009.json"
+      },
+      {
+        "document_id": "DOC010",
+        "turns": 78,
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/source/DOC010.json"
+      },
+      {
+        "document_id": "DOC011",
+        "turns": 111,
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/source/DOC011.json"
+      },
+      {
+        "document_id": "DOC012",
+        "turns": 142,
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/source/DOC012.json"
+      },
+      {
+        "document_id": "DOC013",
+        "turns": 50,
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/source/DOC013.json"
+      },
+      {
+        "document_id": "DOC014",
+        "turns": 75,
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/source/DOC014.json"
+      },
+      {
+        "document_id": "DOC015",
+        "turns": 60,
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/source/DOC015.json"
+      },
+      {
+        "document_id": "DOC016",
+        "turns": 118,
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/source/DOC016.json"
+      },
+      {
+        "document_id": "DOC017",
+        "turns": 114,
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/source/DOC017.json"
+      },
+      {
+        "document_id": "DOC018",
+        "turns": 70,
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/source/DOC018.json"
+      },
+      {
+        "document_id": "DOC019",
+        "turns": 65,
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/source/DOC019.json"
+      },
+      {
+        "document_id": "DOC020",
+        "turns": 104,
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/source/DOC020.json"
+      },
+      {
+        "document_id": "DOC021",
+        "turns": 77,
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/source/DOC021.json"
+      },
+      {
+        "document_id": "DOC022",
+        "turns": 118,
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/source/DOC022.json"
+      },
+      {
+        "document_id": "DOC023",
+        "turns": 19,
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/source/DOC023.json"
+      },
+      {
+        "document_id": "DOC024",
+        "turns": 36,
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/source/DOC024.json"
+      },
+      {
+        "document_id": "DOC025",
+        "turns": 27,
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/source/DOC025.json"
+      },
+      {
+        "document_id": "DOC026",
+        "turns": 48,
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/source/DOC026.json"
+      },
+      {
+        "document_id": "DOC027",
+        "turns": 111,
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/source/DOC027.json"
+      },
+      {
+        "document_id": "DOC028",
+        "turns": 70,
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/source/DOC028.json"
+      },
+      {
+        "document_id": "DOC029",
+        "turns": 56,
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/source/DOC029.json"
+      },
+      {
+        "document_id": "DOC030",
+        "turns": 46,
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/source/DOC030.json"
+      },
+      {
+        "document_id": "DOC031",
+        "turns": 33,
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/source/DOC031.json"
+      },
+      {
+        "document_id": "DOC032",
+        "turns": 84,
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/source/DOC032.json"
+      },
+      {
+        "document_id": "DOC033",
+        "turns": 191,
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/source/DOC033.json"
+      },
+      {
+        "document_id": "DOC034",
+        "turns": 27,
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/source/DOC034.json"
+      },
+      {
+        "document_id": "DOC035",
+        "turns": 50,
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/source/DOC035.json"
+      },
+      {
+        "document_id": "DOC036",
+        "turns": 77,
+        "path": "extra/runs/workbuddy-newskills-20261103-0015/inputs/source/DOC036.json"
+      }
+    ]
+  },
+  "analysis_scripts": [
+    {
+      "path": "extra/runs/workbuddy-newskills-20261103-0015/evaluation/analysis/consistency.py",
+      "sha256": "afbdd3d5c0103284400aa14ad7bb2be75807eef17a63aed6dcdc61b9bafcce8e"
+    },
+    {
+      "path": "extra/runs/workbuddy-newskills-20261103-0015/evaluation/analysis/gold_compare.py",
+      "sha256": "865e7b810dc929f3739c6ff07692adc6203d26eedf4f63abd5d3ab7cee422cf9"
+    },
+    {
+      "path": "extra/runs/workbuddy-newskills-20261103-0015/evaluation/analysis/reference_match.py",
+      "sha256": "3c04a83f4fccec605d454a02399f58942870768b724419071175c4475797a281"
+    },
+    {
+      "path": "extra/runs/workbuddy-newskills-20261103-0015/evaluation/analysis/timing.py",
+      "sha256": "734e2a6356ae46ded90829295d6c3b39577965d9708222a7c4a6945b5bc00f43"
+    }
+  ],
+  "denominators": {
+    "goal_set_jaccard": "每文档 3 对 run，共 34×3=102 个配对；每对分母 = 两 run 目标数之和 − 匹配数",
+    "relation_jaccard": "同上 102 配对；集合为 (簇A,簇B,type) 三元组，分母为并集大小",
+    "evidence_overlap": "所有匹配目标对中两处均有证据的对数",
+    "label_disagreement": "所有匹配目标对（1049）",
+    "single_run_only": "全部 1901 个目标；只出现于 1 个 run 的簇内目标为分子",
+    "automatic_reference_coverage": "786 条参考 × 3 次 run = 2358 个参考-run 单元；cos>=0.2 记命中",
+    "llm_semantic_coverage": "8 篇 184 条参考 × 3 次 run = 552 个单元；coverage=2 为明确覆盖",
+    "strict_gold": "24 条人工显式目标 × 3 次 run = 72 个单元",
+    "human_relation_pairs": "111 对 × 3 次 run（仅 3 篇文档参与映射）= 333 个单元口径；其中可映射者按 label 分类",
+    "script_timing": "102 任务 × 10 条命令 = 1020 条；耗时为 commands[].seconds 求和"
+  }
+}

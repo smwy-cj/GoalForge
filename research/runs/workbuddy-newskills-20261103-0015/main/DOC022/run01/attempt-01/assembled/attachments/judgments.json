@@ -1,0 +1,246 @@
+{
+  "schema_version": "goalforge-semantic-judgments-1",
+  "input_binding": {
+    "data_sha256": "abdabe08b6e8d5adef64e4dcaab274f92eaa2eae06f86357edd4d425a9f7f939",
+    "input_sha256": "5f88f851792c93287460d03f997ac466eba634de02378a963dfb7626c8f7cb21"
+  },
+  "judgments": {
+    "G001": {
+      "target_statement": "Be able to edit code on remote servers and other machines, including environments that expose only a command line.",
+      "label": "direct",
+      "rationale": "主体（受访者本人）、对象（服务器/任意设备上的代码文件）、动作（用终端可运行的 vim 直接修改）与 T015、T021、T087 的陈述一致；T025 进一步说明图形编辑器在无界面服务器上不可用，属于同一能力的条件说明。",
+      "supported_parts": [
+        "在服务器上直接修改代码",
+        "仅有命令行的环境",
+        "可在任意设备开始工作"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G002": {
+      "target_statement": "Keep the editor configuration portable so that any machine or server reproduces his local setup, either by copying the config file or by syncing settings through an account.",
+      "label": "direct",
+      "rationale": "两种明确选定的方式都在原文出现：把配置文件放到服务器使服务器像本地 vim（T031），以及 VS Code 用账号存储设置并在每台设备启用（T069）；目标句保留了“方式”而非只保留目的。",
+      "supported_parts": [
+        "配置文件可移植",
+        "账号同步设置",
+        "迁移到任意设备"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G003": {
+      "target_statement": "Keep the editor lightweight so that it opens quickly and avoids heavy RAM and CPU use.",
+      "label": "inferred",
+      "rationale": "原文未直接提出“要求轻量”，而是以轻量/启动快/低占用作为选择 vim 的理由（T015、T027）；推断有正面依据，但强度停留在偏好层面，故不写成必须。",
+      "supported_parts": [
+        "轻量",
+        "打开快",
+        "避免高 RAM/CPU 占用"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [
+        "理由即偏好依据"
+      ],
+      "reasoning_steps": [
+        "T015 明确把 very light / open very quick 列为选 vim 的理由",
+        "T027 解释轻量意味着不必渲染 UI、开销更低",
+        "故推断其期望编辑器具备该属性"
+      ]
+    },
+    "G004": {
+      "target_statement": "Do editing and file switching entirely from the keyboard, without moving to the mouse, in order to work faster.",
+      "label": "direct",
+      "rationale": "T055 明确“所有操作都在键盘上、手不离开键盘”，T063 明确这样是为了提升效率；主体、动作与目的均一致。",
+      "supported_parts": [
+        "全键盘操作",
+        "不使用鼠标",
+        "以提升效率为目的"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G005": {
+      "target_statement": "Carry out the whole edit, build and test loop inside the terminal.",
+      "label": "direct",
+      "rationale": "T051 直接说所需的一切都能在终端完成，T087 说开发阶段坚持用终端；T075 表明他仍享受在终端编码，属同一偏好的延续而非新目标。范围限定在开发阶段（部署与监控另走浏览器），已写入上下文。",
+      "supported_parts": [
+        "编辑/构建/测试在终端内完成",
+        "开发阶段限定",
+        "个人偏好依据"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G006": {
+      "target_statement": "Preserve the terminal session state so that work can be resumed immediately after a shutdown or interruption.",
+      "label": "direct",
+      "rationale": "T051 明确把 tmux 进程存下来，使电脑关机后能立即恢复到原来的进程；结果（可恢复）与条件（中断）均在原文。",
+      "supported_parts": [
+        "保存终端会话",
+        "中断后立即恢复"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G007": {
+      "target_statement": "Locate the target file quickly by fuzzy search bound to keyboard shortcuts.",
+      "label": "direct",
+      "rationale": "T051 明确用 \\P 跨文件搜索并“quickly locate the target file”，T033/T041 说明所用方式（fuzzy search 插件、按文件名匹配）与速度结果；方式与结果在同一目标中保留。",
+      "supported_parts": [
+        "按文件名模糊搜索",
+        "快捷键盘绑定",
+        "快速定位目标文件"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G008": {
+      "target_statement": "Customize the local editor environment — plugins, interface and keybindings — to fit his personal experience.",
+      "label": "direct",
+      "rationale": "T015 明确在本地环境安装插件并把界面定制到贴合个人体验，T035 说明快捷键/高亮/自动建议都可在配置文件里定制；T051 给出具体快捷键定制实例。未写入“酷”，因 T063 已明确不再在意酷不酷。",
+      "supported_parts": [
+        "安装插件",
+        "定制界面",
+        "定制快捷键",
+        "配置文件承载定制"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G009": {
+      "target_statement": "Keep using vim as his everyday editor.",
+      "label": "direct",
+      "rationale": "T063 明确“I will keep using it”，T055 说明每天都用；这是维持型目标，原文同时表明他开始并用 VS Code（G010），两者并存而非互斥。",
+      "supported_parts": [
+        "继续日常使用 vim",
+        "维持型意图"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G010": {
+      "target_statement": "Use VS Code alongside vim for the scenarios where it fits better, including front-end work that needs colour rendering.",
+      "label": "direct",
+      "rationale": "T069 明确他也把 VS Code 用于某些场景并开始学习它；前端条件来自 T061（vim 无法支持颜色渲染、前端目前不推荐 vim）。场景化的“并用”是原文表述，不是把两者对立。",
+      "supported_parts": [
+        "并在某些场景使用 VS Code",
+        "前端渲染需要的场景",
+        "正在学习 VS Code"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G011": {
+      "target_statement": "Run the whole development pipeline — edit, build, test, push, review, deploy and monitor — inside a single editor.",
+      "label": "inferred",
+      "rationale": "原文没有祈使句式的“我要”，但连续以 perfect/cover every requirement/Everything can be finished 评价“单应用覆盖全流程”（T075、T081、T087），属有正面依据的推断；不声称他已完全采用该方式（T087 说他还在适应）。",
+      "supported_parts": [
+        "单一应用内覆盖编码到部署监控",
+        "作为期望的编辑能力"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [
+        "正面评价即期望依据"
+      ],
+      "reasoning_steps": [
+        "T081 描述 VS Code 把整条 pipeline 整合进一个应用",
+        "T087 逐项说明修改、推送、评审、部署、监控都能在 VS Code 完成",
+        "T075 称其为 perfect tool 并覆盖开发者全部需求",
+        "故推断他期望编辑器具备该覆盖能力"
+      ]
+    },
+    "G012": {
+      "target_statement": "Run vim keybindings and his vim configuration inside VS Code so that the GUI editor behaves like vim.",
+      "label": "direct",
+      "rationale": "T069 说明可安装 vim 插件并与其配置文件整合使 VS Code 像 vim，T075 说明这样能用与 vim 相同的快捷键开发；动作（在 VS Code 内复用 vim 键位/配置）与结果（行为一致）均明确。",
+      "supported_parts": [
+        "在 VS Code 内使用 vim 插件与配置",
+        "复用相同快捷键"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G013": {
+      "target_statement": "Choose the editor that fits the current situation instead of committing to a single tool.",
+      "label": "direct",
+      "rationale": "T075 以“for me”明确表示开发者不必只用一种工具、要看情况；T087 说他两种方式都会用。属其自述的取舍原则，未扩写成对所有人的规范。",
+      "supported_parts": [
+        "按情境选工具",
+        "不绑定单一工具",
+        "两种方式并用"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G014": {
+      "target_statement": "The editor must support plugins or extensions so that it can be fitted to every development requirement.",
+      "label": "direct",
+      "rationale": "原文两次使用 must（“there's a must for editor”“must supports plugins or extensions”），强度按原样保留为必须；目的（让工具满足各项需求）同句给出。",
+      "supported_parts": [
+        "必须支持插件/扩展",
+        "目的是满足各项开发需求",
+        "must 强度"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G015": {
+      "target_statement": "Prefer an editor with a large, active community where problems are discussed and solved.",
+      "label": "direct",
+      "rationale": "T109 明确社区对编辑器“重要”，理由是能看到别人如何解决问题，并强调关键在社区规模而非平台；T103 把“有整个社区支持”列为产品应有属性。强度保持为偏好/重要性，未升级为必须。",
+      "supported_parts": [
+        "社区存在且活跃",
+        "可查到问题解法",
+        "规模比平台重要",
+        "偏好强度"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G016": {
+      "target_statement": "Reduce the time and effort spent configuring the editor.",
+      "label": "inferred",
+      "rationale": "原文没有直接提出“要减少配置时间”，而是以抱怨（T061）与“繁琐”评价（T055）表达负担，并正面评价更省事的方式；属有依据的推断，强度为偏好。",
+      "supported_parts": [
+        "配置复杂是负担",
+        "偏好更省事的方式"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [
+        "抱怨即偏好依据"
+      ],
+      "reasoning_steps": [
+        "T061 说没人有时间在复杂配置文件里折腾",
+        "T055 说以前最难的是搞懂配置文件，现在可让 GPT 代改",
+        "故推断其希望降低配置开销"
+      ]
+    },
+    "G017": {
+      "target_statement": "Achieve better development efficiency.",
+      "label": "direct",
+      "rationale": "T069 明确“开发者想要的就是效率，谁效率更高就用谁”，T065 明确把 tmux 与 vim 结合以最大化效率；这是贯穿全篇的总体目的，未虚构指标。",
+      "supported_parts": [
+        "以效率为目标",
+        "按效率选择工具",
+        "工具组合服务于效率"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    }
+  }
+}

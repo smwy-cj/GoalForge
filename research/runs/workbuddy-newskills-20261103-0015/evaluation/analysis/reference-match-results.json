@@ -1,0 +1,240 @@
+{
+  "method": {
+    "reference_pool": "upstream actions.Goals (30 docs) + paper sampled-goals (34 docs), dedup by normalized words",
+    "authority": "evaluation/eval-input.json（冻结）；本脚本从原始文件重建并核对条数",
+    "automatic": "TF-IDF over stemmed unigram+bigram, cosine, reference->best generated goal, threshold 0.2",
+    "coverage_definition": "每条参考目标在每次 run 中是否存在 cos>=0.2 的生成目标；是内容对应数量，不是 precision/recall",
+    "llm_judgement": "semantic-B.json: coverage 2=同一意图 / 1=部分重叠 / 0=无对应；仅 8 篇，会话中断后未补全"
+  },
+  "counts": {
+    "documents": 34,
+    "runs": 102,
+    "reference_items": 786,
+    "reference_upstream": 282,
+    "reference_paper": 504,
+    "generated_goals": 1901,
+    "llm_judged_documents": 8,
+    "llm_judged_reference_items": 184,
+    "pool_rebuild_mismatch": {}
+  },
+  "automatic_coverage": {
+    "per_run_mean_all_34": [
+      0.2716,
+      0.2709,
+      0.2599
+    ],
+    "mean_all_34": 0.2674,
+    "mean_8_judged_docs": 0.3136,
+    "mean_26_unjudged_docs": 0.2532,
+    "per_document": {
+      "DOC003": [
+        0.0556,
+        0.0556,
+        0.1667
+      ],
+      "DOC004": [
+        0.1143,
+        0.0571,
+        0.2
+      ],
+      "DOC005": [
+        0.3077,
+        0.4231,
+        0.3846
+      ],
+      "DOC006": [
+        0.375,
+        0.25,
+        0.2917
+      ],
+      "DOC007": [
+        0.2222,
+        0.1667,
+        0.1667
+      ],
+      "DOC008": [
+        0.2143,
+        0.1429,
+        0.2143
+      ],
+      "DOC009": [
+        0.0476,
+        0.4762,
+        0.381
+      ],
+      "DOC010": [
+        0.2963,
+        0.4074,
+        0.3333
+      ],
+      "DOC011": [
+        0.36,
+        0.28,
+        0.32
+      ],
+      "DOC012": [
+        0.2353,
+        0.4706,
+        0.2353
+      ],
+      "DOC013": [
+        0.4,
+        0.25,
+        0.35
+      ],
+      "DOC014": [
+        0.2941,
+        0.2941,
+        0.3529
+      ],
+      "DOC015": [
+        0.5517,
+        0.5517,
+        0.7586
+      ],
+      "DOC016": [
+        0.25,
+        0.25,
+        0.1875
+      ],
+      "DOC017": [
+        0.375,
+        0.2917,
+        0.3333
+      ],
+      "DOC018": [
+        0.2308,
+        0.3077,
+        0.0769
+      ],
+      "DOC019": [
+        0.4545,
+        0.3636,
+        0.2727
+      ],
+      "DOC020": [
+        0.1765,
+        0.1765,
+        0.1765
+      ],
+      "DOC021": [
+        0.4,
+        0.2333,
+        0.1667
+      ],
+      "DOC022": [
+        0.0889,
+        0.1111,
+        0.0444
+      ],
+      "DOC023": [
+        0.5,
+        0.5,
+        0.5833
+      ],
+      "DOC024": [
+        0.3158,
+        0.3684,
+        0.4211
+      ],
+      "DOC025": [
+        0.5882,
+        0.5294,
+        0.5882
+      ],
+      "DOC026": [
+        0.1765,
+        0.1765,
+        0.1176
+      ],
+      "DOC027": [
+        0.0333,
+        0.1,
+        0.1667
+      ],
+      "DOC028": [
+        0.2963,
+        0.0741,
+        0.1852
+      ],
+      "DOC029": [
+        0.2,
+        0.2,
+        0.0
+      ],
+      "DOC030": [
+        0.3125,
+        0.2188,
+        0.25
+      ],
+      "DOC031": [
+        0.2,
+        0.1333,
+        0.0667
+      ],
+      "DOC032": [
+        0.25,
+        0.25,
+        0.1667
+      ],
+      "DOC033": [
+        0.2692,
+        0.3077,
+        0.3462
+      ],
+      "DOC034": [
+        0.125,
+        0.25,
+        0.1
+      ],
+      "DOC035": [
+        0.3182,
+        0.4091,
+        0.3636
+      ],
+      "DOC036": [
+        0.2,
+        0.1333,
+        0.0667
+      ]
+    }
+  },
+  "llm_judgement": {
+    "explicit_by_run": [
+      0.712,
+      0.75,
+      0.7228
+    ],
+    "partial_by_run": [
+      0.1685,
+      0.1576,
+      0.1793
+    ],
+    "explicit_rate_mean": 0.7283,
+    "stable_all_3": 117,
+    "never_covered": 10,
+    "unstable": 38,
+    "reference_issue": 12,
+    "extras_total": 260,
+    "extras_by_kind": {
+      "over_split": 94,
+      "other": 97,
+      "means_as_goal": 11,
+      "granularity_finer": 52,
+      "abstraction": 5,
+      "unsupported": 1
+    },
+    "extras_by_run": {
+      "run01": 77,
+      "run02": 89,
+      "run03": 94
+    },
+    "goal_count_vs_extras_pearson": 0.9718
+  },
+  "calibration": {
+    "underestimate_factor": 2.3222,
+    "extrapolated_semantic_coverage_all_34_ROUGH": 0.6211,
+    "caveat": "外推仅作粗估：8 篇已判定文档的自动覆盖率高于其余 26 篇，样本偏乐观"
+  },
+  "status": "PARTIAL — 26/34 文档无独立语义判定，只有自动词面下界"
+}

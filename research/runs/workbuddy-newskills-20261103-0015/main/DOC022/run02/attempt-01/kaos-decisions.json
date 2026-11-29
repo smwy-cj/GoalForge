@@ -1,0 +1,160 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "63bf0005e076d841e36d185cacb3f82395050ed80618481ea821445740f27de5",
+    "judgments_sha256": "7e7e49e98a48fe1188d2f53abc6698314c4c3150da27b661a86b0a27b591b06a"
+  },
+  "groups": [],
+  "questions": [
+    {
+      "target_type": "model",
+      "target_id": "DOC022-goal-model",
+      "message": "AND 精化组已逐项检查：候选父目标 G001（效率）与子目标 G013（键盘操作）、G012（tmux+vim）、G008（轻量）之间，原文只有“有助于/提升效率”的表述，没有任何“这些子目标共同满足即足以实现效率目标”的自述，异常场景（例如效率瓶颈来自项目复杂度而非编辑器）也无覆盖，故不建组。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC022-goal-model",
+      "message": "另一组候选：G005（任意设备开工）下的 G004（携带配置文件）与 G006（账号同步）是两种替代实现，而非互补子目标；分别为它们声明完整性与替代性均无原文依据，故既不建 AND 组也不建 OR 方案。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC022-goal-model",
+      "message": "第三组候选：G018（全流程在单一编辑器内）若按编辑/推送/评审/部署/监控拆成子目标，仅是对 VS Code 现有能力的叙述性枚举，子项缺独立意图依据，且“整组充分”无自述或流程上缺一不可的结构，故不拆组。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC022-goal-model",
+      "message": "其余目标对（如 G009 与 G001、G015 与 G016、G019 与 G023）仅有主题相近或弱手段-目的迹象，未找到可作为关系原句的完整表述，故未建联系；这不表示已证明它们无关。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G016",
+      "message": "G016 的一键安装偏好由对比描述推断而来，原文无直接第一人称愿望句，请确认是否应降为“可考虑”的建议强度。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G001",
+      "message": "G001“提升开发效率”是原文明确的总体诉求，但也可能只应作为取舍判据而非独立目标，请确认是否保留为节点。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G013",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "原句把“手不离开键盘”直接与“提升效率”相连，属有帮助而非充分保证，故为 contribution。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC022:T063",
+          "quote": "actually keep keeping your hands on the keyboard. Just do improve your efficiency. So that that actually works and also cool.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G012",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "受访者称必须组合 tmux 与 vim 才能最大化效率，组合是有助于效率目标的手段，未声称其在所有情境下充分。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC022:T065",
+          "quote": "tmox and vin, you have to like combine both of them to to maximize your efficiency",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G003",
+      "target_id": "G002",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "服务器只有命令行、无图形界面"
+      ],
+      "assumptions": [],
+      "rationale": "在无界面服务器上只能运行终端编辑器，故“在终端用 vim 编辑”是实现“能在任意机器改代码”的具体方式。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC022:T021",
+          "quote": "when you need to access in machines like server, this don't have a user interface on it. and you can only run vim on the terminal",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R4",
+      "source_id": "G004",
+      "target_id": "G005",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "携带配置文件使服务器与本地一致，有助于“在任何设备直接开工”，但不是唯一途径（账号同步亦为路径）。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC022:T031",
+          "quote": "if you put put it in the server and and the server will will be just like your local beam",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R5",
+      "source_id": "G006",
+      "target_id": "G005",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "账号保存并在每台设备激活设置，直接帮助在其他设备以熟悉环境开工；未声称其保证全部环境一致。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC022:T069",
+          "quote": "for Vs code, you can just you can just use the account and and all of your setting will store in that account, and you can activate your setting on every device that is way more easier",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R6",
+      "source_id": "G020",
+      "target_id": "G021",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "前端工作需要颜色显示"
+      ],
+      "assumptions": [],
+      "rationale": "“前端不用 vim、改用图形编辑器”是“按情境评估后选最合适工具”这一一般主张的具体情境落点，方向为具体→一般。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC022:T061",
+          "quote": "especially for for front end development, I won't recommend using being currently.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC022:T075",
+          "quote": "you just you just need to like, like, evaluate the situation you got, and just choose the best plan for you",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

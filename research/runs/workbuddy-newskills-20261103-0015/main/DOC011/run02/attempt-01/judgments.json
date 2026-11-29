@@ -1,0 +1,214 @@
+{
+  "schema_version": "goalforge-semantic-judgments-1",
+  "input_binding": {
+    "data_sha256": "1f5974391eea8c2fc77cc1899664335427351af4abfc883e9e4450bc2711c5ff",
+    "input_sha256": "31731e30d5c354c0fa0891edda2442114d0607da1df8744f04454d92c887a16f"
+  },
+  "judgments": {
+    "G001": {
+      "target_statement": "Monitor students' code and follow how they are progressing on their projects when working as a teaching assistant.",
+      "label": "direct",
+      "rationale": "T017 自述作为助教每周约 5 小时，目的明确为查看学生代码与项目进展；主体（受访者）、对象（学生代码）与结果一致，无否定或条件变化。",
+      "supported_parts": [
+        "目的：查看学生代码与项目完成情况",
+        "情境：本科课程助教身份"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G002": {
+      "target_statement": "Collaborate asynchronously with teammates on a shared repository to get through course work.",
+      "label": "direct",
+      "rationale": "T023 明确把团队协作列为学生视角的主要用途，并说明是异步协作、共同改动代码以完成课程作业；T101 的实例重复确认异步开发的选择。",
+      "supported_parts": [
+        "主体：与队友共同拥有仓库访问权的学生",
+        "结果：异步完成课程作业"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G003": {
+      "target_statement": "Submit branch changes to the main branch through a pull request whose title and description give collaborators context to review.",
+      "label": "direct",
+      "rationale": "T025 按步骤描述从分支发起 pull request、填写标题与描述，并明确该描述用于让协作者理解改动以便评审；动作（提交 PR）与预期结果（提供评审上下文）同句可见。",
+      "supported_parts": [
+        "动作：从 compare 分支向 main 发起 pull request",
+        "预期结果：为协作者评审提供上下文"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G004": {
+      "target_statement": "Review each other's code changes against team or personal standards and block merging into the main branch until a collaborator approves.",
+      "label": "direct",
+      "rationale": "T031/T033 说明协作者按团队或个人标准审查并决定批准/拒绝，T037 说明未获批准时合并被阻断，T083 说明该机制让主仓库免于未经审查的改动，T107 说明互审意愿；四段指向同一审查—批准闸门动作，主体与条件一致。",
+      "supported_parts": [
+        "动作：协作者按标准审查并批准或拒绝",
+        "结果：未批准前不能合入 main",
+        "标准：团队标准或个人标准（原文并列，未分优先级）"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G005": {
+      "target_statement": "Push changes incrementally when collaborating, so collaborators have less content to review and the process keeps flowing.",
+      "label": "direct",
+      "rationale": "T043 明示个人偏好增量推送，T045 给出两项理由（减少协作者评审量、流程更顺畅）；保留偏好强度，未升级为必须。",
+      "supported_parts": [
+        "强度：个人偏好（prefer）而非强制",
+        "结果：协作者评审负担更小、流程更顺畅"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G006": {
+      "target_statement": "Use larger pull requests when working alone, since I am the only reviewer.",
+      "label": "direct",
+      "rationale": "T045 以假设语气（if I were to use pull requests）说明独作时倾向更大的 PR，理由是只有自己评审；条件（无协作者）与强度（倾向）均保留。",
+      "supported_parts": [
+        "条件：独自开发、无协作者",
+        "强度：倾向（would have rather），非现行固定做法"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G007": {
+      "target_statement": "Track team work on a project board so the team can manage tasks, requirements and who is doing what.",
+      "label": "direct",
+      "rationale": "T053 说明用看板分配任务、便于团队管理，T055 明确该情境下“肯定会用”看板，T101 的实例说明用项目板与 issue 规划开发流程；主体为团队，结果为目标与分工可视化。",
+      "supported_parts": [
+        "动作：在项目板上分配与跟踪任务",
+        "结果：团队管理任务、需求与分工"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G008": {
+      "target_statement": "Record each requirement or task as an issue in the project backlog with a title, description and assignee field.",
+      "label": "direct",
+      "rationale": "T057 定义 issue 即需求/任务，T055 说明在 backlog 中建 issue，T059 说明其字段（标题、描述、指派人）；动作与对象单一。",
+      "supported_parts": [
+        "动作：在 backlog 建立 issue",
+        "字段：标题、描述、指派人"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G009": {
+      "target_statement": "Decide issue ownership in a team meeting and move issues from the backlog to ready so members can pick them up.",
+      "label": "direct",
+      "rationale": "T059 描述团队开会商定认领人并把 issue 从 backlog 移到看板其他列，T061 说明目标列即 to do/ready，表示可被认领；条件（backlog 内未分配）保留。",
+      "supported_parts": [
+        "动作：团队会议决定分配并移动状态",
+        "结果：issue 进入可认领状态"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G010": {
+      "target_statement": "Link pull requests to issues by keyword so the project board updates automatically when a pull request merges.",
+      "label": "direct",
+      "rationale": "T067 说明 PR 可挂接到看板 issue，T069 说明使用 resolves # 关键字后合并时看板自动反映；动作（关联）与结果（自动同步）明确。",
+      "supported_parts": [
+        "方式：resolves # 关键字",
+        "结果：合并后看板自动更新"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G011": {
+      "target_statement": "Keep code stored in a cloud repository so work survives loss of my machine and can be pulled onto another machine.",
+      "label": "direct",
+      "rationale": "T075 明确把“安全存放代码”作为另一用途，并说明机器损坏/丢失后仍可从云端 pull 到其他机器继续；主体与结果一致。",
+      "supported_parts": [
+        "结果：代码在本地机器丢失后仍可用",
+        "动作：把代码保存在云端仓库"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G012": {
+      "target_statement": "Search public repositories by keyword and filter by language to look at other people's code.",
+      "label": "direct",
+      "rationale": "T081 描述搜索栏可按关键词（含文件名、变量名）检索公开仓库并可按语言过滤，结果是查看他人代码；是受访者陈述的使用方式，非他人推测。",
+      "supported_parts": [
+        "检索范围：公开仓库",
+        "方式：关键词 + 语言过滤"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G013": {
+      "target_statement": "Keep merged pull requests as a record so I can see the history of changes made to the repository.",
+      "label": "direct",
+      "rationale": "T083 把“追踪历史”列为 PR 的第二项好处，并说明 PR 不被删除、保留在 backlog 中可回看改动；结果（可查看仓库历史）明确。",
+      "supported_parts": [
+        "结果：可回看仓库变更历史",
+        "条件：PR 保留不删除"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G014": {
+      "target_statement": "Have in-product forum or blog documentation for building GitHub Actions workflows instead of relying on external sources.",
+      "label": "direct",
+      "rationale": "T085 先陈述 Actions 文档过宽、难找、多依赖 Stack Overflow 等外部来源，再以 “It'd be great” 提出论坛/博客式文档的愿望；愿望强度保留，未升级为强制要求。",
+      "supported_parts": [
+        "强度：软愿望（it'd be great）",
+        "对象：GitHub Actions 工作流的构建文档"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G015": {
+      "target_statement": "See a visual mapping of repository history showing branches, where they were merged and their issues on a timeline.",
+      "label": "direct",
+      "rationale": "T087 明确“非必要、只是便利”的强度，并具体说明希望看到分支创建、合并位置及对应 issue 的时间线；结果与强度均保留。",
+      "supported_parts": [
+        "强度：nice-to-have，非必要",
+        "内容：分支、合并点、issue 时间线"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G016": {
+      "target_statement": "Consult an integrated AI assistant for help using GitHub resources, including step-by-step guidance on making a pull request or an action file.",
+      "label": "direct",
+      "rationale": "T093 提出集成 AI 助手供用户咨询以更好利用 GitHub 资源，T097 补充具体用途（引导发起 PR、发送 action 文件）；两处都是假设性愿望（it'd be really nice / if I was to have），强度保留。",
+      "supported_parts": [
+        "强度：愿望，未确认采纳",
+        "用途：咨询平台资源、逐步引导 PR 与 action 文件"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G017": {
+      "target_statement": "Get AI-generated code review suggestions as an extra source of feedback when reviewing code.",
+      "label": "direct",
+      "rationale": "T097 指出独自评审时“只能做到一定程度”，希望 AI 提供评审建议作为另一反馈来源；前提（自审局限）与结果（额外反馈）同句可见。",
+      "supported_parts": [
+        "情境：独立开发者自审代码",
+        "结果：额外的评审反馈来源"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    }
+  }
+}

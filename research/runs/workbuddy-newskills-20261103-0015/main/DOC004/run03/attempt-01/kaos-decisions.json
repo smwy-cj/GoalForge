@@ -1,0 +1,123 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "603a025015a658870026718ed1cb2e27263a7c73bf69bc8ffb8fb2ad2c9d33cf",
+    "judgments_sha256": "5e48afe4e1b5f7e66408a14e2330e9f12e742f718efbc153ca9cf9857359216a"
+  },
+  "groups": [],
+  "questions": [
+    {
+      "target_type": "model",
+      "target_id": "DOC004-goal-model",
+      "message": "精化组检查（已检查但无依据）：考虑过以“在网站上管理借记卡”为父目标、G007 与 G008 为子目标的 AND 组。原文没有该父目标的表述，构造它等于造摘要根；且两子目标共同不足以覆盖卡片管理（挂失、补卡、PIN 等仍缺），异常场景（用户只想查限额）下 G008 并非必要，故不成立。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC004-goal-model",
+      "message": "精化组检查（已检查但无依据）：考虑过把 G009 与 G010 组到“提供聊天式支持”父目标下。原文中 AI 机器人是聊天支持的一种可选形态（either...through an AI bot），与人工代表聊天构成替代/包含关系而非共同满足，应为 OR 或普通联系，不构成 AND 成立组。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC004-goal-model",
+      "message": "精化组检查（已检查但无依据）：考虑过以“控制支出”为父目标、G004 与 G005 为子目标。原文没有该父目标；分类明细只被称作有价值的洞察，没有声称与目标跟踪共同足以控制支出，异常场景（已设定目标但不想看分类）无依据支持，故不成立。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC004-goal-model",
+      "message": "精化组检查（已检查但无依据）：考虑过以“可靠转账”为父目标、G011/G012/G013 为子目标。原文没有该父目标；三项分别是日期选择、重复设置与发送前确认，各自可独立缺失，原文也未声称整组充分，故不成立。"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R3",
+      "message": "G005→G004 的贡献仅有“valuable insight”这一邻近表述，缺少分类明细直接服务目标达成的原句，是否保留为 proposed 或降为其他关系？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G008",
+      "message": "“重要功能更易达”是否应限定为锁定/解锁等低频卡片操作，而非所有重要功能？原文举例只涉及卡片锁定与限额查找。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G006",
+      "target_id": "G001",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "G006 把 G001 的 P2P 付款限定到网站这一具体渠道，目标是让原本在手机 App 上的 Zelle 付款可在网页完成；这是具体情境目标指向一般目标，未声称网页渠道覆盖全部付款情境。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T045",
+          "quote": "I would like to see them implement Zelle on on the web app because I think it. It'll just be more convenient, so that I don't have to like reach. Reach my phone every time.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G010",
+      "target_id": "G009",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "用户不熟悉网站导航时"
+      ],
+      "assumptions": [
+        "AI 机器人能回答基础的网站导航问题"
+      ],
+      "rationale": "原文把 AI 机器人作为聊天支持的一种形态提出，专门帮助不会在网站上操作的用户获得回复；它能分担简单咨询，但不替代人工代表，故为贡献而非充分实现。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T055",
+          "quote": "that'd be a great feature like either. Let's say, through an AI bot.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G005",
+      "target_id": "G004",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [
+        "用户已设定月度金额目标"
+      ],
+      "assumptions": [
+        "按类别看清钱花在哪能帮助用户调整支出以达成目标"
+      ],
+      "rationale": "T021 只把分类明细称为有价值的洞察，并紧接着谈目标跟踪；原文没有直接说分类明细帮助达成目标，故按流程语义推断为有帮助但待确认。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T021",
+          "quote": "And then I think it would be like a very valuable insight. For the users.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R4",
+      "source_id": "G013",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "发送前的详情确认可防止款项发给错误的人，直接降低 P2P 付款出错的风险；原文以“send ... to the wrong person”明示该帮助关系，但确认本身不保证付款达成。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T045",
+          "quote": "it makes sure that you don't send the wrong amount, or like to the wrong person.",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

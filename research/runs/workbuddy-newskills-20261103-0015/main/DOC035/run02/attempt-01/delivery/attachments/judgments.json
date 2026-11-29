@@ -1,0 +1,248 @@
+{
+  "schema_version": "goalforge-semantic-judgments-1",
+  "input_binding": {
+    "data_sha256": "3710b64fade3b18728f7ec9539261db183a6b33dc7e0a8c2aaff9877f2aa6a1c",
+    "input_sha256": "359ab7720f0c54549520565e4b44b781aea85214f22860e779a3a89a1dae6439"
+  },
+  "judgments": {
+    "G001": {
+      "target_statement": "Receive news of an event within a couple of days of the event happening.",
+      "label": "direct",
+      "rationale": "原文明确给出时限“in a couple of days itself”（事件发生后两天内），并说明事件当天发生时期望尽快获知；主体（受访者）、对象（事件新闻）与时间条件一致，未额外加严为当天。",
+      "supported_parts": [
+        "事件发生后两天内获知",
+        "对快节奏主题同样适用"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G002": {
+      "target_statement": "Cite the publication behind each news item so the user can see where the news comes from.",
+      "label": "direct",
+      "rationale": "原文把“所有来源都被标注”作为 Google News 可信度最高的理由，并说明由此能看出新闻来自哪家媒体；这是被明确肯定的属性，按维持意图保留，不升级为强制等级。",
+      "supported_parts": [
+        "每条新闻标注来源出版物",
+        "多出版物并列可见"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G003": {
+      "target_statement": "Show the same news from multiple publications so the user can see more than one side of it.",
+      "label": "direct",
+      "rationale": "受访者把“同一新闻给出多个来源、能看到不止一面”列为 Google News 最好的功能之一，并说明他据来源立场差异作比较；目标与原文的对象（同一新闻的多来源）和预期结果（看到多方）一致。",
+      "supported_parts": [
+        "同一新闻多来源呈现",
+        "呈现不同立场以对照"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G004": {
+      "target_statement": "Avoid flooding the user with news notifications so that important updates are not buried.",
+      "label": "direct",
+      "rationale": "原文有明确的规范性表述“notification should not be spammed”，并给出原因（导致漏掉重要新闻）；目标的避免对象、理由链与原文一致，未加入数量阈值。",
+      "supported_parts": [
+        "通知不得被刷屏式发送",
+        "目的是不埋没重要更新"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G005": {
+      "target_statement": "Ensure important news that would affect the user is not missed.",
+      "label": "inferred",
+      "rationale": "原文只说通知洪水“可能导致漏掉重要新闻”，并以漏掉演唱会开票为例说明后果，没有直接陈述该目标；由后果叙述与其损失情绪推断出其避免意图，假设已在 inference 中列明。",
+      "supported_parts": [
+        "漏掉影响自己的重要新闻是应避免的后果",
+        "时效性强的更新（开票日）属重要新闻"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [
+        "受访者把漏掉重要新闻视为需避免的结果",
+        "该目标针对其新闻获取渠道整体，不限于通知"
+      ],
+      "reasoning_steps": [
+        "T013：通知刷屏→可能漏掉重要新闻",
+        "T015：实际漏掉演唱会开票并无法购票",
+        "合并推断：避免漏掉重要新闻是其目标"
+      ]
+    },
+    "G006": {
+      "target_statement": "Provide articles that are short but cover every aspect of the event.",
+      "label": "direct",
+      "rationale": "理想体验表述同时给出“small”与“covers every aspect of the event”两个限定，T013 再次表达想要更短内容；目标保留同一对象的两个限定，没有把“全”降为“部分”。",
+      "supported_parts": [
+        "内容短",
+        "仍覆盖事件各个方面"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G007": {
+      "target_statement": "Show news pages without ads that cover or obstruct the article content.",
+      "label": "direct",
+      "rationale": "原文以“ideal news reading experience would be not having ads on the news page”直接表述，并说明广告遮挡内容导致阅读困难；目标保留“无广告”与“遮挡内容”两个要点。",
+      "supported_parts": [
+        "新闻页无广告",
+        "广告不得遮挡内容"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G008": {
+      "target_statement": "Surface recommended news items that match the user's interests and reading habits.",
+      "label": "direct",
+      "rationale": "多处明确肯定“按搜索/行为/习惯与兴趣筛选的推荐”，并列为选择平台的首要依据；目标保留兴趣与阅读习惯两个匹配依据，兴趣主题写入 context，不把某一渠道固化为唯一方式。",
+      "supported_parts": [
+        "推荐内容匹配兴趣",
+        "匹配依据包含阅读行为与习惯",
+        "兴趣主题范围"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G009": {
+      "target_statement": "Show only the headline in a notification, with the article image on the left and a few words of the preface.",
+      "label": "direct",
+      "rationale": "原文逐项给出通知内容与排布：仅标题、图片置左、标题在上、加引言数词；目标保留同一对象（通知）的多个限定，并保留“若有图片/若有引言”的条件。",
+      "supported_parts": [
+        "通知只含标题",
+        "图片在左、标题在上",
+        "少量引言文字"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G010": {
+      "target_statement": "Let the user share an article link directly to WhatsApp without copying it first.",
+      "label": "direct",
+      "rationale": "原文把“直接经 WhatsApp 分享、自动打开 WhatsApp 链接”称为分享新闻的最佳方式，与复制链接的现状相对照；目标保留选定渠道（WhatsApp）与选定方式（无需先复制）。",
+      "supported_parts": [
+        "直接分享到 WhatsApp",
+        "无需先复制链接"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G011": {
+      "target_statement": "Let the user define their own topic buckets, add multiple articles to a bucket, and later retrieve all articles on that topic for later reading.",
+      "label": "direct",
+      "rationale": "原文以“I would love to have one feature”提出自定义主题桶、加入多篇文章、按主题取回全部文章三个同一对象的限定，目的为稍后阅读；目标按一个核心动作（按自定义主题桶归档并可整桶取回）承接。",
+      "supported_parts": [
+        "自定义主题桶",
+        "一桶多篇",
+        "按主题取回全部相关文章"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G012": {
+      "target_statement": "Do not use the user's interests or stored data to push an agenda or propaganda at the user.",
+      "label": "direct",
+      "rationale": "T029 把“一旦掌握我的兴趣就可能向我推送议程”列为对自动策展的严重顾虑，T047 进一步用 should not 明确禁止用数据推送自己的议程或宣传；目标保留主体（平台/新闻公司）与否定含义。",
+      "supported_parts": [
+        "不得借兴趣画像推送议程",
+        "不得用存储数据推送宣传"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G013": {
+      "target_statement": "An aggregated single view provides all information relevant to the user's interests, and not a lot of other content, within a short amount of time.",
+      "label": "direct",
+      "rationale": "原文直接以“should provide not a lot but all the relevant information ... in a short amount of time”回答聚合功能如何算成功；目标保留“不多”“全相关”“短时间”三个限定与聚合视图这一对象，并记录语气不完全确定。",
+      "supported_parts": [
+        "聚合视图",
+        "只给相关且完整的少量信息",
+        "在短时间内取得"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G014": {
+      "target_statement": "Deliver all of the day's breaking news by the end of the day.",
+      "label": "direct",
+      "rationale": "原文给出明确下限“at least ... all the breaking news ... by the end of the day”，并对照“4 days later”的不可接受情形；目标保留“当天全部突发新闻、当日结束前”的数量与时间条件。",
+      "supported_parts": [
+        "覆盖当天全部突发新闻",
+        "当日结束前送达"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G015": {
+      "target_statement": "Let the user disable a topic or event so that fewer news items about it are shown.",
+      "label": "direct",
+      "rationale": "原文用“there should be a feature to disable that topic”明确要求，并说明针对不想看的主题或事件；目标保留“可禁用主题”这一动作与“少看到相关内容”的结果，未扩大为完全屏蔽整个事件类别。",
+      "supported_parts": [
+        "可禁用某个主题/事件",
+        "结果是减少该类内容"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G016": {
+      "target_statement": "Still show breaking news from a disabled topic, while withholding in-depth articles and analysis about it.",
+      "label": "direct",
+      "rationale": "原文以“caveat”形式明确给出例外：禁用主题后仍应显示该事件的突发新闻，但不显示深度文章与分析；目标保留这一例外与“仍显示/不显示”的双向限定。",
+      "supported_parts": [
+        "禁用主题下仍推送突发新闻",
+        "不推送深度文章与分析"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G017": {
+      "target_statement": "Make navigation clear from the homepage to an article and on to related articles, so the user does not get confused.",
+      "label": "direct",
+      "rationale": "原文把“从首页到文章再到相关文章的导航”列为选择平台的重要因素，并明确“不应在导航中很困惑”；目标保留路径与结果，未增设页面结构细节。",
+      "supported_parts": [
+        "首页→文章→相关文章的路径",
+        "导航不让人迷惑"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G018": {
+      "target_statement": "Make the interface intuitive so the user does not have to figure out how to perform an action.",
+      "label": "direct",
+      "rationale": "原文把“用户友好/直觉可用”作为选平台的标准，并明确说需要思考如何操作、界面不直观会导致换平台；目标保留“无需琢磨即可操作”的结果与强度（选择标准，未升级为硬性指标）。",
+      "supported_parts": [
+        "操作无需额外思考",
+        "不直观会导致流失"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    },
+    "G019": {
+      "target_statement": "Limit the storage and use of the user's reading data to what recommendation requires.",
+      "label": "direct",
+      "rationale": "原文同时给出否定面（不得存储我浏览过的全部数据）与允许边界（只接受用于推荐系统）；目标保留这一“最小化+限定用途”的组合，未编造保留期限等机制。",
+      "supported_parts": [
+        "不得全量存储浏览数据",
+        "用途限于推荐"
+      ],
+      "unsupported_parts": [],
+      "assumptions": [],
+      "reasoning_steps": []
+    }
+  }
+}

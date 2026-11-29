@@ -1,0 +1,388 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "046ff8f648a5d2111fe59a01bba88afc111bec392bebcd8ffae316b22cf46b7d",
+    "judgments_sha256": "9aa02067dda21954b5ac9b5cfc93e5c5897c54d21ca3533679decaadb2c18d49"
+  },
+  "groups": [
+    {
+      "group_id": "A001",
+      "parent_id": "G033",
+      "child_ids": [
+        "G014",
+        "G015",
+        "G016",
+        "G017"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "四项针对明确移动障碍，但无法共同保证官方应用整体优秀；不能将父目标范围限为已提四项。",
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC028:T027",
+          "quote": "I would say, on the desktop desktop platform. No. but on the mobile platform there are quite a few barriers. So the for one. The mobile platform is quite slow and clunky, like the Ui. Is not very intuitive. I'm not sure how they like. I'm not sure if it's different on other phones. But I use an android phone and it's very unintuitive and very heavyweight. So if I want to give you some examples like when you're creating a post, and you leave it in the middle. you can't save it as a draft which you can do on desktop. So that is something that is frustrating. If I want to post on Mobile Another thing is. you cannot keep track of comments intuitively on Mobile, so on desktop. You have like threads where you can easily see, but on Mobile you have. You also have threads, but I feel that the desktop version is much more clearly put out. So I would say, user experience ui ux is one frustration that I have on the mobile app.",
+          "role": "basis",
+          "start_char": 13812,
+          "end_char": 14741
+        },
+        {
+          "source_id": "DOC028:T063",
+          "quote": "Hmm! I'd say I'd say the mobile app ui again should be much better like if there are multiple apps as wrapper that use your Api and our wrapper apps built on all Apis that you offer in spite of you having an app to do the same thing. Then I think that's a problem. I think you should. I think you should have the best app out there for your system. There can be other apps, and people can choose to use that, but it should. It shouldn't be like that. Those apps have a higher market share than you, so I think one thing they can improve is their mobile app.",
+          "role": "basis",
+          "start_char": 30716,
+          "end_char": 31273
+        }
+      ],
+      "relation_ids": [
+        "R009",
+        "R010"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "四项障碍均改善，用户完成原有移动流程。",
+          "outcome": "supports",
+          "rationale": "可改善描述过的使用情境，但尚未达到整体充分性。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "四项均改善但仍有其他未覆盖移动体验问题。",
+          "outcome": "counterexample",
+          "rationale": "访谈没有穷尽整体优秀标准，所列子目标不能保证父目标。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "group",
+      "target_id": "A001",
+      "message": "整体移动体验优秀的验收标准和其余维度未知，当前组仅部分贡献，待人工确认范围。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R001",
+      "source_id": "G011",
+      "target_id": "G003",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "近期常用核心用途；原文 lead code 按上下文理解为 LeetCode。"
+      ],
+      "assumptions": [],
+      "rationale": "编程求助在LeetCode解题这一具体任务下的用途。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC028:T019",
+          "quote": "I can say, like, for the last 4 to 5 months I've been interacting with a lot of lead code lead code posts like, I've been interacting with like solutions for lead code and different approaches of solving problems. I've always interacted with like Cs career questions that subreddit lately I've been interacting on the university's subreddit. Also a lot because there are a lot of posts that people make like even a couple of days ago during fall break there were a lot of people reaching out to make plans to like, go around the city and like go to the museum and stuff like that. So I I wouldn't say I interact with a certain type of post. But, I would say that any post that comes on my feed is pretty tailored to my specifications. So I normally interact with all the posts that come on my feed.",
+          "role": "basis",
+          "start_char": 7572,
+          "end_char": 8370
+        }
+      ]
+    },
+    {
+      "relation_id": "R002",
+      "source_id": "G021",
+      "target_id": "G007",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "一般健康问题；不用于具体健康问题判断。"
+      ],
+      "assumptions": [],
+      "rationale": "一般健康查询是预定问题查询的具体领域；具体健康问题排除。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC028:T035",
+          "quote": "I don't follow. I don't specifically follow any of these communities, but I have searched for health queries on Reddit. There's a subreddit called, ask doctors. so you can post for you can post like any questions any health related questions on that subreddit and, like healthcare professionals will answer you. So I have used that a couple of times for some health issues. But I would say, it's not the best place to ask about specific problems. It's more about learning about general things. I would say so if I was trying to incorporate like a new let's say I was trying to like, do Yoga? Or something like that? So that comes on the health right? So I can search for like, what are the best beginner, Yoga routines or something like that. So I'd say it's good for general health, related questions. But for specifics I've not used it, nor do I suggest anyone to use it. But yeah, it's up to your discretion like you can get a lot of good advice. But at the same time I would not trust for health, related things specific, related things on Reddit.",
+          "role": "basis",
+          "start_char": 18565,
+          "end_char": 19616
+        }
+      ]
+    },
+    {
+      "relation_id": "R003",
+      "source_id": "G005",
+      "target_id": "G007",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "有明确问题时的当前方式；不意味着站内搜索必须移除。"
+      ],
+      "assumptions": [],
+      "rationale": "明确问题时通过Google附加Reddit定位帖子，是查询问题答案的当前途径，找到帖子不保证问题解决。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC028:T007",
+          "quote": "Okay. So again, there are 2 main flows that I go through. So one is, if I open Reddit and I want to like, search for something specific. Then I open it through Google. So I Google, the question. And then I put Reddit after that. So it gives me all the relevant posts. So I just open the post directly and then I interact with the post was the other way. Is I open@it.com. I don't use the mobile app I think the mobile app design is really clunky, and there are a lot of 3rd party apps that are much better than that. But coming back to the point, so if I open Reddit through reddit.com, and the 1st thing you see, is the homepage. So the homepage is like a top bar where you have a search bar on top. You have messaging, you have. You can create a post. You have your notifications. All those are on top, and the top bar then below that the screen is divided into 3 parts, the left most is all your recently visited tabs you recently visited subreddits and the subreddits that you follow. The middle is kind of like a newsfeed with posts from subreddits that I follow, and on the right it's like posts you might be interested in. So it suggests posts that I might like. So I when I come on Reddit, I normally, if I have a targeted problem, then I go through the Google Link. If I don't. If I log in through reddit.com. I just scroll through the newsfeed till I find something that interests me, and I go into that post and interact with the post.",
+          "role": "basis",
+          "start_char": 2435,
+          "end_char": 3881
+        }
+      ]
+    },
+    {
+      "relation_id": "R004",
+      "source_id": "G006",
+      "target_id": "G002",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "通过 reddit.com 进入且无预定问题时。"
+      ],
+      "assumptions": [],
+      "rationale": "浏览关注社区信息流是空闲消遣所采用的方式。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC028:T007",
+          "quote": "Okay. So again, there are 2 main flows that I go through. So one is, if I open Reddit and I want to like, search for something specific. Then I open it through Google. So I Google, the question. And then I put Reddit after that. So it gives me all the relevant posts. So I just open the post directly and then I interact with the post was the other way. Is I open@it.com. I don't use the mobile app I think the mobile app design is really clunky, and there are a lot of 3rd party apps that are much better than that. But coming back to the point, so if I open Reddit through reddit.com, and the 1st thing you see, is the homepage. So the homepage is like a top bar where you have a search bar on top. You have messaging, you have. You can create a post. You have your notifications. All those are on top, and the top bar then below that the screen is divided into 3 parts, the left most is all your recently visited tabs you recently visited subreddits and the subreddits that you follow. The middle is kind of like a newsfeed with posts from subreddits that I follow, and on the right it's like posts you might be interested in. So it suggests posts that I might like. So I when I come on Reddit, I normally, if I have a targeted problem, then I go through the Google Link. If I don't. If I log in through reddit.com. I just scroll through the newsfeed till I find something that interests me, and I go into that post and interact with the post.",
+          "role": "basis",
+          "start_char": 2435,
+          "end_char": 3881
+        }
+      ]
+    },
+    {
+      "relation_id": "R005",
+      "source_id": "G023",
+      "target_id": "G006",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "个人偏好；被动消遣时。"
+      ],
+      "assumptions": [],
+      "rationale": "被动浏览时明确偏好卡片方式滚动阅读。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC028:T043",
+          "quote": "Okay. So the feed also can be customized by like post view. So you can have like card view or compact view. So card view is like I I would say. It's kind of like Instagram where one post at a time comes on your screen like like not exactly one post, but not more than 2 posts at once. And you can keep scrolling down like that versus the compact view where there are like 7 to 8 posts on your screen at once, and the post body is quite small, so you have to click on each post to read it. So I'd say that. It depends on what you're using it for. So again, when I said that, I'm just using it as a passive activity, I prefer, like card mode where I can just scroll through posts. If I'm using it actively, searching for something I prefer, like compact mode where I can see all relevant search results. Before I choose to click on one.",
+          "role": "basis",
+          "start_char": 22038,
+          "end_char": 22872
+        }
+      ]
+    },
+    {
+      "relation_id": "R006",
+      "source_id": "G024",
+      "target_id": "G007",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "个人偏好；主动搜索时，7至8帖是视图描述而非固定阈值。"
+      ],
+      "assumptions": [],
+      "rationale": "主动查询时概览多个结果有助选择相关帖，不能保证答案解决问题。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC028:T043",
+          "quote": "Okay. So the feed also can be customized by like post view. So you can have like card view or compact view. So card view is like I I would say. It's kind of like Instagram where one post at a time comes on your screen like like not exactly one post, but not more than 2 posts at once. And you can keep scrolling down like that versus the compact view where there are like 7 to 8 posts on your screen at once, and the post body is quite small, so you have to click on each post to read it. So I'd say that. It depends on what you're using it for. So again, when I said that, I'm just using it as a passive activity, I prefer, like card mode where I can just scroll through posts. If I'm using it actively, searching for something I prefer, like compact mode where I can see all relevant search results. Before I choose to click on one.",
+          "role": "basis",
+          "start_char": 22038,
+          "end_char": 22872
+        }
+      ]
+    },
+    {
+      "relation_id": "R007",
+      "source_id": "G028",
+      "target_id": "G010",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "搜索内容准确性得到明确赞赏；社区发现仍有困难。"
+      ],
+      "assumptions": [],
+      "rationale": "搜索结果准确帮助减少寻找内容时间。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC028:T051",
+          "quote": "I'd say help. my experience would be My experience, I think the search in itself is a very good feature, like the accuracy of the search results are as expected. So that is something that helps my experience. So I don't end up spending a lot of time when I need to. I need to find something hindering, I would say the ads to some extent. But there's nothing really that like I would say, hindering is the subreddit search. So the ability to find a subreddit is quite complicated at this point, because anyone can create a subreddit about anything, and they don't check if there is a separate existing subreddit. So when you want to find out when you want to find a subreddit, you have to do the searching. I think a feature that would improve the user experience would be where you just type in like a Gen. AI tool where you want to subreddit about Xyz, and it gives you the exact subreddit that you need. I think that would improve my usage.",
+          "role": "basis",
+          "start_char": 25896,
+          "end_char": 26838
+        }
+      ]
+    },
+    {
+      "relation_id": "R008",
+      "source_id": "G029",
+      "target_id": "G032",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "期望通过生成式 AI 输入主题/问题，匹配具体社区；食物类只是示例。",
+        "期望通过生成式 AI 输入主题/问题，匹配具体社区；食物类只是示例。"
+      ],
+      "assumptions": [],
+      "rationale": "AI匹配具体社区有助获取懂该主题用户的回答，仍有坏回答。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC028:T061",
+          "quote": "I think the answers I'd get would be better, because when I post in a particular subreddit, people who are responding in that subreddit are expected to know the subject matter if they are responding, so of course they can be like bad responses. You can never mitigate that completely. But I'd say that. it's a pretty How do you say? Like it's a it's Yeah. I'd say that this is covers most of it.",
+          "role": "basis",
+          "start_char": 30173,
+          "end_char": 30568
+        }
+      ]
+    },
+    {
+      "relation_id": "R009",
+      "source_id": "G014",
+      "target_id": "G033",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "Android 手机；不扩展为所有设备的实测结论。"
+      ],
+      "assumptions": [],
+      "rationale": "直观易用性改善有助官方应用体验，但非全部质量维度。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC028:T027",
+          "quote": "I would say, on the desktop desktop platform. No. but on the mobile platform there are quite a few barriers. So the for one. The mobile platform is quite slow and clunky, like the Ui. Is not very intuitive. I'm not sure how they like. I'm not sure if it's different on other phones. But I use an android phone and it's very unintuitive and very heavyweight. So if I want to give you some examples like when you're creating a post, and you leave it in the middle. you can't save it as a draft which you can do on desktop. So that is something that is frustrating. If I want to post on Mobile Another thing is. you cannot keep track of comments intuitively on Mobile, so on desktop. You have like threads where you can easily see, but on Mobile you have. You also have threads, but I feel that the desktop version is much more clearly put out. So I would say, user experience ui ux is one frustration that I have on the mobile app.",
+          "role": "basis",
+          "start_char": 13812,
+          "end_char": 14741
+        }
+      ]
+    },
+    {
+      "relation_id": "R010",
+      "source_id": "G015",
+      "target_id": "G033",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "Android 手机；无性能阈值。"
+      ],
+      "assumptions": [],
+      "rationale": "减少缓慢笨重有助整体移动体验。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC028:T027",
+          "quote": "I would say, on the desktop desktop platform. No. but on the mobile platform there are quite a few barriers. So the for one. The mobile platform is quite slow and clunky, like the Ui. Is not very intuitive. I'm not sure how they like. I'm not sure if it's different on other phones. But I use an android phone and it's very unintuitive and very heavyweight. So if I want to give you some examples like when you're creating a post, and you leave it in the middle. you can't save it as a draft which you can do on desktop. So that is something that is frustrating. If I want to post on Mobile Another thing is. you cannot keep track of comments intuitively on Mobile, so on desktop. You have like threads where you can easily see, but on Mobile you have. You also have threads, but I feel that the desktop version is much more clearly put out. So I would say, user experience ui ux is one frustration that I have on the mobile app.",
+          "role": "basis",
+          "start_char": 13812,
+          "end_char": 14741
+        }
+      ]
+    },
+    {
+      "relation_id": "R011",
+      "source_id": "G016",
+      "target_id": "G014",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "移动端创建帖子中断时；桌面可保存草稿是对照。"
+      ],
+      "assumptions": [],
+      "rationale": "中断发帖可保存草稿可缓解受访者指出的移动端障碍。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC028:T027",
+          "quote": "I would say, on the desktop desktop platform. No. but on the mobile platform there are quite a few barriers. So the for one. The mobile platform is quite slow and clunky, like the Ui. Is not very intuitive. I'm not sure how they like. I'm not sure if it's different on other phones. But I use an android phone and it's very unintuitive and very heavyweight. So if I want to give you some examples like when you're creating a post, and you leave it in the middle. you can't save it as a draft which you can do on desktop. So that is something that is frustrating. If I want to post on Mobile Another thing is. you cannot keep track of comments intuitively on Mobile, so on desktop. You have like threads where you can easily see, but on Mobile you have. You also have threads, but I feel that the desktop version is much more clearly put out. So I would say, user experience ui ux is one frustration that I have on the mobile app.",
+          "role": "basis",
+          "start_char": 13812,
+          "end_char": 14741
+        }
+      ]
+    },
+    {
+      "relation_id": "R012",
+      "source_id": "G017",
+      "target_id": "G014",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "希望如桌面线程一样清晰直观。"
+      ],
+      "assumptions": [],
+      "rationale": "评论线程更清晰可缓解移动使用不直观。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC028:T027",
+          "quote": "I would say, on the desktop desktop platform. No. but on the mobile platform there are quite a few barriers. So the for one. The mobile platform is quite slow and clunky, like the Ui. Is not very intuitive. I'm not sure how they like. I'm not sure if it's different on other phones. But I use an android phone and it's very unintuitive and very heavyweight. So if I want to give you some examples like when you're creating a post, and you leave it in the middle. you can't save it as a draft which you can do on desktop. So that is something that is frustrating. If I want to post on Mobile Another thing is. you cannot keep track of comments intuitively on Mobile, so on desktop. You have like threads where you can easily see, but on Mobile you have. You also have threads, but I feel that the desktop version is much more clearly put out. So I would say, user experience ui ux is one frustration that I have on the mobile app.",
+          "role": "basis",
+          "start_char": 13812,
+          "end_char": 14741
+        }
+      ]
+    },
+    {
+      "relation_id": "R013",
+      "source_id": "G023",
+      "target_id": "G027",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "个人偏好；被动消遣时。"
+      ],
+      "assumptions": [],
+      "rationale": "被动阅读的卡片显示偏好是按用途定制显示的特例。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC028:T043",
+          "quote": "Okay. So the feed also can be customized by like post view. So you can have like card view or compact view. So card view is like I I would say. It's kind of like Instagram where one post at a time comes on your screen like like not exactly one post, but not more than 2 posts at once. And you can keep scrolling down like that versus the compact view where there are like 7 to 8 posts on your screen at once, and the post body is quite small, so you have to click on each post to read it. So I'd say that. It depends on what you're using it for. So again, when I said that, I'm just using it as a passive activity, I prefer, like card mode where I can just scroll through posts. If I'm using it actively, searching for something I prefer, like compact mode where I can see all relevant search results. Before I choose to click on one.",
+          "role": "basis",
+          "start_char": 22038,
+          "end_char": 22872
+        }
+      ]
+    },
+    {
+      "relation_id": "R014",
+      "source_id": "G024",
+      "target_id": "G027",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "个人偏好；主动搜索时，7至8帖是视图描述而非固定阈值。"
+      ],
+      "assumptions": [],
+      "rationale": "主动查询的紧凑显示偏好是按用途定制显示的特例。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC028:T043",
+          "quote": "Okay. So the feed also can be customized by like post view. So you can have like card view or compact view. So card view is like I I would say. It's kind of like Instagram where one post at a time comes on your screen like like not exactly one post, but not more than 2 posts at once. And you can keep scrolling down like that versus the compact view where there are like 7 to 8 posts on your screen at once, and the post body is quite small, so you have to click on each post to read it. So I'd say that. It depends on what you're using it for. So again, when I said that, I'm just using it as a passive activity, I prefer, like card mode where I can just scroll through posts. If I'm using it actively, searching for something I prefer, like compact mode where I can see all relevant search results. Before I choose to click on one.",
+          "role": "basis",
+          "start_char": 22038,
+          "end_char": 22872
+        }
+      ]
+    }
+  ],
+  "reassessments": [],
+  "relation_review": {
+    "status": "checked_relations_found",
+    "checked_scope": [
+      "四类联系；同场景的查询、浏览、移动体验、社区匹配、显示偏好及孤立目标上下文",
+      "precedes 已排查：无须把搜索阅读点击操作细节造为独立过程目标。"
+    ],
+    "reason": "共记录14项有据联系；不因同主题或操作顺序添加其他联系。"
+  }
+}

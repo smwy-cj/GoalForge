@@ -1,0 +1,253 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "e452444fcf34973bfcf33f510455d746382f09145d78a8b658253bcc1b5860b5",
+    "judgments_sha256": "c67fc650d1b6d260dbe0e18ece01a097516c3e056135a9e7e6bc2395b31650d3"
+  },
+  "groups": [],
+  "questions": [
+    {
+      "target_type": "model",
+      "target_id": "DOC016-goal-model",
+      "message": "精化组检查（父 G005，子 G004+G006）：G006 仅服务股市判断，不服务一般性理解；且该组无法覆盖跨来源矛盾/重复信息的整合，正常与异常场景均不能声称共同充分，故不建组。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC016-goal-model",
+      "message": "精化组检查（父 G011，子 G010+G012）：两者是替代路径而非缺一不可，且都不能阻止应用自身无警告刷新；异常场景存在缺口，故不建组。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC016-goal-model",
+      "message": "精化组检查（父 G014，子 G013）：单子目标不构成 AND 精化；收听还依赖移动端与音频输出，原文未提出相应目标，故不建组。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G016",
+      "message": "“只保留一个保存入口”是否应视为产品要求而非个人偏好？原文限定 To my personal opinion。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G017",
+      "message": "按主题过滤同一媒体内容是明确需求还是对现状的抱怨？原文未直接提出功能请求。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G018",
+      "message": "源 API 宕机时应显示何种可理解提示？原文只说状态码对普通读者无意义，未指定替代形式。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G011",
+      "message": "避免刷新丢失进度是由抱怨与绕行推断的目标，是否应保留为目标而非仅作障碍记录？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G005",
+      "message": "10–15 分钟是成功标准还是硬性时间约束？原文在 success 描述中给出。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G001",
+      "target_id": "G002",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T025 把三类新闻与 stock buying hobby 直接关联：保持资讯更新有助于跟踪股市，故 G001 对 G002 有贡献；不声称足以保证交易收益。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC016:T025",
+          "quote": "They are all related to my stock buying hobby",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G001",
+      "target_id": "G003",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T025 明说编程新闻与软件工程师工作高度相关，保持更新有益于职业；G001 对 G003 有贡献。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC016:T025",
+          "quote": "the programming news in particular is highly related to my job as a software engineer.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G004",
+      "target_id": "G005",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T029 用 so that 把大量快速获取文章与服务“理解世界”的目的相连；G004 是 G005 的实现策略。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC016:T029",
+          "quote": "read as much content and grasp as many articles as I can within a short period of time, so that I can sort of piece everything together",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R4",
+      "source_id": "G006",
+      "target_id": "G002",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T041 明说查看发布/接收时间使其能预测美股当天走势；G006 对 G002 有贡献。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC016:T041",
+          "quote": "That allows me to kind of predict what might happen in this in the Us. Stock market to today",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R5",
+      "source_id": "G007",
+      "target_id": "G003",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T049 说明 read later 主要保存编程技术文章以便有空细读、不错过细节；这服务于保持技术行业更新（G003）。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC016:T049",
+          "quote": "those are the type of articles that I want to save and read later, when I have more free time, because I don't want to miss any details in that kind of news.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R6",
+      "source_id": "G010",
+      "target_id": "G011",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T057 明说提前订阅提示可省去来回跳转；避免无效跳转即避免返回时刷新丢进度，故 G010 对 G011 有贡献（含一步情境推断）。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC016:T057",
+          "quote": "so that back and forth is can be saved",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R7",
+      "source_id": "G012",
+      "target_id": "G011",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T071 明说绕行目的是 get away from the refreshing and losing my progress；G012 对 G011 有直接贡献。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC016:T071",
+          "quote": "to sort of get away from the refreshing and losing my progress",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R8",
+      "source_id": "G013",
+      "target_id": "G014",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T083 用 Because that allows me to listen 说明朗读模式是开车收听的手段；G013 是 G014 的实现方式。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC016:T083",
+          "quote": "Because that allows me to listen to it when I'm driving in for work.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R9",
+      "source_id": "G014",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T093 明说收听使其能在做其他事时消费更多信息；G014 对 G001 的日常资讯更新有贡献。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC016:T093",
+          "quote": "allows me to pretty much consume more information while doing other stuff.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R10",
+      "source_id": "G001",
+      "target_id": "G015",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "T107 明说保持热点更新是为了与同事有共同话题；G001 对 G015 有贡献。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC016:T107",
+          "quote": "The ability to stay up to date to the latest hot topics. within the Us or around the world is also important, so that you will have a common topics with your coworker",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R11",
+      "source_id": "G009",
+      "target_id": "G007",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [],
+      "assumptions": [
+        "分类使编程类待读文章更容易在有空时被找到"
+      ],
+      "rationale": "T053 只说明分类会让 read later beneficial，未说明分类如何帮助细读；按“便于日后按主题找到待细读文章”推断有贡献，故标 proposed。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC016:T053",
+          "quote": "Maybe by having different categories in the read. Later tab will be beneficial",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

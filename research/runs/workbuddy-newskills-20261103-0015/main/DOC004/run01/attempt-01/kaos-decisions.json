@@ -1,0 +1,48 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "5dabbc044bc21a11c78df99ab93cc4c139ea094d526cdfe306e28935ee49be28",
+    "judgments_sha256": "5fc6ac8e1a643b12dd924919561e8c4aad05778304b3b7b5f5951a58ce5bdc74"
+  },
+  "groups": [],
+  "questions": [
+    {
+      "target_type": "model",
+      "target_id": "DOC004-goal-model",
+      "message": "联系检查（已执行，无依据不建边）：G001–G005 两两检查 specialization/operationalization/contribution/precedes。除 G004→G003 外，其余组合均缺可引用的关系原句：G001 与 G002 是不同结果；G002 与 G003 同属账户/卡管理主题但无目的-手段表述；G005 与 G004 只有“不熟悉网站的人可用 AI bot”这一泛化导航语句，端点范围（一般导航 vs 卡管理点击深度）不一致；故不建边。若认为遗漏，请指出具体原句。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC004-goal-model",
+      "message": "AND 组检查（已执行，不建组）：逐一检查以 G003、G004、G005 等为父目标的候选组合。原文没有任何一组子目标被表述为共同充分实现某上层结果；G004 只是帮助 G003，二者不是缺一不可的共同充分条件；G001/G002/G005 是相互独立的结果。异常场景（如仅改进点击深度但网站仍无限额功能）也说明不足，故不建成立组，不以主题相近硬造层级。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G004",
+      "target_id": "G003",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "限额设置位于受访者所批评的同一卡管理区域，其入口深度会影响用户能否找到"
+      ],
+      "rationale": "T035 在同一段里先说找不到卡限额设置，随即说卡区不直观、希望更好；卡管理动作更易到达（G004）会帮助用户找到并使用限额设置（G003）。但可达性改进本身不提供限额功能，故只是贡献关系，不构成精化。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC004:T035",
+          "quote": "So I don't think it's letting me set my What do you say? My limit right. It's just letting me lock and unlock my card and letting me replace a card if I've lost it or get a new PIN. But I don't see, like any other options.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC004:T035",
+          "quote": "it's not very intuitive. I would really like it to be a bit more better.",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

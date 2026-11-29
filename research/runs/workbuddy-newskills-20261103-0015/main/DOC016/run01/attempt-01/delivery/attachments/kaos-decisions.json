@@ -1,0 +1,193 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "9d3a5260da336bb4b1a02c0d6fa2d6b560472c9017d8a54d5ca0c9accf6a5901",
+    "judgments_sha256": "d9fdd45f752b30ff3dd7e9da08d805e33543346c6601ab80e17da1718441f840"
+  },
+  "groups": [
+    {
+      "group_id": "GR1",
+      "parent_id": "G001",
+      "child_ids": [
+        "G003",
+        "G012"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "曾评估“摘要速读 + 通勤收听”是否共同足以实现每日跟上三类新闻：两者分别提高单位时间覆盖量与可用阅读时间，方向上有帮助；但收听只是增量（采访者到办公室的日子仅用 web app 也完成浏览），不满足缺一不可，且二者都不保证来源覆盖与理解质量，故不成立，仅保留为待确认候选。",
+      "assumptions": [
+        "摘要能覆盖三类新闻的主要信息",
+        "通勤/锻炼场景可接受语音摘要"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC016:T027",
+          "quote": "allows me to gather as much information as possible within my limited morning time",
+          "role": "basis"
+        }
+      ],
+      "relation_ids": [
+        "R1",
+        "R5"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "远程工作日的早晨一边遛狗一边听摘要，回家后再用 web app 快速浏览剩余条目。",
+          "outcome": "supports",
+          "rationale": "该场景中摘要与收听同时使用，能覆盖更多条目，说明两者叠加确实有帮助。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "到办公室的现场日只用 web app 阅读摘要、完全不使用朗读，当日仍完成三类新闻浏览（T091 描述 50/50 使用）。",
+          "outcome": "counterexample",
+          "rationale": "父目标在该场景已达成而 G012 未被使用，说明 G012 不是共同满足所必需，不能声称 AND 组的缺一不可，故只能 proposed/partial。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "model",
+      "target_id": "DOC016-goal-model",
+      "message": "已检查但无依据的联系：G004（时间判断）→G001 仅服务交易解读、不提升信息覆盖，未建联系；G005（隐藏不感兴趣）→G003 属换批机制而非帮助阅读量，未建联系；G002（10-15 分钟追赶）缺两端可核验支持，未与其他目标连边。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC016-goal-model",
+      "message": "已检查但未成立的精化组：{G003,G004}→G002（时间判断不覆盖新闻覆盖度，异常场景下追赶失败）；{G008,G009} 对“避免中断”非缺一不可（任一单独即可减少中断）；{G006,G007}→G006（分类不保证细读发生）；G011→G012 为单子目标，不构成 AND 组。以上均无充分性依据，故只保留 GR1 为待确认候选。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G009",
+      "message": "G009 为推断目标：原文只陈述丢失进度与“ruin my viewing”，未直接提出保留请求，请确认是否作为需求。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G010",
+      "message": "G010 为推断目标：原文是对推荐算法无法按类型区分、退订无益的抱怨，请确认是否作为需求。"
+    },
+    {
+      "target_type": "group",
+      "target_id": "GR1",
+      "message": "GR1 保留为 proposed/partial：异常场景（现场日不用朗读仍完成浏览）说明 G012 非必需，不能声称共同充分。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G003",
+      "target_id": "G001",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "When reading time is limited and the abstract is available"
+      ],
+      "assumptions": [
+        "摘要能代表原文要点"
+      ],
+      "rationale": "受访者描述的具体做法是：留在应用内读每篇摘要，从而每日跟上世界动态。摘要是实现“每日了解三类新闻”的选定方式，故为实现方式→目的；不声称摘要足以覆盖全部信息。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC016:T011",
+          "quote": "just read through the Ab track of each news to get updated on everything that's happening around the world",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G011",
+      "target_id": "G012",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "While driving or doing hands-on tasks"
+      ],
+      "assumptions": [
+        "语音播报可替代屏幕浏览"
+      ],
+      "rationale": "T093 直接说“朗读新闻”将使他能在开车时收听，并在健身、遛狗等场景更容易浏览。朗读模式是达成“在开车等场景获取新闻”的方式，方向为方式→目的。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC016:T093",
+          "quote": "The reading the news out loud. That will allow me to not only just tuning and listen to the news when I'm driving",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G007",
+      "target_id": "G006",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "When saved items span several topics"
+      ],
+      "assumptions": [
+        "分类后更容易在有空时找到待细读文章"
+      ],
+      "rationale": "T053 认为 read later 按主题分类“有益”，理由是商业长文与编程教程混在同一列表；T054 把“额外组织会有助于实现目标”的归纳得到 T055“Exactly”。分类有助于之后的细读，但不构成细读的充分条件，故为贡献而非精化。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC016:T053",
+          "quote": "Maybe by having different categories in the read. Later tab will be beneficial, because I sometimes you will have a lengthy you know. finance, understanding, or education type of article that you want to go through in detail",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R4",
+      "source_id": "G008",
+      "target_id": "G009",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "When the user acts on the warning and skips the article"
+      ],
+      "assumptions": [
+        "提示能阻止部分无效跳转"
+      ],
+      "rationale": "T057 说明提前提示可省去“点进去才发现要订阅、再返回”的往返；T059 说明正是这种往返导致无警告刷新并丢失进度。提示减少触发丢失进度的情形，故有助于 G009，但不能保证进度一定保留。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC016:T057",
+          "quote": "So that way I don't have to, you know. Go and realize. Oh, shoot! I don't have the membership. Never mind, and then come back to the to the app, and then keep browsing right so that back and forth is can be saved.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R5",
+      "source_id": "G012",
+      "target_id": "G001",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "In driving, workout or dog-walking time"
+      ],
+      "assumptions": [
+        "语音获取的信息能计入当日新闻覆盖"
+      ],
+      "rationale": "T085 说这样可以“利用本来被占用的时间，多掌握一点各行业正在发生的事”，即扩大当日信息摄入，对“每日跟上三类新闻”有帮助；它不是充分条件，故为贡献。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC016:T085",
+          "quote": "it allows me to utilize those time and grasp a little more information about what exactly is going on in different industries",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

@@ -1,0 +1,998 @@
+{
+  "batch": "batch_2",
+  "documents": [
+    "DOC014",
+    "DOC017",
+    "DOC018",
+    "DOC023",
+    "DOC025"
+  ],
+  "scores": [
+    {
+      "document": "DOC014",
+      "reference_id": "G1",
+      "reference_kind": "human_goal",
+      "reference_status": "supported",
+      "score": 2,
+      "mapped_ids": [
+        "G001",
+        "G003",
+        "G004"
+      ],
+      "rationale": "G001（日常提前一天按小时查出门气温）、G003（选厚薄外套）、G004（特别冷时改乘公交避免骑车）完整承接每日查温与衣物/交通决策。"
+    },
+    {
+      "document": "DOC014",
+      "reference_id": "G2",
+      "reference_kind": "human_goal",
+      "reference_status": "supported",
+      "score": 2,
+      "mapped_ids": [
+        "G002",
+        "G005"
+      ],
+      "rationale": "G002（按小时查次日出门时段降雨概率，含25%以上个人判断）与G005（预报有雨时出门带伞）完整表达。"
+    },
+    {
+      "document": "DOC014",
+      "reference_id": "G3",
+      "reference_kind": "human_goal",
+      "reference_status": "qualified",
+      "score": 2,
+      "mapped_ids": [
+        "G007",
+        "G008",
+        "G009",
+        "G010"
+      ],
+      "rationale": "G007-G010完整覆盖本地恶劣天气获知、查看通知详情、查阅官方防护建议及调整安排，并在conditions中准确限定为假设性使用而非现实保证。"
+    },
+    {
+      "document": "DOC014",
+      "reference_id": "G4",
+      "reference_kind": "human_goal",
+      "reference_status": "supported",
+      "score": 2,
+      "mapped_ids": [
+        "G011",
+        "G012",
+        "G013",
+        "G014"
+      ],
+      "rationale": "G011（提前数周查历史天气/月度预报粗估）、G012（按气温/降水/云量评估旅行活动）、G013-G014（临近出发复核并决定是否成行）完整承接。"
+    },
+    {
+      "document": "DOC014",
+      "reference_id": "G5",
+      "reference_kind": "human_goal",
+      "reference_status": "qualified",
+      "score": 2,
+      "mapped_ids": [
+        "G027",
+        "G028",
+        "G039",
+        "G042"
+      ],
+      "rationale": "G027（更细雷达分布与多参数）、G028（更直观地图）、G039（希望在Weather.com看雷达动画）、G042（雷达更好用时愿浏览/条件性付费）完整承接，补回run03遗漏的动画要素且未夸大承诺。"
+    },
+    {
+      "document": "DOC014",
+      "reference_id": "A1",
+      "reference_kind": "human_action",
+      "reference_status": "background",
+      "score": 2,
+      "mapped_ids": [
+        "G001",
+        "G002",
+        "G016",
+        "G018"
+      ],
+      "rationale": "G001/G002与G016/G018均清晰表达查看当日/次日气温与降雨概率。"
+    },
+    {
+      "document": "DOC014",
+      "reference_id": "A2",
+      "reference_kind": "human_action",
+      "reference_status": "background",
+      "score": 1,
+      "mapped_ids": [
+        "G006"
+      ],
+      "rationale": "G006的conditions提及“受访者通常经 Google 打开网站”，较历史各版（全未提及，0分）有部分承接；但未作为独立搜索动作且未表达“搜索weather.com并从前几条链接进入”，按严格口径计部分。"
+    },
+    {
+      "document": "DOC014",
+      "reference_id": "A3",
+      "reference_kind": "human_action",
+      "reference_status": "background",
+      "score": 2,
+      "mapped_ids": [
+        "G001",
+        "G002",
+        "G019"
+      ],
+      "rationale": "G001、G002与G019明确覆盖通过小时标签查看逐小时预报，尤其聚焦实际外出时段。"
+    },
+    {
+      "document": "DOC014",
+      "reference_id": "A4",
+      "reference_kind": "human_action",
+      "reference_status": "background",
+      "score": 2,
+      "mapped_ids": [
+        "G006",
+        "G029"
+      ],
+      "rationale": "G006（打开网站直接看到所查城市天气，无需登录）与G029（方便访问已设常看城市，含现居与印度城市）完整承接，修复run01/run02遗漏。"
+    },
+    {
+      "document": "DOC014",
+      "reference_id": "A5",
+      "reference_kind": "human_action",
+      "reference_status": "qualified",
+      "score": 2,
+      "mapped_ids": [
+        "G007",
+        "G008"
+      ],
+      "rationale": "G007与G008完整覆盖在假设场景中获知并打开恶劣天气警报通知以核实严重程度和详情。"
+    },
+    {
+      "document": "DOC014",
+      "reference_id": "A6",
+      "reference_kind": "human_action",
+      "reference_status": "duplicate",
+      "score": 2,
+      "mapped_ids": [
+        "G001",
+        "G003",
+        "G004"
+      ],
+      "rationale": "与G1同核心，G001/G003/G004完整表达依据天气数据做穿衣与出行决策。"
+    },
+    {
+      "document": "DOC014",
+      "reference_id": "A7",
+      "reference_kind": "human_action",
+      "reference_status": "background",
+      "score": 2,
+      "mapped_ids": [
+        "G018",
+        "G019",
+        "G020"
+      ],
+      "rationale": "G018/G019包含云量与风速，G020明确表达点开具体小时查看湿度、紫外线指数与体感温度，修复run01/run02缺失。"
+    },
+    {
+      "document": "DOC014",
+      "reference_id": "A8",
+      "reference_kind": "human_action",
+      "reference_status": "qualified",
+      "score": 2,
+      "mapped_ids": [
+        "G027",
+        "G028",
+        "G042"
+      ],
+      "rationale": "G027/G028/G042表达出于浏览兴趣关注雷达并对照他方服务指出Weather.com当前雷达细节与直观性不足，与历轮判定口径一致。"
+    },
+    {
+      "document": "DOC014",
+      "reference_id": "A9",
+      "reference_kind": "human_action",
+      "reference_status": "background",
+      "score": 2,
+      "mapped_ids": [
+        "G038",
+        "G039"
+      ],
+      "rationale": "G038明确表达目前并用Windy浏览细致含动画雷达，G039区分对Weather.com的期望，较run03（缺动画，1分）明显补全。"
+    },
+    {
+      "document": "DOC014",
+      "reference_id": "A10",
+      "reference_kind": "human_action",
+      "reference_status": "supported",
+      "score": 2,
+      "mapped_ids": [
+        "G033",
+        "G035"
+      ],
+      "rationale": "G033（日常在电脑端保持关闭推送）与G035（通过Chrome站点权限控制通知）完整表达。"
+    },
+    {
+      "document": "DOC014",
+      "reference_id": "A11",
+      "reference_kind": "human_action",
+      "reference_status": "supported",
+      "score": 2,
+      "mapped_ids": [
+        "G030"
+      ],
+      "rationale": "G030明确表达默认华氏下通过顶部下拉选项切换为偏好的摄氏气温。"
+    },
+    {
+      "document": "DOC014",
+      "reference_id": "A12",
+      "reference_kind": "human_action",
+      "reference_status": "qualified",
+      "score": 1,
+      "mapped_ids": [
+        "G011",
+        "G029"
+      ],
+      "rationale": "与历轮口径一致：G011覆盖已确定旅行的目的地天气，G029覆盖两个常看城市，但未表达“为潜在旅行偶尔探索其他城市”。"
+    },
+    {
+      "document": "DOC014",
+      "reference_id": "A13",
+      "reference_kind": "human_action",
+      "reference_status": "unsupported_part",
+      "score": 1,
+      "mapped_ids": [
+        "G023",
+        "G024",
+        "G041"
+      ],
+      "rationale": "与历轮口径一致：G023/G024/G041完整表达减少广告与弹窗干扰，但未凭空附会原文未说的“识别但不与之互动”动作。"
+    },
+    {
+      "document": "DOC014",
+      "reference_id": "A14",
+      "reference_kind": "human_action",
+      "reference_status": "unsupported_part",
+      "score": 1,
+      "mapped_ids": [
+        "G040"
+      ],
+      "rationale": "与历轮口径一致：G040覆盖具体地点细粒度天气愿望，未虚构“探索其他App查精确位置”。"
+    },
+    {
+      "document": "DOC014",
+      "reference_id": "A15",
+      "reference_kind": "human_action",
+      "reference_status": "unsupported_part",
+      "score": 1,
+      "mapped_ids": [
+        "G009"
+      ],
+      "rationale": "与历轮口径一致：G009覆盖查阅地方当局/政府气象机构防护建议，未虚构“当weather.com信息不足时切换其他渠道”。"
+    },
+    {
+      "document": "DOC017",
+      "reference_id": "G1",
+      "reference_kind": "human_goal",
+      "reference_status": "supported",
+      "score": 2,
+      "mapped_ids": [
+        "G001",
+        "G008",
+        "G023",
+        "G025",
+        "G026"
+      ],
+      "rationale": "G001/G008/G023/G025/G026共同完整覆盖按领域、技能、经历、项目、地点及签证资格获取匹配岗位更新与列表。"
+    },
+    {
+      "document": "DOC017",
+      "reference_id": "G2",
+      "reference_kind": "human_goal",
+      "reference_status": "qualified",
+      "score": 2,
+      "mapped_ids": [
+        "G008",
+        "G024",
+        "G025",
+        "G026",
+        "G027"
+      ],
+      "rationale": "完整表达手动筛选（G008）及档案预设岗位/经历/技能/项目/关键词自动筛选（G024-G027），忠实保留原文倾向档案预设而非每次手工加筛选的语义。"
+    },
+    {
+      "document": "DOC017",
+      "reference_id": "G3",
+      "reference_kind": "human_goal",
+      "reference_status": "supported",
+      "score": 2,
+      "mapped_ids": [
+        "G007",
+        "G012",
+        "G031",
+        "G032",
+        "G035",
+        "G043"
+      ],
+      "rationale": "G007/G012/G031/G032/G035/G043完整承接页内门户直接申请、减少跳出、资料预带入与避免重复手填简历内容。"
+    },
+    {
+      "document": "DOC017",
+      "reference_id": "G4",
+      "reference_kind": "human_goal",
+      "reference_status": "qualified",
+      "score": 2,
+      "mapped_ids": [
+        "G037",
+        "G038"
+      ],
+      "rationale": "G037保留当前外部Notion记岗位ID的绕路做法，G038明确表达门户内保存岗位记录偏好且不强求第三方同步，准确完整。"
+    },
+    {
+      "document": "DOC017",
+      "reference_id": "G5",
+      "reference_kind": "human_goal",
+      "reference_status": "supported",
+      "score": 2,
+      "mapped_ids": [
+        "G040",
+        "G041"
+      ],
+      "rationale": "G040（申请记录私密，避免他人获悉）与G041（避免个人求职数据向平台外暴露）完整承接。"
+    },
+    {
+      "document": "DOC017",
+      "reference_id": "G6",
+      "reference_kind": "human_goal",
+      "reference_status": "qualified",
+      "score": 2,
+      "mapped_ids": [
+        "G044",
+        "G045"
+      ],
+      "rationale": "G044（跟踪已提交申请状态）与G045（获取申请反馈）完整承接原文支持的范围，与历轮口径一致（不强求雇主响应评分）。"
+    },
+    {
+      "document": "DOC017",
+      "reference_id": "G7",
+      "reference_kind": "human_goal",
+      "reference_status": "qualified",
+      "score": 2,
+      "mapped_ids": [
+        "G022",
+        "G042"
+      ],
+      "rationale": "G022（愿用AI识别合适岗位）与G042（写申请材料保持人工控制，若用AI须本人核验、避免全自动）准确忠实于T093-T097。"
+    },
+    {
+      "document": "DOC017",
+      "reference_id": "A1",
+      "reference_kind": "human_action",
+      "reference_status": "supported",
+      "score": 2,
+      "mapped_ids": [
+        "G024",
+        "G025",
+        "G027"
+      ],
+      "rationale": "G024（预设岗位类别）、G025（录入经历/技能/项目/教育背景）、G027（档案自定义关键词）完整覆盖档案条件输入。"
+    },
+    {
+      "document": "DOC017",
+      "reference_id": "A2",
+      "reference_kind": "human_action",
+      "reference_status": "qualified",
+      "score": 2,
+      "mapped_ids": [
+        "G001",
+        "G026",
+        "G027"
+      ],
+      "rationale": "G001/G026/G027完整表达按用户档案与关键词条件筛选匹配岗位，不强行限定具体算法实现。"
+    },
+    {
+      "document": "DOC017",
+      "reference_id": "A3",
+      "reference_kind": "human_action",
+      "reference_status": "supported",
+      "score": 2,
+      "mapped_ids": [
+        "G018",
+        "G020"
+      ],
+      "rationale": "G020明确表达以列表/卡片/表格及分区块界面展示岗位描述与职责，避免在长文本中上下翻找技术栈（G018）等关键信息。"
+    },
+    {
+      "document": "DOC017",
+      "reference_id": "A4",
+      "reference_kind": "human_action",
+      "reference_status": "supported",
+      "score": 2,
+      "mapped_ids": [
+        "G001",
+        "G002",
+        "G003",
+        "G004",
+        "G005"
+      ],
+      "rationale": "G001-G005完整覆盖按偏好条件、求职状态频次及邮件/手机通知渠道接收岗位更新。"
+    },
+    {
+      "document": "DOC017",
+      "reference_id": "A5",
+      "reference_kind": "human_action",
+      "reference_status": "unsupported_part",
+      "score": 1,
+      "mapped_ids": [
+        "G001",
+        "G005",
+        "G021"
+      ],
+      "rationale": "与历轮口径一致：G001/G005/G021承接减少无关通知与避免通知过载，但未虚构原文未提的“邮件不被反垃圾系统识别为垃圾邮件”。"
+    },
+    {
+      "document": "DOC017",
+      "reference_id": "A6",
+      "reference_kind": "human_action",
+      "reference_status": "supported",
+      "score": 2,
+      "mapped_ids": [
+        "G032",
+        "G035",
+        "G039",
+        "G043"
+      ],
+      "rationale": "G032/G035/G039/G043完整覆盖快捷申请入口、保存持久个人资料并自动预填以减少重复输入。"
+    },
+    {
+      "document": "DOC017",
+      "reference_id": "A7",
+      "reference_kind": "human_action",
+      "reference_status": "unsupported_part",
+      "score": 1,
+      "mapped_ids": [
+        "G037",
+        "G038"
+      ],
+      "rationale": "与历轮口径一致：G037/G038承接站内保存感兴趣岗位以便跟进，未虚构原文缺失的“截止日期提醒通知”。"
+    },
+    {
+      "document": "DOC017",
+      "reference_id": "A8",
+      "reference_kind": "human_action",
+      "reference_status": "unsupported_part",
+      "score": 1,
+      "mapped_ids": [
+        "G040",
+        "G041"
+      ],
+      "rationale": "与历轮口径一致：G040/G041覆盖申请与数据隐私结果，但未虚构原文未提及的精细可见性开关UI。"
+    },
+    {
+      "document": "DOC017",
+      "reference_id": "A9",
+      "reference_kind": "human_action",
+      "reference_status": "qualified",
+      "score": 2,
+      "mapped_ids": [
+        "G022",
+        "G040",
+        "G041"
+      ],
+      "rationale": "G022（AI辅助识别匹配岗位）与G040/G041（保护求职隐私）分别完整承接，与历轮口径一致，不强求模型训练细节。"
+    },
+    {
+      "document": "DOC017",
+      "reference_id": "A10",
+      "reference_kind": "human_action",
+      "reference_status": "overstated",
+      "score": 1,
+      "mapped_ids": [
+        "G044",
+        "G045"
+      ],
+      "rationale": "与历轮口径一致：G044/G045承接申请状态跟踪与反馈诉求，未附会原文无证据的“实时更新”与“雇主响应度评分”。"
+    },
+    {
+      "document": "DOC017",
+      "reference_id": "A11",
+      "reference_kind": "human_action",
+      "reference_status": "supported",
+      "score": 2,
+      "mapped_ids": [
+        "G002",
+        "G003"
+      ],
+      "rationale": "G002（积极求职时发布即立刻收到）与G003（非积极求职时每周一次可接受）完整表达两种频次分支。"
+    },
+    {
+      "document": "DOC017",
+      "reference_id": "A12",
+      "reference_kind": "human_action",
+      "reference_status": "supported",
+      "score": 2,
+      "mapped_ids": [
+        "G005"
+      ],
+      "rationale": "G005明确表达手机通知须简单且不占满通知栏。"
+    },
+    {
+      "document": "DOC017",
+      "reference_id": "A13",
+      "reference_kind": "human_action",
+      "reference_status": "qualified",
+      "score": 2,
+      "mapped_ids": [
+        "G001",
+        "G026",
+        "G029"
+      ],
+      "rationale": "G001/G026覆盖贴合条件推送以减少无关推荐，G029覆盖拉黑/移除/标记不感兴趣以避免重复出现，与历轮口径一致。"
+    },
+    {
+      "document": "DOC017",
+      "reference_id": "A14",
+      "reference_kind": "human_action",
+      "reference_status": "qualified",
+      "score": 2,
+      "mapped_ids": [
+        "G013",
+        "G014"
+      ],
+      "rationale": "G013（从个人招聘帖更快取得申请链接，减少等待往返）与G014（继续通过个人帖联系发帖人争取内推）双面完整承接，彻底修复run02/run03回退至0分的问题。"
+    },
+    {
+      "document": "DOC018",
+      "reference_id": "G1",
+      "reference_kind": "human_goal",
+      "reference_status": "qualified",
+      "score": 2,
+      "mapped_ids": [
+        "G009",
+        "G014"
+      ],
+      "rationale": "G009明确确认学校门户为Canvas，G014表达从学校门户直接导出课程材料到统一位置，按历轮口径不强制绑定嵌入式插件技术方案。"
+    },
+    {
+      "document": "DOC018",
+      "reference_id": "G2",
+      "reference_kind": "human_goal",
+      "reference_status": "overstated",
+      "score": 1,
+      "mapped_ids": [
+        "G021",
+        "G025",
+        "G026"
+      ],
+      "rationale": "与历轮口径一致：G021/G025/G026承接面向学生的学校阅读应用与个人资料库，未虚构“明确排除教职工使用”（且T057中教师需发文章）。"
+    },
+    {
+      "document": "DOC018",
+      "reference_id": "G3",
+      "reference_kind": "human_goal",
+      "reference_status": "overstated",
+      "score": 1,
+      "mapped_ids": [
+        "G013",
+        "G014"
+      ],
+      "rationale": "与历轮口径一致：G013/G014覆盖用更少步骤直接导出PDF等课程材料，未夸大为原文未确立的“一键（one-click）”。"
+    },
+    {
+      "document": "DOC018",
+      "reference_id": "G4",
+      "reference_kind": "human_goal",
+      "reference_status": "overstated",
+      "score": 1,
+      "mapped_ids": [
+        "G014",
+        "G015"
+      ],
+      "rationale": "与历轮口径一致：G014/G015覆盖汇出课程材料及在同一应用统一打开PDF与电子书，未夸大为逐格式“一键导出”。"
+    },
+    {
+      "document": "DOC018",
+      "reference_id": "G5",
+      "reference_kind": "human_goal",
+      "reference_status": "qualified",
+      "score": 2,
+      "mapped_ids": [
+        "G014"
+      ],
+      "rationale": "G014的conditions明确包含直接导出到Google Drive或试探性导到Kindle账户/独立应用的候选目的地，忠实且完整。"
+    },
+    {
+      "document": "DOC018",
+      "reference_id": "G6",
+      "reference_kind": "human_goal",
+      "reference_status": "qualified",
+      "score": 2,
+      "mapped_ids": [
+        "G012",
+        "G024"
+      ],
+      "rationale": "G012与G024完整表达拟议阅读应用需支持其主要使用的iPad端，与历轮口径一致（不强制要求电脑双端）。"
+    },
+    {
+      "document": "DOC018",
+      "reference_id": "G7",
+      "reference_kind": "human_goal",
+      "reference_status": "supported",
+      "score": 2,
+      "mapped_ids": [
+        "G018"
+      ],
+      "rationale": "G018明确表达在阅读时查看当前章节已读百分比。"
+    },
+    {
+      "document": "DOC018",
+      "reference_id": "G8",
+      "reference_kind": "human_goal",
+      "reference_status": "supported",
+      "score": 2,
+      "mapped_ids": [
+        "G020",
+        "G021"
+      ],
+      "rationale": "G020与G021完整表达把有用的课程资料保存到个人资料库以便日后回看。"
+    },
+    {
+      "document": "DOC018",
+      "reference_id": "G9",
+      "reference_kind": "human_goal",
+      "reference_status": "supported",
+      "score": 2,
+      "mapped_ids": [
+        "G023"
+      ],
+      "rationale": "G023明确覆盖按记得的阅读时间（月份、年份、学期）筛查检索读过的资料，承接T055“categorize in time / filter”核心诉求。"
+    },
+    {
+      "document": "DOC018",
+      "reference_id": "G10",
+      "reference_kind": "human_goal",
+      "reference_status": "qualified",
+      "score": 2,
+      "mapped_ids": [
+        "G027"
+      ],
+      "rationale": "G027准确表达希望在已付费用内使用拟议学校应用而不另行付费，未过度泛化为外部服务永久免费。"
+    },
+    {
+      "document": "DOC018",
+      "reference_id": "G11",
+      "reference_kind": "human_goal",
+      "reference_status": "overstated",
+      "score": 1,
+      "mapped_ids": [
+        "G020",
+        "G021"
+      ],
+      "rationale": "与历轮口径一致：G020/G021覆盖课后/学期后继续回看并保存资料，未夸大为原文未承诺的“永久无限期保存”。"
+    },
+    {
+      "document": "DOC018",
+      "reference_id": "G12",
+      "reference_kind": "human_goal",
+      "reference_status": "supported",
+      "score": 2,
+      "mapped_ids": [
+        "G021"
+      ],
+      "rationale": "G021明确表达面向学生的个人资料保存空间，由学生自行选择保存相关资料。"
+    },
+    {
+      "document": "DOC023",
+      "reference_id": "G1",
+      "reference_kind": "human_goal",
+      "reference_status": "supported",
+      "score": 2,
+      "mapped_ids": [
+        "G001"
+      ],
+      "rationale": "G001直接完整表达增加个人资料显示的LinkedIn人脉数量。"
+    },
+    {
+      "document": "DOC023",
+      "reference_id": "G2",
+      "reference_kind": "human_goal",
+      "reference_status": "supported",
+      "score": 2,
+      "mapped_ids": [
+        "G002"
+      ],
+      "rationale": "G002直接完整表达让浏览资料的人看出自己活跃于LinkedIn。"
+    },
+    {
+      "document": "DOC023",
+      "reference_id": "G3",
+      "reference_kind": "human_goal",
+      "reference_status": "supported",
+      "score": 2,
+      "mapped_ids": [
+        "G003"
+      ],
+      "rationale": "G003明确限定获取意向公司现任员工的内推（用于申请实习或全职）。"
+    },
+    {
+      "document": "DOC023",
+      "reference_id": "G4",
+      "reference_kind": "human_goal",
+      "reference_status": "qualified",
+      "score": 2,
+      "mapped_ids": [
+        "G004"
+      ],
+      "rationale": "G004在statement中直接准确表达“提高申请实习或全职职位时简历被招聘人员看到的机会”，忠实保留概率语义。"
+    },
+    {
+      "document": "DOC023",
+      "reference_id": "A1",
+      "reference_kind": "human_action",
+      "reference_status": "qualified",
+      "score": 2,
+      "mapped_ids": [
+        "G005",
+        "G006",
+        "G007",
+        "G008",
+        "G009",
+        "G010",
+        "G011"
+      ],
+      "rationale": "G005（公司+学校组合搜索）、G006（查资料经历）、G007（发邀请）、G008（可选附言自我介绍）、G009（视情况询问内推，保留maybe可选性）、G010（等待并查看未接受时的pending待处理状态）、G011（接受后聊天沟通细节）无一遗漏，全面修复old/run02/run03的局部缺失。"
+    },
+    {
+      "document": "DOC023",
+      "reference_id": "A2",
+      "reference_kind": "human_action",
+      "reference_status": "supported",
+      "score": 2,
+      "mapped_ids": [
+        "G005",
+        "G012"
+      ],
+      "rationale": "G005覆盖公司+学校双关键词查询，G012明确按现任职公司筛选并排除无法内推的前员工。"
+    },
+    {
+      "document": "DOC023",
+      "reference_id": "A3",
+      "reference_kind": "human_action",
+      "reference_status": "qualified",
+      "score": 2,
+      "mapped_ids": [
+        "G012",
+        "G013"
+      ],
+      "rationale": "G012覆盖现任公司+同校筛选，G013明确表达发消息提及同校经历以提高对方愿意内推的可能性，修复run01/run02缺失概率目的的问题。"
+    },
+    {
+      "document": "DOC025",
+      "reference_id": "G1",
+      "reference_kind": "human_goal",
+      "reference_status": "supported",
+      "score": 2,
+      "mapped_ids": [
+        "G003",
+        "G005",
+        "G006"
+      ],
+      "rationale": "G003（浏览职位与推荐）、G005（检索筛选感兴趣职位）、G006（通过Easy Apply提交申请）完整表达找工作与申请。"
+    },
+    {
+      "document": "DOC025",
+      "reference_id": "G2",
+      "reference_kind": "human_goal",
+      "reference_status": "supported",
+      "score": 2,
+      "mapped_ids": [
+        "G001",
+        "G011",
+        "G015"
+      ],
+      "rationale": "G001（扩展职业人脉）、G011（发送可附留言的连接请求）、G015（与同群成员建立联系）完整表达。"
+    },
+    {
+      "document": "DOC025",
+      "reference_id": "G3",
+      "reference_kind": "human_goal",
+      "reference_status": "supported",
+      "score": 2,
+      "mapped_ids": [
+        "G002",
+        "G007",
+        "G014"
+      ],
+      "rationale": "G002（了解行业动态）、G007（浏览含人脉/公司/推荐/群组的信息流）与G014（查看群组帖子）完整承接。"
+    },
+    {
+      "document": "DOC025",
+      "reference_id": "G4",
+      "reference_kind": "human_goal",
+      "reference_status": "supported",
+      "score": 2,
+      "mapped_ids": [
+        "G016",
+        "G017",
+        "G018"
+      ],
+      "rationale": "G016（开启提醒接收推荐职位通知）、G017（设置每日/每周频次）、G018（设置通知类型）完整承接。"
+    },
+    {
+      "document": "DOC025",
+      "reference_id": "G5",
+      "reference_kind": "human_goal",
+      "reference_status": "supported",
+      "score": 2,
+      "mapped_ids": [
+        "G021",
+        "G022",
+        "G023"
+      ],
+      "rationale": "G021（编辑保存资料栏目）、G022（上传简历）、G023（标示Open to Work求职状态并设偏好）完整承接，保持修复run01漏项。"
+    },
+    {
+      "document": "DOC025",
+      "reference_id": "A1",
+      "reference_kind": "human_action",
+      "reference_status": "background",
+      "score": 2,
+      "mapped_ids": [
+        "G005",
+        "G006"
+      ],
+      "rationale": "G005（关键词、地点及日期/经验等筛选条件查找）与G006（Easy Apply申请）完整承接检索筛选与申请核心步骤。"
+    },
+    {
+      "document": "DOC025",
+      "reference_id": "A2",
+      "reference_kind": "human_action",
+      "reference_status": "background",
+      "score": 2,
+      "mapped_ids": [
+        "G016",
+        "G017",
+        "G018"
+      ],
+      "rationale": "G016-G018完整覆盖开启搜索提醒、按已保存筛选设置频次及选择应用/邮件通知方式。"
+    },
+    {
+      "document": "DOC025",
+      "reference_id": "A3",
+      "reference_kind": "human_action",
+      "reference_status": "background",
+      "score": 1,
+      "mapped_ids": [
+        "G007",
+        "G008",
+        "G009"
+      ],
+      "rationale": "严格沿用历轮口径（old与run02均因缺“分享”计1分）：G007/G008/G009完整覆盖浏览信息流、点赞与评论，但未表达share/分享（注：T007中受访者确实只自述点赞和评论，分享仅是界面可见选项）。"
+    },
+    {
+      "document": "DOC025",
+      "reference_id": "A4",
+      "reference_kind": "human_action",
+      "reference_status": "supported",
+      "score": 2,
+      "mapped_ids": [
+        "G010",
+        "G011",
+        "G013",
+        "G015"
+      ],
+      "rationale": "G010/G011覆盖已知姓名搜索并发送连接请求，G013/G015覆盖通过群组结识并连接。"
+    },
+    {
+      "document": "DOC025",
+      "reference_id": "A5",
+      "reference_kind": "human_action",
+      "reference_status": "background",
+      "score": 2,
+      "mapped_ids": [
+        "G012",
+        "G013"
+      ],
+      "rationale": "G012（查看推荐群组）与G013（加入活跃且相关群组）完整覆盖群组发现与加入流程。"
+    },
+    {
+      "document": "DOC025",
+      "reference_id": "A6",
+      "reference_kind": "human_action",
+      "reference_status": "background",
+      "score": 2,
+      "mapped_ids": [
+        "G019",
+        "G020"
+      ],
+      "rationale": "G019（访问已保存职位列表）与G020（查看进行中/已申请/已归档类别）完整承接，稳定保留run02/run03相对old/run01的修复。"
+    },
+    {
+      "document": "DOC025",
+      "reference_id": "A7",
+      "reference_kind": "human_action",
+      "reference_status": "supported",
+      "score": 2,
+      "mapped_ids": [
+        "G021",
+        "G023"
+      ],
+      "rationale": "G021（编辑关于、教育、职位等资料栏目并保存）与G023（标示Open to Work求职状态及偏好）完整覆盖。"
+    }
+  ],
+  "doc_audits": [
+    {
+      "document": "DOC014",
+      "ref_set": "rq2",
+      "reference_count": 20,
+      "score_counts": {
+        "2": 15,
+        "1": 5,
+        "0": 0
+      },
+      "goal_count": 42,
+      "relation_count": 26,
+      "group_count": 3,
+      "maintain_goals_status": "日常核心与Maintain Goals全面保留且较v2显著补齐：次日逐小时查温/降雨（G001/G002）、穿衣/换公交/带伞（G003-G005）、免登录直看城市与常看城市（G006/G029，修复run01/02对A4的丢失）、UV/湿度/体感等小时详情（G020，修复run01/02对A7的丢失）、快速查完离开与免费使用（G025/G026）、摄氏切换（G030）、关闭推送（G033）、并用Windy看雷达动画（G038，修复run03对G5/A9的弱化）均无回退。",
+      "granularity_and_precision_risks": "42个目标存在明显过度拆分与“界面描述/已关闭功能/技术猜测升格为目标”的精度风险：（1）UI走查过度拆碎：T031-T033原本是对现有页面布局的评价，被拆成6个inferred目标（G016日最值、G017晴阴天空、G018分时段表、G019小时标签、G020点击小时看详情、G021通用切换标签），其中G021是琐碎UI导航机制，G016/G017只是页面字段枚举；（2）已禁用功能与采访者引导点击步骤升格：T055-T059中受访者明确长期关闭通知，却仍将禁用功能的描述提炼为G034（“选择开启日常通知时获取摘要”），且将采访者追问的Chrome站点权限点击流程提炼为G035；T050-T053受访者应提问描述主页新闻入口也被拆成两步点击（G031看主页提示 + G032点开新闻页）；（3）技术臆测与边缘意愿升格：G036把T061中受访者关于本地Chrome缓存的随意猜测转成正式目标，G015保留尚未实施的零下截图分享；（4）近重复膨胀：雷达诉求拆成4个高度重叠目标（G027/G028/G039/G042），旅行临近核查拆出高度重合的G013与G014。",
+      "relation_and_group_audit": "26条关系（21 supported / 3 proposed / 2 rejected）和3个AND组（全proposed/partial）整体严谨但存在一处清晰的类型边界错误与孤立节点偏多（11/42孤立，含本应接入旅行链的G012）：（1）亮点：R007（rejected operationalization, G038->G039）精准拒绝将竞品Windy看动画当作Weather.com愿望的实现；R008（rejected, G019->G018）区分了小时视图与分时段表；R003/R004/R024的proposed审慎合理；（2）缺陷：R005将G001（查出门气温）->G003（选厚薄外套）标为supported operationalization，与同层R009（G001->G004改乘公交）和R010（G002->G005带伞）均标为contribution自相矛盾——查气温只是辅助决策信息，并不能操作化“选外套”动作；（3）3个AND组（F001雷达改善、F002快速查阅去干扰、F003警报信息到调整安排）的proposed/partial判定均属实质审慎而非机械保守，反例（数据更新过迟、基础天气加载失败、外部约束致安排难改）均真实击中充分性缺口。",
+      "stage2_fixes_and_defects": "Stage 2显著改进：（1）清晰分离竞品绕路（G038 Windy）与目标产品愿望（G039 Weather.com动画）并用R007显式驳回混同；（2）对极端天气（G007-G010）和未执行的截图分享（G015）严格限定假设/未实施属性；（3）克制下界与阈值表述（G004无严寒数值阈值、G013提前两三天为约数、G023/G026/G042注明示例与条件性意愿）；（4）RQ2内容完整项由v2各轮13/20回升至15/20（0未表达，A2由0升至1）且未虚增A12-A15。残余缺陷：目标数膨胀至42个（含UI字段/禁用功能/缓存猜测G016/G017/G021/G034/G035/G036）；R005关系类型误用operationalization；此外G001/G002作为T001/T003/T005最直接的核心日常目标却被标为origin=inferred/support_label=inferred，而假设性的G007却标为explicit/direct，标注尺度略显反直觉。"
+    },
+    {
+      "document": "DOC017",
+      "ref_set": "rq2",
+      "reference_count": 21,
+      "score_counts": {
+        "2": 17,
+        "1": 4,
+        "0": 0
+      },
+      "goal_count": 45,
+      "relation_count": 35,
+      "group_count": 3,
+      "maintain_goals_status": "Maintain Goals完整保留并直接修复v2关键回退：现行手动筛选（G008）、技能匹配度检查（G009/G010）、公司门户正式提交（G011）、个人招聘帖联系发帖人争取内推（G014，修复run02/run03丢失A14回退至0分）、优先级权衡（G015）、签证与经验资格核对（G023）、不感兴趣移出（G029）、偶尔按岗定制资料（G036）、外部Notion临时记岗位ID（G037）、资料持久保留（G039）全部在场。",
+      "granularity_and_precision_risks": "45个目标是本批最高，存在明显的“单句属性过拆”与“第三人设想伪目标”问题：（1）采访者引导的第三人受益者猜测变成伪目标：G028陈述为“受访者设想企业HR可利用岗位平台找到合适候选人”，actor却标为“受访者（求职者）”，既把T044-T047受访者被追问“还有谁受益”的推测当成了目标（动词甚至是“受访者设想……”的心理状态描述），又遗漏了同段T049提到的job agencies且未设为excluded或insufficient；（2）单句评价要素过度拆碎：T021一句话列举的4项岗位考量信息被拆为4个独立目标（G016现职员工评价、G017团队具体工作、G018技术栈、G019个人贡献），大幅拉高节点数；（3）近重复与微步拆分：G009（看职位明列技能）与G010（核对技能匹配度）拆分过细；G001（条件已在避免无关通知漏机会）与G021（降低通知过大漏机会风险）高度重叠；G007（邮件直达申请按钮）与G043（岗位更新快速申请按钮）以及档案配置四件套（G024/G025/G027/G039）均偏细碎。",
+      "relation_and_group_audit": "35条关系（30 supported / 2 proposed / 3 rejected）与3个AND组（全proposed/partial）逻辑校验总体扎实，但存在局部operationalization/contribution口径不一致：（1）亮点：R032（rejected operationalization, G008->G026）精准区分现行手动筛选与档案自动预筛愿望；R033（rejected, G009->G001）与R035（rejected, G031->G011）反驳清晰；R027（G025->G033）与R034（G026->G001）对猜测因果与跨模块联动审慎标为proposed；（2）边界不一致：指向G012（减少申请耗时操作）的同级手段中，R024（G031页内查看门户->G012）标为operationalization，而R026（G035避免重填简历->G012）与R029（G043快速申请按钮->G012）标为contribution，且R024理由本身也承认“办完后续申请仍取决于具体门户”；此外R001/R002把仅管投递渠道的G004/G005标为含内容筛选要求的G001的operationalization略偏宽；（3）3个AND组（A001快捷申请、A002档案预筛、A003相关清单+邮件推送）均合理保持proposed/partial，反例（页内iframe丢失原站会话需重登、默认列表忽略技能字段、邮件触发未复用列表规则）极具工程真实性，不存在过度保守。另10/45节点孤立，含本可连接G001/G004的频率与邮件详情目标G002/G003/G006。",
+      "stage2_fixes_and_defects": "Stage 2显著改进：（1）成功补回v2 run02/03缺失的个人帖链接等待与内推路径（G013/G014），RQ2全部17项supported/qualified参考100%完整承接（17/21，4项unsupported_part/overstated严守1分不虚高）；（2）清晰拆开现行绕路与目标愿望（手动筛选G008 vs 预设筛选G026并配R032驳回；Notion绕路G037 vs 门户内收藏G038）；（3）谨慎处理模糊阈值与跨目标张力（G010注明50%/60%为犹豫参考，G034注明半年/一年非统一门槛，G041主动标注隐私保护与G032预填公司站点的共享边界冲突！）；（4）G042精准区分AI辅助需本人核验而非绝对禁止。残余缺陷：G028将第三人受益设想错留为求职者目标且措辞非目标态；45个目标因T021四拆（G016-G019）与若干重叠（G001/G021、G009/G010）略显臃肿；R024与R026/R029存在关系类型口径不一。"
+    },
+    {
+      "document": "DOC018",
+      "ref_set": "rq2",
+      "reference_count": 12,
+      "score_counts": {
+        "2": 8,
+        "1": 4,
+        "0": 0
+      },
+      "goal_count": 27,
+      "relation_count": 19,
+      "group_count": 3,
+      "maintain_goals_status": "Maintain Goals保留远较v2完整（27目标 vs v2的约9目标）：覆盖在线新闻阅读（G001）、Kindle电子书阅读（G002）、iPad阅读课程PDF（G008）、以iPad为主要设备（G012）、以及受访者明确称赞的Kindle既有“本章剩余阅读时间”功能（G017），未发生日常核心用途丢失。",
+      "granularity_and_precision_risks": "体量相对克制（27个），但存在三类典型语义精度风险：（1）背景事实/习惯估数升格为目标：G003（电子书存在在线账户里，仅T005解释为何纸质书少）、G004（少量读Wikipedia，仅T007占5%的对比背景）、G006（新闻网站用试用避免续费，T015的题外自述）、G007（有时争取每天读约一小时，T019回答阅读时长估数而非系统需求），其中G004/G007在关系图中也是完全孤立节点；（2）受挫后的被迫补救被当成目标：T051中受访者抱怨课程PDF失权后不得不“去申请权限/重新索要”，这是明确痛点而非期望目标，却被抽成目标G022（“提交请求以争取重新取得”）；（3）主语/角色自相矛盾：G025的actor标为“学校”，但statement却是“希望学校提供自己的在线阅读应用供学生阅读课程材料”——主语与动词视角混淆（应由受访者/学生发出“希望”，或改写为学校视角），且G020/G021/G026在“受访者”与“学生”间切换略随意。",
+      "relation_and_group_audit": "19条关系（16 supported / 2 proposed / 1 rejected）与3个AND组（全proposed/partial）中既有亮点也有明显语义瑕疵：（1）亮点：R012（rejected operationalization, G026->G014）敏锐区分“教师经学校App推送到iPad”与“学生在Canvas门户主动导出”两条独立路径；R013（proposed, G025->G015）审慎处理学校App是否覆盖电子书整合的未决事实；（2）核心缺陷：R016把被迫补救痛点G022（失权后另行申请许可）标为G020（希望课后仍能回看课程资料）的supported operationalization，违反了“不把受访者抱怨的痛点/被迫绕路当作愿望的实现路径”的原则（与DOC017 R032形成反差）；另R014将G018（显示章内百分比）标为心理软目标G019（缓解阅读焦虑）的operationalization略偏强，contribution更恰当；（3）精化组问题：RF002（Kindle既有电子书+新增PDF管理->G015）与RF003（个人库保存+按时间筛选->G020）的proposed/partial反例扎实（校方锁定阅读器、版权许可过期）；但RF001把两条不同架构的替代提案（G014门户导出 vs G026学校自建App推送）装进同一个AND精化组来精化G013，实质上更接近OR方案而非需同时满足的AND组合。",
+      "stage2_fixes_and_defects": "Stage 2显著改进：（1）对DOC018全部4项overstated参考（G2排除教职工、G3/G4一键导出、G11永久无限期保存）保持100%防夸大克制（严守1分，8项supported/qualified全得2分）；（2）忠实保留T007/T015/T017中相互冲突的自述阅读比例（95% vs 60/40 vs 70/30，见G002 conditions）以及G027“已付费用内使用，未明指并入何费”的审慎边界；（3）用R012避免混淆门户导出与校方App推送。残余缺陷：G025存在actor（学校）与statement（“希望学校提供……”）角色视角错配；G022+R016把痛点性被迫求权当成愿望的supported operationalization；G003/G004/G006/G007存在背景事实升格；RF001误将两项替代方案打包为AND组。"
+    },
+    {
+      "document": "DOC023",
+      "ref_set": "rq2",
+      "reference_count": 7,
+      "score_counts": {
+        "2": 7,
+        "1": 0,
+        "0": 0
+      },
+      "goal_count": 22,
+      "relation_count": 24,
+      "group_count": 3,
+      "maintain_goals_status": "Maintain Goals与既有内推工作流100%完整保留且较v1/v2全面跃升：增加人脉显活跃（G001/G002）、争取现任员工内推提简历曝光（G003/G004）、公司+学校组合检索、查资料、筛选现任与同校、发邀请、可选附言自介与询问、待处理状态观察、接受后聊天沟通及调整关键词找人全部完备，在全部版本中唯一拿到RQ2 7/7满分。",
+      "granularity_and_precision_risks": "DOC023原文仅有19行（9个受访者轮次），却生成了22个目标（平均每轮约2.4个目标），是全批最典型的“短访谈重度过拆”样本：（1）单条发邀请流程被拆成6个微粒节点：T007一段话拆出G007（发邀请）、G008（附言自我介绍）、G009（附言视情况问内推）、G010（看邀请是否获接受/pending状态——T007原话只是描述未接受时LinkedIn界面停留在pending，并非独立用户目标）、G011（接受后聊细节），又额外合成中间里程碑G022（与符合条件候选人建立联系）；（2）T013-T015仅两轮关于搜索偏差与Premium限制的对话被拆成6个高度重叠的目标（G014结果更贴合、G019减少逐个查不符条目的精力、G018查看足够多结果、G015免费也看够名单、G016通常买Premium扩大名单、G017换关键词），其中G014/G019、G015/G018高度同义重复，且G016“通常通过购买LinkedIn Premium扩大可浏览名单”相对T015原话（“simplest way, I think, is to purchase... but this costs a lot”）略有把设想/权衡写成习惯动作的偏硬表述；（3）T017的200字符限制也被双拆为近重复的G020（充分传达信息）与G021（减少删减文字耗时）。",
+      "relation_and_group_audit": "24条关系（19 supported / 4 proposed / 1 rejected）和3个AND组（全proposed/partial）连通率最高（仅G008一处孤立，略显意外因为G009已接入图），但存在两个结构与类型边界瑕疵：（1）亮点：R019（rejected operationalization, G017->G015）判断非常精准——换关键词提高的是匹配精准度（G014），不能突破非会员的访问额度上限（G015）；（2）关系类型偏宽：R001（G001增人脉->G002显活跃）、R011（G009附言询问->G003取得内推）与R012（G011聊天沟通->G003取得内推）均标为supported operationalization，但父目标依赖第三方观看者解读或员工同意内推，R001/R011/R012与F001/F003自身给出的反例存在口径张力（标为contribution更严密）；R024对“建立新连接有助于增加连接数”标proposed也略显过度谨慎；（3）退化精化组缺陷：F003（G002 <- [G001]）仅含1个子目标，属于退化的单子节点AND组，与单边R001结构重复；F001（G003 <- [G012, G022, G011]）与F002（G012 <- [G005, G006]）的proposed/partial反例（员工婉拒内推、资料任职信息过期）则合理有效。",
+      "stage2_fixes_and_defects": "Stage 2显著改进：（1）达成DOC023 7/7全覆盖，一举修复old/run02/run03对A1（保留maybe可选询问、未接受pending状态、接受后聊天）以及run01/run02对A3（保留同校背景提升内推意愿目的）的局部遗漏；（2）细节忠实度极高，如G012显式标出“例子指曾就读，在读者是否纳入待确认”、G013标出附言/聊天媒介待确认、G020标出200字符非会员上限；（3）R019准确拒绝将换词绕路混淆为突破付费访问限制。残余缺陷：短访谈严重过拆（9轮拆22目标，含状态描述G010及多组近重复G014/G019、G015/G018、G020/G021）；G016对购买Premium的习惯性措辞略强于T015原话；F003为退化单子精化组；R001/R011/R012对外部结果型父目标偏宽使用了operationalization。"
+    },
+    {
+      "document": "DOC025",
+      "ref_set": "rq2",
+      "reference_count": 12,
+      "score_counts": {
+        "2": 11,
+        "1": 1,
+        "0": 0
+      },
+      "goal_count": 24,
+      "relation_count": 11,
+      "group_count": 1,
+      "maintain_goals_status": "Maintain Goals保留极其稳健，彻底杜绝了v2 run01遗漏saved jobs（A6）和open to work（G5/A7）的严重回退：职位浏览/搜索/Easy Apply（G003/G005/G006）、信息流浏览与点赞评论（G007-G009）、人脉搜索/加群/同群连接（G001/G010-G015）、职位提醒频次与渠道（G016-G018）、已保存与分类职位（G019/G020）、资料编辑/上传简历/Open to Work（G021-G023）全部完整保留。",
+      "granularity_and_precision_risks": "24个目标整体可读，但存在UI微步拆分、功能介绍推断及格式一致性小问题：（1）操作走查微步拆分：T007把点赞（G008）与评论（G009）拆成两条极微目标；T011群组流程拆出4条链式目标（G012看推荐群->G013加群->G014看群帖->G015连群友），其中G014与已写明“包含已加入群组帖子”的G007直接重叠；T013-T015同一提醒设置面板被拆为G016（开启提醒收通知）、G017（设频次）、G018（设通知类型）；（2）界面能力说明转为inferred目标：G020（查看进行中/已申请/已归档类别）与G022（上传简历）源文均为第二人称功能介绍（“you can...”），虽诚实标为inferred，但仍属轻度膨胀；（3）工程卫生瑕疵：全部24个目标的actor仍为英文“Stakeholder”（其余4篇均已本地化为中文），且goal_id编号跳过G004（G001-G003后直接G005-G025）。另值一提：A3因未包含“分享”按历轮严格口径计1分，但回查T007可知受访者仅说界面有like/comment/share选项而本人实际只tap like或leave comment，故v3未写入“分享”实为高忠实度克制而非漏提！",
+      "relation_and_group_audit": "关系建模是本批5篇中最薄弱的一篇：仅11条关系（全为supported，0 proposed / 0 rejected）和1个AND组，导致高达9/24（37.5%）的目标完全孤立（G008、G009、G017、G018、G019、G020、G022、G023、G025），连显而易见的强语义联系都未建立——例如G017（设提醒频次）与G018（设通知类型）未连向G016（接收提醒通知）、G008（点赞）与G009（评论）未连向G007（浏览信息流）、G022（上传简历）未连向G006（Easy Apply）或G021（编辑资料）、G014（看群帖）未连向G002（了解行业动态）。已有11条关系本身基本准确（仅R001将“发送连接请求G011”标为“扩展人脉G001”的operationalization略忽略对方接受前提，正如其rationale与AG001自述）。唯一的AND组AG001（G001 <- [G011直接发请求, G015同群建立联系]）标proposed/partial反例合理（请求被忽略、且未穷尽），但G011与G015更像两条并列渠道（OR风格）而非需同时满足的AND组合。",
+      "stage2_fixes_and_defects": "Stage 2显著改进：（1）RQ2全部7项supported参考均得2分（总计11/12完整、1项background部分、0未表达），稳定修复old/run01缺失saved jobs与run01缺失open to work的缺陷；（2）认知克制出色：拒绝将T007仅作界面枚举的share虚构成用户行为；G025明确克制“改善受阻状况，不推出绕过隐私”，避免把隐私摩擦扭曲成反隐私需求；G001/G011/G016明确注明不保证对方回应与区分平台推荐机制为受访者信念；G020/G022/G025诚实标为inferred。残余缺陷：关系图过度稀疏（11条边、0 proposed/0 rejected、9/24孤立节点，缺失G017/G018->G016和G008/G009->G007等显性联系）；局部微步拆碎与G014/G007重叠；AG001把两类并列渠道凑成AND组；actor未中文化且编号跳过G004。"
+    }
+  ]
+}

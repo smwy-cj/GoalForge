@@ -1,0 +1,242 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "ce252e50c717d3d3d310fc88da1c99518e4f428b7fd01acaa1db0aa9c216c733",
+    "judgments_sha256": "6f3a41f5b3553f1ac364b0233d3201273e2b277a348aa9ae4a0d94b9f422d0ac"
+  },
+  "groups": [
+    {
+      "group_id": "GR1",
+      "parent_id": "G013",
+      "child_ids": [
+        "G011",
+        "G012"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "两个子目标只覆盖逐商品选择的两端情境（低价商品接受店员最近替代、食谱专用或较贵商品选择不替换），并不覆盖“自行指定某个具体替代品”和中间价位商品等分支，因此不能声称二者共同满足足以实现父目标。保留为候选组并列出缺口。",
+      "assumptions": [
+        "父目标的三种分支在同一会话中按商品逐项使用"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC007:T052",
+          "quote": "If they're out of stock of what you want, they'll have like sorry they'll have a an option to select either an alternative that you can pick, or the closest alternative that the store associate will pick, or just like not get it at all.",
+          "role": "basis"
+        }
+      ],
+      "relation_ids": [
+        "R1",
+        "R2"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "意面等低价日用品缺货，按 G011 接受店员推荐的最近替代，父目标的“接受店员替代”分支得到实现。",
+          "outcome": "supports",
+          "rationale": "原文明确对意面“don't really care”，接受最近替代。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "缺货商品为中等价位、用户希望自行指定同类商品的具体品牌（第三种分支“pick an alternative that you can pick”），两个子目标均未覆盖该情形。",
+          "outcome": "counterexample",
+          "rationale": "原文列出三种选项，但只为低价与食谱专用两端的处理给出偏好；自选替代与中间价位无依据，组不完整。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "group",
+      "target_id": "GR1",
+      "message": "GR1 仅覆盖低价接受替代与食谱专用/较贵拒绝替代两端，缺“自选具体替代品”和中间价位分支；是否补第三个子目标，或将该组保持为候选？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G017",
+      "message": "G017（品类内信息流推荐）与 G002（避免在线探索、探索留在实体店）范围如何划：T046 说偶尔按品类看零食，T028/T050 说从不也不愿在线逛；两者是否互斥？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G013",
+      "message": "缺货三选项是受访者报告的现有机制，G013 按“受访者实际依赖的逐商品选择”保留；若只视为背景，R1/R2 的具体化方向与 GR1 都需重评。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G018",
+      "message": "G018 来自“一直好奇数据怎么用”，强度远低于其它要求且受访者从未进入账户设置；是否保留为低强度目标？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G003",
+      "message": "G003 未推断“应用必须先强制选店”：T031 问应用是否先让选店，受访者改用结算分单作答，未直接回答；该强制流程是否需要另立目标？"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC007-goal-model",
+      "message": "关系检查（已检查但无依据）：G001 与 G016（忙碌周线上采购 ↔ 门店自提）只同属线上下单流程，无原句构成具体化/实现方式/贡献/先后，故不建边。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC007-goal-model",
+      "message": "关系检查（已检查但无依据）：G005（由历史订单生成清单）与 G006（复用模板清单）为并列设想，T038/T068 未说明一者服务另一者，故不建 operationalization 边。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC007-goal-model",
+      "message": "关系检查（已检查但无依据）：G014/G015（数量、配料信息）与 G003/G004（店铺可用性与标识）同属“商品信息可见”，但无原句说明前者帮助后者，故不建贡献边。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC007-goal-model",
+      "message": "精化组检查（已检查但无依据）：G003+G004 无独立上层父目标可承接——若父目标写作“避免把不可售商品加入购物车”即等同于 G003 本身，属自环，故不建组。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC007-goal-model",
+      "message": "精化组检查（已检查但无依据）：G006 与 G007 是贡献关系（R4）而非共同充分；G007 为 G006 的结果质量，缺“足以实现”的依据，故不建 AND 组。"
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC007-goal-model",
+      "message": "精化组检查（已检查但无依据）：G001、G002、G016 等可视为效率取向，但原文未把任一目标表述为其余目标的总体目的，故不造根目标，也不建 OR 替代组（未发现两个各自完整满足同一父目标的方案）。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G012",
+      "target_id": "G013",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "缺货商品为食谱专用或价格较高"
+      ],
+      "assumptions": [
+        "逐商品选择包含“不替换”这一分支"
+      ],
+      "rationale": "G012 是 G013 的一般逐项选择在“食谱专用/较贵商品”情境下的具体化：受访者在鱼露缺货时选择不替换，正是该一般选择的一个分支。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC007:T054",
+          "quote": "And they didn't have it but I wouldn't want them to replace the fish sauce with soy sauce, because, like my recipe didn't need that.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G011",
+      "target_id": "G013",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "缺货商品为低价日用品（如意面）"
+      ],
+      "assumptions": [
+        "逐商品选择包含“接受店员最近替代”这一分支"
+      ],
+      "rationale": "G011 是 G013 在低价日用品情境下的具体化：意面缺货时接受店员推荐的最近替代，对应一般目标的第二个分支。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC007:T052",
+          "quote": "So it kind of depends on the item for me, like for Pasta. I don't really care that much I'll just like, take whatever the store associate recommends as the closest option.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G004",
+      "target_id": "G003",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "搜索结果混有 Amazon 全站与 Whole Foods 商品"
+      ],
+      "assumptions": [
+        "受访者会依据该标识判断是否可加入购物车"
+      ],
+      "rationale": "原句把“标识不够可见、容易漏看”直接与误加不可售商品相连；提高标识可见性有助于避免误加，但不构成充分保证。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC007:T032",
+          "quote": "But it's not like that visible. So like, it's easy to miss.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R4",
+      "source_id": "G006",
+      "target_id": "G007",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "复用清单以过去实际买过的商品为内容来源"
+      ],
+      "rationale": "原句把“点开一张清单读过去、减少输入点击”与“更完整、少凭记忆”并列在同一改造设想中；复用清单有助于完整性，但原文未声称足以杜绝漏项。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC007:T078",
+          "quote": "So I think it would like reduce the amount of typing and clicking, and also be more comprehensive, because sometimes I just like, forget things",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R5",
+      "source_id": "G008",
+      "target_id": "G006",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "每两周触发且需用户签认后才下单"
+      ],
+      "assumptions": [
+        "周期展示的清单来自可复用的模板清单"
+      ],
+      "rationale": "T068 先提出模板清单复用，紧接着提出“每两周展示清单—签认—下单”的做法，是把复用落到周期流程上的一种实现方式，服务于免除每次重建的目的。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC007:T068",
+          "quote": "But it would be interesting if they had like a way to every 2 weeks. They show you like, okay, here's your grocery list.",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R6",
+      "source_id": "G010",
+      "target_id": "G009",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "功能入口位于以 Amazon 全站为底座的页面中"
+      ],
+      "assumptions": [
+        "降低压迫感会提高功能被发现的概率"
+      ],
+      "rationale": "原句把“界面过于庞杂”作为 Buy again 不直观、没被点开的原因；降低压迫感有助于按使用情况推荐功能被看见，但原文未证明充分。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC007:T034",
+          "quote": "But I feel like it because the interface is so overwhelming like I haven't even. It wasn't like intuitive to click on. Buy again.",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

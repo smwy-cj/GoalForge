@@ -1,0 +1,653 @@
+{
+  "schema_version": "goalforge-kaos-2",
+  "model_id": "DOC004-goal-model",
+  "version": "v1",
+  "parent": null,
+  "scope": {
+    "document_id": "DOC004",
+    "coverage": {
+      "scope": "provided_material",
+      "source_ids": [
+        "DOC004:T000",
+        "DOC004:T001",
+        "DOC004:T002",
+        "DOC004:T003",
+        "DOC004:T004",
+        "DOC004:T005",
+        "DOC004:T006",
+        "DOC004:T007",
+        "DOC004:T008",
+        "DOC004:T009",
+        "DOC004:T010",
+        "DOC004:T011",
+        "DOC004:T012",
+        "DOC004:T013",
+        "DOC004:T014",
+        "DOC004:T015",
+        "DOC004:T016",
+        "DOC004:T017",
+        "DOC004:T018",
+        "DOC004:T019",
+        "DOC004:T020",
+        "DOC004:T021",
+        "DOC004:T022",
+        "DOC004:T023",
+        "DOC004:T024",
+        "DOC004:T025",
+        "DOC004:T026",
+        "DOC004:T027",
+        "DOC004:T028",
+        "DOC004:T029",
+        "DOC004:T030",
+        "DOC004:T031",
+        "DOC004:T032",
+        "DOC004:T033",
+        "DOC004:T034",
+        "DOC004:T035",
+        "DOC004:T036",
+        "DOC004:T037",
+        "DOC004:T038",
+        "DOC004:T039",
+        "DOC004:T040",
+        "DOC004:T041",
+        "DOC004:T042",
+        "DOC004:T043",
+        "DOC004:T044",
+        "DOC004:T045",
+        "DOC004:T046",
+        "DOC004:T047",
+        "DOC004:T048",
+        "DOC004:T049",
+        "DOC004:T050",
+        "DOC004:T051",
+        "DOC004:T052",
+        "DOC004:T053",
+        "DOC004:T054",
+        "DOC004:T055",
+        "DOC004:T056",
+        "DOC004:T057",
+        "DOC004:T058",
+        "DOC004:T059",
+        "DOC004:T060",
+        "DOC004:T061",
+        "DOC004:T062",
+        "DOC004:T063",
+        "DOC004:T064",
+        "DOC004:T065",
+        "DOC004:T066"
+      ],
+      "omissions": []
+    }
+  },
+  "goals": [
+    {
+      "goal_id": "G001",
+      "statement": "Offer Zelle payments on the website so that I can send money to friends without reaching for my phone.",
+      "actor": "Stakeholder",
+      "conditions": [
+        "Zelle is the stakeholder's main way to send small payments and split costs with friends"
+      ],
+      "origin": "explicit",
+      "inference": null,
+      "support": {
+        "supported_parts": [
+          "明确表达在网页版实现 Zelle 的意愿",
+          "给出的预期结果是更方便、不必拿手机"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [],
+        "label": "direct",
+        "rationale": "受访者明确说希望在网页版实现 Zelle，并给出理由：更方便、不必每次都拿手机；同一轮还说这是唯一顾虑。主体、对象（网站）和结果（可做 Zelle 支付）一致，无需推断。"
+      },
+      "evidence_ids": [
+        "E0001",
+        "E0002"
+      ]
+    },
+    {
+      "goal_id": "G002",
+      "statement": "Show a breakdown of my spending by expense category, such as groceries or fuel, as a financial insight.",
+      "actor": "Stakeholder",
+      "conditions": [
+        "Transactions on the site are currently labeled only by type (card, Zelle, fee, account transfer), not by merchant category"
+      ],
+      "origin": "explicit",
+      "inference": null,
+      "support": {
+        "supported_parts": [
+          "明确希望看到按消费类别拆分的支出",
+          "说明现有交易只按类型标注，没有商户类别"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [],
+        "label": "direct",
+        "rationale": "受访者先说不确定是否有按类别拆分支出，接着说“it would be great to see something like that”，并认为按类别整理会是有价值的洞察；T023 进一步确认现有页面只有交易类型标签。目标范围与其表述一致。"
+      },
+      "evidence_ids": [
+        "E0003",
+        "E0004"
+      ]
+    },
+    {
+      "goal_id": "G003",
+      "statement": "Let me set a spending limit on my debit card from the website.",
+      "actor": "Stakeholder",
+      "conditions": [
+        "A per-day maximum can be set in the mobile app, but the website did not offer it during the session",
+        "Most funds are in a savings account not tied to the debit card, so the limit is not pressing now; the stakeholder wants it for later use"
+      ],
+      "origin": "explicit",
+      "inference": null,
+      "support": {
+        "supported_parts": [
+          "明确希望在网站上拥有借记卡限额功能",
+          "说明手机 app 有每日上限，网站找不到该项"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [
+          "原文未明确网站限额应按每笔还是每日，目标只保留“可设置消费限额”"
+        ],
+        "reasoning_steps": [],
+        "label": "direct",
+        "rationale": "受访者明确说“something I'd really like to have”“I would like to see that feature”，对象是网站上的借记卡限额；同时说明资金多在储蓄账户、当前影响有限、以后会用。目标保留“可设置限额”而未编造具体阈值，条件与强度已写入 context。"
+      },
+      "evidence_ids": [
+        "E0005",
+        "E0006",
+        "E0007"
+      ]
+    },
+    {
+      "goal_id": "G004",
+      "statement": "Make important card-management actions, such as locking or unlocking the debit card, reachable in fewer steps.",
+      "actor": "Stakeholder",
+      "conditions": [
+        "Locking or unlocking the debit card took about seven or eight clicks from the dashboard"
+      ],
+      "origin": "explicit",
+      "inference": null,
+      "support": {
+        "supported_parts": [
+          "锁卡需点击约七到八次并被评价为设计不佳",
+          "明确要求更重要的功能更易访问"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [],
+        "label": "direct",
+        "rationale": "受访者具体描述锁卡要点击约七八次、称其设计不佳，并明确说更重要的功能应当更易访问；T035 也称卡区不直观、希望更好。目标限定在重要卡管理动作的点击可达性，未扩为整体界面重做。"
+      },
+      "evidence_ids": [
+        "E0008",
+        "E0009"
+      ]
+    },
+    {
+      "goal_id": "G005",
+      "statement": "Provide text-based chat support on the website, through a bank representative or an AI bot.",
+      "actor": "Stakeholder",
+      "conditions": [
+        "Help and support currently offers card services, claims, scheduling a meeting, sending a message, finding a branch, or calling, but no text chat"
+      ],
+      "origin": "explicit",
+      "inference": null,
+      "support": {
+        "supported_parts": [
+          "明确希望网站提供聊天式支持",
+          "同时接受人工代表与 AI bot 两种形式"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [],
+        "label": "direct",
+        "rationale": "受访者说聊天式支持“would be a great option”“that'd be a great feature”，并明确接受人工代表或 AI bot 两种形式；T053 确认网站没有文字聊天入口。目标是提供文字聊天支持，未把“必须实时人工”写成要求。"
+      },
+      "evidence_ids": [
+        "E0010",
+        "E0011"
+      ]
+    }
+  ],
+  "refinement_groups": [],
+  "evidence_index": [
+    {
+      "evidence_id": "E0001",
+      "source_id": "DOC004:T045",
+      "material_id": "M001",
+      "quote": "I would like to see them implement Zelle on on the web app because I think it. It'll just be more convenient, so that I don't have to like reach. Reach my phone every time.",
+      "evidence_role": "supporting",
+      "location_status": "exact",
+      "verification_scope": "full_text",
+      "start_char": 19264,
+      "end_char": 19436,
+      "candidate_locations": [
+        {
+          "source_id": "DOC004:T045",
+          "segment_start": 17,
+          "segment_end": 189,
+          "start_char": 19264,
+          "end_char": 19436
+        }
+      ],
+      "original_locator": {
+        "turn": "45",
+        "start_char": 19247,
+        "end_char": 20011
+      },
+      "recognition_status": "native_text",
+      "source_version_status": "verified",
+      "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+    },
+    {
+      "evidence_id": "E0002",
+      "source_id": "DOC004:T041",
+      "material_id": "M001",
+      "quote": "I don't think Zelle is I don't think we can sell on of the web app.",
+      "evidence_role": "context",
+      "location_status": "exact",
+      "verification_scope": "full_text",
+      "start_char": 16265,
+      "end_char": 16332,
+      "candidate_locations": [
+        {
+          "source_id": "DOC004:T041",
+          "segment_start": 1037,
+          "segment_end": 1104,
+          "start_char": 16265,
+          "end_char": 16332
+        }
+      ],
+      "original_locator": {
+        "turn": "41",
+        "start_char": 15228,
+        "end_char": 16468
+      },
+      "recognition_status": "native_text",
+      "source_version_status": "verified",
+      "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+    },
+    {
+      "evidence_id": "E0003",
+      "source_id": "DOC004:T021",
+      "material_id": "M001",
+      "quote": "But apart from that, I don't really think it gives me like a breakdown of how much I'm spending and where. So I I think that it would be great to see something like that. So I believe it's pretty easy to like categorize what we are spending on. And then I think it would be like a very valuable insight.",
+      "evidence_role": "supporting",
+      "location_status": "exact",
+      "verification_scope": "full_text",
+      "start_char": 8428,
+      "end_char": 8731,
+      "candidate_locations": [
+        {
+          "source_id": "DOC004:T021",
+          "segment_start": 670,
+          "segment_end": 973,
+          "start_char": 8428,
+          "end_char": 8731
+        }
+      ],
+      "original_locator": {
+        "turn": "21",
+        "start_char": 7758,
+        "end_char": 8752
+      },
+      "recognition_status": "native_text",
+      "source_version_status": "verified",
+      "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+    },
+    {
+      "evidence_id": "E0004",
+      "source_id": "DOC004:T023",
+      "material_id": "M001",
+      "quote": "But apart from that, it doesn't have any other sort of indicator to show that I've let's say, spend it on groceries or on fuel, or something like that.",
+      "evidence_role": "context",
+      "location_status": "exact",
+      "verification_scope": "full_text",
+      "start_char": 10256,
+      "end_char": 10407,
+      "candidate_locations": [
+        {
+          "source_id": "DOC004:T023",
+          "segment_start": 1155,
+          "segment_end": 1306,
+          "start_char": 10256,
+          "end_char": 10407
+        }
+      ],
+      "original_locator": {
+        "turn": "23",
+        "start_char": 9101,
+        "end_char": 10413
+      },
+      "recognition_status": "native_text",
+      "source_version_status": "verified",
+      "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+    },
+    {
+      "evidence_id": "E0005",
+      "source_id": "DOC004:T037",
+      "material_id": "M001",
+      "quote": "So obviously, that is something I would really like on my that. That's obviously something I'd really like to have.",
+      "evidence_role": "supporting",
+      "location_status": "exact",
+      "verification_scope": "full_text",
+      "start_char": 13907,
+      "end_char": 14022,
+      "candidate_locations": [
+        {
+          "source_id": "DOC004:T037",
+          "segment_start": 17,
+          "segment_end": 132,
+          "start_char": 13907,
+          "end_char": 14022
+        }
+      ],
+      "original_locator": {
+        "turn": "37",
+        "start_char": 13890,
+        "end_char": 14601
+      },
+      "recognition_status": "native_text",
+      "source_version_status": "verified",
+      "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+    },
+    {
+      "evidence_id": "E0006",
+      "source_id": "DOC004:T025",
+      "material_id": "M001",
+      "quote": "So I can. I can do that in the in the app, I believe.",
+      "evidence_role": "context",
+      "location_status": "exact",
+      "verification_scope": "full_text",
+      "start_char": 10714,
+      "end_char": 10767,
+      "candidate_locations": [
+        {
+          "source_id": "DOC004:T025",
+          "segment_start": 24,
+          "segment_end": 77,
+          "start_char": 10714,
+          "end_char": 10767
+        }
+      ],
+      "original_locator": {
+        "turn": "25",
+        "start_char": 10690,
+        "end_char": 11322
+      },
+      "recognition_status": "native_text",
+      "source_version_status": "verified",
+      "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+    },
+    {
+      "evidence_id": "E0007",
+      "source_id": "DOC004:T037",
+      "material_id": "M001",
+      "quote": "the only reason I'm I haven't used it yet is because most of my funds are in my savings account, which is not tied to my debit card anyway.",
+      "evidence_role": "context",
+      "location_status": "exact",
+      "verification_scope": "full_text",
+      "start_char": 14032,
+      "end_char": 14171,
+      "candidate_locations": [
+        {
+          "source_id": "DOC004:T037",
+          "segment_start": 142,
+          "segment_end": 281,
+          "start_char": 14032,
+          "end_char": 14171
+        }
+      ],
+      "original_locator": {
+        "turn": "37",
+        "start_char": 13890,
+        "end_char": 14601
+      },
+      "recognition_status": "native_text",
+      "source_version_status": "verified",
+      "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+    },
+    {
+      "evidence_id": "E0008",
+      "source_id": "DOC004:T059",
+      "material_id": "M001",
+      "quote": "I had to click like 7 or 8 times to even get to locking or unlocking my debit card, which is. which is honestly kind of bad design.",
+      "evidence_role": "supporting",
+      "location_status": "exact",
+      "verification_scope": "full_text",
+      "start_char": 23813,
+      "end_char": 23944,
+      "candidate_locations": [
+        {
+          "source_id": "DOC004:T059",
+          "segment_start": 552,
+          "segment_end": 683,
+          "start_char": 23813,
+          "end_char": 23944
+        }
+      ],
+      "original_locator": {
+        "turn": "59",
+        "start_char": 23261,
+        "end_char": 24241
+      },
+      "recognition_status": "native_text",
+      "source_version_status": "verified",
+      "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+    },
+    {
+      "evidence_id": "E0009",
+      "source_id": "DOC004:T035",
+      "material_id": "M001",
+      "quote": "it's not very intuitive. I would really like it to be a bit more better.",
+      "evidence_role": "context",
+      "location_status": "exact",
+      "verification_scope": "full_text",
+      "start_char": 13196,
+      "end_char": 13268,
+      "candidate_locations": [
+        {
+          "source_id": "DOC004:T035",
+          "segment_start": 459,
+          "segment_end": 531,
+          "start_char": 13196,
+          "end_char": 13268
+        }
+      ],
+      "original_locator": {
+        "turn": "35",
+        "start_char": 12737,
+        "end_char": 13583
+      },
+      "recognition_status": "native_text",
+      "source_version_status": "verified",
+      "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+    },
+    {
+      "evidence_id": "E0010",
+      "source_id": "DOC004:T055",
+      "material_id": "M001",
+      "quote": "But that obviously, that'd be a great feature like either. Let's say, through an AI bot. Obviously, people are more well versed with technology will will just be able to click on links and then get it done. But for, let's say, people who who don't exactly know how to get around the website. It'd be great to just like text the AI bot. And then, like, get responses and all of that.",
+      "evidence_role": "supporting",
+      "location_status": "exact",
+      "verification_scope": "full_text",
+      "start_char": 22077,
+      "end_char": 22459,
+      "candidate_locations": [
+        {
+          "source_id": "DOC004:T055",
+          "segment_start": 425,
+          "segment_end": 807,
+          "start_char": 22077,
+          "end_char": 22459
+        }
+      ],
+      "original_locator": {
+        "turn": "55",
+        "start_char": 21652,
+        "end_char": 22500
+      },
+      "recognition_status": "native_text",
+      "source_version_status": "verified",
+      "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+    },
+    {
+      "evidence_id": "E0011",
+      "source_id": "DOC004:T053",
+      "material_id": "M001",
+      "quote": "also have options like schedule, a meeting to send a message. find a local branch or call",
+      "evidence_role": "context",
+      "location_status": "exact",
+      "verification_scope": "full_text",
+      "start_char": 21263,
+      "end_char": 21352,
+      "candidate_locations": [
+        {
+          "source_id": "DOC004:T053",
+          "segment_start": 659,
+          "segment_end": 748,
+          "start_char": 21263,
+          "end_char": 21352
+        }
+      ],
+      "original_locator": {
+        "turn": "53",
+        "start_char": 20604,
+        "end_char": 21559
+      },
+      "recognition_status": "native_text",
+      "source_version_status": "verified",
+      "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+    },
+    {
+      "evidence_id": "K0001",
+      "source_id": "DOC004:T035",
+      "material_id": "M001",
+      "quote": "So I don't think it's letting me set my What do you say? My limit right. It's just letting me lock and unlock my card and letting me replace a card if I've lost it or get a new PIN. But I don't see, like any other options.",
+      "evidence_role": "supporting",
+      "location_status": "exact",
+      "verification_scope": "full_text",
+      "start_char": 12764,
+      "end_char": 12986,
+      "candidate_locations": [
+        {
+          "source_id": "DOC004:T035",
+          "segment_start": 27,
+          "segment_end": 249,
+          "start_char": 12764,
+          "end_char": 12986
+        }
+      ],
+      "original_locator": {
+        "turn": "35",
+        "start_char": 12737,
+        "end_char": 13583
+      },
+      "recognition_status": "native_text",
+      "source_version_status": "verified",
+      "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+    },
+    {
+      "evidence_id": "K0002",
+      "source_id": "DOC004:T035",
+      "material_id": "M001",
+      "quote": "it's not very intuitive. I would really like it to be a bit more better.",
+      "evidence_role": "supporting",
+      "location_status": "exact",
+      "verification_scope": "full_text",
+      "start_char": 13196,
+      "end_char": 13268,
+      "candidate_locations": [
+        {
+          "source_id": "DOC004:T035",
+          "segment_start": 459,
+          "segment_end": 531,
+          "start_char": 13196,
+          "end_char": 13268
+        }
+      ],
+      "original_locator": {
+        "turn": "35",
+        "start_char": 12737,
+        "end_char": 13583
+      },
+      "recognition_status": "native_text",
+      "source_version_status": "verified",
+      "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+    }
+  ],
+  "issues": [
+    {
+      "target_type": "goal",
+      "target_id": "G003",
+      "message": "限额功能在手机 app 可用而网站缺失，但受访者又说资金多在储蓄账户、当前影响有限，只表示“以后会用”；是否应把该诉求视为当前需求，还是记为有条件的后续偏好？",
+      "blocking": false
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G004",
+      "message": "“七八次点击才能锁卡”是单次操作的经验，是否足以概括“重要功能应更易访问”的范围，还是只应针对锁卡/解锁这一具体动作？",
+      "blocking": false
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC004-goal-model",
+      "message": "联系检查（已执行，无依据不建边）：G001–G005 两两检查 specialization/operationalization/contribution/precedes。除 G004→G003 外，其余组合均缺可引用的关系原句：G001 与 G002 是不同结果；G002 与 G003 同属账户/卡管理主题但无目的-手段表述；G005 与 G004 只有“不熟悉网站的人可用 AI bot”这一泛化导航语句，端点范围（一般导航 vs 卡管理点击深度）不一致；故不建边。若认为遗漏，请指出具体原句。",
+      "blocking": false
+    },
+    {
+      "target_type": "model",
+      "target_id": "DOC004-goal-model",
+      "message": "AND 组检查（已执行，不建组）：逐一检查以 G003、G004、G005 等为父目标的候选组合。原文没有任何一组子目标被表述为共同充分实现某上层结果；G004 只是帮助 G003，二者不是缺一不可的共同充分条件；G001/G002/G005 是相互独立的结果。异常场景（如仅改进点击深度但网站仍无限额功能）也说明不足，故不建成立组，不以主题相近硬造层级。",
+      "blocking": false
+    }
+  ],
+  "limitations": [
+    "原文为口语转写，存在重复词、断句和疑似识别错误（如“sell payments”指 Zelle、“pays up”“cell”指代不清）；引文保持原样，未做拼写修正。",
+    "单次访谈、单一受访者，未覆盖其他用户、银行实现约束或可用性度量；场景判断仅基于本次原文。"
+  ],
+  "input_artifacts": [
+    {
+      "path": "attachments/extraction.json",
+      "sha256": "5dabbc044bc21a11c78df99ab93cc4c139ea094d526cdfe306e28935ee49be28"
+    },
+    {
+      "path": "attachments/judgments.json",
+      "sha256": "5fc6ac8e1a643b12dd924919561e8c4aad05778304b3b7b5f5951a58ce5bdc74"
+    },
+    {
+      "path": "attachments/source.txt",
+      "sha256": "f9eff81d740b80bd31df2ab1e70ffbb9e8b1b9ce1c57e537a2a21377166bb510"
+    },
+    {
+      "path": "attachments/kaos-decisions.json",
+      "sha256": "4326cfe3d6a3b7fce20b7e5990b797dd741246458ae0c330e0ef9555d42f58ef"
+    }
+  ],
+  "review": {
+    "status": "pending"
+  },
+  "changes": [],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G004",
+      "target_id": "G003",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "限额设置位于受访者所批评的同一卡管理区域，其入口深度会影响用户能否找到"
+      ],
+      "rationale": "T035 在同一段里先说找不到卡限额设置，随即说卡区不直观、希望更好；卡管理动作更易到达（G004）会帮助用户找到并使用限额设置（G003）。但可达性改进本身不提供限额功能，故只是贡献关系，不构成精化。",
+      "evidence_ids": [
+        "K0002",
+        "K0001"
+      ]
+    }
+  ],
+  "source_binding": {
+    "sha256": "f9eff81d740b80bd31df2ab1e70ffbb9e8b1b9ce1c57e537a2a21377166bb510"
+  }
+}

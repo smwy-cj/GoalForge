@@ -1,0 +1,147 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "835a9e6332f51da14c9561e44cae9ca56cbd4b3318b3ea2a52e2a77fb9a1ba8e",
+    "judgments_sha256": "fb134dd6d5b2a847d443e746edf82ed0a17f9cc1dadd3161973b26a0db00ccb1"
+  },
+  "groups": [],
+  "questions": [
+    {
+      "target_type": "model",
+      "target_id": "DOC012-goal-model",
+      "message": "AND 精化组已逐项检查但均不成立，故 groups 为空：①G010+G011 共同满足 G009——反例是视频长度合适但内容不合口味或播放中断，娱乐仍未达成，二者并非共同充分；②G003+G004 想共同满足“知道哪里可改进”，但原文没有该上层目标，且评语与 rubric 只是两种反馈来源，缺一不可无法证明；③G001 由 G002 单项具体化——只有一个子目标且只覆盖代码类作业，不能构成完整方案。以上均未达到 supported+complete。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G014",
+      "message": "评论者测试的愿望夹带 IQ 测试/酒精测试等玩笑式夸张，是否应作为正式产品要求保留？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G006",
+      "message": "“确定评论对应作业哪一部分”是现状困难的直接需求，还是仅应作为反馈呈现的可用性问题记录？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G008",
+      "message": "该目标属于访谈课程的作业流程，是否应纳入被访产品的目标模型？"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R1",
+      "source_id": "G002",
+      "target_id": "G001",
+      "type": "specialization",
+      "status": "supported",
+      "conditions": [
+        "only for code repository assignments"
+      ],
+      "assumptions": [
+        "Gradescope 的自动评分面向代码项目"
+      ],
+      "rationale": "G002 是 G001 在“代码仓库类作业”这一具体情境下的提交路线，原文明确按文件类型区分并单独描述 Gradescope 的取 commit/自动评分流程；它不覆盖文档类作业，故只是具体化。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T031",
+          "quote": "if I'm going to submit a code repository, I will. for example, go to grade scope",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R2",
+      "source_id": "G010",
+      "target_id": "G009",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "受访者把“先找到想看的视频”当作运动中获得娱乐的常规做法"
+      ],
+      "rationale": "原文把运动时的娱乐需求（G009）与具体做法（先看推荐页、再回退 Watch Later）放在同一段叙述中：为了在单调运动中被打发时间，先选片再看。找片是实现该目的的策略步骤，不是另一个目的。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T082",
+          "quote": "I want to be able to be entertained as I run or or go on the bike",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC012:T092",
+          "quote": "I go on that screen, for maybe, like 5 or 10 videos, see if I see one that like calls out to me",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R3",
+      "source_id": "G011",
+      "target_id": "G009",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "剩余骑行时间可以事先估计"
+      ],
+      "rationale": "按剩余时间选长度能让视频恰好覆盖运动时段，直接帮助“在单调运动中被打发时间”；原文说“aim for like filling exactly that time”，是有帮助而非充分保证。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T098",
+          "quote": "Then I would aim for like filling exactly that time",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R4",
+      "source_id": "G013",
+      "target_id": "G009",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "long trip with good Wi-Fi beforehand"
+      ],
+      "assumptions": [
+        "离线播放与在线观看在填充时间上效果相当"
+      ],
+      "rationale": "长途驾驶前预下载视频是为了在路上有内容可听，原文自述“that's just a way to fill the time”；它帮助填充时间，但不等于娱乐需求在所有场景下被满足（受访者也说这些不一定是想花的时间）。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T118",
+          "quote": "I'll download like 10Â h worth of videos or something, and I'll just listen to it as I drive.",
+          "role": "basis"
+        },
+        {
+          "source_id": "DOC012:T118",
+          "quote": "that's just a way to fill the time",
+          "role": "basis"
+        }
+      ]
+    },
+    {
+      "relation_id": "R5",
+      "source_id": "G001",
+      "target_id": "G003",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "反馈在作业提交并被评分之后产生"
+      ],
+      "rationale": "提交结果先发生，评分后的反馈后发生；原文用“after the assignment is created/graded”明确顺序。该联系只表示过程先后，不表示提交导致反馈质量或构成精化。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC012:T033",
+          "quote": "I will generally get feedback, that's in the like that is in the form of a document with some comments after the assignment is created.",
+          "role": "basis"
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}
