@@ -1,6 +1,8 @@
 # GoalForge Skills 完整设计说明与使用指南
 
-文档日期：2026-11-21（对应 Stage 2 升级并同步至 `.agents/skills/` 后的当前正式三技能体系，发布清单共 44 个文件）。
+想直接使用三个技能，可先读[用户操作指南](07-Agent与Skills用户操作指南.md)，或在[离线版](07-Agent与Skills用户操作指南.html)选择并复制对话模板。
+
+初版日期为 2026-11-21。2026-12-18 更新目标短名、需求描述、审核和交付流程。
 
 本文全面说明 GoalForge 当前维护的三个核心 Skill——[`goal-extraction`](../skills/goal-extraction/SKILL.md)、[`goal-model-building`](../skills/goal-model-building/SKILL.md) 与 [`model-review`](../skills/model-review/SKILL.md)——的**应用范围、核心应用能力、输入输出契约、内容撰写与发布规范**，以及**背后的核心架构设计逻辑**。
 
@@ -71,6 +73,7 @@ GoalForge Skills 面向**“从非结构化需求访谈或业务文档到可核�
    - **四类独立联系消歧**：明确区分目标之间的 `specialization`（概念特化）、`operationalization`（具体实现方式）、`contribution`（促进/阻碍贡献，非充分精化）与 `precedes`（操作时序先后），支持按类型检测有向环（允许 `contribution` 双向互助，严禁细化/具体化/时序成环），所有联系均附独立原文引文与条件/假设。
    - **零关系显式排查留证（`relation_review`）**：当多目标 v2 模型的 `relations` 为空时，强迫提供 `relation_review`（含 `checked_scope` 与非空 `reason`）；未排查即报告 `relation_stage = "unverified_empty"` 与 `zero_relations_unverified` 告警，并将 `readiness` 置为 `blocked`。
    - **严格 AND 共同充分组（`groups`）与三类反例禁令**：只有具备足够正常+异常场景检查且全部 `outcome = "supports"`、依赖联系全为 `supported` 的组才能标为 `supported/complete` 进入正式精化图；明确禁止把“检查/评估动作直接推出质量达标”、用无依据假设缩窄广义父目标，或编写与假设矛盾的 `source` 场景。
+   - **目标短名与需求描述**　按[目标表述规范](../skills/goal-model-building/references/goal-presentation.md)编制 `goal-presentation.json`。图和清单采用“结果动词＋业务对象＋必要限定”，优先 8–20 字，最多 26 字。用户和业务需求分别按固定句式呈现，缺少依据的场景、价值、指标留空。审核时可查看模型原句、原文依据及待确认项。版本对比单列展示文字变化。
    - **不可变交付包与本地闭环预览**：`kaos_model.py inspect/finalize` 对全套附件做防篡改重建校验后生成 `goal-model.json`、`goal-model.md`、离线 `goal-model.html` 与两张分离 SVG（`goal-model.svg` / `goal-relations.svg`）；`serve_model.py` 提供仅绑定 `127.0.0.1`、带同源令牌校验的离线预览与审核导出写回。
 6. **独立复核与反馈传播重建**
    - `model-review` 定义六类语义问题分类（语义偏差、来源与推断偏差、表达不足、候选遗漏风险、精化问题、正确/边界案例），优先从 `coverage-check.json`、`tracing.json` 与 `inspection.json` 的 `warnings` 回查原文。
@@ -92,10 +95,13 @@ flowchart TD
     S0 -.->|"编制语义支持判断 (judgments.json)"| T
     T -->|"tracing.json (含 warnings) + goal-tracing-review.md"| D["kaos_model.py template -> assemble (kaos-decisions-2)"]
     D -->|"assembled/model-input.json & attachments/*"| I["kaos_model.py inspect"]
-    I -->|"inspection.json (kaos-check-2: structure, relation_stage, warnings)"| FIN["kaos_model.py finalize --svg"]
-    FIN -->|"delivery/ (HTML, JSON, MD, 2 SVG, delivery-manifest-2)"| H["serve_model.py 本地预览与人审导出"]
-    H -->|"review-feedback.json (simple-feedback-2)"| FB["kaos_model.py feedback"]
-    FB -->|"revision-request-2 -> 回交提取/建模重评与 --previous 重建"| D
+    I -->|"inspection.json"| FIN["kaos_model.py finalize --presentation … --svg"]
+    D -->|"model-input.json"| GP["presentation-template，逐项编制并核对"]
+    GP -->|"goal-presentation.json"| FIN
+    FIN -->|"HTML、JSON、MD、SVG 与清单"| H["serve_model.py 本地审核"]
+    H -->|"提交意见并保存至 reviews"| FB["review_workflow.py 准备工作副本"]
+    FB -->|"依据原文修订并重新评估受影响对象"| D
+    FIN -->|"新版及修改对比"| V["versions 中的待审新版本"]
 ```
 
 ### 3.2 核心脚本输入、输出与契约总览
@@ -108,15 +114,16 @@ flowchart TD
 | **goal-extraction**（候选与覆盖审计） | `check_coverage.py capture-template \| template \| check` | `source-input`、`source`、`windows`、`raw-candidates`、`extraction`、`extraction-ledger` | `raw-candidates.json`（`goalforge-extraction-candidates-1`）、`extraction-ledger.json`（`extraction-ledger-1`）、`coverage-check.json`（`goalforge-coverage-check-1`） | 核对文件绑定哈希、窗口重算一致、全候选处置、全篇校正记录与 5 类非阻塞 `warnings`；退出码 `0`（通过且 recorded）、`1`（通过但 partial）、`2`（结构/绑定错误） |
 | **goal-extraction**（待审短清单） | `render_review.py <extraction.json> <out.md>` | `extraction.json`（`goalforge-extraction-3`） | `goal-candidates.md` | 仅提取交付或阶段性目标清点时渲染可读 Markdown |
 | **goal-extraction**（证据与支持追溯） | `trace_candidates.py <extraction.json> [--judgment-template <j.json> \| <out_dir> --source <source.txt> --judgments <j.json> [--review-md]]` | `extraction.json`、`source.txt`、`judgments.json`（`goalforge-semantic-judgments-1`） | `tracing.json`（`goalforge-tracing-draft-1`）、可选 `tracing-review.md` | 校对全文引文与编码偏移，强制含 `unsupported_parts` 的正向判断降级 `insufficient`，在顶层 `warnings` 报 `unlinked_referenced_source` |
-| **goal-model-building**（组装与交付） | `kaos_model.py template \| upgrade-template \| assemble \| inspect \| finalize` | `extraction.json`、`judgments.json`、`source.txt`、`kaos-decisions.json`（`goalforge-kaos-decisions-2`；兼容 `-1`） | `assembled/model-input.json`、`inspection.json`（`goalforge-kaos-check-2`）、`delivery/`（`goal-model.json`、`goal-model.md`、`goal-model.html`、`goal-model.svg`、`goal-relations.svg`、`delivery-manifest.json`） | `build` 校验 `relation_review` 与环路；`inspect` 强制附件哈希+全模型防篡改重建比对并汇报 `relation_stage` 与 `warnings`；`finalize` 只接受匹配最新内容的已通过检查报告 |
-| **goal-model-building**（离线预览） | `serve_model.py <delivery_dir> [--port 8774]` | `delivery/` 目录 | `delivery/exports/` 下实写导出文件与校验回执 | 仅监听 `127.0.0.1`，校验逐进程随机 Token 与同源请求头 |
+| **goal-model-building**（组装与交付） | `kaos_model.py template \| upgrade-template \| assemble \| inspect \| presentation-template \| finalize` | `extraction.json`、`judgments.json`、`source.txt`、`kaos-decisions.json`（`goalforge-kaos-decisions-2`；兼容 `-1`） | `assembled/model-input.json`、`inspection.json`（`goalforge-kaos-check-2`）、`delivery/`（`goal-model.json`、`goal-model.md`、`goal-model.html`、`goal-model.svg`、`goal-relations.svg`、`goal-presentation.json`、`manifest.json`） | `build` 校验 `relation_review` 与环路；`inspect` 强制附件哈希+全模型防篡改重建比对并汇报 `relation_stage` 与 `warnings`；`finalize` 比对最新检查报告与目标表述绑定，保留未解决问题 |
+| **goal-model-building**（本地审核） | `serve_model.py <delivery_dir> --open --latest` | 模型交付目录 | 提交到当前版本的 `reviews/`，单独导出到 `exports/` | 仅监听 `127.0.0.1`，校验同源请求、令牌与模型版本 |
+| **goal-model-building**（修订） | [review_workflow.py](../skills/goal-model-building/references/tools.md#本地审核与版本记录) | 已归档的提交、原文和修订后的判断 | `revisions/` 存放工作副本，首版的 `versions/` 保存各版交付和修改对比 | 旧版保留。生成后仍需人工复审 |
 | **model-review**（反馈处理） | `kaos_model.py feedback <goal-model.json> <feedback.json> <out_dir>` | `goal-model.json`、`review-feedback.json`（`goalforge-simple-feedback-2`） | `revision-request.json`（`goalforge-kaos-revision-request-2`）与待办意见副本 | 传播受影响目标/联系/组依赖，供 `assemble --previous ... --feedback ...` 重建下一修订版 |
-| **工程发布** | `scripts/release_skills.py build \| verify \| install \| verify-installed` | `skills/` | 版本化发布压缩包、清单哈希、`.agents/skills/` 目标安装副本 | 校验 44 个受管文件哈希与核心模块可导入性，拒绝越权路径与静默覆盖 |
+| **工程发布** | `scripts/release_skills.py build \| verify \| install \| verify-installed` | `skills/` | 版本化发布压缩包、清单哈希、`.agents/skills/` 目标安装副本 | 校验发布清单中的受管文件哈希与核心模块可导入性，拒绝越权路径与静默覆盖 |
 
 ### 3.3 面向用户交付物 vs. 助手内部审计附件
 
-- **面向最终用户的核心可读交付物**：仅提取模式下交 `goal-candidates.md`；完整建模交 `delivery/` 下的 `goal-model.html`（核心交互审阅入口）、`goal-model.md`（短说明）、`goal-model.json`（结构化全量数据）与两份 `.svg` 图，以及必要的待确认问题清单和人审导出回执。
-- **由助手/系统维护的契约与审计中间件**：`prepared/*`、`raw-candidates.json`、`extraction-ledger.json`、`coverage-check.json`、`judgments.json`、`tracing/*`、`kaos-decisions.json`、`assembled/*`、`inspection.json`、`delivery-manifest.json`。其中 `coverage-check.json` 单独存放提取过程审计，当前建模组装器不读取它，但在交付/复核报告中须如实引用其状态与告警。
+- **面向最终用户的核心可读交付物**：仅提取模式下交 `goal-candidates.md`；完整建模交 `delivery/` 下的 `goal-model.html`（核心交互审阅入口）、`goal-model.md`（短说明）、`goal-model.json`（模型数据）、`goal-presentation.json`（目标短名、需求描述与审核要素）与两份 `.svg` 图，以及必要的待确认问题清单和人审导出回执。
+- **由助手/系统维护的契约与审计中间件**：`prepared/*`、`raw-candidates.json`、`extraction-ledger.json`、`coverage-check.json`、`judgments.json`、`tracing/*`、`kaos-decisions.json`、`assembled/*`、`inspection.json`、`manifest.json`。其中 `coverage-check.json` 单独存放提取过程审计，当前建模组装器不读取它，但在交付/复核报告中须如实引用其状态与告警。
 
 ---
 
@@ -151,7 +158,7 @@ skills/<skill-name>/
 ### 4.3 维护路径、打包同步与工程回归红线
 
 - **唯一编辑源**：所有修改必须在仓库根目录 [`skills/`](../skills) 下完成，**禁止直接手改 `.agents/skills/` 副本**。
-- **确定性同步发布**：改完 `skills/` 后，必须通过 [`scripts/release_skills.py`](../scripts/release_skills.py) 执行 `build` -> 替换 `.agents/skills/` 旧目录 -> `install` -> `verify-installed`，确保 `skills/` 与 `.agents/skills/` 在排除 `__pycache__` 后保持 44 个文件逐字节完全一致（`identical: True`）。
+- **确定性同步发布**：改完 `skills/` 后，必须通过 [`scripts/release_skills.py`](../scripts/release_skills.py) 执行 `build` -> 替换 `.agents/skills/` 旧目录 -> `install` -> `verify-installed`，确保 `skills/` 与 `.agents/skills/` 在排除 `__pycache__` 后保持全部受管文件逐字节完全一致（`identical: True`）。
 - **双端回归与兼容抽查**：每次修改规则或脚本后，必须配套新增或更新 [`tests/`](../tests) 回归用例（用合成夹具测试正例与边界异常），跑通全量 **126 项 Python 单元测试 + 13 项 JavaScript 交互测试**，并对历史已冻结模型抽查 `kaos_model.py inspect` 验证向后兼容性。
 
 ---

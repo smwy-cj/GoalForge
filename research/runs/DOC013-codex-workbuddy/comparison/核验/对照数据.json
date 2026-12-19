@@ -1,0 +1,487 @@
+{
+  "Codex": {
+    "model": {
+      "model_id": "DOC013-goal-model",
+      "version": "v1",
+      "sha256": "c0109a5aa5aa43eb879f91b4bb2aad3f040bac17748180a69e6da25d5fd8182d"
+    },
+    "source": "f91319c2d822e5b70651d3ef319b32e3829a431db0fe31fb9e7bee9f395c2435",
+    "verified_manifest_files": 12,
+    "counts": {
+      "source_segments": 50,
+      "windows": 24,
+      "raw_candidates": 42,
+      "final_goals": 47,
+      "source_checks": 42,
+      "actual_passes": 2,
+      "dispositions": {
+        "keep": 9,
+        "exclude": 6,
+        "split": 18,
+        "merge": 7,
+        "uncertain": 2
+      }
+    },
+    "goals": {
+      "inferred": 18,
+      "direct": 29
+    },
+    "goal_evidence": {
+      "supporting": 68,
+      "context": 29
+    },
+    "relations": {
+      "supported": 24,
+      "proposed": 3
+    },
+    "by_type": {
+      "contribution": {
+        "supported": 13,
+        "proposed": 1
+      },
+      "operationalization": {
+        "supported": 6
+      },
+      "precedes": {
+        "proposed": 2,
+        "supported": 2
+      },
+      "specialization": {
+        "supported": 3
+      }
+    },
+    "groups": [
+      {
+        "group_id": "F01",
+        "parent_id": "G003",
+        "child_ids": [
+          "G004",
+          "G005"
+        ],
+        "status": "supported",
+        "completeness": "complete"
+      },
+      {
+        "group_id": "F02",
+        "parent_id": "G009",
+        "child_ids": [
+          "G010"
+        ],
+        "status": "supported",
+        "completeness": "complete"
+      },
+      {
+        "group_id": "F03",
+        "parent_id": "G009",
+        "child_ids": [
+          "G011"
+        ],
+        "status": "proposed",
+        "completeness": "partial"
+      },
+      {
+        "group_id": "F04",
+        "parent_id": "G012",
+        "child_ids": [
+          "G013",
+          "G014",
+          "G015"
+        ],
+        "status": "supported",
+        "completeness": "complete"
+      },
+      {
+        "group_id": "F05",
+        "parent_id": "G040",
+        "child_ids": [
+          "G041",
+          "G042"
+        ],
+        "status": "supported",
+        "completeness": "complete"
+      }
+    ],
+    "group_members": 13,
+    "established_groups": 4,
+    "run_summary": {
+      "strategy": "full_document",
+      "model": "Codex (GPT-6)",
+      "skill_revision": "GoalForge教学.zip SHA256 974e662c8c3889c8a10f41a7865d82a3af020b06de0e50c58081b154a6117f20",
+      "prompt_revision": "指南第3节，DOC013提取 79393b44485f4c79079914294aa14639e24591a2180b266eed58150ea9a454f0",
+      "planned_passes": 2,
+      "stop_reason": "已按整篇初读和跨轮回查完成。其余问题依赖访谈未说明的业务决定。"
+    },
+    "framework_and_titles_verified": true
+  },
+  "WorkBuddy": {
+    "model": {
+      "model_id": "DOC013-goal-model",
+      "version": "v1",
+      "sha256": "dfebb2e255d7a56b03d3a165e0b84d04fb2857781a5b16cd5b6daccd4cf8326a"
+    },
+    "source": "f91319c2d822e5b70651d3ef319b32e3829a431db0fe31fb9e7bee9f395c2435",
+    "verified_manifest_files": 12,
+    "counts": {
+      "source_segments": 50,
+      "windows": 24,
+      "raw_candidates": 23,
+      "final_goals": 21,
+      "source_checks": 5,
+      "actual_passes": 1,
+      "dispositions": {
+        "keep": 21,
+        "merge": 2
+      }
+    },
+    "goals": {
+      "direct": 16,
+      "inferred": 5
+    },
+    "goal_evidence": {
+      "supporting": 23,
+      "context": 18
+    },
+    "relations": {
+      "supported": 2,
+      "proposed": 8
+    },
+    "by_type": {
+      "contribution": {
+        "proposed": 5
+      },
+      "operationalization": {
+        "supported": 1
+      },
+      "precedes": {
+        "supported": 1,
+        "proposed": 2
+      },
+      "specialization": {
+        "proposed": 1
+      }
+    },
+    "groups": [],
+    "group_members": 0,
+    "established_groups": 0,
+    "run_summary": {
+      "strategy": "windowed",
+      "model": "current assistant (Claude)",
+      "skill_revision": "goal-extraction",
+      "prompt_revision": "goal-extraction SKILL.md default",
+      "planned_passes": 1,
+      "stop_reason": "单次基础逐窗捕获已完成；全篇校正将语音搜索并入搜索目标、创建视频操作细节并入上传目标，并把从障碍/建议推断的目标与直接表达的目标分开，未发现需要定向补查的新意图。"
+    },
+    "framework_and_titles_verified": true
+  },
+  "topics": [
+    {
+      "topic": "角色用途",
+      "turns": [
+        "T004",
+        "T012",
+        "T024",
+        "T028"
+      ],
+      "Codex": [
+        "G001",
+        "G002"
+      ],
+      "WorkBuddy": [],
+      "assessment": "Codex 从选择和分享用途推断了两个目的。WorkBuddy 将角色视为背景。可用于解释后续任务，仍需确认是否独立验收。"
+    },
+    {
+      "topic": "内容限制",
+      "turns": [
+        "T005",
+        "T006"
+      ],
+      "Codex": [
+        "G003",
+        "G004",
+        "G005"
+      ],
+      "WorkBuddy": [
+        "G001",
+        "G002"
+      ],
+      "assessment": "双方都识别了观众侧与主播侧的不同限制。Codex 额外归纳出共同的上层目标。"
+    },
+    {
+      "topic": "托管与管理",
+      "turns": [
+        "T009",
+        "T010"
+      ],
+      "Codex": [
+        "G006",
+        "G007",
+        "G008"
+      ],
+      "WorkBuddy": [],
+      "assessment": "Codex 推断托管方控制上传、观看、下载。WorkBuddy 只作背景。原文推测常见托管模式，后者较稳妥。"
+    },
+    {
+      "topic": "按类型检索",
+      "turns": [
+        "T012",
+        "T024"
+      ],
+      "Codex": [
+        "G009",
+        "G010",
+        "G011"
+      ],
+      "WorkBuddy": [
+        "G003"
+      ],
+      "assessment": "Codex 分开一次检索、文字和备选筛选。WorkBuddy 还纳入语音并写成获取内容，成功条件更强。"
+    },
+    {
+      "topic": "可视化浏览",
+      "turns": [
+        "T012",
+        "T024"
+      ],
+      "Codex": [
+        "G012",
+        "G013",
+        "G014",
+        "G015"
+      ],
+      "WorkBuddy": [
+        "G004"
+      ],
+      "assessment": "WorkBuddy 在一项中保留浏览内容。Codex 另列三项可单独失败的结果。作者、演员是示例。"
+    },
+    {
+      "topic": "查找与模糊结果",
+      "turns": [
+        "T014"
+      ],
+      "Codex": [
+        "G025",
+        "G026"
+      ],
+      "WorkBuddy": [
+        "G005"
+      ],
+      "assessment": "有意义的结果可能仍未命中所找视频。Codex 区分明确的模糊检索愿望与从障碍推断的找到目标。"
+    },
+    {
+      "topic": "缓冲与卡顿",
+      "turns": [
+        "T014"
+      ],
+      "Codex": [
+        "G027",
+        "G028"
+      ],
+      "WorkBuddy": [
+        "G007"
+      ],
+      "assessment": "WorkBuddy 保留完整体验。Codex 分开数据接收与播放质量，两者有帮助关系。"
+    },
+    {
+      "topic": "个人使用目的",
+      "turns": [
+        "T016"
+      ],
+      "Codex": [
+        "G029",
+        "G030",
+        "G031",
+        "G032"
+      ],
+      "WorkBuddy": [
+        "G006"
+      ],
+      "assessment": "Codex 分列娱乐、学习、获取信息、快速查询。WorkBuddy 合写目的和方式。受访者未要求每次娱乐都用搜索。"
+    },
+    {
+      "topic": "上传、直播与等待",
+      "turns": [
+        "T012",
+        "T026",
+        "T028"
+      ],
+      "Codex": [
+        "G016",
+        "G017",
+        "G037"
+      ],
+      "WorkBuddy": [
+        "G010",
+        "G015"
+      ],
+      "assessment": "WorkBuddy 另列等待期，但上传和开播共用目标。Codex 区分两条路径和提前开播禁令。发布结果另见下行相关主题。"
+    },
+    {
+      "topic": "简介与字幕",
+      "turns": [
+        "T012",
+        "T026"
+      ],
+      "Codex": [
+        "G018",
+        "G019",
+        "G020"
+      ],
+      "WorkBuddy": [
+        "G011"
+      ],
+      "assessment": "Codex 区分简介、可选文字稿和字幕。WorkBuddy 合写，省去了代传者，弱化了后两项的可选语气。"
+    },
+    {
+      "topic": "视频编辑",
+      "turns": [
+        "T012"
+      ],
+      "Codex": [
+        "G021",
+        "G022",
+        "G023",
+        "G024"
+      ],
+      "WorkBuddy": [
+        "G012"
+      ],
+      "assessment": "WorkBuddy 在编辑目标内举例。Codex 把三项例子也列为可选目标，便于讨论但有过度拆分风险。"
+    },
+    {
+      "topic": "成片上传限制",
+      "turns": [
+        "T018"
+      ],
+      "Codex": [
+        "G033",
+        "G034"
+      ],
+      "WorkBuddy": [
+        "G013"
+      ],
+      "assessment": "双方均按顾虑推断。格式兼容和时长限制可以分别失败，Codex 分开验收。"
+    },
+    {
+      "topic": "发布和等待",
+      "turns": [
+        "T018",
+        "T026"
+      ],
+      "Codex": [
+        "G035",
+        "G036"
+      ],
+      "WorkBuddy": [
+        "G014"
+      ],
+      "assessment": "WorkBuddy 把无需等上传完成列入推断。Codex 将是否要等留作问题。发布操作在 WorkBuddy 的 G010 也有提及。"
+    },
+    {
+      "topic": "观看列表",
+      "turns": [
+        "T030"
+      ],
+      "Codex": [],
+      "WorkBuddy": [
+        "G008"
+      ],
+      "assessment": "WorkBuddy 单列加入待看列表。Codex 仅保留在原始候选和处置理由中。原文说明已有能力，是否要求沿用待核。"
+    },
+    {
+      "topic": "订阅与看更新",
+      "turns": [
+        "T030"
+      ],
+      "Codex": [
+        "G038",
+        "G039"
+      ],
+      "WorkBuddy": [
+        "G009"
+      ],
+      "assessment": "WorkBuddy 还涵盖关注各类内容。Codex 聚焦订阅创作者后集中查看更新，拆为两个推断目标。"
+    },
+    {
+      "topic": "会员权益",
+      "turns": [
+        "T032",
+        "T038"
+      ],
+      "Codex": [
+        "G040",
+        "G041",
+        "G042"
+      ],
+      "WorkBuddy": [
+        "G016"
+      ],
+      "assessment": "双方均保留全部内容与免广告。Codex 将内容范围和广告打断分开验收。"
+    },
+    {
+      "topic": "套餐和付款",
+      "turns": [
+        "T032"
+      ],
+      "Codex": [],
+      "WorkBuddy": [
+        "G017"
+      ],
+      "assessment": "WorkBuddy 保留个人月付或年付、家庭最多5人、学生试用1个月和付款提示。Codex 记为演示现状。"
+    },
+    {
+      "topic": "播放控制",
+      "turns": [
+        "T038",
+        "T040"
+      ],
+      "Codex": [
+        "G043"
+      ],
+      "WorkBuddy": [
+        "G018"
+      ],
+      "assessment": "WorkBuddy 记录各个控件。Codex 只推断可控制播放状态，检视具体功能时需回查原文。"
+    },
+    {
+      "topic": "新用户操作困难",
+      "turns": [
+        "T040"
+      ],
+      "Codex": [
+        "G044",
+        "G045"
+      ],
+      "WorkBuddy": [
+        "G019"
+      ],
+      "assessment": "双方均为推断。能找到按钮仍可能看不懂图标，Codex 分别保留。"
+    },
+    {
+      "topic": "自动字幕质量",
+      "turns": [
+        "T040"
+      ],
+      "Codex": [
+        "G046"
+      ],
+      "WorkBuddy": [
+        "G020"
+      ],
+      "assessment": "双方都从顾虑推断准确性诉求，特别关注英语非母语观众。原文未给出误差阈值。"
+    },
+    {
+      "topic": "色盲观众配色",
+      "turns": [
+        "T040"
+      ],
+      "Codex": [
+        "G047"
+      ],
+      "WorkBuddy": [
+        "G021"
+      ],
+      "assessment": "双方都保留改进建议。Codex 在目标句中写明可以考虑，WorkBuddy 在条件中注明采纳未知。"
+    }
+  ],
+  "note": "共同主题只供语义对读。按主旨分配，每项目标计一次，各主题不表示等价。两边的窗口和源片段逐项一致。"
+}

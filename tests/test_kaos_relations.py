@@ -30,6 +30,13 @@ def build_fixture():
     return k.build(k.encode(data), k.encode(j), source, k.encode(d))
 
 
+def author_presentation(template):
+    for gid, verb, obj in [('G1','完成','有效申请登记与回执送达'), ('G2','完成','有效申请的完整登记'),
+                           ('G3','收到','有效回执'), ('G4','收到','邮件回执'), ('G5','收到','短信回执')]:
+        template['goals'][gid].update(verb=verb, object=obj, audience='user', result=verb+obj)
+    return template
+
+
 def feedback(model, kind='relation', identifier='R1'):
     return dict(schema_version=k.FEEDBACK2, model=k.binding(model), status='submitted', entries=[
         dict(target_type=kind, target_id=identifier, decision='modify', comment='合成测试意见：请重新评估。')], form_drafts={}, note='')
@@ -45,6 +52,68 @@ class RelationTests(unittest.TestCase):
         self.assertIn('不表示充分精化', k.markdown(model))
         self.assertNotIn('data-relation', k.svg(model))
         self.assertIn('data-relation="R1"', k.relations_svg(model))
+
+    def test_diagrams_keep_status_and_direction_for_shared_destinations(self):
+        import xml.etree.ElementTree as ET
+        model = build_fixture()
+        original = model['relations'][0]
+        for rid, gid, state in [('R2','G3','supported'), ('R3','G4','proposed'), ('R4','G5','rejected')]:
+            model['relations'].append(dict(original, relation_id=rid, source_id=gid, status=state))
+        for compact in (False, True):
+            raw = k.kaos_diagrams.relations_svg(model, k.RELATION_TYPES, compact=compact)
+            root = ET.fromstring(raw)
+            links = {row.get('data-relation'): row for row in root if row.get('data-relation')}
+            self.assertEqual(len(links), 4)
+            for item in model['relations']:
+                row = links[item['relation_id']]
+                self.assertEqual(row.get('data-source'), item['source_id'])
+                self.assertEqual(row.get('data-target'), item['target_id'])
+                self.assertEqual(row.get('data-status'), item['status'])
+                self.assertEqual(row.get('data-type'), item['type'])
+                self.assertEqual(row.find('{*}a').get('href'), './goal-model.html#'+item['relation_id'])
+            self.assertIn('已否定', links['R4'].get('aria-label'))
+            if not compact:
+                destinations = [g for g in root if g.get('data-destination') == 'G1']
+                self.assertEqual(len(destinations), 3)
+                wires = root.findall('.//{*}g[@data-wire]')
+                self.assertEqual({wire.get('data-wire') for wire in wires}, {'R1','R2'})
+                self.assertEqual({g.get('data-endpoint') for g in root.findall('.//{*}g[@data-endpoint]')},
+                                 {'G1','G2','G3'})
+                self.assertTrue(all(w.get('data-status')=='supported' for w in wires))
+
+    def test_network_retains_direction_for_cycles_long_links_and_parallel_types(self):
+        import xml.etree.ElementTree as ET
+        model = build_fixture()
+        template = model['relations'][0]
+        for rid,source,target,kind in [('R2','G1','G3','precedes'), ('R3','G3','G2','contribution'),
+                                       ('R4','G2','G1','operationalization'), ('R5','G2','G3','precedes')]:
+            model['relations'].append(dict(template, relation_id=rid, source_id=source, target_id=target, type=kind))
+        original = k.encode(model)
+        network = ET.fromstring(k.relations_svg(model)).find('{*}svg[@class="network"]')
+        wires = {w.get('data-wire'): w for w in network.findall('{*}g[@data-wire]')}
+        endpoints = network.findall('{*}g[@data-endpoint]')
+        self.assertEqual(len(endpoints),3)
+        self.assertEqual(len(wires),5)
+        paths = set()
+        for r in model['relations']:
+            wire = wires[r['relation_id']]
+            self.assertEqual((wire.get('data-source'),wire.get('data-target'),wire.get('data-type')),
+                             (r['source_id'],r['target_id'],r['type']))
+            self.assertEqual(wire.find('{*}a').get('href'),'./goal-model.html#'+r['relation_id'])
+            arrow = wire.find('.//{*}path[@class="arrow"]')
+            self.assertIn(r['type'],arrow.get('marker-end'))
+            paths.add(arrow.get('d'))
+        self.assertEqual(len(paths),len(wires))
+        self.assertEqual(k.encode(model), original)
+
+    def test_no_supported_links_keeps_only_the_reviewable_detail_rows(self):
+        import xml.etree.ElementTree as ET
+        model = build_fixture()
+        model['refinement_groups'] = []
+        model['relations'][0]['status'] = 'proposed'
+        root = ET.fromstring(k.relations_svg(model))
+        self.assertIsNone(root.find('{*}svg[@class="network"]'))
+        self.assertEqual(root.find('{*}g[@data-relation="R1"]').get('data-status'),'proposed')
 
     def test_invalid_relations_and_no_silent_v1_fields(self):
         for variant in ('endpoint', 'self', 'type', 'status', 'duplicate', 'no_basis', 'unsupported', 'v1'):
@@ -163,14 +232,18 @@ class RelationTests(unittest.TestCase):
             self.assertEqual(k.load(base/'template.json')['schema_version'], 'goalforge-kaos-decisions-2')
             cli('assemble',base/'extraction.json',base/'judgments.json',base/'source.txt',base/'decisions.json',base/'assembled')
             cli('inspect',base/'assembled/model-input.json',base/'report.json')
-            cli('finalize',base/'assembled/model-input.json',base/'report.json',base/'delivery','--svg')
+            spec = base/'goal-presentation.json'
+            cli('presentation-template',base/'assembled/model-input.json',spec)
+            spec.write_bytes(k.encode(author_presentation(k.load(spec))))
+            cli('finalize',base/'assembled/model-input.json',base/'report.json',base/'delivery','--svg','--presentation',spec)
             model = k.load(base/'delivery/goal-model.json')
-            self.assertEqual((base/'delivery/goal-relations.svg').read_text(encoding='utf-8'),k.relations_svg(model))
+            rendered = k.relations_svg(model,display=k.goal_presentation.render(model,k.load(spec)))
+            self.assertEqual((base/'delivery/goal-relations.svg').read_text(encoding='utf-8'),rendered)
             (base/'feedback.json').write_bytes(k.encode(feedback(model)))
             cli('feedback',base/'delivery/goal-model.json',base/'feedback.json',base/'feedback-output')
             self.assertEqual(k.load(base/'feedback-output/revision-request.json')['affected_relation_ids'], ['R1'])
             from serve_model import save_export
-            receipt = save_export(model,base/'delivery',dict(kind='relations-svg',content=k.relations_svg(model)))
+            receipt = save_export(model,base/'delivery',dict(kind='relations-svg',content=rendered))
             self.assertTrue(Path(receipt['path']).is_file())
             model['relations'][0]['conditions'] = ['篡改条件']
             with self.assertRaises(ValueError): k.inspect(model,base/'delivery')

@@ -7,8 +7,13 @@ schema_version：goalforge-semantic-judgments-1。input_binding 含 data_sha256�
 label 为 direct/inferred/insufficient/contradicted。表述与当前目标一致，理由非空；细节为字符串数组，简短记录支持依据、缺口和必要推断，不填无关过程叙述。完整含义按[证据口径](evidence-rules.md)核验；origin 不决定 label，差异在 rationale 中说明。direct/inferred 不得掩盖尚不受支持部分；工具遇到这类混合声明时保留原提交判断，将有效 support 降为 insufficient 并列出 partial_support 问题。
 
 ```text
-python skills/goal-extraction/scripts/trace_candidates.py work/extraction.json --judgment-template work/judgments.json
-python skills/goal-extraction/scripts/trace_candidates.py work/extraction.json work/tracing --source work/source.txt --judgments work/judgments.json
+python skills/goal-extraction/scripts/trace_candidates.py work/v1/extraction.json --judgment-template work/v1/judgments.json
+```
+
+先回查原文，逐项填完刚生成的 judgments.json，再执行核验。示例中的 work/v1 是本版提取目录，修订时所有路径一起切换到新目录。无需按版本改文件名。
+
+```text
+python skills/goal-extraction/scripts/trace_candidates.py work/v1/extraction.json work/v1/tracing --source work/v1/source.txt --judgments work/v1/judgments.json
 ```
 
 命令从项目根目录执行。模板仅预填 ID、表述与绑定，判断留空；读取原文后编制。使用未占用路径。没有判断时只核对位置，未判断目标保留 semantic_not_run，不能宣称已支持。

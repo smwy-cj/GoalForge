@@ -1,0 +1,827 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "1c1b34a40c98cb7639147016919703709e1dbf01fbb87d003ab0d6c1e28a0f9f",
+    "judgments_sha256": "31bacbe05e48fbbb9b41bf8a8ebe621a6cd6aaa506db6cfa23863331b272703c"
+  },
+  "groups": [],
+  "questions": [
+    {
+      "target_type": "goal",
+      "target_id": "G003",
+      "message": "是否应把观看与禁发两类限制作为同一合规范围共同验收？分类规则由谁确定？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G006",
+      "message": "所说的托管方控制上传、观看和下载，是拟保留的运营权限还是常见平台举例？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G021",
+      "message": "音效、修剪和裁剪中哪些需要单独交付？还需支持哪些编辑结果？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G028",
+      "message": "怎样判断播放卡顿已达到“频繁”的程度？"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R002",
+      "message": "上传环节是否会执行主播的禁发规则？"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R013",
+      "message": "要等上传完成才能填写简介，还是选好文件即可填写？"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R015",
+      "message": "视频传输完成与提交发布请求之间有什么先后约束？"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G038",
+      "message": "待看列表、套餐选项和播放器控件有哪些必须保留？目前只有现状演示。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R001",
+      "source_id": "G007",
+      "target_id": "G004",
+      "type": "contribution",
+      "conditions": [
+        "由托管方管理观看权限时"
+      ],
+      "assumptions": [
+        "托管方能把观看控制用在对应观众身上。"
+      ],
+      "rationale": "限制观看的权限有助于拦截不适宜内容，实际分类与执行仍需核实。",
+      "status": "supported",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T010",
+          "quote": "And because of that, they're going to be the ones who get to manage and control what's uploaded. Meaning a video is taken from a computer and put into their system. And then what's viewed or download what's taken away from their system and given to the viewer? So they get to control that middle point.",
+          "role": "basis",
+          "start_char": 1464,
+          "end_char": 1766
+        },
+        {
+          "source_id": "DOC013:T006",
+          "quote": "I think there could be types of content that's not suitable for all viewers. so we'll have to make sure that a some viewers can't see certain things,",
+          "role": "basis",
+          "start_char": 606,
+          "end_char": 755
+        }
+      ]
+    },
+    {
+      "relation_id": "R002",
+      "source_id": "G006",
+      "target_id": "G005",
+      "type": "contribution",
+      "conditions": [
+        "禁发内容尝试经托管方上传时"
+      ],
+      "assumptions": [
+        "上传环节能识别部分禁发内容。"
+      ],
+      "rationale": "控制上传可能减少违规分享，但不能推及所有传播渠道。",
+      "status": "proposed",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T010",
+          "quote": "And because of that, they're going to be the ones who get to manage and control what's uploaded. Meaning a video is taken from a computer and put into their system. And then what's viewed or download what's taken away from their system and given to the viewer? So they get to control that middle point.",
+          "role": "basis",
+          "start_char": 1464,
+          "end_char": 1766
+        },
+        {
+          "source_id": "DOC013:T006",
+          "quote": "and from the other side there's some sorts of content that streamers should not be allowed to share with anybody, so you might want to be careful with things like that. things with explicit language, for instance. Sure.",
+          "role": "basis",
+          "start_char": 756,
+          "end_char": 975
+        }
+      ]
+    },
+    {
+      "relation_id": "R003",
+      "source_id": "G010",
+      "target_id": "G009",
+      "type": "operationalization",
+      "conditions": [
+        "本次用文字指定视频类型"
+      ],
+      "assumptions": [],
+      "rationale": "受访者列出用文字按类型查找的途径。",
+      "status": "supported",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T012",
+          "quote": "So as a viewer first, st so for me, I think it's essential to be able to try to get a specific type of video or content by searching via text, or perhaps by filters of some sort.",
+          "role": "basis",
+          "start_char": 1950,
+          "end_char": 2128
+        }
+      ]
+    },
+    {
+      "relation_id": "R004",
+      "source_id": "G011",
+      "target_id": "G009",
+      "type": "operationalization",
+      "conditions": [
+        "当筛选项能表达目标类型时"
+      ],
+      "assumptions": [],
+      "rationale": "原话将筛选列为另一个可考虑的方式，没有明确能否单独使用。",
+      "status": "supported",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T012",
+          "quote": "So as a viewer first, st so for me, I think it's essential to be able to try to get a specific type of video or content by searching via text, or perhaps by filters of some sort.",
+          "role": "basis",
+          "start_char": 1950,
+          "end_char": 2128
+        }
+      ]
+    },
+    {
+      "relation_id": "R005",
+      "source_id": "G009",
+      "target_id": "G025",
+      "type": "contribution",
+      "conditions": [
+        "想看的已有视频可用类型描述时"
+      ],
+      "assumptions": [],
+      "rationale": "类型检索帮助缩小选择范围，仍可能找不到具体视频。",
+      "status": "supported",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T012",
+          "quote": "So as a viewer first, st so for me, I think it's essential to be able to try to get a specific type of video or content by searching via text, or perhaps by filters of some sort.",
+          "role": "basis",
+          "start_char": 1950,
+          "end_char": 2128
+        },
+        {
+          "source_id": "DOC013:T014",
+          "quote": "Sure. I think some simple obstacles might be not finding what I'm looking for. even if it hypothetically should exist.",
+          "role": "basis",
+          "start_char": 3327,
+          "end_char": 3445
+        }
+      ]
+    },
+    {
+      "relation_id": "R006",
+      "source_id": "G026",
+      "target_id": "G025",
+      "type": "contribution",
+      "conditions": [
+        "只能模糊描述目标时"
+      ],
+      "assumptions": [],
+      "rationale": "结果有意义可提供线索，未必命中目标视频。",
+      "status": "supported",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T014",
+          "quote": "Sure. I think some simple obstacles might be not finding what I'm looking for. even if it hypothetically should exist.",
+          "role": "basis",
+          "start_char": 3327,
+          "end_char": 3445
+        },
+        {
+          "source_id": "DOC013:T014",
+          "quote": "I want to be able to search, using vague criteria, but that should still get me meaningful results.",
+          "role": "basis",
+          "start_char": 3446,
+          "end_char": 3545
+        }
+      ]
+    },
+    {
+      "relation_id": "R007",
+      "source_id": "G012",
+      "target_id": "G001",
+      "type": "operationalization",
+      "conditions": [
+        "观众在候选视频之间选择时"
+      ],
+      "assumptions": [],
+      "rationale": "逐项浏览提供选片途径，是否有合意选项取决于候选内容。",
+      "status": "supported",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T012",
+          "quote": "and secondly, to be able to search visually, so I would like to be able to see a large volume of different options and click through it, seeing, perhaps by all sorts of science fiction, or all sorts of live sports. and I can walk through that seeing little images of a thumbnail, so to speak, with a description, perhaps, who made it, the Creator, or the actors in it, or so on, and so forth.",
+          "role": "basis",
+          "start_char": 2129,
+          "end_char": 2521
+        },
+        {
+          "source_id": "DOC013:T004",
+          "quote": "Say for me, the primary users are gonna be so viewers. So people who are able to choose various things to watch videos and the like,",
+          "role": "basis",
+          "start_char": 213,
+          "end_char": 345
+        },
+        {
+          "source_id": "DOC013:T024",
+          "quote": "So I'll go to the central search and I'm going to search up basketball videos for reasons unknown. I don't like basketball, so we're here I now see what's starting off is a a sponsored ad for football. Then I am seeing some various basketball game highlight reels where it's similar to what I described before, but the thumbnail is much bigger. Taking up half width of the screen within its row. I can keep scrolling down to see various options of what I'd like of other basketball games.",
+          "role": "basis",
+          "start_char": 7043,
+          "end_char": 7531
+        }
+      ]
+    },
+    {
+      "relation_id": "R008",
+      "source_id": "G012",
+      "target_id": "G025",
+      "type": "contribution",
+      "conditions": [
+        "在候选列表中寻找已有视频时"
+      ],
+      "assumptions": [],
+      "rationale": "浏览可助识别，但目标视频未必在本批中。",
+      "status": "supported",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T012",
+          "quote": "and secondly, to be able to search visually, so I would like to be able to see a large volume of different options and click through it, seeing, perhaps by all sorts of science fiction, or all sorts of live sports. and I can walk through that seeing little images of a thumbnail, so to speak, with a description, perhaps, who made it, the Creator, or the actors in it, or so on, and so forth.",
+          "role": "basis",
+          "start_char": 2129,
+          "end_char": 2521
+        },
+        {
+          "source_id": "DOC013:T014",
+          "quote": "Sure. I think some simple obstacles might be not finding what I'm looking for. even if it hypothetically should exist.",
+          "role": "basis",
+          "start_char": 3327,
+          "end_char": 3445
+        },
+        {
+          "source_id": "DOC013:T024",
+          "quote": "So now I'm able to start scrolling down where I'm seeing these same thumbnails with a longer description as well, and I can click through using little arrows in order to go one to the next, those arrows meaning to the right hand side of the image. I can click on a little triangle arrow thing. It gets a hover graphic. So it shows that my mouse is over it. The mouse cursor has changed. and now I can click through it to see different content until I reach the end at which point the arrow disappears, and there are no more options.",
+          "role": "basis",
+          "start_char": 6045,
+          "end_char": 6577
+        }
+      ]
+    },
+    {
+      "relation_id": "R009",
+      "source_id": "G015",
+      "target_id": "G001",
+      "type": "contribution",
+      "conditions": [
+        "通过缩略图判断是否想看时"
+      ],
+      "assumptions": [
+        "观众会参考文字介绍。"
+      ],
+      "rationale": "简介可以补充画面没有表达的线索。",
+      "status": "supported",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T012",
+          "quote": "and I can walk through that seeing little images of a thumbnail, so to speak, with a description, perhaps, who made it, the Creator, or the actors in it, or so on, and so forth.",
+          "role": "basis",
+          "start_char": 2344,
+          "end_char": 2521
+        },
+        {
+          "source_id": "DOC013:T004",
+          "quote": "Say for me, the primary users are gonna be so viewers. So people who are able to choose various things to watch videos and the like,",
+          "role": "basis",
+          "start_char": 213,
+          "end_char": 345
+        },
+        {
+          "source_id": "DOC013:T024",
+          "quote": "So now I'm able to start scrolling down where I'm seeing these same thumbnails with a longer description as well, and I can click through using little arrows in order to go one to the next, those arrows meaning to the right hand side of the image. I can click on a little triangle arrow thing. It gets a hover graphic. So it shows that my mouse is over it. The mouse cursor has changed. and now I can click through it to see different content until I reach the end at which point the arrow disappears, and there are no more options.",
+          "role": "basis",
+          "start_char": 6045,
+          "end_char": 6577
+        }
+      ]
+    },
+    {
+      "relation_id": "R010",
+      "source_id": "G016",
+      "target_id": "G002",
+      "type": "contribution",
+      "conditions": [
+        "主播通过上传成片分享时"
+      ],
+      "assumptions": [],
+      "rationale": "上传为分享提供内容，能否对外发布须另核。",
+      "status": "supported",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T004",
+          "quote": "and then perhaps streamers where somebody who's going to share, content with the platform.",
+          "role": "basis",
+          "start_char": 346,
+          "end_char": 436
+        },
+        {
+          "source_id": "DOC013:T012",
+          "quote": "and then the other half of it would be from the streamer, or somebody uploading for them. I would want to see some option where I could go and create to upload a video or start a stream.",
+          "role": "basis",
+          "start_char": 2522,
+          "end_char": 2708
+        },
+        {
+          "source_id": "DOC013:T018",
+          "quote": "Once it actually starts to get uploaded. How do they actually publish that to the web? Is that a simple process?",
+          "role": "basis",
+          "start_char": 4785,
+          "end_char": 4897
+        }
+      ]
+    },
+    {
+      "relation_id": "R011",
+      "source_id": "G017",
+      "target_id": "G002",
+      "type": "operationalization",
+      "conditions": [
+        "主播走直播路径且符合开播条件时"
+      ],
+      "assumptions": [],
+      "rationale": "开始直播是分享途径，发起操作未保证已有观众收到内容。",
+      "status": "supported",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T004",
+          "quote": "and then perhaps streamers where somebody who's going to share, content with the platform.",
+          "role": "basis",
+          "start_char": 346,
+          "end_char": 436
+        },
+        {
+          "source_id": "DOC013:T012",
+          "quote": "and then the other half of it would be from the streamer, or somebody uploading for them. I would want to see some option where I could go and create to upload a video or start a stream.",
+          "role": "basis",
+          "start_char": 2522,
+          "end_char": 2708
+        },
+        {
+          "source_id": "DOC013:T028",
+          "quote": "There. So there's back to that creation. And there's a go live option as opposed to a create video. So when you click. go live. They are asked to give 24Â h notice in order to be allowed to stream. So this back to your original question of some sorts of security and compliance things. So there's an additional requirement here where streaming can only begin 24Â h after a streaming account is set up.",
+          "role": "basis",
+          "start_char": 8803,
+          "end_char": 9204
+        }
+      ]
+    },
+    {
+      "relation_id": "R012",
+      "source_id": "G035",
+      "target_id": "G002",
+      "type": "operationalization",
+      "conditions": [
+        "主播发布自己的视频且平台允许传播时"
+      ],
+      "assumptions": [
+        "创作者与分享者在此为同一人，发布面向他人。"
+      ],
+      "rationale": "将成片发布到网上是通过平台分享内容的一种途径。",
+      "status": "supported",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T004",
+          "quote": "and then perhaps streamers where somebody who's going to share, content with the platform.",
+          "role": "basis",
+          "start_char": 346,
+          "end_char": 436
+        },
+        {
+          "source_id": "DOC013:T018",
+          "quote": "Once it actually starts to get uploaded. How do they actually publish that to the web? Is that a simple process?",
+          "role": "basis",
+          "start_char": 4785,
+          "end_char": 4897
+        },
+        {
+          "source_id": "DOC013:T026",
+          "quote": "So once I click on that. I am prompted to upload a file of my choice. and then I am asked to give a title in a little box. I'm asked to give a description. and I am asked for some other information, like languages and things of that nature. And then there's a publish.",
+          "role": "basis",
+          "start_char": 8377,
+          "end_char": 8645
+        }
+      ]
+    },
+    {
+      "relation_id": "R013",
+      "source_id": "G016",
+      "target_id": "G018",
+      "type": "precedes",
+      "conditions": [
+        "按演示选取并上传视频后填写说明"
+      ],
+      "assumptions": [
+        "需要区分开始上传与传输完成。"
+      ],
+      "rationale": "在演示流程中先选取文件，再出现简介输入提示。是否须等上传完成未知。",
+      "status": "proposed",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T026",
+          "quote": "So once I click on that. I am prompted to upload a file of my choice. and then I am asked to give a title in a little box. I'm asked to give a description. and I am asked for some other information, like languages and things of that nature. And then there's a publish.",
+          "role": "basis",
+          "start_char": 8377,
+          "end_char": 8645
+        },
+        {
+          "source_id": "DOC013:T012",
+          "quote": "And I would want to be able to either. Take that video, put some sort of description in, add, perhaps a transcript captions of the like.",
+          "role": "basis",
+          "start_char": 2709,
+          "end_char": 2845
+        }
+      ]
+    },
+    {
+      "relation_id": "R014",
+      "source_id": "G018",
+      "target_id": "G035",
+      "type": "precedes",
+      "conditions": [
+        "在演示中给同一视频填写简介后发布"
+      ],
+      "assumptions": [],
+      "rationale": "演示先要求填写简介，后出现发布步骤。该顺序不构成所有流程的强制前提。",
+      "status": "supported",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T026",
+          "quote": "So once I click on that. I am prompted to upload a file of my choice. and then I am asked to give a title in a little box. I'm asked to give a description. and I am asked for some other information, like languages and things of that nature. And then there's a publish.",
+          "role": "basis",
+          "start_char": 8377,
+          "end_char": 8645
+        },
+        {
+          "source_id": "DOC013:T018",
+          "quote": "Once it actually starts to get uploaded. How do they actually publish that to the web? Is that a simple process?",
+          "role": "basis",
+          "start_char": 4785,
+          "end_char": 4897
+        }
+      ]
+    },
+    {
+      "relation_id": "R015",
+      "source_id": "G016",
+      "target_id": "G035",
+      "type": "precedes",
+      "conditions": [
+        "在演示中上传已有视频再发布到网上"
+      ],
+      "assumptions": [
+        "以上传完成为起点的先后尚未知。"
+      ],
+      "rationale": "上传步骤在发布入口之前，原文未确定文件完整传输与允许发布的先后。",
+      "status": "proposed",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T018",
+          "quote": "Once it actually starts to get uploaded. How do they actually publish that to the web? Is that a simple process?",
+          "role": "basis",
+          "start_char": 4785,
+          "end_char": 4897
+        },
+        {
+          "source_id": "DOC013:T026",
+          "quote": "So once I click on that. I am prompted to upload a file of my choice. and then I am asked to give a title in a little box. I'm asked to give a description. and I am asked for some other information, like languages and things of that nature. And then there's a publish.",
+          "role": "basis",
+          "start_char": 8377,
+          "end_char": 8645
+        }
+      ]
+    },
+    {
+      "relation_id": "R016",
+      "source_id": "G022",
+      "target_id": "G021",
+      "type": "specialization",
+      "conditions": [
+        "以添加音效为本次编辑内容时"
+      ],
+      "assumptions": [],
+      "rationale": "添加音效是受访者举出的视频编辑实例，未要求以实例组合定义整套编辑能力。",
+      "status": "supported",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T012",
+          "quote": "and one thing, I think would be very useful, particularly in a video streaming would be to edit those. So I can add sound effects. Trim crop. that sort of thing.",
+          "role": "basis",
+          "start_char": 2846,
+          "end_char": 3007
+        }
+      ]
+    },
+    {
+      "relation_id": "R017",
+      "source_id": "G023",
+      "target_id": "G021",
+      "type": "specialization",
+      "conditions": [
+        "以修剪时长为本次编辑内容时"
+      ],
+      "assumptions": [],
+      "rationale": "修剪时长是受访者举出的视频编辑实例，未要求以实例组合定义整套编辑能力。",
+      "status": "supported",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T012",
+          "quote": "and one thing, I think would be very useful, particularly in a video streaming would be to edit those. So I can add sound effects. Trim crop. that sort of thing.",
+          "role": "basis",
+          "start_char": 2846,
+          "end_char": 3007
+        }
+      ]
+    },
+    {
+      "relation_id": "R018",
+      "source_id": "G024",
+      "target_id": "G021",
+      "type": "specialization",
+      "conditions": [
+        "以裁剪画面为本次编辑内容时"
+      ],
+      "assumptions": [],
+      "rationale": "裁剪画面是受访者举出的视频编辑实例，未要求以实例组合定义整套编辑能力。",
+      "status": "supported",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T012",
+          "quote": "and one thing, I think would be very useful, particularly in a video streaming would be to edit those. So I can add sound effects. Trim crop. that sort of thing.",
+          "role": "basis",
+          "start_char": 2846,
+          "end_char": 3007
+        }
+      ]
+    },
+    {
+      "relation_id": "R019",
+      "source_id": "G027",
+      "target_id": "G028",
+      "type": "contribution",
+      "conditions": [
+        "同一次视频观看中"
+      ],
+      "assumptions": [],
+      "rationale": "连续收到缓冲数据有助于避免频繁冻结，接收端之外的播放环节仍可能卡顿。",
+      "status": "supported",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T014",
+          "quote": "and in terms of actually viewing the content. I think some obstacles might be more technical in nature of. I need to receive that content on my machine in a reasonable way. I don't want it to freeze constantly. I want a seamless stream of buffered data.",
+          "role": "basis",
+          "start_char": 3546,
+          "end_char": 3799
+        }
+      ]
+    },
+    {
+      "relation_id": "R020",
+      "source_id": "G032",
+      "target_id": "G031",
+      "type": "operationalization",
+      "conditions": [
+        "为解决自己的信息需求进行查询时"
+      ],
+      "assumptions": [],
+      "rationale": "快速搜索是受访者提出的信息获取途径，仍取决于结果是否有用。",
+      "status": "supported",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T016",
+          "quote": "So I don't wanna read a book. I want to have a quick search. Give me some information as to what I'm trying to get. and then I can go from there. Okay.",
+          "role": "basis",
+          "start_char": 4163,
+          "end_char": 4314
+        },
+        {
+          "source_id": "DOC013:T016",
+          "quote": "So for me, I would use these sorts of platforms as a viewer for entertainment purposes and for education purposes. I, and I guess that could be summarized in a general sense of I want to gain information.",
+          "role": "basis",
+          "start_char": 3958,
+          "end_char": 4162
+        }
+      ]
+    },
+    {
+      "relation_id": "R021",
+      "source_id": "G030",
+      "target_id": "G031",
+      "type": "contribution",
+      "conditions": [
+        "受访者通过视频学习所关心的知识时"
+      ],
+      "assumptions": [],
+      "rationale": "受访者将学习等用途概括为获取信息，未说明每次学习都解答特定问题。",
+      "status": "supported",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T016",
+          "quote": "So for me, I would use these sorts of platforms as a viewer for entertainment purposes and for education purposes. I, and I guess that could be summarized in a general sense of I want to gain information.",
+          "role": "basis",
+          "start_char": 3958,
+          "end_char": 4162
+        }
+      ]
+    },
+    {
+      "relation_id": "R022",
+      "source_id": "G033",
+      "target_id": "G016",
+      "type": "contribution",
+      "conditions": [
+        "上传既有成片时"
+      ],
+      "assumptions": [],
+      "rationale": "格式兼容可排除一个上传障碍。",
+      "status": "supported",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T018",
+          "quote": "Let's suppose they have a video that's already made, and they want to upload it, so there might be some technical complications there of making sure their formats are compatible with the system, making sure there's no length requirements.",
+          "role": "basis",
+          "start_char": 4546,
+          "end_char": 4784
+        },
+        {
+          "source_id": "DOC013:T012",
+          "quote": "and then the other half of it would be from the streamer, or somebody uploading for them. I would want to see some option where I could go and create to upload a video or start a stream.",
+          "role": "basis",
+          "start_char": 2522,
+          "end_char": 2708
+        }
+      ]
+    },
+    {
+      "relation_id": "R023",
+      "source_id": "G034",
+      "target_id": "G016",
+      "type": "contribution",
+      "conditions": [
+        "已有视频可能因时长被拒绝时"
+      ],
+      "assumptions": [],
+      "rationale": "不受时长限制可以排除一类上传障碍。",
+      "status": "supported",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T018",
+          "quote": "Let's suppose they have a video that's already made, and they want to upload it, so there might be some technical complications there of making sure their formats are compatible with the system, making sure there's no length requirements.",
+          "role": "basis",
+          "start_char": 4546,
+          "end_char": 4784
+        },
+        {
+          "source_id": "DOC013:T012",
+          "quote": "and then the other half of it would be from the streamer, or somebody uploading for them. I would want to see some option where I could go and create to upload a video or start a stream.",
+          "role": "basis",
+          "start_char": 2522,
+          "end_char": 2708
+        }
+      ]
+    },
+    {
+      "relation_id": "R024",
+      "source_id": "G036",
+      "target_id": "G035",
+      "type": "contribution",
+      "conditions": [
+        "创作者把已上传的视频发布到网上时"
+      ],
+      "assumptions": [],
+      "rationale": "简化过程能降低操作困难，无法保证发布成功。",
+      "status": "supported",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T018",
+          "quote": "Once it actually starts to get uploaded. How do they actually publish that to the web? Is that a simple process?",
+          "role": "basis",
+          "start_char": 4785,
+          "end_char": 4897
+        }
+      ]
+    },
+    {
+      "relation_id": "R025",
+      "source_id": "G038",
+      "target_id": "G039",
+      "type": "precedes",
+      "conditions": [
+        "首次查看该创作者的订阅更新时"
+      ],
+      "assumptions": [],
+      "rationale": "先订阅该创作者，订阅页才会列出其最新内容。",
+      "status": "supported",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T030",
+          "quote": "so they can, as I mentioned before, go to the accounts or creators and click on a subscribe button, at which point they can access. This in a central area known as the subscriptions tab, which can be accessed below the Hamburger menu on the left hand side of the screen with a small subscriptions icon. and then it will list out the latest content from said creators, who they are subscribed to.",
+          "role": "basis",
+          "start_char": 9537,
+          "end_char": 9932
+        }
+      ]
+    },
+    {
+      "relation_id": "R026",
+      "source_id": "G044",
+      "target_id": "G043",
+      "type": "contribution",
+      "conditions": [
+        "不熟悉播放器的观众要切换播放状态时"
+      ],
+      "assumptions": [],
+      "rationale": "理解图标有助于选对控件。",
+      "status": "supported",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T040",
+          "quote": "Some obstacles might be that it's a little bit confusing. I am. I'm quite familiar with the user interface here. But if someone unfamiliar were to arrive and see these 10 icons, they might not be so well known. They actually disappear when the video is playing. So someone would need to realize they need to move their mouse down to the bottom to find the buttons. Otherwise the screen is just the video when in full screen mode",
+          "role": "basis",
+          "start_char": 12472,
+          "end_char": 12900
+        },
+        {
+          "source_id": "DOC013:T038",
+          "quote": "And now my screen is the video player in the center, where along the bottom there is a play button, which, when clicked, turns into a pause button, and that toggles back and forth",
+          "role": "basis",
+          "start_char": 11352,
+          "end_char": 11531
+        }
+      ]
+    },
+    {
+      "relation_id": "R027",
+      "source_id": "G045",
+      "target_id": "G043",
+      "type": "contribution",
+      "conditions": [
+        "不熟悉播放器的观众遇到自动隐藏的控件时"
+      ],
+      "assumptions": [],
+      "rationale": "找到按钮是操作的帮助条件，按钮是否响应是另一问题。",
+      "status": "supported",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:T040",
+          "quote": "Some obstacles might be that it's a little bit confusing. I am. I'm quite familiar with the user interface here. But if someone unfamiliar were to arrive and see these 10 icons, they might not be so well known. They actually disappear when the video is playing. So someone would need to realize they need to move their mouse down to the bottom to find the buttons. Otherwise the screen is just the video when in full screen mode",
+          "role": "basis",
+          "start_char": 12472,
+          "end_char": 12900
+        },
+        {
+          "source_id": "DOC013:T038",
+          "quote": "And now my screen is the video player in the center, where along the bottom there is a play button, which, when clicked, turns into a pause button, and that toggles back and forth",
+          "role": "basis",
+          "start_char": 11352,
+          "end_char": 11531
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

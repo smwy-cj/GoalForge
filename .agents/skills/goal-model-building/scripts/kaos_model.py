@@ -6,15 +6,19 @@ Legacy graph models keep their existing entrypoints and are never auto-converted
 import argparse
 import copy
 import hashlib
-import html
 import json
 import re
 import sys
-import unicodedata
 from pathlib import Path
+from urllib.parse import quote
 
 SKILLS = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(SKILLS / 'goal-extraction/scripts'))
+import kaos_diagrams
+import goal_presentation
+import revision_diff
+from kaos_diagrams import diagram_rows
 from trace_candidates import trace, locate
 from simple_candidates import validate as validate_extraction
 
@@ -50,6 +54,12 @@ def load(path):
 def require(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def load_presentation(path):
+    spec = load(path)
+    require(isinstance(spec, dict), '目标表述文件格式错误')
+    return spec
 
 
 def string_list(value):
@@ -400,6 +410,7 @@ def validate_feedback(packet, model, submitted=False):
     require(isinstance(packet.get('entries'), list) and isinstance(packet.get('form_drafts'), dict) and isinstance(packet.get('note'), str), 'Invalid feedback content')
     seen = set()
     for entry in packet['entries']:
+        require(isinstance(entry, dict), 'Invalid review entry')
         kind, target = entry.get('target_type'), entry.get('target_id')
         allowed = target_ids(model, kind)
         require(target in allowed and (kind, target) not in seen, 'Unknown/duplicate feedback target')
@@ -441,176 +452,287 @@ def fresh(directory):
     return directory
 
 
-def markdown(model):
+def markdown(model, with_svg=False, *, display=None):
+    """Render a portable brief from the frozen model and its recorded evidence."""
+    if display is None:
+        display = goal_presentation.render(model)
+
+    def title(gid):
+        return plain(display[gid]['title'])
+
+    def plain(value):
+        return re.sub(r'([\\\x60*_{}\[\]<>()#+.!|&])', r'\\\1', ' '.join(str(value).split()))
+
+    def link(identifier):
+        fragment = quote(identifier, safe='')
+        return f'[{plain(identifier)}](./goal-model.html#{fragment})'
+
+    def items(label, values):
+        for value in values:
+            lines.append(f'- **{label}**　{plain(value)}')
+
+    def sources(refs):
+        locations = []
+        for ref in refs:
+            e = evidence[ref]
+            loc = e.get('original_locator') or {}
+            position = ' · '.join(f'{label} {plain(loc[key])}' for key, label in
+                                  [('turn', '轮次'), ('page', '页码'), ('paragraph', '段落'),
+                                   ('slide', '幻灯片'), ('line_start', '起始行'), ('line_end', '结束行')]
+                                  if key in loc)
+            locations.append(f'{plain(e["source_id"])}' + (f'（{position}）' if position else ''))
+        if locations:
+            lines.append('- **原文定位**　' + '、'.join(dict.fromkeys(locations)))
+
     goals = {g['goal_id']: g for g in model['goals']}
-    groups = {}
-    for g in model['refinement_groups']:
-        if active(g):
-            groups.setdefault(g['parent_id'], []).append(g)
-    children = {c for items in groups.values() for g in items for c in g['child_ids']}
-    lines = ['# 目标模型', '', f'版本：{model["version"]}。人工待审。', '']
-    seen = set()
-    def node(gid, indent=0):
-        text = goals[gid]['statement'].replace('\n', ' ')
-        lines.append('  ' * indent + '- ' + text + ('（同一目标的再次引用）' if gid in seen else ''))
-        if gid in seen:
-            return
-        seen.add(gid)
-        g = goals[gid]
-        if g['conditions']:
-            lines.append('  ' * (indent + 1) + '适用条件：' + '；'.join(g['conditions']))
-        for index, group in enumerate(groups.get(gid, []), 1):
-            title = f'方案 {index}（任选一个完整方案；方案内全部满足）' if len(groups[gid]) > 1 else '以下各项都需满足'
-            lines.append('  ' * (indent + 1) + title)
-            for child in group['child_ids']:
-                node(child, indent + 2)
-    for gid in goals:
-        if gid not in children:
-            node(gid)
+    evidence = {e['evidence_id']: e for e in model['evidence_index']}
+    relations = model.get('relations', [])
+    groups = model['refinement_groups']
+    established = {}
+    for group in groups:
+        if active(group):
+            established.setdefault(group['parent_id'], []).append(group)
+    candidates = [group for group in groups if not active(group)]
+    doc = plain(model['scope']['document_id'])
+    direct = sum(g['support']['label'] == 'direct' for g in goals.values())
+    inferred = sum(g['support']['label'] == 'inferred' for g in goals.values())
+    shortcuts = ['[打开审核页](./goal-model.html)']
+    if with_svg:
+        shortcuts.append('[目标图 SVG](./goal-model.svg)')
+        if 'relations' in model:
+            shortcuts.append('[联系图 SVG](./goal-relations.svg)')
+    lines = [f'# {doc} 目标模型', '',
+             f'版本 {plain(model["version"])} · 待人工审核 · ' + ' · '.join(shortcuts), '',
+             '## 模型概览', '',
+             f'共 {len(goals)} 项目标，其中 {direct} 项有直接依据，{inferred} 项根据原文推断。']
+    if 'relations' in model:
+        lines.append(f'另记录 {len(relations)} 条[目标联系](./goal-model.html?view=links)。')
+    lines += [f'共有 {sum(map(len, established.values()))} 组成立层级、{len(candidates)} 组候选层级。', '']
+    if groups:
+        lines += ['## 目标框架', '', '[打开交互框架图](./goal-model.html) · [查看精化依据](#目标层级)', '',
+                  '| 上层目标 | 精化组 | 子目标 |', '| --- | --- | --- |']
+        for group in groups:
+            parent = group['parent_id']
+            state = '成立' if active(group) else '待确认'
+            operator = group['kind'].upper()
+            children = '<br>'.join(f'{link(gid)} {title(gid)}' for gid in group['child_ids'])
+            lines.append(f'| {link(parent)} {title(parent)} | '
+                         f'{link(group["group_id"])} **{operator}** · {state} | {children} |')
+        lines.append('')
+        for parent, choices in established.items():
+            if len(choices)>1:
+                alternatives = ' OR '.join(link(g["group_id"]) for g in choices)
+                lines += [f'{link(parent)} 的成立方案为 {alternatives}。', '']
+        if candidates:
+            lines += ['待确认的精化组仍需核对，不能据此认定子目标已足以实现上层目标。', '']
+    checklist = {}
+    for issue in sorted(model['issues'], key=lambda issue: not issue.get('blocking')):
+        checklist.setdefault((issue['message'], bool(issue.get('blocking'))), {})[issue['target_id']] = None
+    def question_table(entries):
+        lines.extend(['| 需要核对的内容 | 对应记录 |', '| --- | --- |'])
+        for (message, blocking), targets in entries:
+            summary = ('**影响审核**　' if blocking else '') + plain(message)
+            lines.append(f'| {summary} | {"、".join(map(link, targets))} |')
+        lines.append('')
+
+    questions = list(checklist.items())
+    if questions:
+        lines += ['## 优先确认', '']
+        question_table(questions[:5])
+        if len(questions) > 5:
+            lines += [f'另有 {len(questions)-5} 条问题或状态提示，见[其余待确认事项](#其余待确认事项)。', '']
+        lines += ['相同问题可涉及多个对象。点开编号分别查看原文和填写意见。', '']
+    sections = ['目标清单'] + (['目标联系'] if relations else [])
+    if groups:
+        sections.append('目标层级')
+    sections.append('资料范围')
+    lines += [' · '.join(f'[{section}](#{section})' for section in sections), '', '## 目标清单', '']
     if not goals:
-        lines.append('本次可读材料中未提取到目标。')
-    if model.get('relations'):
-        lines += ['', '## 目标之间的联系', '', '下列联系不表示充分精化；待确认及已否定记录保留各自状态。', '']
-        for r in model['relations']:
-            lines += ['- ' + RELATION_STATUS[r['status']] + '：' + goals[r['source_id']]['statement'] +
-                      ' —[' + RELATION_TYPES[r['type']] + ']→ ' + goals[r['target_id']]['statement'],
-                      '  依据：' + r['rationale']]
-            if r['conditions'] or r['assumptions']:
-                lines.append('  条件／假设：' + '；'.join(r['conditions'] + r['assumptions']))
-    if model['issues'] or model['limitations']:
-        lines += ['', '## 需要确认', ''] + ['- ' + i['message'] for i in model['issues']] + ['- ' + s for s in model['limitations']]
-    lines += ['', '原文与层级依据可在 HTML 中展开。结构检查不等于语义证明，意见导出后交回助手。', '']
+        lines += ['本次可读材料中未提取到目标。', '']
+    for identifier, goal in goals.items():
+        row = display[identifier]
+        lines += [f'### {link(identifier)}　{title(identifier)}', '']
+        label = {'direct': '原文直接支持', 'inferred': '根据原文推断',
+                 'insufficient': '依据待补充'}.get(goal['support']['label'], '依据待核对')
+        items('依据状态', [label + (' · ' + row['category'] + '型' if row['category'] else '')])
+        items(row['label'], [row['description']])
+        if row['description'] != goal['statement']:
+            items('模型原句', [goal['statement']])
+        if row['criterion']:
+            items('达成标准', [row['criterion']])
+        items('需求主体', [row['role']] if row['role'] else [])
+        if goal['actor'] and goal['actor'] != row['role']:
+            items('模型主体', [goal['actor']])
+        items('适用条件', goal['conditions'])
+        if goal.get('inference'):
+            items('推断理由', [goal['inference']['reason']])
+            items('推断假设', goal['inference'].get('assumptions', []))
+        sources(goal['evidence_ids'])
+        lines.append('')
+    if relations:
+        lines += ['## 目标联系', '', '联系不表示充分精化。箭头按每条联系的类型理解。', '']
+        for status in ('proposed', 'rejected', 'supported'):
+            subset = [r for r in relations if r['status'] == status]
+            if not subset:
+                continue
+            lines += [f'### {RELATION_STATUS[status]}（{len(subset)}）', '']
+            for r in subset:
+                source, target = r['source_id'], r['target_id']
+                endpoints = ' → '.join(f'{link(gid)} {title(gid)}'
+                                       for gid in (source, target))
+                lines += [f'**{link(r["relation_id"])}　{RELATION_TYPES[r["type"]]}**', '',
+                          endpoints, '', plain(r['rationale']), '']
+                items('适用条件', r['conditions'])
+                items('分析假设', r['assumptions'])
+                sources(r['evidence_ids'])
+                lines.append('')
+    if groups:
+        lines += ['## 目标层级', '']
+    if established:
+        lines += ['### 成立层级', '']
+        children = {c for subset in established.values() for g in subset for c in g['child_ids']}
+        seen = set()
+
+        def node(gid, indent=0):
+            pad = '    ' * indent
+            repeated = gid in seen
+            lines.append(f'{pad}- {link(gid)} {title(gid)}'
+                         + ('（同一目标的再次引用）' if repeated else ''))
+            if repeated:
+                return
+            seen.add(gid)
+            subset = established.get(gid, [])
+            if len(subset) > 1:
+                lines.append(f'{pad}    - **OR**')
+                pad += '    '
+                indent += 1
+            for index, group in enumerate(subset, 1):
+                option = f' · 方案 {index}' if len(subset) > 1 else ''
+                lines.append(f'{pad}    - {link(group["group_id"])} · **{group["kind"].upper()}**{option}')
+                for child in group['child_ids']:
+                    node(child, indent + 2)
+
+        for gid in goals:
+            if gid not in children and gid in established:
+                node(gid)
+        lines.append('')
+    for heading, subset in [('成立组依据', [g for g in groups if active(g)]), ('候选层级', candidates)]:
+        if not subset:
+            continue
+        lines += [f'### {heading}', '']
+        for group in subset:
+            status = '有依据 · 完整' if active(group) else '待确认'
+            lines += [f'**{link(group["group_id"])} · {group["kind"].upper()} · {status}**', '']
+            parent = group['parent_id']
+            lines.append(f'- **上层目标**　{link(parent)} {title(parent)}')
+            lines.append('- **组内目标**　' + '、'.join(f'{link(gid)} {title(gid)}' for gid in group['child_ids']))
+            items('判断理由', [group['rationale']])
+            items('分析假设', group['assumptions'])
+            sources(group['evidence_ids'])
+            for check in group.get('checks', []):
+                case = {'normal': '正常场景', 'exception': '异常场景'}[check['kind']]
+                origin = {'source': '来自原文', 'analysis_assumption': '分析假设'}[check['origin']]
+                outcome = {'supports': '在所述情形下支持', 'counterexample': '存在反例',
+                           'unknown': '尚未确定'}[check['outcome']]
+                items(f'{case}（{origin}，{outcome}）', [check['scenario'] + '　' + check['rationale']])
+                sources(check.get('evidence_ids', []))
+            lines.append('')
+    if len(questions) > 5:
+        lines += ['## 其余待确认事项', '']
+        question_table(questions[5:])
+    lines += ['## 资料范围', '']
+    lines += ['- ' + plain(s) for s in model['limitations']] or ['本模型以交付包中的资料为审核范围。']
+    lines += ['', '结构检查与人工审核分别记录。若阅读器无法打开本地相对链接，可在审核页搜索编号。', '']
     return '\n'.join(lines)
 
 
-def diagram_rows(text, width=26):
-    rows, row, units = [], '', 0
-    for char in text:
-        size = 2 if unicodedata.east_asian_width(char) in 'WF' else 1
-        if char == '\n' or units + size > width:
-            rows.append(row); row, units = '', 0
-            if char == '\n':
-                continue
-        row += char; units += size
-    if row:
-        rows.append(row)
-    return rows or ['']
+def _titles(model, display):
+    rows = display if display is not None else goal_presentation.render(model)
+    return {gid: item['title'] for gid, item in rows.items()}
 
 
-def dag_layout(model):
-    """One node per goal plus explicit sufficient-set junctions, top to bottom."""
+def dag_layout(model, *, display=None):
+    """Lay out the checked model without promoting candidate refinements."""
     check_structure(model)
-    nodes, edges, alternatives = {}, [], {}
-    for goal in model['goals']:
-        rows = diagram_rows(goal['statement'])
-        visible = rows[:4]
-        if len(rows) > 4:
-            visible[-1] = visible[-1][:-1] + '…'
-        nodes['goal:'+goal['goal_id']] = dict(kind='goal', id=goal['goal_id'], label=goal['statement'],
-                                            lines=visible, width=234, height=max(76, 30+len(visible)*20))
-    for group in model['refinement_groups']:
-        if active(group):
-            alternatives.setdefault(group['parent_id'], []).append(group)
-    for parent, choices in alternatives.items():
-        for index, group in enumerate(choices, 1):
-            label = ('方案 '+str(index)+' · ' if len(choices)>1 else '') + ('共同满足' if len(group['child_ids'])>1 else '具体目标')
-            node = 'group:'+group['group_id']
-            nodes[node] = dict(kind='group',id=group['group_id'],label=label,lines=[label],width=174,height=42)
-            edges.append(dict(start='goal:'+parent,end=node,group_id=group['group_id']))
-            edges.extend(dict(start=node,end='goal:'+c,group_id=group['group_id']) for c in group['child_ids'])
-    incoming = {key: [] for key in nodes}
-    outgoing = {key: [] for key in nodes}
-    for edge in edges:
-        incoming[edge['end']].append(edge['start']);outgoing[edge['start']].append(edge['end'])
-    degree={key:len(value) for key,value in incoming.items()}
-    ready=[key for key in nodes if not degree[key]];ranks={key:0 for key in nodes};visited=[]
-    while ready:
-        key=ready.pop(0);visited.append(key)
-        for child in outgoing[key]:
-            ranks[child]=max(ranks[child],ranks[key]+1);degree[child]-=1
-            if not degree[child]:ready.append(child)
-    require(len(visited)==len(nodes),'Refinement cycle in diagram')
-    layers={}
-    for key in visited:layers.setdefault(ranks[key],[]).append(key)
-    order={}
-    for rank,layer in sorted(layers.items()):
-        layer.sort(key=lambda key:sum(order[p] for p in incoming[key])/len(incoming[key]) if incoming[key] else list(nodes).index(key))
-        order.update({key:i for i,key in enumerate(layer)})
-    width=max([580]+[len(layer)*274+36 for layer in layers.values()]);y=38
-    for rank,layer in sorted(layers.items()):
-        layer_width=sum(nodes[key]['width'] for key in layer)+40*(len(layer)-1)
-        x=(width-layer_width)/2
-        for key in layer:
-            nodes[key].update(x=x,y=y,rank=rank);x+=nodes[key]['width']+40
-        y+=max(nodes[key]['height'] for key in layer)+62
-    return dict(nodes=nodes,edges=edges,width=width,height=max(190,y+8))
+    groups = [group for group in model['refinement_groups'] if active(group)]
+    return kaos_diagrams.dag_layout(model, groups, titles=_titles(model, display))
 
 
-def svg(model):
-    layout=dag_layout(model);esc=lambda text:html.escape(str(text),quote=True)
-    width,height=layout['width'],layout['height']
-    result=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="group" aria-label="目标有向无环图：从上到下展开目标，不表示操作先后">',
-            '<defs><marker id="dagArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#799b8c"/></marker></defs>',
-            '<style>text{font-family:system-ui,"Microsoft YaHei",sans-serif}.goal-node rect{fill:#fff;stroke:#719c8c;stroke-width:1.5}.group-node rect{fill:#edf5f0;stroke:#8aaf9e;stroke-width:1.2}.dag-node{cursor:pointer;outline:none}.dag-node:focus rect,.dag-node.selected rect{stroke:#176d58;stroke-width:3}.dag-edge{fill:none;stroke:#799b8c;stroke-width:1.6}.dag-node:hover rect{fill:#e9f4ed}</style>',
-            '<rect width="100%" height="100%" fill="#f8fbf8"/>']
-    if not layout['nodes']:
-        result.append('<text x="30" y="75" font-size="18" fill="#62766d">本次资料没有可展示的目标</text>')
-    for edge in layout['edges']:
-        a,b=(layout['nodes'][edge[k]] for k in ('start','end'))
-        x1,y1=a['x']+a['width']/2,a['y']+a['height'];x2,y2=b['x']+b['width']/2,b['y'];middle=(y1+y2)/2
-        result.append(f'<path class="dag-edge" data-group-edge="{esc(edge["group_id"])}" d="M{x1} {y1} C{x1} {middle} {x2} {middle} {x2} {y2}" marker-end="url(#dagArrow)"/>')
-    for node in layout['nodes'].values():
-        kind,identifier=node['kind'],node['id'];x,y,w,h=(node[k] for k in ('x','y','width','height'))
-        description=node['label'] if kind=='goal' else '审核这组层级：'+node['label']
-        result.append(f'<g class="dag-node {kind}-node" data-{kind}="{esc(identifier)}" tabindex="0" role="button" aria-label="{esc(description)}"><title>{esc(description)}</title><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{12 if kind=="goal" else 21}"/>')
-        top=y+(h-len(node['lines'])*20)/2+15
-        for i,line in enumerate(node['lines']):
-            result.append(f'<text x="{x+w/2}" y="{top+i*20}" text-anchor="middle" font-size="{15 if kind=="goal" else 13}" fill="#203d38">{esc(line)}</text>')
-        result.append('</g>')
-    return '\n'.join(result+['</svg>'])
-
-
-def relations_svg(model):
-    """A separate labelled relation list; never overload established DAG arrows."""
+def svg(model, compact=False, *, display=None):
     check_structure(model)
-    goals = {g['goal_id']: g for g in model['goals']}
-    rows, y = [], 90
-    for r in model.get('relations', []):
-        label = RELATION_STATUS[r['status']] + ' · ' + RELATION_TYPES[r['type']]
-        lines = diagram_rows(goals[r['source_id']]['statement'] + ' → ' + goals[r['target_id']]['statement'], 90)
-        height = 52 + 22 * len(lines)
-        color = {'supported': '#296a75', 'proposed': '#8b6725', 'rejected': '#777777'}[r['status']]
-        esc = lambda s: html.escape(str(s), quote=True)
-        rows.append(f'<g data-relation="{esc(r["relation_id"])}" role="button" tabindex="0" aria-label="{esc(label)}"><rect x="20" y="{y}" width="780" height="{height}" rx="8" fill="#fafafa" stroke="{color}" stroke-dasharray="5 4"/><text x="36" y="{y+25}" fill="{color}">{esc(label)}</text>')
-        for i, line in enumerate(lines):
-            rows.append(f'<text x="36" y="{y+51+i*22}">{esc(line)}</text>')
-        rows.append('</g>')
-        y += height + 14
-    return ('<svg xmlns="http://www.w3.org/2000/svg" width="820" height="' + str(max(160, y)) +
-            '" viewBox="0 0 820 ' + str(max(160, y)) + '" role="group" aria-label="目标联系，不表示充分精化">' +
-            '<style>text{font:15px system-ui,sans-serif}</style><rect width="100%" height="100%" fill="white"/>' +
-            '<text x="20" y="32">目标之间的联系</text><text x="20" y="60">独立于成立精化；箭头按联系类型解释，状态逐项标明。</text>' + ''.join(rows) + '</svg>')
+    established = [g for g in model['refinement_groups'] if active(g)]
+    layout = kaos_diagrams.dag_layout(model, established, compact, include_candidates=True,
+                                      titles=_titles(model, display))
+    return kaos_diagrams.svg(model, layout)
 
 
-def package(model, base, output, report=None, with_svg=False):
+def relations_svg(model, compact=False, *, display=None):
+    check_structure(model)
+    return kaos_diagrams.relations_svg(model, RELATION_TYPES, compact, titles=_titles(model, display))
+
+
+def assemble(raws, output, previous=None, packet=None, migration=None):
+    """Bind a build to the exact bytes that inspect() will replay."""
+    result = build(*raws, previous=previous, feedback=packet, migration=migration)
+    files = dict(zip(['extraction.json', 'judgments.json', 'source.txt', 'kaos-decisions.json'], raws))
+    if previous is not None:
+        files.update({'previous-model.json': encode(previous), 'review-feedback.json': encode(packet)})
+    if migration is not None:
+        files['migration-model.json'] = encode(migration)
+    result['input_artifacts'] = [dict(path='attachments/' + name, sha256=digest(raw)) for name, raw in files.items()]
+    out = fresh(output)
+    for name, raw in files.items():
+        target = out / 'attachments' / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(raw)
+    (out / 'model-input.json').write_bytes(encode(result))
+    return result
+
+
+def package(model, base, output, report=None, with_svg=False, *, presentation=None, previous_presentation=None):
     actual = inspect(model, base)
     if report is not None:
         require(report == actual, 'Stale or forged inspection report')
     files = read_artifacts(model, base)
     assets = Path(__file__).resolve().parents[1] / 'assets'
-    data = dict(model=model, binding=binding(model), report=actual, markdown=markdown(model), svg=svg(model))
+    companion = Path(base) / goal_presentation.FILENAME
+    if presentation is None and companion.is_file():
+        presentation = load_presentation(companion)
+    display = goal_presentation.render(model, presentation)
+    if presentation is not None:
+        files[goal_presentation.FILENAME] = encode(presentation)
+    data = dict(model=model, binding=binding(model), report=actual, display=display,
+                markdown=markdown(model, with_svg, display=display), svg=svg(model, display=display))
+    if 'attachments/previous-model.json' in files and 'attachments/review-feedback.json' in files:
+        previous = json.loads(files['attachments/previous-model.json'])
+        comparison = revision_diff.compare(previous, model, json.loads(files['attachments/review-feedback.json']))
+        old_file = Path(base) / 'attachments/previous-presentation.json'
+        if previous_presentation is None and old_file.is_file():
+            previous_presentation = load_presentation(old_file)
+        if previous_presentation is not None:
+            old = goal_presentation.render(previous, previous_presentation)
+            revision_diff.compare_display(comparison, old, display)
+            files['attachments/previous-presentation.json'] = encode(previous_presentation)
+        data['comparison'] = comparison
+        files['changes.json'] = encode(comparison)
+        files['changes.md'] = revision_diff.markdown(comparison).encode('utf-8')
+        data['markdown'] = data['markdown'].rstrip() + '\n\n[查看本轮修改对比和意见处理结果](changes.md)\n'
+    data['compact_svg'] = svg(model, compact=True, display=display)
     if model['schema_version'] == SCHEMA2:
-        data['relations_svg'] = relations_svg(model)
+        data['relations_svg'] = relations_svg(model, display=display)
+        data['compact_relations_svg'] = relations_svg(model, compact=True, display=display)
     payload = json.dumps(data, ensure_ascii=False, allow_nan=False).replace('<', '\\u003c').replace('\u2028', '\\u2028').replace('\u2029', '\\u2029')
     page = (assets / 'simple-viewer.html').read_text(encoding='utf-8')
     replacements = {'__CSS__': (assets / 'simple-viewer.css').read_text(encoding='utf-8'),
                     '__PAYLOAD__': payload,
                     '__CORE__': (assets / 'simple-core.js').read_text(encoding='utf-8'),
-                    '__UI__': (assets / 'simple-viewer.js').read_text(encoding='utf-8')}
+                    '__UI__': '\n'.join((assets / name).read_text(encoding='utf-8')
+                                        for name in ('simple-viewer.js', 'review-cycle.js'))}
     require(all(page.count(token) == 1 for token in replacements), 'Unexpected viewer template placeholders')
     # Replace only tokens present in the original template. Inserted source text
     # and assets may legitimately contain the same literal strings.
     page = re.sub(r'__(?:CSS|PAYLOAD|CORE|UI)__', lambda match: replacements[match.group(0)], page)
+    files['start-review.cmd'] = (assets / 'start-review.cmd').read_text(encoding='ascii').replace('\n', '\r\n').encode('ascii')
     files.update({'goal-model.json': encode(model), 'goal-model.md': data['markdown'].encode('utf-8'),
                   'goal-model.html': page.encode('utf-8'), 'attachments/inspection.json': encode(actual)})
     if with_svg:
@@ -643,9 +765,13 @@ def main():
     p.add_argument('--migrate-from', type=Path)
     p = sub.add_parser('inspect')
     p.add_argument('model', type=Path); p.add_argument('output', type=Path)
+    p = sub.add_parser('presentation-template')
+    p.add_argument('model', type=Path); p.add_argument('output', type=Path)
+    p.add_argument('--reuse', type=Path)
     p = sub.add_parser('finalize')
     p.add_argument('model', type=Path); p.add_argument('report', type=Path); p.add_argument('output', type=Path)
     p.add_argument('--svg', action='store_true')
+    p.add_argument('--presentation', type=Path)
     p = sub.add_parser('feedback')
     p.add_argument('model', type=Path); p.add_argument('feedback', type=Path); p.add_argument('output', type=Path)
     args = parser.parse_args()
@@ -676,25 +802,31 @@ def main():
         migration = load(args.migrate_from) if args.migrate_from else None
         if migration is not None:
             inspect(migration, args.migrate_from.parent)
-        result = build(*raws, previous=previous, feedback=packet, migration=migration)
-        files = dict(zip(['extraction.json', 'judgments.json', 'source.txt', 'kaos-decisions.json'], raws))
-        if previous is not None:
-            files.update({'previous-model.json': encode(previous), 'review-feedback.json': encode(packet)})
-        if migration is not None:
-            files['migration-model.json'] = encode(migration)
-        result['input_artifacts'] = [dict(path='attachments/' + name, sha256=digest(raw)) for name, raw in files.items()]
-        out = fresh(args.output)
-        for name, raw in files.items():
-            target = out / 'attachments' / name
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(raw)
-        (out / 'model-input.json').write_bytes(encode(result))
+        prior = args.previous.parent / goal_presentation.FILENAME if previous is not None else None
+        old_spec = load_presentation(prior) if prior and prior.is_file() else None
+        if old_spec is not None:
+            goal_presentation.render(previous, old_spec)
+        assemble(raws, args.output, previous, packet, migration)
+        if old_spec is not None:
+            (args.output / 'attachments/previous-presentation.json').write_bytes(encode(old_spec))
     elif args.mode == 'inspect':
         report = inspect(load(args.model), args.model.parent)
         with args.output.open('xb') as handle:
             handle.write(encode(report))
+    elif args.mode == 'presentation-template':
+        model = load(args.model)
+        inspect(model, args.model.parent)
+        template = goal_presentation.template(model, load_presentation(args.reuse) if args.reuse else None)
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        with args.output.open('xb') as handle:
+            handle.write(encode(template))
     elif args.mode == 'finalize':
-        result = package(load(args.model), args.model.parent, args.output, load(args.report), args.svg)
+        model = load(args.model)
+        spec = args.presentation or args.model.parent / goal_presentation.FILENAME
+        if not args.presentation and not spec.is_file() and model['schema_version'] == SCHEMA2:
+            parser.error('请先用 presentation-template 编制目标短名和需求描述，再用 --presentation 指定文件')
+        result = package(model, args.model.parent, args.output, load(args.report), args.svg,
+                         presentation=load_presentation(spec) if args.presentation else None)
         print(json.dumps(dict(readiness=result['readiness'], human=result['human'])))
     else:
         model, packet = load(args.model), load(args.feedback)

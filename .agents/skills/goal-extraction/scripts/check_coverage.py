@@ -4,6 +4,7 @@ All inputs are read-only. A template contains pending decisions, not inferred on
 """
 import argparse
 import json
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -11,7 +12,11 @@ from prepare_source import build_windows, digest, encode, validate_segments
 from simple_candidates import validate as validate_extraction
 
 
-INPUTS = ("source_input", "source", "windows", "candidates", "extraction")
+INPUT_FILES = dict(source_input="source-input.json", source="source.txt", windows="source-windows.json",
+                   candidates="raw-candidates.json", extraction="extraction.json")
+INPUTS = tuple(INPUT_FILES)
+LEDGER = "extraction-ledger.json"
+OUTPUT_FILES = {"capture-template": INPUT_FILES["candidates"], "template": LEDGER, "check": "coverage-check.json"}
 
 
 def require(condition, message):
@@ -55,7 +60,9 @@ def check_evidence(items, segments, source, label):
                 loc["start_char"] <= start < end <= loc["end_char"] and
                 nonempty(e.get("quote")) and source[start:end] == e["quote"], label + " has invalid evidence offsets/quote")
         require(e.get("role") in {"basis", "context"}, label + " has invalid evidence role")
-    require(any(e["role"] == "basis" for e in items), label + " requires basis evidence")
+    require(any(e["role"] == "basis" for e in items),
+            label + " requires basis evidence. Recheck the source and cite a supporting quote with role=basis. "
+            "Context alone is insufficient.")
 
 
 def source_inputs(raws):
@@ -146,7 +153,13 @@ def _audit(raws, ledger, report):
     data, source, segments, windows, candidates, goals = validate_inputs(raws)
     require(ledger.get("schema_version") == "extraction-ledger-1", "Unsupported ledger schema")
     require(ledger.get("document_id") == data["source_input"]["document_id"], "Ledger document ID mismatch")
-    require(ledger.get("input_binding") == binding(raws), "Ledger input version/hash mismatch; re-author affected decisions")
+    previous = ledger.get("input_binding")
+    current = report["input_binding"]
+    if previous != current:
+        changed = [name for name, value in current.items()
+                   if not isinstance(previous, dict) or previous.get(name) != value]
+        raise ValueError("Ledger input version/hash mismatch (" + (", ".join(changed) or "unexpected binding keys") +
+                         "). Generate a new template for this revision and review affected decisions.")
     strings(ledger.get("limitations"), "limitations")
     run = ledger["run"]
     require(run.get("strategy") in {"windowed", "full_document"}, "Invalid extraction strategy")
@@ -245,23 +258,39 @@ def _audit(raws, ledger, report):
     # 'recorded' means declarations are accounted for, never that all intentions exist.
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("capture-template", "template", "check"))
-    for name in INPUTS:
-        parser.add_argument("--" + name.replace("_", "-"), type=Path, required=name in {"source_input", "source", "windows"})
-    parser.add_argument("--ledger", type=Path)
-    parser.add_argument("--output", type=Path, required=True)
-    args = parser.parse_args()
+def resolve_paths(parser, args):
+    names = ("source_input", "source", "windows") if args.command == "capture-template" else INPUTS
+    if args.work_dir is not None:
+        if any(getattr(args, key) is not None for key in (*INPUTS, "ledger", "output")):
+            parser.error("Use --work-dir alone or supply explicit paths, never both")
+        for name in names:
+            setattr(args, name, args.work_dir / INPUT_FILES[name])
+        if args.command == "check":
+            args.ledger = args.work_dir / LEDGER
+        args.output = args.work_dir / OUTPUT_FILES[args.command]
+    for name in (*names, "output"):
+        if getattr(args, name) is None:
+            parser.error("Provide --work-dir or specify --" + name.replace("_", "-"))
     if args.command == "check" and args.ledger is None:
         parser.error("check requires --ledger")
     if args.command != "check" and args.ledger is not None:
         parser.error("template does not consume old decisions")
-    names = ("source_input", "source", "windows") if args.command == "capture-template" else INPUTS
-    if any(getattr(args, name) is None for name in names):
-        parser.error("template/check require --candidates and --extraction")
     if args.command == "capture-template" and (args.candidates or args.extraction):
         parser.error("capture-template only consumes source inputs")
+    return names
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", choices=tuple(OUTPUT_FILES))
+    parser.add_argument("--work-dir", type=Path,
+                        help="Use standard filenames in one revision directory, e.g. work/v2, instead of explicit paths")
+    for name in INPUTS:
+        parser.add_argument("--" + name.replace("_", "-"), type=Path)
+    parser.add_argument("--ledger", type=Path)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    names = resolve_paths(parser, args)
     paths = [getattr(args, name) for name in names] + ([args.ledger] if args.ledger else [])
     if args.output.exists() or args.output.resolve() in {p.resolve() for p in paths}:
         parser.error("Use a new output path; inputs and existing files will not be overwritten")
@@ -281,6 +310,8 @@ def main():
     except (ValueError, KeyError, TypeError, OSError) as exc:
         parser.error(str(exc))
     if args.command == "check":
+        for error in result["errors"]:
+            print(f"{args.ledger}: {error}", file=sys.stderr)
         raise SystemExit(2 if result["structure"] != "passed" else 1 if result["workflow"] == "partial" else 0)
 
 

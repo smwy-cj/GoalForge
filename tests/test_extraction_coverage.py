@@ -171,6 +171,63 @@ class CoverageTests(unittest.TestCase):
         ledger['source_checks'][0]['final_goal_ids'] = ['G3']
         self.assertEqual(coverage.audit(raws, ledger)['structure'], 'failed')
 
+    def test_source_check_needs_its_own_basis_even_if_candidate_has_one(self):
+        raws, ledger = fixture()
+        ledger['source_checks'][0]['evidence_candidates'][0]['role'] = 'context'
+        report = coverage.audit(raws, ledger)
+        self.assertEqual(report['structure'], 'failed')
+        self.assertIn('S1 requires basis evidence', report['errors'][0])
+
+    def test_revision_directory_keeps_template_and_check_on_the_same_inputs(self):
+        script = ROOT / 'skills/goal-extraction/scripts/check_coverage.py'
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            def invoke(command, folder, *extra, code=0):
+                result = subprocess.run([sys.executable, str(script), command, '--work-dir', folder, *extra],
+                                        cwd=base, capture_output=True, timeout=30)
+                self.assertEqual(result.returncode, code, result.stderr)
+                return result.stderr
+
+            raws, ledger = fixture()
+            old = base / 'v1'
+            old.mkdir()
+            (old / 'extraction-ledger.json').write_bytes(encode(ledger))
+            current = base / '修订 v2'
+            current.mkdir()
+            for key in ('source', 'source_input', 'windows'):
+                (current / coverage.INPUT_FILES[key]).write_bytes(raws[key])
+            invoke('capture-template', current)
+            capture = current / 'raw-candidates.json'
+            self.assertEqual(json.loads(capture.read_bytes()), coverage.capture_template(raws))
+            capture.write_bytes(raws['candidates'])
+            revised = json.loads(raws['extraction'])
+            revised['candidates'][0]['context'] = ['新增条件']
+            raws['extraction'] = encode(revised)
+            (current / 'extraction.json').write_bytes(raws['extraction'])
+            invoke('template', current)
+            path = current / 'extraction-ledger.json'
+            draft = json.loads(path.read_bytes())
+            self.assertEqual(draft, coverage.template(raws))
+            self.assertNotEqual(draft['input_binding'], ledger['input_binding'])
+            self.assertIn(b'--work-dir alone', invoke('check', current, '--ledger', old / path.name, code=2))
+            self.assertFalse((current / 'coverage-check.json').exists())
+            # A stale filled ledger must still fail even if copied into the right directory.
+            stale = base / 'stale'
+            shutil.copytree(current, stale)
+            shutil.copyfile(old / path.name, stale / path.name)
+            self.assertIn(b'extraction_sha256', invoke('check', stale, code=2))
+            for key in ('run', 'full_context_review', 'entries', 'source_checks'):
+                draft[key] = ledger[key]
+            path.write_bytes(encode(draft))
+            invoke('check', current)
+            report = json.loads((current / 'coverage-check.json').read_bytes())
+            self.assertEqual(report['workflow'], 'recorded')
+            self.assertEqual(report['ledger_sha256'], digest(encode(draft)))
+            invoke('template', current, code=2)
+            invoke('check', current, code=2)
+            self.assertEqual(path.read_bytes(), encode(draft))
+            self.assertEqual((old / path.name).read_bytes(), encode(ledger))
+
     def test_zero_goals_is_allowed_but_empty_process_is_not_completed(self):
         raws, _ = fixture()
         for name in ('candidates', 'extraction'):

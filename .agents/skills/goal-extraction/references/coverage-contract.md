@@ -39,9 +39,13 @@ entries 每个原始 candidate_id 恰好一项，含 disposition、final_goal_id
 
 同一最终目标可以承接多个候选；保留主候选为 keep、其他同义候选为 merge 亦可。每个最终目标必须有原始候选来路，否则报告待补记录。复杂拆合按逐候选最终去向记录，不能为满足标签删除语义。
 
+复合候选分别产出总体目标和有独立依据的子结果时，在 split 中列出所有承接目标，理由注明哪个目标保留完整意图、各子结果的根据和同一对象约束。仅在一个目标内保留多个限定时按实际去向记录，理由注明限定在哪个字段中。建模回查补出的目标引用真实补查轮次，并与修改前的目标版本保留对应。
+
 “一目标一核心动作”用于最终目标整理，冻结原始候选允许含复合表达。拆分后保留原始候选ID与各最终目标ID的对应，每项单独核验；合并理由应说明核心动作、主体和条件一致。检查器只核对映射、引用与版本，不自动识别动词、判定原子性或继承原候选的语义支持。
 
-source_checks 只登记实际回查的重要片段，不要求逐句分类。每项 check_id、evidence_candidates、candidate_ids、final_goal_ids、outcome（represented/excluded/uncertain）、reason。represented 至少有最终目标；excluded 不带最终目标；若同时列候选与最终目标，其映射须与 entries 一致。待确认项持续显示。空数组不代表已经检查所有意图；是否漏掉应检查的片段由语义复核判断。
+source_checks 只登记实际回查的重要片段，不要求逐句分类。每条回查都须在自己的 evidence_candidates 中引用至少一条 role=basis 的原文，作为这次处置的依据。即使候选已有依据，回查也不能只列 role=context 的背景。排除时引用支持排除理由的原句。缺少依据就回查原文并记录缺口，不能为通过检查而把背景改标为依据。
+
+每项 check_id、evidence_candidates、candidate_ids、final_goal_ids、outcome（represented/excluded/uncertain）、reason。represented 至少有最终目标；excluded 不带最终目标；若同时列候选与最终目标，其映射须与 entries 一致。待确认项持续显示。空数组不代表已经检查所有意图；是否漏掉应检查的片段由语义复核判断。
 
 ## 运行与全文校正记录
 
@@ -53,24 +57,33 @@ full_context_review 含 status（completed/partial/not_run）、source_ids、rea
 
 ## 操作
 
-以下相对路径相对于任务工作目录；脚本路径替换为实际加载的技能路径。已有输出拒绝覆盖，修订使用新文件或目录。
+每次提取先选定一个新目录。下面以 `work/v1` 为例，将 `<skill>` 替换为本次加载的目标提取技能路径。每步都传同一目录，程序只读该目录的标准文件名，拒绝覆盖已存在的输出。
+
+1. 准备原文并生成空候选文件。
 
 ```text
-python <skill>/scripts/prepare_source.py input.json work --window-size 4 --window-stride 2
-python <skill>/scripts/check_coverage.py capture-template --source-input work/source-input.json --source work/source.txt --windows work/source-windows.json --output work/raw-candidates.json
+python <skill>/scripts/prepare_source.py input.json work/v1 --window-size 4 --window-stride 2
+python <skill>/scripts/check_coverage.py capture-template --work-dir work/v1
 ```
 
-助手逐窗编制候选、保存运行记录，再整理 extraction.json。候选模板允许空集合；工具不会生成目标、推断处置或断言无目标。
+2. 在本版 raw-candidates.json 的 candidates 中填写逐窗捕获的候选，保存后冻结。整理本版 extraction.json，再生成绑定这两份输入的空账本。
 
 ```text
-python <skill>/scripts/check_coverage.py template --source-input work/source-input.json --source work/source.txt --windows work/source-windows.json --candidates work/raw-candidates.json --extraction work/extraction.json --output work/extraction-ledger.json
+python <skill>/scripts/check_coverage.py template --work-dir work/v1
 ```
 
-填入真实运行与处置。空模板的 not_run/pending 是占位，不能当已执行；没有候选也需要记录实际基础读取轮次。然后检查：
+3. 直接填写本版 extraction-ledger.json 中的运行记录、全文校正、处置、回查和限制。保留工具生成的绑定。not_run 和 pending 是占位，不能当已执行。允许零候选，仍要记录实际读取范围。完成后检查，结果保存在同目录的 coverage-check.json。
 
 ```text
-python <skill>/scripts/check_coverage.py check --source-input work/source-input.json --source work/source.txt --windows work/source-windows.json --candidates work/raw-candidates.json --extraction work/extraction.json --ledger work/extraction-ledger.json --output work/coverage-check.json
+python <skill>/scripts/check_coverage.py check --work-dir work/v1
 ```
+
+4. 修订时新建 `work/v2`，后续核验和交接也使用本版路径。若原文和窗口未变，逐字节复制 source-input.json、source.txt、source-windows.json。候选或目标未变时可复制相应输入，变化时在新目录修订。
+
+- 仅回查记录填错时，保留原候选和目标。用本版输入生成账本，回查原文后更正处置，重新检查。
+- 候选或目标发生变化时，用本版目录执行 template，重评受影响的处置，再执行 check。目标变化后还需重建判断包。不得把旧账本当新模板、手改绑定或按修改时间选文件。
+
+已有自定义路径的任务仍可用 --source-input、--source、--windows、--candidates、--extraction、--ledger、--output 逐项传参，按子命令提供所需项。不得与 --work-dir 混用。
 
 退出码0为结构通过且 workflow=recorded，1为结构通过但仍有 pending，2为结构/绑定错误。uncertain 不自动阻止 recorded，它表示去向已记录、语义仍未知；两种状态均不表示意图完整或精化可成立。报告恒为 semantic_completeness=not_assessed。随后照常执行 trace_candidates 核验当前目标及建模流程。
 

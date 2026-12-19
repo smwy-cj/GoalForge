@@ -21,7 +21,9 @@
 
 ## 转入精化核验
 
-只有实际声称子目标整组充分实现父目标时才编制 refinement_groups。按[建模规则](modeling-rules.md)检查共同充分性、替代完整性、范围及正常/异常场景；实际用作判断依据的联系在 relation_ids 中声明，不能省略依赖规避失效传播。
+回查同一目的的不同实现路径、同一对象的共同要求和可能遗漏的中间结果。已有联系稀少时仍从原文查找这些线索。数条方式或贡献联系指向同一端点时，先区分它们是一起发生、可替代、只在特定场景发生，还是只能提供帮助。若端点只是宽泛主题，先回查是否有范围明确的共同结果。
+
+只有整组有依据提出共同充分性的可能时才编制 refinement_groups。按[建模规则](modeling-rules.md)固定范围后检查共同充分性、替代完整性和正常与异常场景。实际用作判断依据的联系在 relation_ids 中声明。
 
 checks 保存 kind=normal/exception、origin=source/analysis_assumption、scenario、outcome=supports/counterexample/unknown、rationale。来自原文的场景另引用 evidence_ids。分析场景明确为假设，不冒充源文事实。supported+complete 组必须包含两类场景且无未解决反例/未知，所有依赖联系也须 supported；这些字段由作者判断，程序不能证明充分性。
 

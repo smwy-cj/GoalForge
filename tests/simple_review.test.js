@@ -7,3 +7,10 @@ test('stale imports, unknown targets and duplicate opinions are rejected',()=>{c
 test('target and refinement decisions remain separate and exports are immutable snapshots',()=>{const f=core.empty(binding);f.entries=[{target_type:'group',target_id:'F1',decision:'modify',comment:'不能保证上层结果'}];const p=core.packet(f,true);f.entries[0].comment='后来修改';assert.equal(p.entries[0].comment,'不能保证上层结果');assert.equal(core.summary(p,model).goals,0);assert.match(core.markdown(p,model),/不代表完整模型认可/);});
 test('v2 relation feedback is separate, versioned, and included in exports',()=>{const m={...model,schema_version:'goalforge-kaos-2',relations:[{relation_id:'R1'}]};const f=core.empty(binding,m);f.entries=[{target_type:'relation',target_id:'R1',decision:'modify',comment:'贡献不充分'}];assert.equal(f.schema_version,'goalforge-simple-feedback-2');assert.deepEqual(core.validate(core.packet(f,true),m,binding,true),[]);assert.equal(core.summary(f,m).relations,1);assert.equal(core.summary(f,m).groups,0);assert.match(core.markdown(f,m),/目标联系 R1/);assert.ok(core.validate(f,model,binding,true).length);});
 test('v2 unfinished relation form prevents submit and cannot silently import v1 feedback',()=>{const m={...model,schema_version:'goalforge-kaos-2',relations:[{relation_id:'R1'}]};const f=core.empty(binding,m);f.form_drafts['relation:R1']={target_type:'relation',target_id:'R1',decision:'defer',comment:'待确认'};assert.deepEqual(core.validate(f,m,binding,false),[]);assert.ok(core.validate(f,m,binding,true).length);assert.ok(core.validate(core.empty(binding),m,binding,false).length);});
+test('readable exports include the goal ID and short name without changing the source model',()=>{
+  const feedback=core.empty(binding);
+  feedback.entries=[{target_type:'goal',target_id:'G1',decision:'accept',comment:''}];
+  assert.match(core.markdown(feedback,model,{G1:{title:'保留必要条件'}}),/## G1　保留必要条件\n/);
+  assert.match(core.markdown(feedback,model),/## G1　保留必要条件的目标\n/);
+  assert.equal(model.goals[0].statement,'保留必要条件的目标');
+});

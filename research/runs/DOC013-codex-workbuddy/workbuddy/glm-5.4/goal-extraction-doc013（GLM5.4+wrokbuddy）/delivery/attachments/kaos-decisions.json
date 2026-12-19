@@ -1,0 +1,556 @@
+{
+  "schema_version": "goalforge-kaos-decisions-2",
+  "input_binding": {
+    "extraction_sha256": "6c0be531efc98e1b10441324c97aa7b924fe961812dce56c87fc977a7586cb7c",
+    "judgments_sha256": "3c1f7b6d28f141282bbd922fbf8c3d32bb50c1c304deccd9312f62f57741c602"
+  },
+  "groups": [
+    {
+      "group_id": "GR001",
+      "parent_id": "G027",
+      "child_ids": [
+        "G005",
+        "G006"
+      ],
+      "kind": "and",
+      "status": "supported",
+      "completeness": "complete",
+      "rationale": "涉众在回答平台必备功能时，为观看者列出两项能力：按文本或筛选找到特定类型的内容，以及可视化浏览大量选项。两者合在一起覆盖“知道自己想看什么”和“浏览挑选”两种选择方式，共同实现从各类内容中选择要观看的内容；缺任一项时，对应的选择方式无法完成。",
+      "assumptions": [
+        "“选择要观看的内容”指找到并选定内容，不包含随后观看视频本身",
+        "受内容限制影响的观看者在可见范围内选择"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:S005",
+          "quote": "the primary users are gonna be so viewers. So people who are able to choose various things to watch videos and the like",
+          "role": "basis",
+          "start_char": 225,
+          "end_char": 344
+        },
+        {
+          "source_id": "DOC013:S013",
+          "quote": "as a viewer first, st so for me, I think it's essential to be able to try to get a specific type of video or content by searching via text, or perhaps by filters of some sort. and secondly, to be able to search visually, so I would like to be able to see a large volume of different options and click through it",
+          "role": "basis",
+          "start_char": 1953,
+          "end_char": 2264
+        }
+      ],
+      "relation_ids": [],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "source",
+          "scenario": "观看者想看某一类内容（如科幻、直播体育）：用文本或筛选找到并选定，或可视化浏览该类选项后点击查看。",
+          "outcome": "supports",
+          "rationale": "两种路径都能让观看者从各类内容中选定要观看的内容。",
+          "evidence_ids": [
+            "K0001",
+            "K0002"
+          ]
+        },
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "观看者事先没有明确想看的内容：通过可视化浏览大量选项来挑选。",
+          "outcome": "supports",
+          "rationale": "由 G006 覆盖，父目标仍可达成。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "移除 G006，仅保留搜索：事先没有明确目标的观看者只能靠猜测关键词，难以完成挑选。",
+          "outcome": "supports",
+          "rationale": "说明 G006 是共同满足所必需的成员。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "移除 G005，仅保留浏览：想找特定类型内容的观看者需逐页翻找。",
+          "outcome": "supports",
+          "rationale": "说明 G005 是共同满足所必需的成员。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "G005、G006 均满足，但观看者仍无法选定内容：未发现此类情形；选定后能否顺利观看属于其他目标（G012、G023）的范围。",
+          "outcome": "supports",
+          "rationale": "父目标范围限于选择内容，未出现子目标全部满足而父目标失败的情形。"
+        }
+      ]
+    },
+    {
+      "group_id": "GR002",
+      "parent_id": "G028",
+      "child_ids": [
+        "G007",
+        "G008"
+      ],
+      "kind": "and",
+      "status": "supported",
+      "completeness": "complete",
+      "rationale": "涉众希望主播一侧有上传视频或开始直播的选项，两者分别对应分享已制作好的视频和实时分享内容，合在一起使主播能向平台分享内容。",
+      "assumptions": [
+        "“分享内容”包括上传已制作的视频和直播两种形式",
+        "开始直播需满足直播账户建立 24 小时后的限制"
+      ],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:S005",
+          "quote": "and then perhaps streamers where somebody who's going to share, content with the platform.",
+          "role": "basis",
+          "start_char": 346,
+          "end_char": 436
+        },
+        {
+          "source_id": "DOC013:S013",
+          "quote": "I would want to see some option where I could go and create to upload a video or start a stream.",
+          "role": "basis",
+          "start_char": 2612,
+          "end_char": 2708
+        }
+      ],
+      "relation_ids": [],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "source",
+          "scenario": "主播已有做好的视频：通过上传视频把内容分享到平台。",
+          "outcome": "supports",
+          "rationale": "G007 覆盖该情形。",
+          "evidence_ids": [
+            "K0003",
+            "K0004"
+          ]
+        },
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "主播希望实时分享内容：在满足账户与 24 小时限制后开始直播。",
+          "outcome": "supports",
+          "rationale": "G008 覆盖该情形。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "移除 G008：需要实时分享的主播只能事后上传录像，无法按其意图分享。",
+          "outcome": "supports",
+          "rationale": "说明 G008 是共同满足所必需的成员。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "G007、G008 均满足，但主播仍无法分享内容：未发现；格式不兼容或发布困难时相应的子目标本身未达成，不构成反例。",
+          "outcome": "supports",
+          "rationale": "未出现子目标全部满足而父目标失败的情形。"
+        }
+      ]
+    },
+    {
+      "group_id": "GR003",
+      "parent_id": "G001",
+      "child_ids": [
+        "G004"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "托管公司控制可被观看的内容，可能是不适合内容对某些观看者不可见的实现方式；但原文没有说明这一关联，也未说明哪些内容对哪些观看者不适合。",
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:S007",
+          "quote": "so we'll have to make sure that a some viewers can't see certain things",
+          "role": "basis",
+          "start_char": 683,
+          "end_char": 754
+        }
+      ],
+      "relation_ids": [
+        "R012"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "某类内容被认定不适合某类观看者，托管公司对其观看加以控制。",
+          "outcome": "supports",
+          "rationale": "控制观看可以作为限制手段。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "托管公司具备观看控制能力，但没有任何规则说明哪些内容对哪些观看者不适合。",
+          "outcome": "counterexample",
+          "rationale": "仅有控制能力时，某些观看者仍可能看到不适合的内容，父目标不成立。"
+        }
+      ]
+    },
+    {
+      "group_id": "GR004",
+      "parent_id": "G002",
+      "child_ids": [
+        "G003"
+      ],
+      "kind": "and",
+      "status": "proposed",
+      "completeness": "partial",
+      "rationale": "托管公司管理并控制上传内容，可能是阻止主播分享不当内容的实现方式；但原文没有说明这一关联，也未说明哪些内容属于不得分享的内容。",
+      "assumptions": [],
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:S007",
+          "quote": "there's some sorts of content that streamers should not be allowed to share with anybody",
+          "role": "basis",
+          "start_char": 780,
+          "end_char": 868
+        }
+      ],
+      "relation_ids": [
+        "R011"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "origin": "analysis_assumption",
+          "scenario": "某类内容被认定不得分享，托管公司在上传环节加以拦截。",
+          "outcome": "supports",
+          "rationale": "控制上传可以作为阻止手段。"
+        },
+        {
+          "kind": "exception",
+          "origin": "analysis_assumption",
+          "scenario": "托管公司具备上传控制能力，但没有不得分享内容的判定规则。",
+          "outcome": "counterexample",
+          "rationale": "仅有控制能力时，不当内容仍可能被分享，父目标不成立。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "target_type": "model",
+      "target_id": "DOC013-goal-model",
+      "message": "G012、G017–G019、G020–G022 等目标在原文中没有可依据的共同上层目的，保留为独立目标。是否补充如“观看者能观看所选视频”“观看者能管理已保存的内容”等上层目标，请结合原文确认。"
+    },
+    {
+      "target_type": "group",
+      "target_id": "GR001",
+      "message": "本组按“共同满足”建模：涉众同时列出搜索与可视化浏览两种方式。若业务上认为二者可互相替代，应改为两套替代方案，请确认。"
+    },
+    {
+      "target_type": "group",
+      "target_id": "GR002",
+      "message": "本组按“共同满足”建模：涉众希望同时提供上传视频与开始直播两种选项。若业务上认为任一方式即可实现分享，应改为两套替代方案，请确认。"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R011",
+      "message": "托管公司对上传的控制是否用于执行“主播不得分享某些内容”，原文未明说，请确认。"
+    },
+    {
+      "target_type": "relation",
+      "target_id": "R012",
+      "message": "托管公司对观看/下载的控制是否用于执行“某些观看者看不到某些内容”，原文未明说，请确认。"
+    },
+    {
+      "target_type": "goal",
+      "target_id": "G016",
+      "message": "24 小时限制是开始直播（G008）的约束条件，不构成对 G008 的精化；原文只以访谈者的“安全与合规”提问类别把它们归在一起，未建立相应上层目标。"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "R001",
+      "source_id": "G005",
+      "target_id": "G013",
+      "type": "operationalization",
+      "status": "supported",
+      "conditions": [
+        "观看者为娱乐或教育而查找信息时"
+      ],
+      "assumptions": [],
+      "rationale": "涉众希望不读整本书，而是通过快速搜索直接得到想了解的信息；文本或筛选搜索是其中被明确提到的查找方式。该联系不表示搜索本身足以获得信息（还需能观看找到的内容）。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:S017",
+          "quote": "So I don't wanna read a book. I want to have a quick search. Give me some information as to what I'm trying to get.",
+          "role": "basis",
+          "start_char": 4163,
+          "end_char": 4278
+        }
+      ]
+    },
+    {
+      "relation_id": "R002",
+      "source_id": "G011",
+      "target_id": "G005",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "观看者只能给出模糊条件时"
+      ],
+      "assumptions": [],
+      "rationale": "涉众把“找不到要找的内容”列为搜索障碍，并希望模糊条件也能得到有意义结果；这有助于但不足以单独证明能找到特定类型的内容。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:S015",
+          "quote": "I think some simple obstacles might be not finding what I'm looking for. even if it hypothetically should exist. I want to be able to search, using vague criteria, but that should still get me meaningful results.",
+          "role": "basis",
+          "start_char": 3333,
+          "end_char": 3545
+        }
+      ]
+    },
+    {
+      "relation_id": "R003",
+      "source_id": "G014",
+      "target_id": "G007",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "上传一段已经做好的视频时"
+      ],
+      "assumptions": [],
+      "rationale": "涉众把格式是否与系统兼容列为上传已有视频时可能出现的技术问题；格式兼容有助于完成上传，但不保证上传成功。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:S019",
+          "quote": "so there might be some technical complications there of making sure their formats are compatible with the system",
+          "role": "basis",
+          "start_char": 4627,
+          "end_char": 4739
+        }
+      ]
+    },
+    {
+      "relation_id": "R004",
+      "source_id": "G007",
+      "target_id": "G015",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "涉众演示的流程是先选择文件上传、填写信息，之后才出现发布；回答主播侧障碍时也说“Once it actually starts to get uploaded. How do they actually publish”。顺序不表示上传必然导致发布。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:S027",
+          "quote": "I am prompted to upload a file of my choice.",
+          "role": "basis",
+          "start_char": 8402,
+          "end_char": 8446
+        },
+        {
+          "source_id": "DOC013:S027",
+          "quote": "And then there's a publish.",
+          "role": "basis",
+          "start_char": 8618,
+          "end_char": 8645
+        },
+        {
+          "source_id": "DOC013:S019",
+          "quote": "Once it actually starts to get uploaded. How do they actually publish that to the web?",
+          "role": "basis",
+          "start_char": 4785,
+          "end_char": 4871
+        }
+      ]
+    },
+    {
+      "relation_id": "R005",
+      "source_id": "G018",
+      "target_id": "G019",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "涉众描述先点击订阅按钮，之后才能在订阅标签页查看所订阅创作者的最新内容。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:S031",
+          "quote": "click on a subscribe button, at which point they can access. This in a central area known as the subscriptions tab",
+          "role": "basis",
+          "start_char": 9608,
+          "end_char": 9722
+        }
+      ]
+    },
+    {
+      "relation_id": "R006",
+      "source_id": "G022",
+      "target_id": "G020",
+      "type": "precedes",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [
+        "选定方案并完成付款后才成为高级订阅用户"
+      ],
+      "rationale": "涉众描述在高级订阅页面选择方案并按提示付款，高级方案承诺的内容与免广告权益属于订阅后的状态；原文未逐字说明权益生效时点，按订阅流程的先后记录。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:S033",
+          "quote": "These are each done via radio buttons, where you can choose one of these. and then you'll be prompted for payment.",
+          "role": "basis",
+          "start_char": 10567,
+          "end_char": 10681
+        },
+        {
+          "source_id": "DOC013:S033",
+          "quote": "There is a premium tier which promises all content, no interruptions where you now get access without the aforementioned ads.",
+          "role": "basis",
+          "start_char": 10191,
+          "end_char": 10316
+        }
+      ]
+    },
+    {
+      "relation_id": "R007",
+      "source_id": "G021",
+      "target_id": "G022",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "涉众先列出个人、家庭、学生等方案，再说这些方案各由单选按钮选择其一；提供的方案是选择与付款的前提条件，对用户完成选择有帮助。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:S033",
+          "quote": "There are various options for individuals which can be paid monthly or annually. Family plans with up to 5 members and a student plan which includes a 1 month free trial. These are each done via radio buttons, where you can choose one of these.",
+          "role": "basis",
+          "start_char": 10396,
+          "end_char": 10640
+        }
+      ]
+    },
+    {
+      "relation_id": "R008",
+      "source_id": "G024",
+      "target_id": "G023",
+      "type": "contribution",
+      "status": "supported",
+      "conditions": [
+        "观看者不熟悉播放器界面时"
+      ],
+      "assumptions": [],
+      "rationale": "涉众指出不熟悉的人面对约十个图标可能认不出来，按钮还会在播放时消失；按钮易于发现和辨认有助于观看者使用播放控制，但不保证能完成控制。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:S041",
+          "quote": "But if someone unfamiliar were to arrive and see these 10 icons, they might not be so well known. They actually disappear when the video is playing. So someone would need to realize they need to move their mouse down to the bottom to find the buttons.",
+          "role": "basis",
+          "start_char": 12585,
+          "end_char": 12836
+        }
+      ]
+    },
+    {
+      "relation_id": "R009",
+      "source_id": "G025",
+      "target_id": "G023",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "字幕开关是播放器控制之一，字幕准确有助于该控制对观看者有用；原文没有把字幕准确性与播放控制直接相连，待确认。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:S041",
+          "quote": "I'm seeing that these captions can be auto generated, but I'm not sure how accurate they always are, particularly for people who don't speak English as a 1st language.",
+          "role": "basis",
+          "start_char": 12931,
+          "end_char": 13098
+        }
+      ]
+    },
+    {
+      "relation_id": "R010",
+      "source_id": "G026",
+      "target_id": "G023",
+      "type": "contribution",
+      "status": "proposed",
+      "conditions": [
+        "观看者为色盲观众时"
+      ],
+      "assumptions": [],
+      "rationale": "涉众提出播放器颜色或许可为色盲观看者调整；若可行，有助于这部分观看者使用播放器，但原文未说明与播放控制的关系，且仅为建议。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:S041",
+          "quote": "I'm also not sure if things like colors can be tweaked for, say. colorblind viewers,",
+          "role": "basis",
+          "start_char": 13103,
+          "end_char": 13187
+        }
+      ]
+    },
+    {
+      "relation_id": "R011",
+      "source_id": "G003",
+      "target_id": "G002",
+      "type": "operationalization",
+      "status": "proposed",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "托管公司对上传内容的管理与控制可以作为阻止主播分享不当内容的手段；原文没有明说两者关联（涉众只在 T028 把 24 小时要求与合规问题相联系），待确认。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:S011",
+          "quote": "they're going to be the ones who get to manage and control what's uploaded.",
+          "role": "basis",
+          "start_char": 1485,
+          "end_char": 1560
+        },
+        {
+          "source_id": "DOC013:S007",
+          "quote": "there's some sorts of content that streamers should not be allowed to share with anybody",
+          "role": "basis",
+          "start_char": 780,
+          "end_char": 868
+        }
+      ]
+    },
+    {
+      "relation_id": "R012",
+      "source_id": "G004",
+      "target_id": "G001",
+      "type": "operationalization",
+      "status": "proposed",
+      "conditions": [],
+      "assumptions": [],
+      "rationale": "托管公司对可被观看或下载内容的控制可以作为使某些观看者看不到特定内容的手段；原文没有明说两者关联，待确认。",
+      "evidence_ids": [],
+      "evidence_quotes": [
+        {
+          "source_id": "DOC013:S011",
+          "quote": "So they get to control that middle point.",
+          "role": "basis",
+          "start_char": 1725,
+          "end_char": 1766
+        },
+        {
+          "source_id": "DOC013:S007",
+          "quote": "so we'll have to make sure that a some viewers can't see certain things",
+          "role": "basis",
+          "start_char": 683,
+          "end_char": 754
+        }
+      ]
+    }
+  ],
+  "reassessments": []
+}

@@ -2,6 +2,12 @@
 
 本目录整合了**论文 vs. Skills 全过程机制对照**与**三代 Skills 的生成模型及正式评估产物**。
 
+## 本轮对比
+
+[DOC013 · Codex 和 WorkBuddy 三个模型](runs/DOC013-codex-workbuddy/README.md) 汇集同一篇访谈的四份交付、过程证据和已有的两组细读报告。
+
+[第四轮技能配置试验](../docs/archive/refinement-v4/README.md) 使用同一个模型比较技能版本，另存于文档归档。
+
 ## 1. 方法机制与单篇全过程追踪 (`paper-skills-workflow/`)
 
 详见 [paper-skills-workflow/README.md](paper-skills-workflow/README.md)：
@@ -27,6 +33,8 @@
 
 | 目录 | 评估范围 | 核心入口 |
 |---|---|---|
+| [refinement-v4-20261215](../docs/archive/refinement-v4/refinement-v4-20261215/) | 第四轮目标精化开发 | [实施记录、逐篇基线与先导复核](../docs/archive/refinement-v4/refinement-v4-20261215/README.md) |
+| [refinement-v4-pilot-20261215](../docs/archive/refinement-v4/refinement-v4-pilot-20261215/) | A/B/C 两轮先导对照 | [交互对照](../docs/archive/refinement-v4/refinement-v4-pilot-20261215/comparison.html) · [Markdown 报告](../docs/archive/refinement-v4/refinement-v4-pilot-20261215/comparison.md) |
 | `runs/codex-comparison-2026-10-22/` | 初始四技能（398 目标）vs. 论文 `summarized.json`（1,600 项） | [summary.md](runs/codex-comparison-2026-10-22/summary.md) |
 | `runs/codex-comparison-revised-2026-10-25/` | 第一轮修改旧版（559 目标）vs. 论文 `summarized.json`（1,600 项） | [新版与论文对比.md](runs/codex-comparison-revised-2026-10-25/新版与论文对比.md) |
 | `runs/codex-evaluation-20261109/` | **最新全量正式复评**：34 篇 411 项参考、论文 RQ2 157 项同口径重评、4 个成立 AND 组核查与论文 550 对关系审计 | [final-content-summary.json](runs/codex-evaluation-20261109/full-comparison/final-content-summary.json) · [semantic-findings.md](runs/codex-evaluation-20261109/semantic-findings.md) · [报告03](../docs/03-全部34篇正式复评与最终优化结论.md) |

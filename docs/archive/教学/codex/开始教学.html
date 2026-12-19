@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从访谈到目标模型 · GoalForge 课堂演示</title>
+<style>
+:root{--ink:#143932;--green:#086856;--soft:#476861;--gold:#975322;--line:#c9d8d1;--paper:#fafaf6;font:17px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+body{width:min(1120px,90%);margin:auto;padding-bottom:24px}
+h1,h2,p,figure,blockquote{margin:0}
+a{color:var(--green);text-underline-offset:.24em;text-decoration-thickness:1px}
+a:hover{color:var(--gold)}
+:focus-visible{outline:3px solid #bb772d;outline-offset:4px}
+header,nav,.brand,.intro,footer,.practice,.materials{display:flex;align-items:center;gap:22px;justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding:22px 0}
+.brand{gap:12px;font:bold 23px "Segoe UI",sans-serif;letter-spacing:-.5px}
+.brand svg{color:var(--green)}
+nav{font-size:16px}
+nav a,.row,.cta{text-decoration:none;font-weight:600}
+nav a:hover,.row:hover strong{text-decoration:underline}
+.intro{margin:clamp(26px,5vh,58px) 0 28px;align-items:flex-end}
+.kicker{font-weight:bold;color:var(--gold);letter-spacing:.08em;font-size:16px}
+h1{font-size:clamp(34px,4vw,54px);line-height:1.23;letter-spacing:-.045em;margin-top:8px}
+.cta{padding:11px 20px;border-radius:7px;background:var(--green);color:white;white-space:nowrap}
+.cta:hover{background:var(--ink);color:white}
+.lesson{display:grid;grid-template-columns:1.04fr 1fr;gap:clamp(24px,4vw,58px)}
+figure{background:#123f37;color:#fffef4;border-radius:10px;padding:clamp(26px,3vw,44px);display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+figcaption{font-weight:600;font-size:16px;color:#b7dfce}
+blockquote{font:clamp(28px,2.5vw,38px)/1.3 Georgia,"Times New Roman",serif;letter-spacing:-.018em}
+em{color:#f9d29e}
+figure p{font-size:18px;line-height:1.65;color:#e6efe9}
+.steps{display:grid;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:auto 1fr auto;column-gap:18px;align-content:center;padding:20px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.row strong{font-size:clamp(19px,1.55vw,23px);line-height:1.45}
+.row small{font-size:16px;font-weight:400;grid-column:2/3;color:var(--soft);margin-top:5px}
+.num{color:var(--gold);font:18px/1.65 Consolas,monospace}
+.arrow{font-size:21px;color:var(--green)}
+.practice{margin:32px 0 20px;align-items:flex-start}
+h2{font-size:22px;letter-spacing:-.02em;margin-bottom:4px}
+.practice p,details{font-size:16px;color:var(--soft)}
+details{margin-top:8px;max-width:680px}
+summary{cursor:pointer;width:fit-content;color:var(--green);font-weight:600}
+details p{margin-top:6px}
+.materials{flex-wrap:wrap;gap:10px 20px;padding-top:8px}
+footer{padding-top:15px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+@media(min-width:851px) and (max-height:820px){header{padding:14px 0}.intro{margin:22px 0}.row{padding:16px 0}.practice{margin:20px 0 16px}figure{padding:30px}footer{padding-top:10px}body{padding-bottom:12px}}
+@media(max-width:850px){.lesson{grid-template-columns:1fr;gap:22px}.practice,footer{align-items:start;flex-direction:column;gap:7px}.intro{align-items:start;flex-direction:column;gap:16px}.intro .cta{font-size:16px}.row{padding:16px 0}figure{gap:18px}.practice{margin-top:22px}}
+@media(max-width:580px){header{align-items:start;flex-direction:column;gap:15px;padding:17px 0}nav{width:100%;flex-wrap:wrap;gap:10px}h1{font-size:clamp(26px,8.6vw,38px)}.row{column-gap:10px}.row small{grid-column:2/4}.intro{margin:21px 0}.num{font-size:16px}figure{padding:24px}blockquote{font-size:26px}.materials{font-size:16px}}
+@media print{body{width:100%}figure{background:white;border:1px solid var(--line)}figure,figure em,figcaption,figure p{color:var(--ink)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#086856"/><path d="m7 13 9-5 9 5-9 5zM7 19l9 5 9-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg> GoalForge</div>
+  <nav aria-label="课堂资料"><a href="../../../../datasets/processed/goalforge-v1/source/DOC015.txt">示例原文</a><a href="docs/Agent与Skills用户操作指南.html">WorkBuddy 操作指南 ↗</a></nav>
+</header>
+<main>
+  <p>历史教学示例。请先把原教学包解压到空目录，再打开包内的「开始教学.html」查看 DOC015 模型及下方各条原文依据。</p>
+  <div class="intro">
+    <div><p class="kicker">DOC015　/　播客平台访谈</p><h1>从访谈到目标模型</h1></div>
+    <a class="cta" href="../../../../outputs/DOC013-教学/GoalForge教学.zip">下载原教学包</a>
+  </div>
+  <section class="lesson" aria-label="从原文出发">
+    <figure>
+      <figcaption>受访者原话　·　访谈第 41 轮</figcaption>
+      <blockquote lang="en">“So this clear labeling <em>helps</em> us maintain the trust between users and the platform.”</blockquote>
+      <p>受访者说，清楚标明赞助内容和广告，有助于维持用户对平台的信任。</p>
+    </figure>
+    <div class="steps">
+      <div class="row" ><span class="num">01</span><strong>提取目标</strong><small>平台要标明哪些内容？在包内查看目标 G057 的原文依据。</small></div>
+      <div class="row" ><span class="num">02</span><strong>判断目标之间的联系</strong><small>标明广告就能保证信任吗？查看联系 R049。</small></div>
+      <div class="row" ><span class="num">03</span><strong>复核达成条件</strong><small>甲节目只有转写稿，乙节目只有字幕。查看精化组 F004，判断是否达标。</small></div>
+    </div>
+  </section>
+  <section class="practice">
+    <div>
+      <h2>学生练习 · DOC013　视频平台访谈</h2>
+      <p>打开“练习文档”中的 DOC013.txt，按操作指南在 WorkBuddy 中提取目标、建模和复核。</p>
+      <details><summary>查看练习任务</summary><p>找出一项可以拆分的上层目标。它要求哪些结果同时成立？如果缺少其中一项，上层目标还能实现吗？请用原文轮次说明理由。若没有找到合适的拆分，请说明还需要哪些证据。</p></details>
+    </div>
+    <div class="materials"><a href="../../../../datasets/processed/goalforge-v1/source/DOC013.txt">查看练习访谈</a><a href="docs/Agent与Skills用户操作指南.html#results">查找练习结果</a></div>
+  </section>
+</main>
+<footer><span>DOC015 已完成模型复核，待人工审核。</span><span>访谈来源　Generative Goal Modeling · IEEE RE 2025</span></footer>
+</body>
+</html>

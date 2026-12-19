@@ -87,6 +87,34 @@ class KaosTests(unittest.TestCase):
             self.assertEqual(k.inspect(k.load(out/'goal-model.json'),out),report)
             manifest=k.load(out/'manifest.json')
             for item in manifest['files']: self.assertEqual(k.digest((out/item['path']).read_bytes()),item['sha256'])
+            embedded = text.split('<script id="payload" type="application/json">', 1)[1].split('</script>', 1)[0]
+            brief = (out/'goal-model.md').read_text(encoding='utf-8')
+            self.assertEqual(json.loads(embedded)['markdown'], brief)
+            self.assertIn('./goal-model.html#G3', brief)
+            self.assertIn('## 目标框架', brief)
+            self.assertNotIn('./goal-model.svg', brief)
+            self.assertIn('[F2](./goal-model.html#F2) OR [F3](./goal-model.html#F3)', brief)
+
+    def test_local_markdown_save_uses_the_frozen_delivery(self):
+        from serve_model import save_export
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            model, _ = case(base/'assembled')
+            out = base/'delivery'
+            k.package(model, base/'assembled', out)
+            old_text = '# 旧版交付说明\n'
+            brief = out/'goal-model.md'
+            brief.write_bytes(old_text.encode('utf-8'))
+            manifest = k.load(out/'manifest.json')
+            next(item for item in manifest['files'] if item['path'] == 'goal-model.md')['sha256'] = k.digest(brief.read_bytes())
+            (out/'manifest.json').write_bytes(k.encode(manifest))
+            receipt = save_export(model, out, dict(kind='model-md', content=old_text))
+            self.assertEqual(Path(receipt['path']).read_bytes(), old_text.encode('utf-8'))
+            with self.assertRaises(ValueError):
+                save_export(model, out, dict(kind='model-md', content=k.markdown(model)))
+            brief.write_bytes(b'changed')
+            with self.assertRaises(ValueError):
+                save_export(model, out, dict(kind='model-md', content='changed'))
 
     def test_stale_judgment_or_decision_rejected(self):
         data,source,judgments,decisions=fixture()
@@ -110,6 +138,35 @@ class KaosTests(unittest.TestCase):
         model=k.build(k.encode(data),k.encode(j),source,k.encode(d))
         self.assertFalse(k.active(model['refinement_groups'][0]))
         self.assertTrue(any(i['target_id']=='F1' for i in model['issues']))
+
+    def test_english_refinement_operators_distinguish_alternatives_from_candidates(self):
+        import xml.etree.ElementTree as ET
+        data, source, judgments, decisions = fixture()
+        for status, completeness in [('supported', 'complete'), ('supported', 'partial'), ('proposed', 'complete')]:
+            with self.subTest(status=status, completeness=completeness):
+                decisions['groups'][2].update(status=status, completeness=completeness)
+                model = k.build(k.encode(data), k.encode(judgments), source, k.encode(decisions))
+                before = k.encode(model)
+                root = ET.fromstring(k.svg(model))
+                md = k.markdown(model)
+                labels = [t.text for t in root.findall('.//{*}text')]
+                self.assertEqual(labels.count('AND'), 3)
+                self.assertNotIn('共同满足', labels)
+                self.assertIn('**AND**', md)
+                if status == 'supported' and completeness == 'complete':
+                    self.assertEqual(labels.count('OR'), 1)
+                    self.assertEqual(md.count('**OR**'), 1)
+                    self.assertIn('OR', root.find('{*}g[@data-goal="G3"]').get('aria-label'))
+                    self.assertEqual(len(root.findall('{*}g[@data-group]')), 3)
+                else:
+                    self.assertNotIn('OR', labels)
+                    self.assertNotIn('**OR**', md)
+                    self.assertIn('[F3](./goal-model.html#F3) · AND · 待确认', md)
+                    candidate = root.find('{*}g[@data-candidate="F3"]')
+                    self.assertIn('待确认', candidate.get('aria-label'))
+                    self.assertEqual(candidate.find('{*}a').get('href'), './goal-model.html#F3')
+                    self.assertIsNone(root.find('{*}path[@data-group-edge="F3"]'))
+                self.assertEqual(k.encode(model), before)
 
     def test_shared_children_and_multiple_roots_preserved(self):
         data,source,j,d=fixture();d['groups'].append(dict(d['groups'][0],group_id='F4',parent_id='G2',child_ids=['G4']))
@@ -236,6 +293,87 @@ class KaosTests(unittest.TestCase):
             for b in nodes[i+1:]:
                 if a['rank']==b['rank']:
                     self.assertTrue(a['x']+a['width']<=b['x'] or b['x']+b['width']<=a['x'])
+
+    def test_independent_goals_wrap_without_losing_text_or_promoting_candidates(self):
+        import xml.etree.ElementTree as ET
+        data, source, judgments, decisions = fixture()
+        for group in decisions['groups']:
+            group['status'] = 'proposed'
+        model = k.build(k.encode(data), k.encode(judgments), source, k.encode(decisions))
+        label = '完整保留<条件>与原文中的数量&例外。' * 9
+        model['goals'][0]['statement'] = label
+        layout = k.dag_layout(model)
+        self.assertEqual(layout['edges'], [])
+        self.assertGreater(len({node['y'] for node in layout['nodes'].values()}), 1)
+        self.assertEqual(''.join(layout['nodes']['goal:G1']['lines']), label)
+        graphic = ET.fromstring(k.svg(model))
+        cards = [node for node in graphic if node.get('data-goal')]
+        self.assertEqual(len(cards), len(model['goals']))
+        self.assertNotIn('data-group=', k.svg(model))
+        self.assertEqual(cards[0].find('{*}a').get('href'), './goal-model.html#G1')
+
+    def test_pending_guides_are_separate_from_the_established_dag_in_both_layouts(self):
+        import xml.etree.ElementTree as ET
+        data, source, judgments, decisions = fixture()
+        decisions['groups'][0]['status'] = 'proposed'
+        decisions['groups'][2]['completeness'] = 'partial'
+        model = k.build(k.encode(data), k.encode(judgments), source, k.encode(decisions))
+        checked = k.dag_layout(model)
+        self.assertEqual({e['group_id'] for e in checked['edges']}, {'F2'})
+        self.assertFalse(checked['guides'])
+        for compact in [False, True]:
+            diagram = k.kaos_diagrams.dag_layout(model, [model['refinement_groups'][1]], compact,
+                                                  include_candidates=True)
+            for group in model['refinement_groups']:
+                key = ('group:' if k.active(group) else 'candidate:') + group['group_id']
+                links = diagram['edges'] if k.active(group) else diagram['guides']
+                pairs = [(e['start'], e['end']) for e in links if e['group_id']==group['group_id']]
+                self.assertEqual(pairs,[('goal:'+group['parent_id'],key)] +
+                                 [(key,'goal:'+c) for c in group['child_ids']])
+            root = ET.fromstring(k.svg(model,compact=compact))
+            pending = root.findall('{*}path[@data-candidate-edge]')
+            self.assertEqual(len(pending),5)
+            self.assertTrue(all(e.get('stroke-dasharray') for e in pending))
+            self.assertEqual(len(root.findall('{*}path[@data-group-edge]')),2)
+            self.assertNotIn('OR',[text.text for text in root.findall('.//{*}text')])
+            self.assertEqual(len(root.findall('{*}g[@data-goal]')),5)
+
+    def test_wide_sibling_groups_wrap_without_obscuring_unrelated_goals(self):
+        data, source, judgments, decisions = fixture()
+        model = k.build(k.encode(data), k.encode(judgments), source, k.encode(decisions))
+        group = model['refinement_groups'][0]
+        model['refinement_groups'] = [group]
+        group['status'] = 'proposed'
+        for n in range(6,16):
+            gid = 'G'+str(n)
+            model['goals'].append(dict(model['goals'][0],goal_id=gid))
+            group['child_ids'].append(gid)
+        diagram = k.kaos_diagrams.dag_layout(model,[],include_candidates=True)
+        self.assertEqual(set(diagram['loose']),{'goal:G4','goal:G5'})
+        self.assertLess(diagram['width'],1600)
+        self.assertEqual(len(diagram['guides']),1+len(group['child_ids']))
+        nodes = list(diagram['nodes'].values())
+        for i,a in enumerate(nodes):
+            for b in nodes[i+1:]:
+                self.assertTrue(a['x']+a['width']<=b['x'] or b['x']+b['width']<=a['x']
+                                or a['y']+a['height']<=b['y'] or b['y']+b['height']<=a['y'])
+        for key in diagram['loose']:
+            self.assertGreaterEqual(diagram['nodes'][key]['y'],diagram['frame_bottom'])
+
+    def test_embedded_svg_is_the_export_source_without_standalone_files(self):
+        from serve_model import save_export
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            model, _ = case(base/'assembled')
+            out = base/'delivery'
+            k.package(model, base/'assembled', out)
+            receipt = save_export(model, out, dict(kind='model-svg', content=k.svg(model)))
+            self.assertEqual(Path(receipt['path']).read_bytes(), k.svg(model).encode('utf-8'))
+            with self.assertRaises(ValueError):
+                save_export(model, out, dict(kind='model-svg', content='<svg/>'))
+            (out/'goal-model.html').write_bytes(b'changed')
+            with self.assertRaises(ValueError):
+                save_export(model, out, dict(kind='model-svg', content=k.svg(model)))
 
     def test_dag_shared_goal_drawn_once_and_svg_contains_accessible_targets(self):
         import xml.etree.ElementTree as ET

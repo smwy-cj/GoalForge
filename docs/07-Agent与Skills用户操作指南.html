@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoalForge 用户操作指南</title>
+<style>
+:root {
+  --ink: #173733;
+  --muted: #526d65;
+  --green: #086856;
+  --line: #d6e3de;
+  --mint: #edf7f2;
+  --soft: #f6f9f7;
+  color: var(--ink);
+  font: 16px/1.7 "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif;
+}
+* { box-sizing: border-box }
+body, h1, h2, p, pre { margin: 0 }
+body { max-width: 926px; margin: auto; padding: 0 28px 42px; overflow-wrap: anywhere }
+header, h1, h2, label, .prompt { display: flex; align-items: center; gap: 14px }
+header { justify-content: space-between; padding: 24px 0 }
+h1 { font-size: 23px; line-height: 1.4; letter-spacing: -.5px; gap: 10px }
+a { color: var(--green); text-underline-offset: 4px }
+header a { font-size: 14px; white-space: nowrap }
+section { border-top: 1px solid var(--line); padding: 24px 0; scroll-margin-top: 5px }
+h2 { font-size: 22px; line-height: 1.45 }
+h2 span { color: var(--green); font: 18px/1.5 Consolas, monospace; border-bottom: 2px solid #cf9c5d }
+p, .prompt, label, table, figure { margin: 12px 0 0 }
+code { font: .94em/1.55 Consolas, "Microsoft YaHei UI", monospace; color: var(--green) }
+figure { background: var(--soft); border-left: 3px solid #b6d5ca; padding: 12px 18px }
+figcaption { font-size: 14px; color: var(--muted); margin-bottom: 4px }
+pre { font: inherit; font-size: 15px; white-space: pre-wrap; overflow-wrap: anywhere }
+label { font-size: 14px; font-weight: 600 }
+input, button { font: inherit; border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; background: white; color: var(--ink) }
+input { width: min(100%, 310px); min-width: 0; font-size: 16px; font-weight: 400 }
+label span { flex: none }
+:focus-visible { outline: 3px solid #168b70; outline-offset: 2px }
+.prompt { background: var(--mint); padding: 10px 14px; border-radius: 7px }
+.prompt strong { font-size: 14px; flex: none; color: var(--green); padding-right: 14px; border-right: 1px solid #b6d5ca }
+.prompt .message { flex: 1; min-width: 0; user-select: all }
+button { cursor: pointer; font-size: 14px; font-weight: 600; line-height: 1.5; min-width: 76px; color: white; background: var(--green); border: 0 }
+button:hover { background: #005142 }
+table { width: 100%; border-collapse: collapse; font-size: 15px }
+th, td { text-align: left; border-bottom: 1px solid var(--line); padding: 7px 14px }
+th { background: var(--soft); font-weight: 600; color: var(--muted) }
+th:first-child { width: 40% }
+@media (max-width: 660px) {
+  body { padding: 0 16px 20px }
+  header, section { padding: 18px 0 }
+  header a { display: none }
+  h1 { font-size: 20px }
+  h2 { font-size: 19px; gap: 10px }
+  figure { padding: 10px 12px }
+  .prompt { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; padding: 12px }
+  .prompt strong { grid-column: 1/-1; border: none }
+  button { min-width: 61px; padding: 9px 7px }
+  td, th { padding: 7px 5px }
+  th:first-child { width: 54% }
+}
+@media print {
+  body { padding: 0; font-size: 10pt }
+  header a, label, button { display: none }
+  header, section { padding: 8px 0 }
+  section, .prompt { break-inside: avoid }
+  h1 { font-size: 16pt }
+  h2, h2 span { font-size: 13pt }
+  p, .prompt, figure, table { margin-top: 6px }
+  pre, table { font-size: inherit }
+  figure, .prompt, th, td { padding: 4px 8px }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#086856"/><path d="m7 13 9-5 9 5-9 5zM7 19l9 5 9-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>GoalForge 用户操作指南</h1>
+  <a href="07-Agent与Skills用户操作指南.md">Markdown 原文</a>
+</header>
+<main>
+<section>
+  <h2><span>01</span>在 WorkBuddy 中加载技能</h2>
+  <p>将包含完整 <code>skills/</code> 文件夹的 <a href="GoalForge.zip" download>GoalForge.zip</a> 发给 WorkBuddy，并附上这句话。</p>
+  <div class="prompt"><span class="message">请将 GoalForge.zip 解压到新目录。本次只使用解压目录 skills/ 下的三个技能和配套脚本，保留本机已安装的技能。</span><button type="button" aria-live="polite">复制</button></div>
+</section>
+<section>
+  <h2><span>02</span>上传自己的访谈问卷</h2>
+  <p>在同一对话中上传<strong>已填写的问卷或访谈记录</strong>。推荐使用纯文本（<code>.txt</code>）或 Markdown（<code>.md</code>）。也可以用 Word（<code>.docx</code>）或能选中文字的 PDF。</p>
+  <p>写明访谈主题和受访者角色，按顺序记录问题和回答原文。保留受访者提到的困难、期望、条件和例外。</p>
+  <figure>
+    <figcaption><strong>示例文件</strong>　<code>访谈.txt</code></figcaption>
+    <pre>主题  图书馆预约取书
+受访者  学生 A
+问  预约图书后，你遇到过什么问题？
+答  我去过两次，书都还没到。希望书到了能通知我。如果我取消了预约，就不用通知了。</pre>
+  </figure>
+</section>
+<section>
+  <h2><span>03</span>逐步发送提示词</h2>
+  <p>把 <code>访谈.txt</code> 换成你的文件名。在同一对话中，等上一步完成后再发下一句。若要指定保存目录，先看<a href="#results">第 4 节</a>。</p>
+  <label><span>访谈文件名</span><input id="filename" value="访谈.txt" autocomplete="off"></label>
+  <div class="prompt"><strong>提取目标</strong><span class="message">请使用 goal-extraction 提取「<span data-field="filename">访谈.txt</span>」中的目标。</span><button type="button" aria-live="polite">复制</button></div>
+  <div class="prompt"><strong>建立模型</strong><span class="message">请使用 goal-model-building 根据上一步的目标建模。</span><button type="button" aria-live="polite">复制</button></div>
+  <div class="prompt"><strong>复核模型</strong><span class="message">请使用 model-review 复核刚生成的模型。</span><button type="button" aria-live="polite">复制</button></div>
+</section>
+<section id="results">
+  <h2><span>04</span>查找文件和结果</h2>
+  <p>想指定保存目录，可以在<strong>提取目标前</strong>发送这句话。</p>
+  <label><span>保存目录</span><input id="directory" value="outputs/图书预约/" autocomplete="off"></label>
+  <div class="prompt"><span class="message">请将本次结果保存到 <span data-field="directory">outputs/图书预约/</span>。</span><button type="button" aria-live="polite">复制</button></div>
+  <p><strong>复核完成后</strong>，直接问 WorkBuddy。</p>
+  <div class="prompt"><span class="message">请给我目标清单、模型和复核记录的文件路径。</span><button type="button" aria-live="polite">复制</button></div>
+  <p>在结果目录（例如 <code><span data-field="directory">outputs/图书预约/</span></code>）及其子目录中按文件名查找。建议先用浏览器打开 <code>goal-model.html</code>。</p>
+  <table>
+    <thead><tr><th>文件名</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td><code>goal-model.html</code></td><td>查看目标清单、模型框架和联系图</td></tr>
+      <tr><td><code>goal-candidates.md</code></td><td>提取的目标清单</td></tr>
+      <tr><td><code>goal-model.md</code></td><td>模型简报</td></tr>
+      <tr><td><code>goal-model.json</code></td><td>模型数据</td></tr>
+    </tbody>
+  </table>
+</section>
+</main>
+<script>
+'use strict';
+for (const input of document.querySelectorAll('input')) {
+  input.placeholder = input.defaultValue;
+  const fields = document.querySelectorAll('[data-field="' + input.id + '"]');
+  const update = () => {
+    for (const field of fields) {
+      field.textContent = input.value.trim() || input.defaultValue;
+      const button = field.closest('.prompt')?.querySelector('button');
+      if (button) button.textContent = '复制';
+    }
+  };
+  input.addEventListener('input', update);
+  update();
+}
+for (const prompt of document.querySelectorAll('.prompt')) {
+  const button = prompt.querySelector('button');
+  const message = prompt.querySelector('.message');
+  let timer;
+  button.addEventListener('click', async () => {
+    clearTimeout(timer);
+    try {
+      await navigator.clipboard.writeText(message.textContent);
+      button.textContent = '已复制';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(message);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      button.textContent = '手动复制';
+    }
+    timer = setTimeout(() => { button.textContent = '复制'; }, 2000);
+  });
+}
+</script>
+</body>
+</html>

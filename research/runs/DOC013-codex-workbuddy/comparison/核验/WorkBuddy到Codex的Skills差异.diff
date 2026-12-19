@@ -1,0 +1,192 @@
+--- WorkBuddy/goal-extraction/SKILL.md
++++ Codex/goal-extraction/SKILL.md
+@@ -20,6 +20,8 @@
+ 
+ ## 执行与按需参考
+ 
++新提取时，每版使用独立目录（如 `work/v1/`、`work/v2/`），目录内文件名固定。按[覆盖记录契约](references/coverage-contract.md)用 `check_coverage.py template --work-dir work/v1` 为当前版本生成账本，直接填写生成的空模板。每条原文回查都要注明至少一条支持该处置的原文依据（`role=basis`）。若需辅助脚本，把目录作为参数传入，禁止写死版本号或按时间猜测最新文件。修订时保留旧版，仅复制核对过且未变化的输入，按本版内容重建受影响的账本与判断包。
++
+ 1. 按[资料接入](references/input-processing.md)清点可读范围，忠实转换；保留否定、条件、语气、说话者和位置，不先摘要后提取。
+ 2. 新提取按[提取策略](references/extraction-strategy.md)先局部捕获，再全篇校正、语义拆合和覆盖回查。短材料可一次整篇读取。最终目标默认“一目标一核心动作及其预期结果”。按[目标边界](references/goal-boundaries.md)分别核对整体目的、独立结果、同一对象的限定及各方案的条件。原文支持的总体结果和各个可独立验收的结果可以同时保留，分别核验。
+ 3. 用[覆盖记录契约](references/coverage-contract.md)保存原始候选及保留/合并/拆分/排除/待确认去向，再按[目标契约](references/output-contract.md)保存最终目标。回查重要原句、条件和例外；程序完整性不代表语义穷尽。仅核验既有目标时不补造历史候选记录；修订只记录实际处理范围并保留旧版映射。
+--- WorkBuddy/goal-extraction/references/coverage-contract.md
++++ Codex/goal-extraction/references/coverage-contract.md
+@@ -43,7 +43,9 @@
+ 
+ “一目标一核心动作”用于最终目标整理，冻结原始候选允许含复合表达。拆分后保留原始候选ID与各最终目标ID的对应，每项单独核验；合并理由应说明核心动作、主体和条件一致。检查器只核对映射、引用与版本，不自动识别动词、判定原子性或继承原候选的语义支持。
+ 
+-source_checks 只登记实际回查的重要片段，不要求逐句分类。每项 check_id、evidence_candidates、candidate_ids、final_goal_ids、outcome（represented/excluded/uncertain）、reason。represented 至少有最终目标；excluded 不带最终目标；若同时列候选与最终目标，其映射须与 entries 一致。待确认项持续显示。空数组不代表已经检查所有意图；是否漏掉应检查的片段由语义复核判断。
++source_checks 只登记实际回查的重要片段，不要求逐句分类。每条回查都须在自己的 evidence_candidates 中引用至少一条 role=basis 的原文，作为这次处置的依据。即使候选已有依据，回查也不能只列 role=context 的背景。排除时引用支持排除理由的原句。缺少依据就回查原文并记录缺口，不能为通过检查而把背景改标为依据。
++
++每项 check_id、evidence_candidates、candidate_ids、final_goal_ids、outcome（represented/excluded/uncertain）、reason。represented 至少有最终目标；excluded 不带最终目标；若同时列候选与最终目标，其映射须与 entries 一致。待确认项持续显示。空数组不代表已经检查所有意图；是否漏掉应检查的片段由语义复核判断。
+ 
+ ## 运行与全文校正记录
+ 
+@@ -55,24 +57,33 @@
+ 
+ ## 操作
+ 
+-以下相对路径相对于任务工作目录；脚本路径替换为实际加载的技能路径。已有输出拒绝覆盖，修订使用新文件或目录。
++每次提取先选定一个新目录。下面以 `work/v1` 为例，将 `<skill>` 替换为本次加载的目标提取技能路径。每步都传同一目录，程序只读该目录的标准文件名，拒绝覆盖已存在的输出。
++
++1. 准备原文并生成空候选文件。
+ 
+ ```text
+-python <skill>/scripts/prepare_source.py input.json work --window-size 4 --window-stride 2
+-python <skill>/scripts/check_coverage.py capture-template --source-input work/source-input.json --source work/source.txt --windows work/source-windows.json --output work/raw-candidates.json
++python <skill>/scripts/prepare_source.py input.json work/v1 --window-size 4 --window-stride 2
++python <skill>/scripts/check_coverage.py capture-template --work-dir work/v1
+ ```
+ 
+-助手逐窗编制候选、保存运行记录，再整理 extraction.json。候选模板允许空集合；工具不会生成目标、推断处置或断言无目标。
++2. 在本版 raw-candidates.json 的 candidates 中填写逐窗捕获的候选，保存后冻结。整理本版 extraction.json，再生成绑定这两份输入的空账本。
+ 
+ ```text
+-python <skill>/scripts/check_coverage.py template --source-input work/source-input.json --source work/source.txt --windows work/source-windows.json --candidates work/raw-candidates.json --extraction work/extraction.json --output work/extraction-ledger.json
++python <skill>/scripts/check_coverage.py template --work-dir work/v1
+ ```
+ 
+-填入真实运行与处置。空模板的 not_run/pending 是占位，不能当已执行；没有候选也需要记录实际基础读取轮次。然后检查：
++3. 直接填写本版 extraction-ledger.json 中的运行记录、全文校正、处置、回查和限制。保留工具生成的绑定。not_run 和 pending 是占位，不能当已执行。允许零候选，仍要记录实际读取范围。完成后检查，结果保存在同目录的 coverage-check.json。
+ 
+ ```text
+-python <skill>/scripts/check_coverage.py check --source-input work/source-input.json --source work/source.txt --windows work/source-windows.json --candidates work/raw-candidates.json --extraction work/extraction.json --ledger work/extraction-ledger.json --output work/coverage-check.json
++python <skill>/scripts/check_coverage.py check --work-dir work/v1
+ ```
++
++4. 修订时新建 `work/v2`，后续核验和交接也使用本版路径。若原文和窗口未变，逐字节复制 source-input.json、source.txt、source-windows.json。候选或目标未变时可复制相应输入，变化时在新目录修订。
++
++- 仅回查记录填错时，保留原候选和目标。用本版输入生成账本，回查原文后更正处置，重新检查。
++- 候选或目标发生变化时，用本版目录执行 template，重评受影响的处置，再执行 check。目标变化后还需重建判断包。不得把旧账本当新模板、手改绑定或按修改时间选文件。
++
++已有自定义路径的任务仍可用 --source-input、--source、--windows、--candidates、--extraction、--ledger、--output 逐项传参，按子命令提供所需项。不得与 --work-dir 混用。
+ 
+ 退出码0为结构通过且 workflow=recorded，1为结构通过但仍有 pending，2为结构/绑定错误。uncertain 不自动阻止 recorded，它表示去向已记录、语义仍未知；两种状态均不表示意图完整或精化可成立。报告恒为 semantic_completeness=not_assessed。随后照常执行 trace_candidates 核验当前目标及建模流程。
+ 
+--- WorkBuddy/goal-extraction/references/semantic-judgments.md
++++ Codex/goal-extraction/references/semantic-judgments.md
+@@ -7,8 +7,13 @@
+ label 为 direct/inferred/insufficient/contradicted。表述与当前目标一致，理由非空；细节为字符串数组，简短记录支持依据、缺口和必要推断，不填无关过程叙述。完整含义按[证据口径](evidence-rules.md)核验；origin 不决定 label，差异在 rationale 中说明。direct/inferred 不得掩盖尚不受支持部分；工具遇到这类混合声明时保留原提交判断，将有效 support 降为 insufficient 并列出 partial_support 问题。
+ 
+ ```text
+-python skills/goal-extraction/scripts/trace_candidates.py work/extraction.json --judgment-template work/judgments.json
+-python skills/goal-extraction/scripts/trace_candidates.py work/extraction.json work/tracing --source work/source.txt --judgments work/judgments.json
++python skills/goal-extraction/scripts/trace_candidates.py work/v1/extraction.json --judgment-template work/v1/judgments.json
++```
++
++先回查原文，逐项填完刚生成的 judgments.json，再执行核验。示例中的 work/v1 是本版提取目录，修订时所有路径一起切换到新目录。无需按版本改文件名。
++
++```text
++python skills/goal-extraction/scripts/trace_candidates.py work/v1/extraction.json work/v1/tracing --source work/v1/source.txt --judgments work/v1/judgments.json
+ ```
+ 
+ 命令从项目根目录执行。模板仅预填 ID、表述与绑定，判断留空；读取原文后编制。使用未占用路径。没有判断时只核对位置，未判断目标保留 semantic_not_run，不能宣称已支持。
+--- WorkBuddy/goal-extraction/scripts/check_coverage.py
++++ Codex/goal-extraction/scripts/check_coverage.py
+@@ -4,6 +4,7 @@
+ """
+ import argparse
+ import json
++import sys
+ from collections import Counter
+ from pathlib import Path
+ 
+@@ -11,7 +12,11 @@
+ from simple_candidates import validate as validate_extraction
+ 
+ 
+-INPUTS = ("source_input", "source", "windows", "candidates", "extraction")
++INPUT_FILES = dict(source_input="source-input.json", source="source.txt", windows="source-windows.json",
++                   candidates="raw-candidates.json", extraction="extraction.json")
++INPUTS = tuple(INPUT_FILES)
++LEDGER = "extraction-ledger.json"
++OUTPUT_FILES = {"capture-template": INPUT_FILES["candidates"], "template": LEDGER, "check": "coverage-check.json"}
+ 
+ 
+ def require(condition, message):
+@@ -55,7 +60,9 @@
+                 loc["start_char"] <= start < end <= loc["end_char"] and
+                 nonempty(e.get("quote")) and source[start:end] == e["quote"], label + " has invalid evidence offsets/quote")
+         require(e.get("role") in {"basis", "context"}, label + " has invalid evidence role")
+-    require(any(e["role"] == "basis" for e in items), label + " requires basis evidence")
++    require(any(e["role"] == "basis" for e in items),
++            label + " requires basis evidence. Recheck the source and cite a supporting quote with role=basis. "
++            "Context alone is insufficient.")
+ 
+ 
+ def source_inputs(raws):
+@@ -146,7 +153,13 @@
+     data, source, segments, windows, candidates, goals = validate_inputs(raws)
+     require(ledger.get("schema_version") == "extraction-ledger-1", "Unsupported ledger schema")
+     require(ledger.get("document_id") == data["source_input"]["document_id"], "Ledger document ID mismatch")
+-    require(ledger.get("input_binding") == binding(raws), "Ledger input version/hash mismatch; re-author affected decisions")
++    previous = ledger.get("input_binding")
++    current = report["input_binding"]
++    if previous != current:
++        changed = [name for name, value in current.items()
++                   if not isinstance(previous, dict) or previous.get(name) != value]
++        raise ValueError("Ledger input version/hash mismatch (" + (", ".join(changed) or "unexpected binding keys") +
++                         "). Generate a new template for this revision and review affected decisions.")
+     strings(ledger.get("limitations"), "limitations")
+     run = ledger["run"]
+     require(run.get("strategy") in {"windowed", "full_document"}, "Invalid extraction strategy")
+@@ -245,23 +258,39 @@
+     # 'recorded' means declarations are accounted for, never that all intentions exist.
+ 
+ 
+-def main():
+-    parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument("command", choices=("capture-template", "template", "check"))
+-    for name in INPUTS:
+-        parser.add_argument("--" + name.replace("_", "-"), type=Path, required=name in {"source_input", "source", "windows"})
+-    parser.add_argument("--ledger", type=Path)
+-    parser.add_argument("--output", type=Path, required=True)
+-    args = parser.parse_args()
++def resolve_paths(parser, args):
++    names = ("source_input", "source", "windows") if args.command == "capture-template" else INPUTS
++    if args.work_dir is not None:
++        if any(getattr(args, key) is not None for key in (*INPUTS, "ledger", "output")):
++            parser.error("Use --work-dir alone or supply explicit paths, never both")
++        for name in names:
++            setattr(args, name, args.work_dir / INPUT_FILES[name])
++        if args.command == "check":
++            args.ledger = args.work_dir / LEDGER
++        args.output = args.work_dir / OUTPUT_FILES[args.command]
++    for name in (*names, "output"):
++        if getattr(args, name) is None:
++            parser.error("Provide --work-dir or specify --" + name.replace("_", "-"))
+     if args.command == "check" and args.ledger is None:
+         parser.error("check requires --ledger")
+     if args.command != "check" and args.ledger is not None:
+         parser.error("template does not consume old decisions")
+-    names = ("source_input", "source", "windows") if args.command == "capture-template" else INPUTS
+-    if any(getattr(args, name) is None for name in names):
+-        parser.error("template/check require --candidates and --extraction")
+     if args.command == "capture-template" and (args.candidates or args.extraction):
+         parser.error("capture-template only consumes source inputs")
++    return names
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("command", choices=tuple(OUTPUT_FILES))
++    parser.add_argument("--work-dir", type=Path,
++                        help="Use standard filenames in one revision directory, e.g. work/v2, instead of explicit paths")
++    for name in INPUTS:
++        parser.add_argument("--" + name.replace("_", "-"), type=Path)
++    parser.add_argument("--ledger", type=Path)
++    parser.add_argument("--output", type=Path)
++    args = parser.parse_args()
++    names = resolve_paths(parser, args)
+     paths = [getattr(args, name) for name in names] + ([args.ledger] if args.ledger else [])
+     if args.output.exists() or args.output.resolve() in {p.resolve() for p in paths}:
+         parser.error("Use a new output path; inputs and existing files will not be overwritten")
+@@ -281,6 +310,8 @@
+     except (ValueError, KeyError, TypeError, OSError) as exc:
+         parser.error(str(exc))
+     if args.command == "check":
++        for error in result["errors"]:
++            print(f"{args.ledger}: {error}", file=sys.stderr)
+         raise SystemExit(2 if result["structure"] != "passed" else 1 if result["workflow"] == "partial" else 0)
+ 
+ 

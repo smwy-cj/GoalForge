@@ -42,8 +42,10 @@ reassessments每项含assessment_id、target_type=relation/group、target_id、r
 
 ## 交付
 
+新建 v2 交付在模型旁保存 [goal-presentation.json](goal-presentation.md)，以目标编号和内容指纹绑定目标短名、需求描述及审核要素。该文件独立列入 manifest.json，模型 JSON、来源证据、判断包和意见格式保持原契约。图和简报共用同一短名，详情保留模型原句与原文依据。表达类型与精化类型分别显示。修订时对比展示文字，有上轮表述文件时随上轮模型一并保存快照。
+
 v2交付manifest为goalforge-kaos-delivery-2；检查报告为goalforge-kaos-check-2；反馈与待办为对应v2契约。旧v1维持原版本。
 
-HTML提供成立精化图、目标清单和独立联系视图。联系逐项显示方向/类型/状态、条件、假设及原句，可单独反馈；已否定记录仍保留。JSON与MD包含全部记录；SVG分为goal-model.svg与goal-relations.svg，不把贡献画成成立精化箭头。共享目标仍只在精化图画一个节点。
+HTML 提供模型框架、目标清单和独立联系视图。框架图用实线表示成立精化，候选分支用虚线和“待确认”标记单独预览。两类线条分别生成，候选不计入成立精化图或 OR 判断。共享目标在精化图只画一个节点。联系网络只展示有依据的联系，逐条明细保留所有状态，包括已否定的记录，可核对方向、类型、条件、假设和原句并单独反馈。JSON 和 MD 包含全部记录。SVG 分为 goal-model.svg 与 goal-relations.svg，普通联系不进入精化图。
 
 所有导出来自同一冻结模型；manifest列实际文件哈希，HTML内置同版本导出内容，本地保存核验实际内容后返回回执。模型、附件或报告变更后重新inspect/finalize，旧检查不继续有效。

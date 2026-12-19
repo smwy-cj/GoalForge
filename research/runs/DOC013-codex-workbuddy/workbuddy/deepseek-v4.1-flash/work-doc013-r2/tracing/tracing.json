@@ -1,0 +1,2419 @@
+{
+  "schema_version": "goalforge-tracing-draft-1",
+  "input_artifact": {
+    "path": "work-doc013-r2\\extraction.json",
+    "sha256": "e3cf82b687f4432516da31e254c280ebf2ae25d247e88c97143db8931518dacb",
+    "model_version": "goalforge-extraction-3"
+  },
+  "target_model": null,
+  "semantic_binding": {
+    "schema_version": "goalforge-semantic-judgments-1",
+    "input_binding": {
+      "data_sha256": "291d76342e75a1a83ce1d05a68e7443f7dadb9c994e80870ba21ea4e99dc6999",
+      "input_sha256": "e3cf82b687f4432516da31e254c280ebf2ae25d247e88c97143db8931518dacb"
+    },
+    "bundle_sha256": "648cacfde02b3d1fc965855888ea5ae55d7e65417299f9358c6dc641c148826d"
+  },
+  "sources": [
+    {
+      "document_id": "DOC013",
+      "expected_hash": "f91319c2d822e5b70651d3ef319b32e3829a431db0fe31fb9e7bee9f395c2435",
+      "actual_hash": "f91319c2d822e5b70651d3ef319b32e3829a431db0fe31fb9e7bee9f395c2435",
+      "availability": "available"
+    }
+  ],
+  "status": "completed",
+  "traces": [
+    {
+      "target_id": "G001",
+      "target_kind": "candidate",
+      "statement": "平台确保部分观众无法看到不适合所有观众观看的内容。",
+      "document_id": "DOC013",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0001",
+          "source_id": "DOC013:S007",
+          "material_id": "M001",
+          "quote": "we'll have to make sure that a some viewers can't see certain things",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 686,
+          "end_char": 754,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S007",
+              "segment_start": 118,
+              "segment_end": 186,
+              "start_char": 686,
+              "end_char": 754
+            }
+          ],
+          "original_locator": {
+            "line_start": 7,
+            "line_end": 7,
+            "start_char": 568,
+            "end_char": 975
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0002",
+          "source_id": "DOC013:S007",
+          "material_id": "M001",
+          "quote": "I think there could be types of content that's not suitable for all viewers.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 606,
+          "end_char": 682,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S007",
+              "segment_start": 38,
+              "segment_end": 114,
+              "start_char": 606,
+              "end_char": 682
+            }
+          ],
+          "original_locator": {
+            "line_start": 7,
+            "line_end": 7,
+            "start_char": 568,
+            "end_char": 975
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC013:S007",
+          "DOC013:S007"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "必须确保部分观众看不到某些内容",
+          "对象为不适合所有观众观看的内容（上文限定）",
+          "属于合规约束"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "定位 S007 原句：we'll have to make sure... certain things",
+          "回查上文：types of content that's not suitable for all viewers"
+        ],
+        "label": "direct",
+        "rationale": "原句直接要求“we'll have to make sure that a some viewers can't see certain things”，上文指明这类内容是不适合所有观众观看的内容，且属于监管/合规约束；目标与原文主体、对象、强度一致。"
+      },
+      "submitted_semantic_judgment": {
+        "label": "direct",
+        "rationale": "原句直接要求“we'll have to make sure that a some viewers can't see certain things”，上文指明这类内容是不适合所有观众观看的内容，且属于监管/合规约束；目标与原文主体、对象、强度一致。",
+        "supported_parts": [
+          "必须确保部分观众看不到某些内容",
+          "对象为不适合所有观众观看的内容（上文限定）",
+          "属于合规约束"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "定位 S007 原句：we'll have to make sure... certain things",
+          "回查上文：types of content that's not suitable for all viewers"
+        ],
+        "target_statement": "平台确保部分观众无法看到不适合所有观众观看的内容。"
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G002",
+      "target_kind": "candidate",
+      "statement": "平台禁止主播向任何人分享特定类型的内容（例如含露骨语言的内容）。",
+      "document_id": "DOC013",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0003",
+          "source_id": "DOC013:S007",
+          "material_id": "M001",
+          "quote": "there's some sorts of content that streamers should not be allowed to share with anybody",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 780,
+          "end_char": 868,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S007",
+              "segment_start": 212,
+              "segment_end": 300,
+              "start_char": 780,
+              "end_char": 868
+            }
+          ],
+          "original_locator": {
+            "line_start": 7,
+            "line_end": 7,
+            "start_char": 568,
+            "end_char": 975
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0004",
+          "source_id": "DOC013:S007",
+          "material_id": "M001",
+          "quote": "things with explicit language, for instance.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 925,
+          "end_char": 969,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S007",
+              "segment_start": 357,
+              "segment_end": 401,
+              "start_char": 925,
+              "end_char": 969
+            }
+          ],
+          "original_locator": {
+            "line_start": 7,
+            "line_end": 7,
+            "start_char": 568,
+            "end_char": 975
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC013:S007",
+          "DOC013:S007"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "禁止主播向任何人分享特定类型的内容",
+          "示例为含露骨语言的内容"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "定位 S007 原句：streamers should not be allowed to share with anybody",
+          "核对后续示例：things with explicit language, for instance"
+        ],
+        "label": "direct",
+        "rationale": "原句“there's some sorts of content that streamers should not be allowed to share with anybody”直接要求禁止主播分享特定内容，并以 explicit language 为例；目标保留禁止主体、禁止对象与示例。"
+      },
+      "submitted_semantic_judgment": {
+        "label": "direct",
+        "rationale": "原句“there's some sorts of content that streamers should not be allowed to share with anybody”直接要求禁止主播分享特定内容，并以 explicit language 为例；目标保留禁止主体、禁止对象与示例。",
+        "supported_parts": [
+          "禁止主播向任何人分享特定类型的内容",
+          "示例为含露骨语言的内容"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "定位 S007 原句：streamers should not be allowed to share with anybody",
+          "核对后续示例：things with explicit language, for instance"
+        ],
+        "target_statement": "平台禁止主播向任何人分享特定类型的内容（例如含露骨语言的内容）。"
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G003",
+      "target_kind": "candidate",
+      "statement": "观众能够通过文本搜索或筛选器获取特定类型的视频或内容。",
+      "document_id": "DOC013",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0005",
+          "source_id": "DOC013:S013",
+          "material_id": "M001",
+          "quote": "it's essential to be able to try to get a specific type of video or content by searching via text, or perhaps by filters of some sort.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 1994,
+          "end_char": 2128,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S013",
+              "segment_start": 113,
+              "segment_end": 247,
+              "start_char": 1994,
+              "end_char": 2128
+            }
+          ],
+          "original_locator": {
+            "line_start": 13,
+            "line_end": 13,
+            "start_char": 1881,
+            "end_char": 3007
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC013:S013"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "获取特定类型的视频或内容",
+          "方式为文本搜索或筛选器",
+          "被评价为 essential"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "定位 S013 原句，核对主体为 viewer、方式为 text search 或 filters"
+        ],
+        "label": "direct",
+        "rationale": "原句称“it's essential to be able to try to get a specific type of video or content by searching via text, or perhaps by filters of some sort”，直接支持观众通过文本搜索或筛选器获取特定内容；or/perhaps 的可选与弱化语气保留在语境中。"
+      },
+      "submitted_semantic_judgment": {
+        "label": "direct",
+        "rationale": "原句称“it's essential to be able to try to get a specific type of video or content by searching via text, or perhaps by filters of some sort”，直接支持观众通过文本搜索或筛选器获取特定内容；or/perhaps 的可选与弱化语气保留在语境中。",
+        "supported_parts": [
+          "获取特定类型的视频或内容",
+          "方式为文本搜索或筛选器",
+          "被评价为 essential"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "定位 S013 原句，核对主体为 viewer、方式为 text search 或 filters"
+        ],
+        "target_statement": "观众能够通过文本搜索或筛选器获取特定类型的视频或内容。"
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G004",
+      "target_kind": "candidate",
+      "statement": "观众能够以视觉化方式搜索和浏览大量内容选项：查看带描述的缩略图（如创作者、出演者等信息）并点击切换浏览。",
+      "document_id": "DOC013",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0006",
+          "source_id": "DOC013:S013",
+          "material_id": "M001",
+          "quote": "secondly, to be able to search visually, so I would like to be able to see a large volume of different options and click through it",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 2133,
+          "end_char": 2264,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S013",
+              "segment_start": 252,
+              "segment_end": 383,
+              "start_char": 2133,
+              "end_char": 2264
+            }
+          ],
+          "original_locator": {
+            "line_start": 13,
+            "line_end": 13,
+            "start_char": 1881,
+            "end_char": 3007
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0007",
+          "source_id": "DOC013:S013",
+          "material_id": "M001",
+          "quote": "seeing little images of a thumbnail, so to speak, with a description, perhaps, who made it, the Creator, or the actors in it, or so on, and so forth.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 2372,
+          "end_char": 2521,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S013",
+              "segment_start": 491,
+              "segment_end": 640,
+              "start_char": 2372,
+              "end_char": 2521
+            }
+          ],
+          "original_locator": {
+            "line_start": 13,
+            "line_end": 13,
+            "start_char": 1881,
+            "end_char": 3007
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC013:S013",
+          "DOC013:S013"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "视觉化搜索与浏览大量选项",
+          "点击切换查看",
+          "缩略图带描述（创作者、出演者等）"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "定位 S013 原句，核对 search visually、large volume、click through、thumbnail、description(Creator, actors)"
+        ],
+        "label": "direct",
+        "rationale": "原文提出“secondly, to be able to search visually... see a large volume of different options and click through it”，并说明以缩略图加描述（Creator、actors 等）呈现；目标完整承接视觉化搜索/浏览与信息限定。"
+      },
+      "submitted_semantic_judgment": {
+        "label": "direct",
+        "rationale": "原文提出“secondly, to be able to search visually... see a large volume of different options and click through it”，并说明以缩略图加描述（Creator、actors 等）呈现；目标完整承接视觉化搜索/浏览与信息限定。",
+        "supported_parts": [
+          "视觉化搜索与浏览大量选项",
+          "点击切换查看",
+          "缩略图带描述（创作者、出演者等）"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "定位 S013 原句，核对 search visually、large volume、click through、thumbnail、description(Creator, actors)"
+        ],
+        "target_statement": "观众能够以视觉化方式搜索和浏览大量内容选项：查看带描述的缩略图（如创作者、出演者等信息）并点击切换浏览。"
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G005",
+      "target_kind": "candidate",
+      "statement": "主播/上传者能够上传视频。",
+      "document_id": "DOC013",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0008",
+          "source_id": "DOC013:S013",
+          "material_id": "M001",
+          "quote": "I would want to see some option where I could go and create to upload a video or start a stream.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 2612,
+          "end_char": 2708,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S013",
+              "segment_start": 731,
+              "segment_end": 827,
+              "start_char": 2612,
+              "end_char": 2708
+            }
+          ],
+          "original_locator": {
+            "line_start": 13,
+            "line_end": 13,
+            "start_char": 1881,
+            "end_char": 3007
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC013:S013"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "上传者为 streamer/uploading person",
+          "可上传视频"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "定位 S013 原句，按并列结构拆出 upload a video"
+        ],
+        "label": "direct",
+        "rationale": "原句“I would want to see some option where I could go and create to upload a video or start a stream”直接表达上传视频的愿望；or 连接两项独立创建形式，本目标承接上传视频一项。"
+      },
+      "submitted_semantic_judgment": {
+        "label": "direct",
+        "rationale": "原句“I would want to see some option where I could go and create to upload a video or start a stream”直接表达上传视频的愿望；or 连接两项独立创建形式，本目标承接上传视频一项。",
+        "supported_parts": [
+          "上传者为 streamer/uploading person",
+          "可上传视频"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "定位 S013 原句，按并列结构拆出 upload a video"
+        ],
+        "target_statement": "主播/上传者能够上传视频。"
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G006",
+      "target_kind": "candidate",
+      "statement": "主播能够开始直播。",
+      "document_id": "DOC013",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0009",
+          "source_id": "DOC013:S013",
+          "material_id": "M001",
+          "quote": "I would want to see some option where I could go and create to upload a video or start a stream.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 2612,
+          "end_char": 2708,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S013",
+              "segment_start": 731,
+              "segment_end": 827,
+              "start_char": 2612,
+              "end_char": 2708
+            }
+          ],
+          "original_locator": {
+            "line_start": 13,
+            "line_end": 13,
+            "start_char": 1881,
+            "end_char": 3007
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC013:S013"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "主播可开始直播"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "定位 S013 原句，按并列结构拆出 start a stream",
+          "对照 S029：go live 为独立流程"
+        ],
+        "label": "direct",
+        "rationale": "同一原句“upload a video or start a stream”直接表达开始直播的愿望；与上传视频并列且后续 T028 单独走查 go live 流程。"
+      },
+      "submitted_semantic_judgment": {
+        "label": "direct",
+        "rationale": "同一原句“upload a video or start a stream”直接表达开始直播的愿望；与上传视频并列且后续 T028 单独走查 go live 流程。",
+        "supported_parts": [
+          "主播可开始直播"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "定位 S013 原句，按并列结构拆出 start a stream",
+          "对照 S029：go live 为独立流程"
+        ],
+        "target_statement": "主播能够开始直播。"
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G007",
+      "target_kind": "candidate",
+      "statement": "上传视频时，上传者可以为视频添加描述。",
+      "document_id": "DOC013",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0010",
+          "source_id": "DOC013:S013",
+          "material_id": "M001",
+          "quote": "Take that video, put some sort of description in",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 2748,
+          "end_char": 2796,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S013",
+              "segment_start": 867,
+              "segment_end": 915,
+              "start_char": 2748,
+              "end_char": 2796
+            }
+          ],
+          "original_locator": {
+            "line_start": 13,
+            "line_end": 13,
+            "start_char": 1881,
+            "end_char": 3007
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC013:S013"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "对象为上传的视频",
+          "可添加描述"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "定位 S013 原句，核对 that video 指已选择上传的视频"
+        ],
+        "label": "direct",
+        "rationale": "原句“Take that video, put some sort of description in”直接表达为所上传视频添加描述；目标保留“上传视频时”的对象限定。"
+      },
+      "submitted_semantic_judgment": {
+        "label": "direct",
+        "rationale": "原句“Take that video, put some sort of description in”直接表达为所上传视频添加描述；目标保留“上传视频时”的对象限定。",
+        "supported_parts": [
+          "对象为上传的视频",
+          "可添加描述"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "定位 S013 原句，核对 that video 指已选择上传的视频"
+        ],
+        "target_statement": "上传视频时，上传者可以为视频添加描述。"
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G008",
+      "target_kind": "candidate",
+      "statement": "上传视频时，上传者可以为视频添加转录文本或字幕。",
+      "document_id": "DOC013",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0011",
+          "source_id": "DOC013:S013",
+          "material_id": "M001",
+          "quote": "add, perhaps a transcript captions of the like.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 2798,
+          "end_char": 2845,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S013",
+              "segment_start": 917,
+              "segment_end": 964,
+              "start_char": 2798,
+              "end_char": 2845
+            }
+          ],
+          "original_locator": {
+            "line_start": 13,
+            "line_end": 13,
+            "start_char": 1881,
+            "end_char": 3007
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC013:S013"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "上传视频时可添加转录文本或字幕"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [
+          "transcript captions 合并理解为转录文本/字幕类补充信息"
+        ],
+        "reasoning_steps": [
+          "定位 S013 原句，核对 perhaps 的语气强度",
+          "回查同一列举中的 put some sort of description in"
+        ],
+        "label": "direct",
+        "rationale": "原句“add, perhaps a transcript captions of the like”表达可添加转录文本或字幕；perhaps 为弱化语气而非否定，目标以“可以”保留非强制强度并注明未严格区分二者。"
+      },
+      "submitted_semantic_judgment": {
+        "label": "direct",
+        "rationale": "原句“add, perhaps a transcript captions of the like”表达可添加转录文本或字幕；perhaps 为弱化语气而非否定，目标以“可以”保留非强制强度并注明未严格区分二者。",
+        "supported_parts": [
+          "上传视频时可添加转录文本或字幕"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [
+          "transcript captions 合并理解为转录文本/字幕类补充信息"
+        ],
+        "reasoning_steps": [
+          "定位 S013 原句，核对 perhaps 的语气强度",
+          "回查同一列举中的 put some sort of description in"
+        ],
+        "target_statement": "上传视频时，上传者可以为视频添加转录文本或字幕。"
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G009",
+      "target_kind": "candidate",
+      "statement": "上传视频时，上传者可以编辑视频（例如添加音效、裁剪/裁切等）。",
+      "document_id": "DOC013",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0012",
+          "source_id": "DOC013:S013",
+          "material_id": "M001",
+          "quote": "one thing, I think would be very useful, particularly in a video streaming would be to edit those. So I can add sound effects. Trim crop. that sort of thing.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 2850,
+          "end_char": 3007,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S013",
+              "segment_start": 969,
+              "segment_end": 1126,
+              "start_char": 2850,
+              "end_char": 3007
+            }
+          ],
+          "original_locator": {
+            "line_start": 13,
+            "line_end": 13,
+            "start_char": 1881,
+            "end_char": 3007
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC013:S013"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "上传后可编辑视频",
+          "示例包括添加音效、trim、crop"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "定位 S013 原句，核对编辑对象 those 指向视频",
+          "保留示例与非强制强度"
+        ],
+        "label": "direct",
+        "rationale": "原句“I think would be very useful... would be to edit those. So I can add sound effects. Trim crop”直接提出编辑视频及示例；目标保留示例与“very useful”的建议强度（见语境）。"
+      },
+      "submitted_semantic_judgment": {
+        "label": "direct",
+        "rationale": "原句“I think would be very useful... would be to edit those. So I can add sound effects. Trim crop”直接提出编辑视频及示例；目标保留示例与“very useful”的建议强度（见语境）。",
+        "supported_parts": [
+          "上传后可编辑视频",
+          "示例包括添加音效、trim、crop"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "定位 S013 原句，核对编辑对象 those 指向视频",
+          "保留示例与非强制强度"
+        ],
+        "target_statement": "上传视频时，上传者可以编辑视频（例如添加音效、裁剪/裁切等）。"
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G010",
+      "target_kind": "candidate",
+      "statement": "观众即使使用模糊条件搜索，也能得到有意义的结果。",
+      "document_id": "DOC013",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0013",
+          "source_id": "DOC013:S015",
+          "material_id": "M001",
+          "quote": "I want to be able to search, using vague criteria, but that should still get me meaningful results.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 3446,
+          "end_char": 3545,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S015",
+              "segment_start": 139,
+              "segment_end": 238,
+              "start_char": 3446,
+              "end_char": 3545
+            }
+          ],
+          "original_locator": {
+            "line_start": 15,
+            "line_end": 15,
+            "start_char": 3307,
+            "end_char": 3799
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0014",
+          "source_id": "DOC013:S015",
+          "material_id": "M001",
+          "quote": "I think some simple obstacles might be not finding what I'm looking for. even if it hypothetically should exist.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 3333,
+          "end_char": 3445,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S015",
+              "segment_start": 26,
+              "segment_end": 138,
+              "start_char": 3333,
+              "end_char": 3445
+            }
+          ],
+          "original_locator": {
+            "line_start": 15,
+            "line_end": 15,
+            "start_char": 3307,
+            "end_char": 3799
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC013:S015",
+          "DOC013:S015"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "使用模糊条件搜索",
+          "仍得到有意义的结果"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "定位 S015 原句，核对 vague criteria 与 meaningful results"
+        ],
+        "label": "direct",
+        "rationale": "原句“I want to be able to search, using vague criteria, but that should still get me meaningful results”直接表达模糊条件搜索仍应得到有意义结果；目标与原文一致。"
+      },
+      "submitted_semantic_judgment": {
+        "label": "direct",
+        "rationale": "原句“I want to be able to search, using vague criteria, but that should still get me meaningful results”直接表达模糊条件搜索仍应得到有意义结果；目标与原文一致。",
+        "supported_parts": [
+          "使用模糊条件搜索",
+          "仍得到有意义的结果"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "定位 S015 原句，核对 vague criteria 与 meaningful results"
+        ],
+        "target_statement": "观众即使使用模糊条件搜索，也能得到有意义的结果。"
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G011",
+      "target_kind": "candidate",
+      "statement": "观看视频时，内容以无缝缓冲流的方式传输，视频播放不会持续卡顿或冻结。",
+      "document_id": "DOC013",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0015",
+          "source_id": "DOC013:S015",
+          "material_id": "M001",
+          "quote": "I want a seamless stream of buffered data.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 3757,
+          "end_char": 3799,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S015",
+              "segment_start": 450,
+              "segment_end": 492,
+              "start_char": 3757,
+              "end_char": 3799
+            }
+          ],
+          "original_locator": {
+            "line_start": 15,
+            "line_end": 15,
+            "start_char": 3307,
+            "end_char": 3799
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0016",
+          "source_id": "DOC013:S015",
+          "material_id": "M001",
+          "quote": "I don't want it to freeze constantly.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 3719,
+          "end_char": 3756,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S015",
+              "segment_start": 412,
+              "segment_end": 449,
+              "start_char": 3719,
+              "end_char": 3756
+            }
+          ],
+          "original_locator": {
+            "line_start": 15,
+            "line_end": 15,
+            "start_char": 3307,
+            "end_char": 3799
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0017",
+          "source_id": "DOC013:S015",
+          "material_id": "M001",
+          "quote": "I need to receive that content on my machine in a reasonable way.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 3653,
+          "end_char": 3718,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S015",
+              "segment_start": 346,
+              "segment_end": 411,
+              "start_char": 3653,
+              "end_char": 3718
+            }
+          ],
+          "original_locator": {
+            "line_start": 15,
+            "line_end": 15,
+            "start_char": 3307,
+            "end_char": 3799
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC013:S015",
+          "DOC013:S015",
+          "DOC013:S015"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "以无缝缓冲流方式传输",
+          "播放不持续卡顿或冻结"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "定位 S015 原句，核对 seamless stream of buffered data 与 freeze constantly",
+          "回查 I need to receive that content... in a reasonable way"
+        ],
+        "label": "direct",
+        "rationale": "原句“I want a seamless stream of buffered data”与“I don't want it to freeze constantly”正反两面说明无缝缓冲传输、避免持续卡顿的播放质量要求；目标合并同一结果的正反表述。"
+      },
+      "submitted_semantic_judgment": {
+        "label": "direct",
+        "rationale": "原句“I want a seamless stream of buffered data”与“I don't want it to freeze constantly”正反两面说明无缝缓冲传输、避免持续卡顿的播放质量要求；目标合并同一结果的正反表述。",
+        "supported_parts": [
+          "以无缝缓冲流方式传输",
+          "播放不持续卡顿或冻结"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "定位 S015 原句，核对 seamless stream of buffered data 与 freeze constantly",
+          "回查 I need to receive that content... in a reasonable way"
+        ],
+        "target_statement": "观看视频时，内容以无缝缓冲流的方式传输，视频播放不会持续卡顿或冻结。"
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G012",
+      "target_kind": "candidate",
+      "statement": "观众能够通过快速搜索获取所需信息（用于娱乐或教育目的）。",
+      "document_id": "DOC013",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0018",
+          "source_id": "DOC013:S017",
+          "material_id": "M001",
+          "quote": "I want to gain information. So I don't wanna read a book. I want to have a quick search. Give me some information as to what I'm trying to get.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 4135,
+          "end_char": 4278,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S017",
+              "segment_start": 217,
+              "segment_end": 360,
+              "start_char": 4135,
+              "end_char": 4278
+            }
+          ],
+          "original_locator": {
+            "line_start": 17,
+            "line_end": 17,
+            "start_char": 3918,
+            "end_char": 4314
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0019",
+          "source_id": "DOC013:S017",
+          "material_id": "M001",
+          "quote": "I would use these sorts of platforms as a viewer for entertainment purposes and for education purposes.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 3969,
+          "end_char": 4072,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S017",
+              "segment_start": 51,
+              "segment_end": 154,
+              "start_char": 3969,
+              "end_char": 4072
+            }
+          ],
+          "original_locator": {
+            "line_start": 17,
+            "line_end": 17,
+            "start_char": 3918,
+            "end_char": 4314
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC013:S017",
+          "DOC013:S017"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "通过快速搜索获取所需信息",
+          "用途限定为娱乐或教育"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "定位 S017 原句，回查上文 entertainment purposes and for education purposes"
+        ],
+        "label": "direct",
+        "rationale": "原句“I want to gain information... I want to have a quick search. Give me some information as to what I'm trying to get”，上下文说明使用场景为娱乐与教育；目标保留快速搜索获取信息及用途。"
+      },
+      "submitted_semantic_judgment": {
+        "label": "direct",
+        "rationale": "原句“I want to gain information... I want to have a quick search. Give me some information as to what I'm trying to get”，上下文说明使用场景为娱乐与教育；目标保留快速搜索获取信息及用途。",
+        "supported_parts": [
+          "通过快速搜索获取所需信息",
+          "用途限定为娱乐或教育"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "定位 S017 原句，回查上文 entertainment purposes and for education purposes"
+        ],
+        "target_statement": "观众能够通过快速搜索获取所需信息（用于娱乐或教育目的）。"
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G013",
+      "target_kind": "candidate",
+      "statement": "上传到平台的视频格式与系统兼容。",
+      "document_id": "DOC013",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0020",
+          "source_id": "DOC013:S019",
+          "material_id": "M001",
+          "quote": "making sure their formats are compatible with the system",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 4683,
+          "end_char": 4739,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S019",
+              "segment_start": 229,
+              "segment_end": 285,
+              "start_char": 4683,
+              "end_char": 4739
+            }
+          ],
+          "original_locator": {
+            "line_start": 19,
+            "line_end": 19,
+            "start_char": 4454,
+            "end_char": 5021
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC013:S019"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "上传情境下需要关注视频格式与系统兼容"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [
+          "该潜在障碍被理解为平台应支持兼容格式上传"
+        ],
+        "reasoning_steps": [
+          "定位 S019 原句上下文：创作者已有视频想上传，可能有技术障碍",
+          "由障碍排除推出兼容性目标"
+        ],
+        "label": "inferred",
+        "rationale": "原文以创作者上传时的潜在技术障碍提出“making sure their formats are compatible with the system”，没有直接要求句，但正面支持“上传格式需与系统兼容”这一期望；故标 inferred。"
+      },
+      "submitted_semantic_judgment": {
+        "label": "inferred",
+        "rationale": "原文以创作者上传时的潜在技术障碍提出“making sure their formats are compatible with the system”，没有直接要求句，但正面支持“上传格式需与系统兼容”这一期望；故标 inferred。",
+        "supported_parts": [
+          "上传情境下需要关注视频格式与系统兼容"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [
+          "该潜在障碍被理解为平台应支持兼容格式上传"
+        ],
+        "reasoning_steps": [
+          "定位 S019 原句上下文：创作者已有视频想上传，可能有技术障碍",
+          "由障碍排除推出兼容性目标"
+        ],
+        "target_statement": "上传到平台的视频格式与系统兼容。"
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G014",
+      "target_kind": "candidate",
+      "statement": "上传视频不会因时长要求而受阻。",
+      "document_id": "DOC013",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0021",
+          "source_id": "DOC013:S019",
+          "material_id": "M001",
+          "quote": "making sure there's no length requirements.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 4741,
+          "end_char": 4784,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S019",
+              "segment_start": 287,
+              "segment_end": 330,
+              "start_char": 4741,
+              "end_char": 4784
+            }
+          ],
+          "original_locator": {
+            "line_start": 19,
+            "line_end": 19,
+            "start_char": 4454,
+            "end_char": 5021
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC013:S019"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "上传时需确认不存在时长要求方面的障碍"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [
+          "no length requirements 按字面理解为不存在时长限制障碍"
+        ],
+        "reasoning_steps": [
+          "定位 S019 原句",
+          "保留障碍语义，避免添加阈值或明确上限"
+        ],
+        "label": "inferred",
+        "rationale": "原文把“making sure there's no length requirements”列为上传潜在障碍之一，推断期望上传不受时长要求阻碍；原文无任何阈值，目标未编造数值，仅保守保留“不因时长要求受阻”。"
+      },
+      "submitted_semantic_judgment": {
+        "label": "inferred",
+        "rationale": "原文把“making sure there's no length requirements”列为上传潜在障碍之一，推断期望上传不受时长要求阻碍；原文无任何阈值，目标未编造数值，仅保守保留“不因时长要求受阻”。",
+        "supported_parts": [
+          "上传时需确认不存在时长要求方面的障碍"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [
+          "no length requirements 按字面理解为不存在时长限制障碍"
+        ],
+        "reasoning_steps": [
+          "定位 S019 原句",
+          "保留障碍语义，避免添加阈值或明确上限"
+        ],
+        "target_statement": "上传视频不会因时长要求而受阻。"
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G015",
+      "target_kind": "candidate",
+      "statement": "上传者能够以简单的流程将视频发布到网上。",
+      "document_id": "DOC013",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0022",
+          "source_id": "DOC013:S019",
+          "material_id": "M001",
+          "quote": "How do they actually publish that to the web? Is that a simple process?",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 4826,
+          "end_char": 4897,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S019",
+              "segment_start": 372,
+              "segment_end": 443,
+              "start_char": 4826,
+              "end_char": 4897
+            }
+          ],
+          "original_locator": {
+            "line_start": 19,
+            "line_end": 19,
+            "start_char": 4454,
+            "end_char": 5021
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC013:S019"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "发布环节被关注是否简单"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [
+          "疑问句反映对简洁发布流程的期望"
+        ],
+        "reasoning_steps": [
+          "定位 S019 原句",
+          "结合问题主题为单位创作者侧障碍",
+          "推断期望发布流程简单"
+        ],
+        "label": "inferred",
+        "rationale": "原文“How do they actually publish that to the web? Is that a simple process?”是疑问句，未直接陈述要求，但表达对发布复杂度的正面关切，可推断期望发布流程简单；故标 inferred。"
+      },
+      "submitted_semantic_judgment": {
+        "label": "inferred",
+        "rationale": "原文“How do they actually publish that to the web? Is that a simple process?”是疑问句，未直接陈述要求，但表达对发布复杂度的正面关切，可推断期望发布流程简单；故标 inferred。",
+        "supported_parts": [
+          "发布环节被关注是否简单"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [
+          "疑问句反映对简洁发布流程的期望"
+        ],
+        "reasoning_steps": [
+          "定位 S019 原句",
+          "结合问题主题为单位创作者侧障碍",
+          "推断期望发布流程简单"
+        ],
+        "target_statement": "上传者能够以简单的流程将视频发布到网上。"
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G016",
+      "target_kind": "candidate",
+      "statement": "上传者无需等整个视频上传完成即可发布。",
+      "document_id": "DOC013",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0023",
+          "source_id": "DOC013:S019",
+          "material_id": "M001",
+          "quote": "Do they have to sit and wait for the whole video to be published or uploaded before publication.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 4898,
+          "end_char": 4994,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S019",
+              "segment_start": 444,
+              "segment_end": 540,
+              "start_char": 4898,
+              "end_char": 4994
+            }
+          ],
+          "original_locator": {
+            "line_start": 19,
+            "line_end": 19,
+            "start_char": 4454,
+            "end_char": 5021
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC013:S019"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "发布不应要求等待整个视频上传完成"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [
+          "疑问句被理解为排除等待障碍的期望"
+        ],
+        "reasoning_steps": [
+          "定位 S019 原句",
+          "对照上文 publication 与 upload 的先后关系",
+          "推断无需等待完整上传即可发布"
+        ],
+        "label": "inferred",
+        "rationale": "原文“Do they have to sit and wait for the whole video to be published or uploaded before publication”质疑发布是否必须等待完整上传，推断期望无需等待；疑问形式故标 inferred。"
+      },
+      "submitted_semantic_judgment": {
+        "label": "inferred",
+        "rationale": "原文“Do they have to sit and wait for the whole video to be published or uploaded before publication”质疑发布是否必须等待完整上传，推断期望无需等待；疑问形式故标 inferred。",
+        "supported_parts": [
+          "发布不应要求等待整个视频上传完成"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [
+          "疑问句被理解为排除等待障碍的期望"
+        ],
+        "reasoning_steps": [
+          "定位 S019 原句",
+          "对照上文 publication 与 upload 的先后关系",
+          "推断无需等待完整上传即可发布"
+        ],
+        "target_statement": "上传者无需等整个视频上传完成即可发布。"
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G017",
+      "target_kind": "candidate",
+      "statement": "直播只能在直播账号创建满 24 小时后开始（需提前 24 小时通知）。",
+      "document_id": "DOC013",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0024",
+          "source_id": "DOC013:S029",
+          "material_id": "M001",
+          "quote": "there's an additional requirement here where streaming can only begin 24Â h after a streaming account is set up.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 9092,
+          "end_char": 9204,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S029",
+              "segment_start": 309,
+              "segment_end": 421,
+              "start_char": 9092,
+              "end_char": 9204
+            }
+          ],
+          "original_locator": {
+            "line_start": 29,
+            "line_end": 29,
+            "start_char": 8783,
+            "end_char": 9204
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0025",
+          "source_id": "DOC013:S029",
+          "material_id": "M001",
+          "quote": "They are asked to give 24Â h notice in order to be allowed to stream.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 8931,
+          "end_char": 9000,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S029",
+              "segment_start": 148,
+              "segment_end": 217,
+              "start_char": 8931,
+              "end_char": 9000
+            }
+          ],
+          "original_locator": {
+            "line_start": 29,
+            "line_end": 29,
+            "start_char": 8783,
+            "end_char": 9204
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC013:S029",
+          "DOC013:S029"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "直播开始前需等待直播账号设置满 24 小时",
+          "属于附加要求"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "定位 S029 原句，核对 24 h、account is set up、streaming can only begin",
+          "核对前句 24 h notice 一致性"
+        ],
+        "label": "direct",
+        "rationale": "原句“there's an additional requirement here where streaming can only begin 24 h after a streaming account is set up”直接给出附加要求；前句“asked to give 24 h notice”与之互证。保留“24Â h”转写字符异常说明，含义为 24 小时。"
+      },
+      "submitted_semantic_judgment": {
+        "label": "direct",
+        "rationale": "原句“there's an additional requirement here where streaming can only begin 24 h after a streaming account is set up”直接给出附加要求；前句“asked to give 24 h notice”与之互证。保留“24Â h”转写字符异常说明，含义为 24 小时。",
+        "supported_parts": [
+          "直播开始前需等待直播账号设置满 24 小时",
+          "属于附加要求"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "定位 S029 原句，核对 24 h、account is set up、streaming can only begin",
+          "核对前句 24 h notice 一致性"
+        ],
+        "target_statement": "直播只能在直播账号创建满 24 小时后开始（需提前 24 小时通知）。"
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G018",
+      "target_kind": "candidate",
+      "statement": "观众可以将内容添加到自己的观看列表。",
+      "document_id": "DOC013",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0026",
+          "source_id": "DOC013:S031",
+          "material_id": "M001",
+          "quote": "I think they have the capability to add things to their watch list.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 9400,
+          "end_char": 9467,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S031",
+              "segment_start": 51,
+              "segment_end": 118,
+              "start_char": 9400,
+              "end_char": 9467
+            }
+          ],
+          "original_locator": {
+            "line_start": 31,
+            "line_end": 31,
+            "start_char": 9349,
+            "end_char": 9932
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC013:S031"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "观众可添加内容到观看列表"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [
+          "需求访谈语境下将报告的平台能力视为期望功能"
+        ],
+        "reasoning_steps": [
+          "定位 S031 原句，核对 capability、add things、watch list"
+        ],
+        "label": "direct",
+        "rationale": "原句“I think they have the capability to add things to their watch list”直接陈述观众可将内容加入观看列表；目标与能力陈述一致。该句是报告的能力而非个人愿望，已在 review_questions 提示业务确认。"
+      },
+      "submitted_semantic_judgment": {
+        "label": "direct",
+        "rationale": "原句“I think they have the capability to add things to their watch list”直接陈述观众可将内容加入观看列表；目标与能力陈述一致。该句是报告的能力而非个人愿望，已在 review_questions 提示业务确认。",
+        "supported_parts": [
+          "观众可添加内容到观看列表"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [
+          "需求访谈语境下将报告的平台能力视为期望功能"
+        ],
+        "reasoning_steps": [
+          "定位 S031 原句，核对 capability、add things、watch list"
+        ],
+        "target_statement": "观众可以将内容添加到自己的观看列表。"
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G019",
+      "target_kind": "candidate",
+      "statement": "观众可以订阅创作者，并在订阅区查看所订阅创作者发布的最新内容。",
+      "document_id": "DOC013",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0027",
+          "source_id": "DOC013:S031",
+          "material_id": "M001",
+          "quote": "go to the accounts or creators and click on a subscribe button",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 9573,
+          "end_char": 9635,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S031",
+              "segment_start": 224,
+              "segment_end": 286,
+              "start_char": 9573,
+              "end_char": 9635
+            }
+          ],
+          "original_locator": {
+            "line_start": 31,
+            "line_end": 31,
+            "start_char": 9349,
+            "end_char": 9932
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0028",
+          "source_id": "DOC013:S031",
+          "material_id": "M001",
+          "quote": "it will list out the latest content from said creators, who they are subscribed to.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 9849,
+          "end_char": 9932,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S031",
+              "segment_start": 500,
+              "segment_end": 583,
+              "start_char": 9849,
+              "end_char": 9932
+            }
+          ],
+          "original_locator": {
+            "line_start": 31,
+            "line_end": 31,
+            "start_char": 9349,
+            "end_char": 9932
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC013:S031",
+          "DOC013:S031"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "订阅创作者",
+          "在订阅区集中查看已订阅创作者的最新内容"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [
+          "能力陈述在需求访谈语境下视为平台目标"
+        ],
+        "reasoning_steps": [
+          "定位 S031 原句：subscribe button、subscriptions tab、latest content from said creators"
+        ],
+        "label": "direct",
+        "rationale": "原句说明观众可到创作者账号点击 subscribe，并在 subscriptions tab 查看已订阅创作者的最新内容；目标保留订阅对象与集中查看最新内容的限定。"
+      },
+      "submitted_semantic_judgment": {
+        "label": "direct",
+        "rationale": "原句说明观众可到创作者账号点击 subscribe，并在 subscriptions tab 查看已订阅创作者的最新内容；目标保留订阅对象与集中查看最新内容的限定。",
+        "supported_parts": [
+          "订阅创作者",
+          "在订阅区集中查看已订阅创作者的最新内容"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [
+          "能力陈述在需求访谈语境下视为平台目标"
+        ],
+        "reasoning_steps": [
+          "定位 S031 原句：subscribe button、subscriptions tab、latest content from said creators"
+        ],
+        "target_statement": "观众可以订阅创作者，并在订阅区查看所订阅创作者发布的最新内容。"
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G020",
+      "target_kind": "candidate",
+      "statement": "高级订阅层级提供全部内容且无广告干扰（观看不中断）。",
+      "document_id": "DOC013",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0029",
+          "source_id": "DOC013:S033",
+          "material_id": "M001",
+          "quote": "There is a premium tier which promises all content, no interruptions where you now get access without the aforementioned ads.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 10191,
+          "end_char": 10316,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S033",
+              "segment_start": 55,
+              "segment_end": 180,
+              "start_char": 10191,
+              "end_char": 10316
+            }
+          ],
+          "original_locator": {
+            "line_start": 33,
+            "line_end": 33,
+            "start_char": 10136,
+            "end_char": 10681
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC013:S033"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "存在高级订阅层级",
+          "提供全部内容",
+          "无广告干扰/观看不中断"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "定位 S033 原句，核对 premium tier、all content、no interruptions、without ads"
+        ],
+        "label": "direct",
+        "rationale": "原句“There is a premium tier which promises all content, no interruptions where you now get access without the aforementioned ads”直接说明高级订阅提供全部内容、无广告、不中断；目标与原文一致。"
+      },
+      "submitted_semantic_judgment": {
+        "label": "direct",
+        "rationale": "原句“There is a premium tier which promises all content, no interruptions where you now get access without the aforementioned ads”直接说明高级订阅提供全部内容、无广告、不中断；目标与原文一致。",
+        "supported_parts": [
+          "存在高级订阅层级",
+          "提供全部内容",
+          "无广告干扰/观看不中断"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "定位 S033 原句，核对 premium tier、all content、no interruptions、without ads"
+        ],
+        "target_statement": "高级订阅层级提供全部内容且无广告干扰（观看不中断）。"
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G021",
+      "target_kind": "candidate",
+      "statement": "平台提供多种高级订阅方案：个人可按月或按年付费、家庭方案最多 5 名成员、学生方案含 1 个月免费试用；用户选择方案后进入付款。",
+      "document_id": "DOC013",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0030",
+          "source_id": "DOC013:S033",
+          "material_id": "M001",
+          "quote": "There are various options for individuals which can be paid monthly or annually. Family plans with up to 5 members and a student plan which includes a 1 month free trial.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 10396,
+          "end_char": 10566,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S033",
+              "segment_start": 260,
+              "segment_end": 430,
+              "start_char": 10396,
+              "end_char": 10566
+            }
+          ],
+          "original_locator": {
+            "line_start": 33,
+            "line_end": 33,
+            "start_char": 10136,
+            "end_char": 10681
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0031",
+          "source_id": "DOC013:S033",
+          "material_id": "M001",
+          "quote": "These are each done via radio buttons, where you can choose one of these. and then you'll be prompted for payment.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 10567,
+          "end_char": 10681,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S033",
+              "segment_start": 431,
+              "segment_end": 545,
+              "start_char": 10567,
+              "end_char": 10681
+            }
+          ],
+          "original_locator": {
+            "line_start": 33,
+            "line_end": 33,
+            "start_char": 10136,
+            "end_char": 10681
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC013:S033",
+          "DOC013:S033"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "个人可按月或按年付费",
+          "家庭方案最多 5 名成员",
+          "学生方案含 1 个月免费试用",
+          "选择后进入付款"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "定位 S033 原句，核对各方案数量限定",
+          "核对 radio buttons 选择与 payment prompt"
+        ],
+        "label": "direct",
+        "rationale": "原句逐一列出个人月/年、家庭最多5人、学生1个月免费试用等方案，后句说明单选按钮选择后进入付款；目标保留所有方案限定与付款环节。"
+      },
+      "submitted_semantic_judgment": {
+        "label": "direct",
+        "rationale": "原句逐一列出个人月/年、家庭最多5人、学生1个月免费试用等方案，后句说明单选按钮选择后进入付款；目标保留所有方案限定与付款环节。",
+        "supported_parts": [
+          "个人可按月或按年付费",
+          "家庭方案最多 5 名成员",
+          "学生方案含 1 个月免费试用",
+          "选择后进入付款"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "定位 S033 原句，核对各方案数量限定",
+          "核对 radio buttons 选择与 payment prompt"
+        ],
+        "target_statement": "平台提供多种高级订阅方案：个人可按月或按年付费、家庭方案最多 5 名成员、学生方案含 1 个月免费试用；用户选择方案后进入付款。"
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G022",
+      "target_kind": "candidate",
+      "statement": "观看视频时，播放器提供控制选项：播放/暂停、播放下一个推荐视频、静音/取消静音、音量调节、查看已播放与总时长、开启/关闭字幕、设置、全屏切换。",
+      "document_id": "DOC013",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0032",
+          "source_id": "DOC013:S039",
+          "material_id": "M001",
+          "quote": "along the bottom there is a play button, which, when clicked, turns into a pause button, and that toggles back and forth",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 11411,
+          "end_char": 11531,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S039",
+              "segment_start": 294,
+              "segment_end": 414,
+              "start_char": 11411,
+              "end_char": 11531
+            }
+          ],
+          "original_locator": {
+            "line_start": 39,
+            "line_end": 39,
+            "start_char": 11117,
+            "end_char": 12235
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0033",
+          "source_id": "DOC013:S039",
+          "material_id": "M001",
+          "quote": "There's a next button. If I click this, it will give me the next video it suggests.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 11554,
+          "end_char": 11637,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S039",
+              "segment_start": 437,
+              "segment_end": 520,
+              "start_char": 11554,
+              "end_char": 11637
+            }
+          ],
+          "original_locator": {
+            "line_start": 39,
+            "line_end": 39,
+            "start_char": 11117,
+            "end_char": 12235
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0034",
+          "source_id": "DOC013:S039",
+          "material_id": "M001",
+          "quote": "I'm given a a mute, unmute button again, which can be toggled. And there's a a slider widget which allows me to control the volume manually",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 11743,
+          "end_char": 11882,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S039",
+              "segment_start": 626,
+              "segment_end": 765,
+              "start_char": 11743,
+              "end_char": 11882
+            }
+          ],
+          "original_locator": {
+            "line_start": 39,
+            "line_end": 39,
+            "start_char": 11117,
+            "end_char": 12235
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0035",
+          "source_id": "DOC013:S039",
+          "material_id": "M001",
+          "quote": "how much time has gone through the video. So far, so number of seconds. And next to that, it's like current time. Slash total time length.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 11958,
+          "end_char": 12096,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S039",
+              "segment_start": 841,
+              "segment_end": 979,
+              "start_char": 11958,
+              "end_char": 12096
+            }
+          ],
+          "original_locator": {
+            "line_start": 39,
+            "line_end": 39,
+            "start_char": 11117,
+            "end_char": 12235
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0036",
+          "source_id": "DOC013:S039",
+          "material_id": "M001",
+          "quote": "I can enable disable captions. I have some settings. and I'm able to toggle and untoggle the full screen.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 12130,
+          "end_char": 12235,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S039",
+              "segment_start": 1013,
+              "segment_end": 1118,
+              "start_char": 12130,
+              "end_char": 12235
+            }
+          ],
+          "original_locator": {
+            "line_start": 39,
+            "line_end": 39,
+            "start_char": 11117,
+            "end_char": 12235
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC013:S039",
+          "DOC013:S039",
+          "DOC013:S039",
+          "DOC013:S039",
+          "DOC013:S039"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "播放/暂停",
+          "下一个推荐视频",
+          "静音/取消静音与音量调节",
+          "已播放时间与总时长显示",
+          "字幕开关",
+          "设置",
+          "全屏切换"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "定位 S039 逐项核对控件描述",
+          "将同一播放器的并列控件合并为一个控制选项目标"
+        ],
+        "label": "direct",
+        "rationale": "原文逐项描述播放器底部控件：播放/暂停、下一个推荐视频、静音/取消静音、音量滑块、时间显示、字幕开关、设置、全屏切换；目标汇总同一播放器的并列控制选项，未增删控件。"
+      },
+      "submitted_semantic_judgment": {
+        "label": "direct",
+        "rationale": "原文逐项描述播放器底部控件：播放/暂停、下一个推荐视频、静音/取消静音、音量滑块、时间显示、字幕开关、设置、全屏切换；目标汇总同一播放器的并列控制选项，未增删控件。",
+        "supported_parts": [
+          "播放/暂停",
+          "下一个推荐视频",
+          "静音/取消静音与音量调节",
+          "已播放时间与总时长显示",
+          "字幕开关",
+          "设置",
+          "全屏切换"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [],
+        "reasoning_steps": [
+          "定位 S039 逐项核对控件描述",
+          "将同一播放器的并列控件合并为一个控制选项目标"
+        ],
+        "target_statement": "观看视频时，播放器提供控制选项：播放/暂停、播放下一个推荐视频、静音/取消静音、音量调节、查看已播放与总时长、开启/关闭字幕、设置、全屏切换。"
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G023",
+      "target_kind": "candidate",
+      "statement": "播放器的控制按钮对不熟悉的用户保持易于发现（播放时控件隐藏后仍能容易找到）。",
+      "document_id": "DOC013",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0037",
+          "source_id": "DOC013:S041",
+          "material_id": "M001",
+          "quote": "They actually disappear when the video is playing. So someone would need to realize they need to move their mouse down to the bottom to find the buttons.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 12683,
+          "end_char": 12836,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S041",
+              "segment_start": 231,
+              "segment_end": 384,
+              "start_char": 12683,
+              "end_char": 12836
+            }
+          ],
+          "original_locator": {
+            "line_start": 41,
+            "line_end": 41,
+            "start_char": 12452,
+            "end_char": 13280
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        },
+        {
+          "evidence_id": "E0038",
+          "source_id": "DOC013:S041",
+          "material_id": "M001",
+          "quote": "if someone unfamiliar were to arrive and see these 10 icons, they might not be so well known.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 12589,
+          "end_char": 12682,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S041",
+              "segment_start": 137,
+              "segment_end": 230,
+              "start_char": 12589,
+              "end_char": 12682
+            }
+          ],
+          "original_locator": {
+            "line_start": 41,
+            "line_end": 41,
+            "start_char": 12452,
+            "end_char": 13280
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC013:S041",
+          "DOC013:S041"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "播放时控件消失",
+          "不熟悉的用户可能不认识图标，需知道将鼠标移到下方才能找到按钮"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [
+          "障碍描述被理解为对可发现性的改进期望"
+        ],
+        "reasoning_steps": [
+          "定位 S041 原句",
+          "由障碍反推期望：控件易被不熟悉用户发现"
+        ],
+        "label": "inferred",
+        "rationale": "原文指出“these 10 icons... might not be so well known. They actually disappear when the video is playing. So someone would need to realize they need to move their mouse down to the bottom to find the buttons”，是可用性障碍描述，正面推断期望控件易于发现；未直接提出要求，故标 inferred。"
+      },
+      "submitted_semantic_judgment": {
+        "label": "inferred",
+        "rationale": "原文指出“these 10 icons... might not be so well known. They actually disappear when the video is playing. So someone would need to realize they need to move their mouse down to the bottom to find the buttons”，是可用性障碍描述，正面推断期望控件易于发现；未直接提出要求，故标 inferred。",
+        "supported_parts": [
+          "播放时控件消失",
+          "不熟悉的用户可能不认识图标，需知道将鼠标移到下方才能找到按钮"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [
+          "障碍描述被理解为对可发现性的改进期望"
+        ],
+        "reasoning_steps": [
+          "定位 S041 原句",
+          "由障碍反推期望：控件易被不熟悉用户发现"
+        ],
+        "target_statement": "播放器的控制按钮对不熟悉的用户保持易于发现（播放时控件隐藏后仍能容易找到）。"
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G024",
+      "target_kind": "candidate",
+      "statement": "自动生成的字幕应保持足够准确，尤其面向非英语母语观众。",
+      "document_id": "DOC013",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0039",
+          "source_id": "DOC013:S041",
+          "material_id": "M001",
+          "quote": "these captions can be auto generated, but I'm not sure how accurate they always are, particularly for people who don't speak English as a 1st language.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 12947,
+          "end_char": 13098,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S041",
+              "segment_start": 495,
+              "segment_end": 646,
+              "start_char": 12947,
+              "end_char": 13098
+            }
+          ],
+          "original_locator": {
+            "line_start": 41,
+            "line_end": 41,
+            "start_char": 12452,
+            "end_char": 13280
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC013:S041"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "字幕可自动生成但准确度存疑",
+          "尤其关注非英语母语者"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [
+          "疑虑被理解为对字幕准确性的质量期望"
+        ],
+        "reasoning_steps": [
+          "定位 S041 原句",
+          "由准确度疑虑推断字幕质量目标"
+        ],
+        "label": "inferred",
+        "rationale": "原文称字幕可自动生成，但“not sure how accurate they always are, particularly for people who don't speak English as a 1st language”，是对字幕准确性的正面关切，推断期望字幕准确；未明确要求，故标 inferred。"
+      },
+      "submitted_semantic_judgment": {
+        "label": "inferred",
+        "rationale": "原文称字幕可自动生成，但“not sure how accurate they always are, particularly for people who don't speak English as a 1st language”，是对字幕准确性的正面关切，推断期望字幕准确；未明确要求，故标 inferred。",
+        "supported_parts": [
+          "字幕可自动生成但准确度存疑",
+          "尤其关注非英语母语者"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [
+          "疑虑被理解为对字幕准确性的质量期望"
+        ],
+        "reasoning_steps": [
+          "定位 S041 原句",
+          "由准确度疑虑推断字幕质量目标"
+        ],
+        "target_statement": "自动生成的字幕应保持足够准确，尤其面向非英语母语观众。"
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    },
+    {
+      "target_id": "G025",
+      "target_kind": "candidate",
+      "statement": "可为色盲观众提供颜色调整等无障碍支持。",
+      "document_id": "DOC013",
+      "submitted_evidence": [
+        {
+          "evidence_id": "E0040",
+          "source_id": "DOC013:S041",
+          "material_id": "M001",
+          "quote": "I'm also not sure if things like colors can be tweaked for, say. colorblind viewers, I'm not sure what sort of capabilities exist there, but that could be grounds for some work.",
+          "evidence_role": "supporting",
+          "location_status": "exact",
+          "verification_scope": "full_text",
+          "start_char": 13103,
+          "end_char": 13280,
+          "candidate_locations": [
+            {
+              "source_id": "DOC013:S041",
+              "segment_start": 651,
+              "segment_end": 828,
+              "start_char": 13103,
+              "end_char": 13280
+            }
+          ],
+          "original_locator": {
+            "line_start": 41,
+            "line_end": 41,
+            "start_char": 12452,
+            "end_char": 13280
+          },
+          "recognition_status": "native_text",
+          "source_version_status": "verified",
+          "location_reason": "原文片段唯一精确命中；位置核验不代表语义支持。"
+        }
+      ],
+      "located_evidence": [],
+      "search_scope": {
+        "source_ids": [
+          "DOC013:S041"
+        ],
+        "policy": "仅核对指定片段，不宣称全文穷尽检索"
+      },
+      "support": {
+        "supported_parts": [
+          "为色盲观众调整颜色属可能的工作方向"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [
+          "could be grounds for some work 是建议而非承诺"
+        ],
+        "reasoning_steps": [
+          "定位 S041 原句",
+          "保留不确定性与建议强度，不升格为硬性要求"
+        ],
+        "label": "inferred",
+        "rationale": "原文“not sure if things like colors can be tweaked... colorblind viewers... but that could be grounds for some work”以不确定语气提出可能的工作方向，正面支持建议性的颜色调整无障碍目标；强度弱，目标已注“可”与建议语境。"
+      },
+      "submitted_semantic_judgment": {
+        "label": "inferred",
+        "rationale": "原文“not sure if things like colors can be tweaked... colorblind viewers... but that could be grounds for some work”以不确定语气提出可能的工作方向，正面支持建议性的颜色调整无障碍目标；强度弱，目标已注“可”与建议语境。",
+        "supported_parts": [
+          "为色盲观众调整颜色属可能的工作方向"
+        ],
+        "unsupported_parts": [],
+        "assumptions": [
+          "could be grounds for some work 是建议而非承诺"
+        ],
+        "reasoning_steps": [
+          "定位 S041 原句",
+          "保留不确定性与建议强度，不升格为硬性要求"
+        ],
+        "target_statement": "可为色盲观众提供颜色调整等无障碍支持。"
+      },
+      "issues": [],
+      "suggested_changes": [],
+      "review_status": "pending"
+    }
+  ],
+  "review_questions": [],
+  "limitations": [
+    "定位工具不判断语义；语义结论来自另外保存的当前助手或人工判断，非独立审核。",
+    "处理目标清单中已有目标；不会自动新增或改写目标。"
+  ],
+  "judgment_artifact": {
+    "path": "work-doc013-r2\\judgments.json",
+    "sha256": "71eea36a5ab58484dfbf4fbcc35a32ef66b88946fc8734bd16fab59e5bb7e10e"
+  }
+}

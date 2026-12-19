@@ -2,6 +2,14 @@
 
 本目录集中存放项目的核心总结文档与历史阶段归档方案。
 
+## 用户操作指南
+
+[下载当前技能包](GoalForge.zip) · [DOC013 四组结果](../research/runs/DOC013-codex-workbuddy/README.md) · [教学材料](archive/教学/README.md) · [汇报图稿](materials/)
+
+[07 · GoalForge 用户操作指南](07-Agent与Skills用户操作指南.md) 以 WorkBuddy 为例，介绍如何加载技能、上传访谈问卷、逐步发送提示词和查找结果。[离线版](07-Agent与Skills用户操作指南.html)支持填写文件名和复制提示词。
+
+[目标短名与需求描述](../skills/goal-model-building/references/goal-presentation.md) 统一图上命名、用户需求和业务需求句式。可在 [DOC013 的视频浏览目标](../research/runs/DOC013-codex-workbuddy/codex/模型/goal-model.html#G012) 对照短名、需求描述、模型原句和原文依据。
+
 ## 核心报告（当前有效）
 
 | 文档 | 内容摘要 |
@@ -11,6 +19,9 @@
 | [03-全部34篇正式复评与最终优化结论.md](03-全部34篇正式复评与最终优化结论.md) | 全部 34 篇（RQ2 249 项 + 补充 19 篇 162 项）与论文 157 项机器条目的同口径正式复评报告 |
 | [04-Skills完整设计说明与使用指南.md](04-Skills完整设计说明与使用指南.md) | 当前三套正式 Skills 的应用范围、核心能力、输入输出契约、撰写发布规范与架构设计依据 |
 | [05-第三轮Skills修改与全量34篇复核说明报告.md](05-第三轮Skills修改与全量34篇复核说明报告.md) | 第三轮 Skills 修改（`v2 → v3`）详情、4 篇先导盲测与 Codex 全量 34 篇（411 项）独立复核结论及 v3.1 精修建议 |
+| [06-第四轮Skills修改与目标精化验证计划.md](06-第四轮Skills修改与目标精化验证计划.md) | 第四轮实施前规划，覆盖递归精化、AND 与 OR 判断、反例处理、先导对照和全量验收 |
+
+[第四轮实施记录、复核依据与先导报告](archive/refinement-v4/README.md)
 
 ## 历史归档 (`archive/`)
 
